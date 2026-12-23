@@ -191,8 +191,8 @@ Opera|craft|#8f1f3a|#ffc928|music,loud,sleep|Singer+House,Singer+Castle,Singer+K
 Party|spirit|#e8453c|#3f8fe0|music,loud,trouble|Village+Tune,House+Band,Village+Band,Family+Cake,Cider+Family,Cake+Candle|Somebody will cry in the kitchen.|a striped party hat with streamers and confetti
 Comet|sky|#bfe4f5|#f28c1a|light,scary,pretty|Star+Ice,Star+Wind,Star+Stone,Star+Snow,Star+Mountain|Back in seventy-six years. Do not wait up.|a glowing pale blue comet with an orange tail
 Northern lights|sky|#3fb58a|#5a4fb0|pretty,light,magic|Night+Rainbow,Night+Ice,Night+Lightning,Night+Snow,Star+Rainbow|It is the sun, waving from work.|green and violet curtains of light over a dark blue hill
-Rocket|metal|#f7f9fb|#c9252d|travel,loud,hot|Moon+Firework,Firework+Ship,Firework+Train,Firework+Star,Firework+Cart|Point it away from the village. Too late.|a white rocket with red fins and a flame below
-Astronaut|folk|#f7f9fb|#3f6fb0|travel|Person+Rocket,Viking+Rocket,Family+Rocket|Went all that way for a rock.|a small astronaut in a white suit with a gold visor
+Rocket|metal|#f7f9fb|#c9252d|travel,loud,hot|Moon+Firework,Firework+Ship,Firework+Train,Firework+Star,Firework+Cart|A firework with a door in it. Point it away from the village. Too late.|a white rocket with red fins and a flame below
+Astronaut|folk|#f7f9fb|#3f6fb0|travel|Person+Rocket,Viking+Rocket,Family+Rocket|Went all the way over the barn for a rock.|a small astronaut in a white suit with a gold visor
 Alien|folk|#7fd06a|#2f7f42|scary,magic|Egg+Moon,Egg+Star,Rocket+Egg,Star+Frog,Moon+Frog|Took one look and asked for the cow.|a green alien with three eyes and little antennae
 Trouble|spirit|#3a3f48|#e8431f|trouble,scary||The crate was already open.|a small dark scribbled cloud with two mischievous orange eyes
 Thief|folk|#3a3f48|#f7f9fb|trouble,scary|Person+Trouble,Key+Trouble,House+Trouble,Night+Trouble,Person+Treasure|Check your pockets.|a thief with a black mask, striped shirt and a sack
