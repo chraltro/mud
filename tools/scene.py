@@ -1,6 +1,7 @@
 """Prepares the big pictures. Needs Pillow, numpy and scipy.
 
   python3 tools/scene.py land art/land.png            two strips on magenta -> scenes/land.webp, scenes/shore.webp
+  python3 tools/scene.py land_city art/land-city.png  the same for another place   -> scenes/land_city.webp, scenes/shore_city.webp
   python3 tools/scene.py shutter art/shutter.png      without its awning    -> scenes/shutter.webp
   python3 tools/scene.py cellar art/cellar.png        a full picture        -> scenes/cellar.webp
 """
@@ -21,12 +22,13 @@ def key(im):
     out = np.dstack([np.where(solid[..., None], a, f), alpha * 255]).round().astype(np.uint8); return Image.fromarray(out, 'RGBA')
 
 kind, src = sys.argv[1:3]; im = Image.open(src).convert('RGB'); w, h = im.size
-if kind == 'land':
+if kind.startswith('land'):  # land, land_city, land_sea, land_night
+    tail = kind[4:]
     a = np.asarray(im).astype(int); full = (abs(a - [255, 0, 255]).max(-1) < 60).mean(1) > .98  # rows that are all sky
     cut = next(y for y in range(h // 2 - 30, h // 2 + 30) if full[y])  # the first of them under the upper strip
     for name, top, bottom in (('land', cut - h // 2, cut), ('shore', cut, h)):
         s = im.crop((0, max(0, top), w, bottom)); t = Image.new('RGB', (w, h // 2), (255, 0, 255)); t.paste(s, (0, h // 2 - s.height))
-        key(t).resize((1800, 600), Image.LANCZOS).save(f'scenes/{name}.webp', quality=88, method=6); print(name, s.size)
+        key(t).resize((1800, 600), Image.LANCZOS).save(f'scenes/{name}{tail}.webp', quality=88, method=6); print(name + tail, s.size)
 elif kind == 'shutter':  # the painted awning is cut off, the game has its own
     im.crop((0, round(h * .1953), w, h)).save('scenes/shutter.webp', quality=84, method=6)
 else:

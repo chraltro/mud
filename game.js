@@ -117,7 +117,7 @@ function drawPurse() {
   if (shownCoins === S.coins) return;
   const from = shownCoins < 0 ? S.coins : shownCoins, to = S.coins, t0 = performance.now(); shownCoins = to;
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
-  const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, (t - t0) / 420); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
+  const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
   $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(here(S).CRATES.find(([x]) => !S.got[x])) || (t => !!t && S.coins >= t[1])(nextTow(S)));
 }

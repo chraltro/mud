@@ -18,7 +18,8 @@ function bar(i, at = 0, beat = .13, o = {}) {
   if (o.chords || BARS[i].length === 1) CHORDS[i].forEach((n, k) => box(hz((o.dark ? dark(n) : n) - 12 + (o.shift || 0)), at + (o.chords ? k * beat : k * .05), o.chords ? beat * 3 : .8, (o.vol || .13) * .55));
   return t;
 }
-G.bar = n => bar(n);
+// Whoever has come out hums along, very softly, wherever the shop is. The village joins in once there is somebody to hum with
+G.bar = n => { bar(n); const S = G.S, k = kin(S); if (k.length) ['home', ...k].forEach(p => p !== S.place && bar(n, 0, .13, { tune: p, vol: .03 })); };
 const melody = (beat, o = {}, at = 0) => { for (let i = 0; i < 8; i++) at = bar(i, at, beat, o); return at; };
 
 /* ---------- weather and other consequences, behind the customers ---------- */

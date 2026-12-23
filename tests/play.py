@@ -4,7 +4,7 @@ Covers: the shutters, an old save, tapping, dragging, selling, opening a crate, 
 Set CHROMIUM to a browser binary if Playwright has none of its own."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
-PART = (sys.argv + [''])[1] # shop, cellar, or both
+PART = (sys.argv + [''])[1] # shop, cellar, both, or one of the other places: city, sea, night
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -61,6 +61,55 @@ with sync_playwright() as p:
         g.evaluate("(()=>{const S=__game.S;S.nob=5;S.body='Golem';__game.draw();__game.down()})()"); g.wait_for_timeout(500); g.evaluate("document.querySelector('.lt[data-id=\"Mud\"]').click()"); g.tap('[data-go]'); g.wait_for_timeout(400)
         for _ in range(4): g.evaluate(skip)
         ok('the end', g.evaluate("!!__game.S.end&&document.querySelector('#cellar').hidden")); g.evaluate("__game.show('village')"); g.wait_for_timeout(300); g.tap('#x'); g.wait_for_timeout(300)
-    if PART != 'cellar': upstairs()
-    if PART != 'shop': cellar()
+    def away(to):
+        # another harbour: the rope, the trunk, the way to make something out of one thing, and the closed shop to the end
+        wait = lambda ms: g.wait_for_timeout(ms)
+        def scenes():
+            for i in range(60):
+                if not g.evaluate("document.querySelector('#scene').classList.contains('on')"): return
+                g.evaluate("(performance.now=()=>1e12+Date.now(),document.querySelector('#scene').click())"); wait(60)
+        g.goto(url + '?everywhere'); wait(500)
+        frm = g.evaluate(f"PLACE['{to}'].TOW.from")
+        g.evaluate(f"""()=>{{const s=newGame();s.seen.open=1;__game.load(s);const S=__game.S;S.tow=['home','city','sea','night'].slice(0,['home','city','sea','night'].indexOf('{to}'));if('{frm}'!=='home')travel(S,'{frm}');
+          PLACE['{frm}'].START.concat(ITEMS.filter(i=>i.at==='{frm}'&&i.fam!=='lost').slice(0,100).map(i=>i.id)).forEach(x=>S.got[x]=1);fix(S);S.coins=9000;S.sales=20;document.querySelector('#grid').textContent='';document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}}"""); wait(300)
+        g.evaluate("__game.show('boat')"); wait(350); g.tap('[data-tow]'); wait(300); g.locator('.bk [data-take]').nth(4).tap(); g.locator('.bk [data-take]').nth(9).tap(); ok('two things in the trunk', g.evaluate("__game.S.trunk.length===2")); g.tap('[data-go]'); wait(500); scenes(); wait(900)
+        ok('towed to ' + to, g.evaluate(f"__game.S.place==='{to}'&&__game.S.coins<30&&document.querySelectorAll('#grid .t').length===6")); ok('the old place is kept', g.evaluate(f"__game.S.at['{frm}'].coins>5000"))
+        g.evaluate("(()=>{const t=document.querySelectorAll('#grid .t');t[0].click();t[3].click()})()"); wait(300); ok('strangers do not mix', g.evaluate("Object.keys(__game.S.mixes).length===0"))
+        g.evaluate(f"""()=>{{const S=__game.S;PLACE['{to}'].THINGS.filter(i=>i.fam!=='lost').slice(0,70).forEach(i=>{{if(!Object.values(ONE).flat().includes(i.id))S.got[i.id]=1}});Object.keys(PLACE['{to}'].ONE).slice(0,3).forEach(x=>S.got[x]=1);fix(S);S.coins=3000;S.vis.forEach(v=>{{v.any=v.want=null}});document.querySelector('#grid').textContent='';__game.draw()}}"""); wait(300)
+        x = g.evaluate(f"Object.keys(PLACE['{to}'].ONE).find(x=>__game.S.got[x]&&itches(__game.S,x))"); y = g.evaluate(f"ONE[{x!r}][0]"); tile = lambda t: f'.t[data-id="{t}"]'
+        if to == 'night': g.evaluate("document.querySelector('#alone').click()"); wait(500); ok('the lamp is down', g.evaluate("__game.app.classList.contains('dim')")); g.evaluate(f"document.querySelector('{tile(x)}').click()".replace(tile(x), tile(x).replace("'", "\\'"))); wait(1700)
+        else:
+            g.evaluate(f"document.querySelector('{tile(x)}').click()".replace(tile(x), tile(x).replace("'", "\\'"))); wait(150); g.evaluate("document.querySelector('#alone').click()"); wait(1500)
+            if to == 'sea': ok('the net is out', g.evaluate("__game.S.net.left>0")); g.evaluate("__game.S.net.left=0;__game.draw();document.querySelector('#alone').click()"); wait(1200)
+        ok('one thing alone', g.evaluate("y=>!!__game.S.got[y]", y)); wait(1000); g.evaluate("(()=>{const r=document.querySelector('#reveal');if(r.className)r.click()})()"); wait(400); g.evaluate("__game.app.classList.contains('dim')&&document.querySelector('#alone').click()")
+        # the closed shop, all of its steps
+        g.evaluate("document.querySelector('#across').click()"); wait(400); ok('the closed shop', g.evaluate("!document.querySelector('#door').hidden")); g.evaluate("document.querySelector('[data-more]').click()"); wait(100); g.evaluate("document.querySelector('#door [data-home]').click()"); wait(500)
+        n = g.evaluate(f"PLACE['{to}'].ACROSS.steps.forEach(s=>{{s.when=()=>true;if(s.ms)s.ms=1800}}),PLACE['{to}'].ACROSS.steps.length")
+        for k in range(n):
+            st = g.evaluate(f"(()=>{{const s=PLACE['{to}'].ACROSS.steps[{k}];return [s.touch||'',(s.any||[])[0]||'',s.rounds||[]]}})()")
+            if st[1]: g.evaluate("x=>{const S=__game.S;if(BY[x].at!==S.place)S.trunk=[x];else S.got[x]=1;__game.draw();document.querySelector('.t[data-id=\"'+x+'\"]').click()}", st[1])
+            g.evaluate("document.querySelector('#across').click()"); wait(350)
+            if st[1]: g.evaluate("document.querySelector('[data-leave]').click()"); wait(300)
+            else:
+                g.evaluate("document.querySelector('[data-touch]').click()"); wait(300); m = g.mouse
+                if st[0] == 'wipe':
+                    bx = g.locator('#pane').bounding_box()
+                    for r in range(9): m.move(bx['x'] + 4, bx['y'] + bx['height'] * (r + .5) / 9); m.down(); m.move(bx['x'] + bx['width'] - 4, bx['y'] + bx['height'] * (r + .5) / 9, steps=8); m.up()
+                    wait(700); b = g.locator('.palm').bounding_box(); m.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2); m.down(); wait(3500); m.up()
+                elif st[0] == 'signal':
+                    for rd in st[2]:
+                        while g.evaluate("document.querySelector('.lampkey').disabled"): wait(80)
+                        b = g.locator('.lampkey').bounding_box(); m.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2)
+                        for q in rd: m.down(); wait(430 if q else 80); m.up(); wait(90)
+                        wait(200)
+                    wait(1100)
+                else: wait(2600)
+            ok(f'step {k + 1} across the street', g.evaluate(f"(__game.S.sib['{to}']||0)==={k + 1}"))
+            if k < n - 1: g.evaluate("document.querySelector('#door [data-home]').click()"); wait(500)
+        wait(900); scenes(); wait(500); ok('somebody has come out', g.evaluate("kin(__game.S).length===1&&document.querySelector('#across').classList.contains('open')"))
+        for q in ('boat', 'book', 'village', 'more', 'win'): g.evaluate(f"__game.show('{q}')"); wait(80)
+        g.evaluate("__game.hide()"); g.evaluate("__game.show('boat')"); wait(200); g.evaluate("document.querySelector('[data-pack=\"home\"]').click()"); wait(200); g.evaluate("document.querySelector('[data-go]').click()"); wait(400); scenes(); wait(900); ok('back home', g.evaluate("__game.S.place==='home'&&!!__game.S.got.Earth"))
+    if PART in ('city', 'sea', 'night'): away(PART)
+    if PART in ('', 'shop'): upstairs()
+    if PART in ('', 'cellar'): cellar()
     n = g.evaluate("count(__game.S)"); g.reload(); g.wait_for_timeout(500); ok('save survives reload', g.evaluate("count(__game.S)") == n); ok('no script errors', not errs)

@@ -83,7 +83,7 @@ D.addEventListener('click', e => {
 });
 // somebody comes out
 function out(before) {
-  const S = G.S, A = here(S).ACROSS, p = S.place, list = (before ? [{ text: before }] : []).concat(A.scene(S)); G.save();
+  const S = G.S, A = here(S).ACROSS, p = S.place, list = (before ? [{ text: before }] : []).concat(A.scene(S)); if (S.folk[A.who]) S.folk[A.who].met = 1; G.save();
   doorShut(() => scene(list.map(dressUp), () => { G.save(); G.draw(); msg(A.name, pick(A.open)); }));
 }
 const note = t => `<span class="note2 hand">${t}</span>`;
@@ -119,15 +119,15 @@ function hold(step) { // put your hand where the other one is, and leave it ther
   palm.addEventListener('pointerdown', start); palm.addEventListener('contextmenu', e => e.preventDefault()); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) palm.addEventListener(ev, end);
 }
 function signal(step) { // short and long, the way the light does it
-  const p = $('pane'); let round = 0, mine = [], live = 0, t0 = 0, dead = 0, T; p.classList.add('live'); p.innerHTML = '<span class="beam2"></span>'; $('dbtn').innerHTML = '<button class="lampkey" aria-label="Your lamp"><i></i></button><button class="btn" data-home>Back to the shop</button>';
-  const b = p.firstChild, k = $('dbtn').firstChild, flash = async (el, long) => { el.classList.add('lit'); tone(long ? 392 : 523, 0, long ? .6 : .18, 'sine', .14); await wait(long ? 700 : 220); el.classList.remove('lit'); await wait(260); };
+  const p = $('pane'); let round = 0, slow = 1, mine = [], live = 0, t0 = 0, dead = 0; p.classList.add('live'); p.innerHTML = '<span class="beam2"></span>'; $('dbtn').innerHTML = '<button class="lampkey" aria-label="Your lamp"><i></i></button><button class="btn" data-home>Back to the shop</button>';
+  const b = p.firstChild, k = $('dbtn').firstChild, flash = async (el, long) => { el.classList.add('lit'); tone(long ? 392 : 523, 0, long ? .6 : .18, 'sine', .14); await wait((long ? 700 : 220) * slow); el.classList.remove('lit'); await wait(260 * slow); };
   const show = async () => { live = 0; k.disabled = true; await wait(700); for (const x of step.rounds[round]) { if (dead) return; await flash(b, x); } if (dead) return; mine = []; live = 1; k.disabled = false; $('dsay').textContent = 'Your turn. Tap for short, hold for long.'; };
-  const down = e => { e.preventDefault(); if (!live || t0) return; t0 = performance.now(); clearTimeout(T); k.classList.add('lit'); }, up = () => {
-    if (!t0) return; const long = performance.now() - t0 > 330 ? 1 : 0; t0 = 0; k.classList.remove('lit'); tone(long ? 392 : 523, 0, long ? .3 : .14, 'sine', .12); mine.push(long); const want = step.rounds[round];
-    if (mine[mine.length - 1] !== want[mine.length - 1]) { live = 0; $('dsay').textContent = 'The light waits. Then it says it once more, slower.'; return setTimeout(show, 900); }
-    if (mine.length === want.length) { live = 0; if (++round >= step.rounds.length) { b.classList.add('lit', 'glad'); return setTimeout(() => done(step), 900); } $('dsay').textContent = 'Yes. There is more.'; setTimeout(show, 700); }
+  const down = e => { e.preventDefault(); if (!live || t0) return; t0 = e.timeStamp; k.classList.add('lit'); }, up = e => { // the time of the finger, not of a busy phone
+    if (!t0) return; const long = e.timeStamp - t0 > 330 ? 1 : 0; t0 = 0; k.classList.remove('lit'); tone(long ? 392 : 523, 0, long ? .3 : .14, 'sine', .12); mine.push(long); const want = step.rounds[round];
+    if (mine[mine.length - 1] !== want[mine.length - 1]) { live = 0; k.disabled = true; slow = Math.min(1.8, slow + .3); $('dsay').textContent = 'The light waits. Then it says it once more, slower.'; return setTimeout(show, 900); }
+    if (mine.length === want.length) { live = 0; k.disabled = true; slow = 1; if (++round >= step.rounds.length) { b.classList.add('lit', 'glad'); return setTimeout(() => done(step), 900); } $('dsay').textContent = 'Yes. There is more.'; setTimeout(show, 700); }
   };
-  k.addEventListener('pointerdown', down); addEventListener('pointerup', up); k.addEventListener('contextmenu', e => e.preventDefault()); $('dsay').textContent = 'Watch the light.'; show(); stop = () => { dead = 1; removeEventListener('pointerup', up); clearTimeout(T); p.innerHTML = ''; p.classList.remove('live'); };
+  k.addEventListener('pointerdown', down); addEventListener('pointerup', up); k.addEventListener('contextmenu', e => e.preventDefault()); $('dsay').textContent = 'Watch the light.'; show(); stop = () => { dead = 1; removeEventListener('pointerup', up); p.innerHTML = ''; p.classList.remove('live'); };
 }
 function still(step) { // hands off
   const p = $('pane'); let t = performance.now(), raf, said = 0; p.classList.add('live'); p.innerHTML = `<div class="motes">${Array.from({ length: 70 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--y:${Math.random() * 100}%;--tx:${50 + Math.sin(i * 2.4) * 17 * Math.sqrt(i / 70)}%;--ty:${58 + Math.cos(i * 2.4) * 34 * Math.sqrt(i / 70)}%;--k:${i / 70}"></i>`).join('')}</div><span class="grown">${step.ms > 15000 ? G.kinface('dust') : ''}</span>`; $('dbtn').style.visibility = 'hidden'; const LINES = ['Do not touch anything.', 'Good.', 'Something is settling.', 'Do not breathe on it.'];

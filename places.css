@@ -35,7 +35,7 @@ body{transition:background .6s}
 #across.plain i{position:absolute;left:14px;right:14px;bottom:8px;height:22px;border-radius:3px;background:#0a0b0f;transition:background 1.2s,box-shadow 1.2s}#across.lit i,#across.open i{background:#ffca5e;box-shadow:0 0 14px #ffca5e88}#across.sea.plain{background:linear-gradient(#dfe8f1 0 21px,#b9c8d4 21px);color:#14284f}#across.night.plain{background:linear-gradient(#57506e 0 21px,#6e6784 21px)}
 #across.lit .ic{filter:drop-shadow(0 0 9px #ffca5e)}
 /* and seen from the door */
-#door{position:absolute;inset:0;z-index:10;background:#0a0b12;color:#f7f9fb;opacity:0;transition:opacity .35s;display:flex;flex-direction:column;align-items:center;overflow:hidden;container-type:size}#door.on{opacity:1}#door[hidden]{display:none}
+#door{position:absolute;inset:0;z-index:11;background:#0a0b12;color:#f7f9fb;opacity:0;transition:opacity .35s;display:flex;flex-direction:column;align-items:center;overflow:hidden;container-type:size}#door.on{opacity:1}#door[hidden]{display:none}
 .front2{position:relative;flex:none;width:min(100cqw,calc(66cqh/1.5*1.5));height:66cqh;background-size:cover;background-position:50% 30%}
 .bare .front2{background:linear-gradient(#16171d 0 16%,#0000 16%),repeating-linear-gradient(90deg,#23252d 0 38px,#1d1f26 38px 40px)}.bare[data-place=sea] .front2{background:linear-gradient(#c3d0db 0 16%,#0000 16%),repeating-linear-gradient(90deg,#8fa3b1 0 38px,#8398a7 38px 40px)}.bare[data-place=night] .front2{background:linear-gradient(#3b3553 0 16%,#0000 16%),repeating-linear-gradient(90deg,#4c4566 0 38px,#453e5e 38px 40px)}
 .sign2{position:absolute;left:0;right:0;top:5%;text-align:center;font:400 27px/1 "Bowlby One",sans-serif;color:#f7f9fbcc}.bare[data-place=sea] .sign2{color:#14284f}.sign2 s{min-width:80px}.painted .sign2{display:none}
@@ -51,5 +51,5 @@ body{transition:background .6s}
 .note2{display:block;width:190px!important;height:auto!important;margin:auto;background:#e9d9ad;color:#1b2a5c;font-size:44px;line-height:.9;padding:34px 10px;text-align:center;transform:rotate(-2deg);box-shadow:0 10px 24px #000a}#scene .pic:has(.note2){width:auto;height:auto}
 .kin{display:block;width:100%;height:100%}.kin.soot{filter:brightness(.34) contrast(1.2)}.kin.salt{filter:grayscale(1) brightness(1.7)}.kin.dust{filter:grayscale(.8);opacity:.6}
 #scene.at-city{background:#39424c}#scene.at-sea{background:#14596b}#scene.at-night{background:#1c1640}.photo>.other .onsign{display:none}
-.choose{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}.choose>div{display:flex;gap:14px}
+.choose{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 20px calc(36px + env(safe-area-inset-bottom,0px))}.choose>div{display:flex;gap:14px}
 #cellar[data-place=city] .bg{filter:saturate(.35) brightness(.9)}#cellar[data-place=sea] .bg{filter:hue-rotate(-24deg) brightness(.95)}#cellar[data-place=night] .bg{filter:hue-rotate(38deg) saturate(.8)}

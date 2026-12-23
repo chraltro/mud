@@ -1,19 +1,23 @@
-// Content check: node tools/check.js. data.js itself throws on an unknown name or a recipe used twice.
-const d = require('../data.js'), b = require('../below.js'), bad = [];
-const real = (x, where) => { if (!d.BY[x]) bad.push(`${where}: no such thing as ${x}`); };
-if (d.ITEMS.length % 32) bad.push(`${d.ITEMS.length} things, which does not fill whole sheets of 32`);
-d.ITEMS.forEach(i => { if (!d.FAM[i.fam]) bad.push(`${i.id}: unknown family ${i.fam}`); if (i.depth > 90) bad.push(`${i.id}: cannot be reached`); i.tags.forEach(t => { if (!d.WANTS[t] && !['hot', 'booze'].includes(t)) bad.push(`${i.id}: tag ${t} has no requests`); }); });
-Object.keys(d.RIDDLES).forEach(x => real(x, 'riddle'));
-d.PEOPLE.forEach(p => { if (!['stranger', 'nisse'].includes(p.id) && !d.STORIES[p.id]) bad.push(`${p.name} has no story`); });
-Object.entries(d.STORIES).forEach(([k, s]) => s.steps.forEach(q => q[1].forEach(x => real(x, 'story of ' + k))));
-Object.keys(d.WANTS).forEach(t => { if (!d.AFTER[t] || !d.AFTER2[t] || !d.TAGNAME[t] || !d.ALSO[t]) bad.push(`tag ${t}: missing an aftermath or a name`); });
-d.EVENTS.forEach(e => { if (!d.WANTS[e[1]]) bad.push(`event ${e[0]}: unknown tag`); });
-// the cellar: every lost thing has a voice and something it was last seen with, and no bait fits two of them
-const bait = {}; Object.entries(b.LOST).forEach(([x, l]) => { real(x, 'lost'); if (d.BY[x] && d.BY[x].fam !== 'lost') bad.push(`${x} is not in the family lost`); l[1].forEach(q => { real(q, 'bait of ' + x); if (bait[q]) bad.push(`${q} brings up both ${bait[q]} and ${x}`); bait[q] = x; }); if (l[2] && !(l[3] && l[4])) bad.push(`${x}: the owner has nothing to say`); });
-d.ITEMS.forEach(i => { if (i.fam === 'lost' && !b.LOST[i.id]) bad.push(`${i.id}: lost, but nobody is looking for it`); });
-d.PEOPLE.forEach(p => { if (d.STORIES[p.id] && !Object.values(b.LOST).some(l => l[2] === p.id)) bad.push(`${p.name} has not lost anything`); });
-Object.entries(b.QUIP).forEach(([p, q]) => { if (!d.PEOPLE.some(z => z.id === p)) bad.push(`quip: no such person ${p}`); Object.keys(q).forEach(x => real(x, 'quip of ' + p)); });
-Object.keys(b.PAIR).forEach(k => k.split('+').forEach(x => real(x, 'pair ' + k))); Object.keys(b.LINES).forEach(x => real(x, 'changed line')); b.NOBODY.forEach(n => n[2].forEach(x => real(x, 'Nobody'))); b.NISSE.any.forEach(x => real(x, 'nisse'));
-const wasted = Object.keys(b.PAIR).filter(k => { const r = d.R[d.key(...k.split('+'))]; return r && !d.START.includes(r); }); if (wasted.length) console.log('These pairs are recipes, their lines are never shown: ' + wasted.join(', '));
-const text = JSON.stringify([b.LOST, b.QUIP, b.PAIR, b.DAYS, b.NOBODY, b.BODY, d.ITEMS.map(i => i.line)]); if (/\u2014|\u2013/.test(text)) bad.push('a long dash in the text');
-console.log(bad.length ? bad.join('\n') : `Fine. ${d.ITEMS.length} things, ${Object.keys(d.R).length} recipes, ${d.PEOPLE.length} people, ${d.DEEDS.length} deeds.`); process.exit(bad.length ? 1 : 0);
+// Content check: node tools/check.js. The data files themselves throw on an unknown name or a recipe used twice.
+require('../engine.js'); const all = Object.assign({}, require('../below.js'), require('../places.js'), require('../kin.js')), { LOST, NOBODY, NISSE, DAYS, BODY, ACROSS } = all, bad = [];
+const real = (x, where) => { if (!BY[x]) bad.push(`${where}: no such thing as ${x}`); };
+const at = (x, p, where) => { real(x, where); if (BY[x] && BY[x].at !== p) bad.push(`${where}: ${x} belongs to ${BY[x].at}`); };
+if (ITEMS.length % 32) bad.push(`${ITEMS.length} things, which does not fill whole sheets of 32`);
+for (const p in PLACE) {
+  const P = PLACE[p], mine = ITEMS.filter(i => i.at === p), ppl = PEOPLE.filter(q => q.at === p && STORIES[q.id]), lost = Object.keys(LOST).filter(x => BY[x] && BY[x].at === p), tags = new Set(mine.flatMap(i => i.tags).filter(t => !['hot', 'booze'].includes(t)));
+  if (mine.length !== 256) bad.push(`${p}: ${mine.length} things`); if (mine.some((i, n) => i.i !== mine[0].i + n)) bad.push(`${p}: its things do not stand together`);
+  mine.forEach(i => { if (!FAM[i.fam]) bad.push(`${i.id}: unknown family ${i.fam}`); if (i.depth > 90) bad.push(`${i.id}: cannot be reached`); i.tags.forEach(t => { if (tags.has(t) && !P.WANTS[t]) bad.push(`${i.id}: tag ${t} has no requests in ${p}`); }); if (i.fam === 'lost' && !LOST[i.id]) bad.push(`${i.id}: lost, but nobody is looking for it`); });
+  tags.forEach(t => { if (!P.AFTER[t] || !P.AFTER2[t] || !TAGNAME[t] || !P.ALSO[t]) bad.push(`${p}, tag ${t}: missing an aftermath or a name`); }); Object.keys(P.WANTS).forEach(t => { if (!tags.has(t)) bad.push(`${p}: nothing has the tag ${t}`); });
+  P.EVENTS.forEach(e => { if (!P.WANTS[e[1]]) bad.push(`${p}, event ${e[0]}: unknown tag`); }); [P.KEY, P.WIN, ...P.START, ...P.CRATES.map(c => c[0])].forEach(x => at(x, p, p));
+  if (ppl.length !== 14) bad.push(`${p}: ${ppl.length} people with a story`); ppl.forEach(q => { STORIES[q.id].steps.forEach(s => s[1].forEach(x => at(x, p, 'story of ' + q.name))); if (!lost.some(x => LOST[x][2] === q.id)) bad.push(`${q.name} has not lost anything`); });
+  // below: every lost thing has a voice and something it was last seen with, and no bait fits two of them
+  const bait = {}; lost.forEach(x => { const l = LOST[x]; if (BY[x].fam !== 'lost') bad.push(`${x} is not in the family lost`); l[1].forEach(q => { at(q, p, 'bait of ' + x); if (bait[q]) bad.push(`${q} brings up both ${bait[q]} and ${x}`); bait[q] = x; }); if (l[2] && !(l[3] && l[4])) bad.push(`${x}: the owner has nothing to say`); });
+  if (lost.length !== 32) bad.push(`${p}: ${lost.length} lost things`); if (!home({ place: p })) { P.ACROSS.steps.forEach((s, n) => { if (!s.touch && !s.any.length) bad.push(`${p}: nothing will do on the doorstep in step ${n + 1}`); (s.any || []).forEach(x => real(x, 'doorstep of ' + p)); }); if (!P.RARE) bad.push(`${p}: no rare visitor`); else P.RARE.any.forEach(x => at(x, p, 'the visitor of ' + p)); (P.VIEW || []).forEach(v => at(v[0], p, 'the land of ' + p)); }
+}
+Object.keys(RIDDLES).forEach(x => real(x, 'riddle')); Object.keys(ONE).forEach(x => { real(x, 'one thing alone'); ONE[x].forEach(y => { real(y, 'one thing alone'); if (BY[y] && BY[y].at !== BY[x].at) bad.push(`${x} alone gives ${y}, from another place`); }); });
+Object.entries(QUIP).forEach(([p, q]) => { if (!PEOPLE.some(z => z.id === p)) bad.push(`quip: no such person ${p}`); Object.keys(q).forEach(x => real(x, 'quip of ' + p)); });
+Object.keys(PAIR).forEach(k => k.split('+').forEach(x => real(x, 'pair ' + k))); Object.keys(LINES).forEach(x => real(x, 'changed line')); NOBODY.forEach(n => n[2].forEach(x => real(x, 'Nobody'))); NISSE.any.forEach(x => real(x, 'nisse'));
+const names = {}; DEEDS.forEach(d => { if (names[d[0]]) bad.push(`two deeds are called ${d[0]}`); names[d[0]] = 1; });
+const basic = new Set(Object.values(PLACE).flatMap(P => P.START)), wasted = Object.keys(PAIR).filter(k => { const r = R[key(...k.split('+'))]; return r && !basic.has(r); }); if (wasted.length) console.log('These pairs are recipes, their lines are never shown: ' + wasted.join(', '));
+const text = JSON.stringify([LOST, QUIP, PAIR, DAYS, NOBODY, BODY, STORIES, RIDDLES, ACROSS, ITEMS.map(i => i.line), DEEDS.map(d => d[1]), Object.values(PLACE).map(P => [P.WANTS, P.AFTER, P.AFTER2, P.SAY, P.DOWN, P.CRATES, P.ALONE, P.RARE])]); if (/\u2014|\u2013/.test(text)) bad.push('a long dash in the text');
+console.log(bad.length ? bad.join('\n') : `Fine. ${Object.keys(PLACE).length} places, ${ITEMS.length} things, ${Object.keys(R).length} recipes, ${PEOPLE.length} people, ${DEEDS.length} deeds.`); process.exit(bad.length ? 1 : 0);
