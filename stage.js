@@ -75,7 +75,7 @@ G.on.begin = () => {
 function morning() {
   gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
-  if (a) { msg('', `${a.text} ${a.c} coins in the till, counted twice.`); G.drawPurse(); }
+  if (a) { msg('', a.c ? `${a.text} ${a.c} coins in the till, counted twice.` : a.text); G.drawPurse(); }
   if (d) { msg('', d[1]); d[2] && fx(d[2]); }
 }
 
@@ -221,7 +221,7 @@ G.on.tapped = v => { // on the Village page
   else if (v === 'Ghost' && !S.end) { fx('flicker'); tone(420, 0, .1, 'sine', .06, 90); $('viewsay').textContent = ODD.flicker[0]; }
 };
 $('grid').addEventListener('click', e => { const t = e.target.closest('.turned'); if (!t) return; t.classList.remove('turned'); e.stopPropagation(); tone(200, 0, .2, 'triangle', .14, 160); msg('', next('turned', ODD.turned)); }, true);
-document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) gone(G.S); if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
+document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) { if (G.S.seen.open && $('shut').hidden && Date.now() - G.S.t > 18e6) morning(); else gone(G.S); } if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
 
 /* ---------- postcards ---------- */
 G.on.passage = () => { const S = G.S, t = POSTCARDS[Math.min(S.cards, POSTCARDS.length - 1)]; S.cards = Math.min(POSTCARDS.length, S.cards + 1); G.save(); scene([{ pic: icon('Ship'), move: 'sail', text: 'You go on board. The captain gives you a dry seat. You take the wet one.', go: () => bar(4, 0, .3, { chords: 1 }) }, { pic: pix('postcard', 'Island'), hand: 1, text: t }, { pic: pix('sundry', 'Sundry'), text: 'You are back. He has kept the shop open. He has also given most of it away.' }], () => G.draw()); };
