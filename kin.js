@@ -21,11 +21,11 @@ const ACROSS = {
       { when: given3(8), touch: 'wipe', say: 'The whole window is black tonight. Somebody is tapping on it from the inside, quite low down. You could wipe the glass.', under: 'HERE', hold: 'Somebody has put a hand on the glass, on the other side. Put yours there.' }
     ],
     scene: S => [
-      { text: 'It is warm on the other side. Neither of you moves.', hold: 1500, low: 1 }, { cls: 'black', text: 'A key turns. It has not been turned since 1888.', hold: 1200, low: 1 },
+      { text: 'It is warm on the other side. Neither of you moves.', hold: 1500, low: 1 }, { cls: 'black', text: 'A key turns. It has to try twice. It has forgotten which way.', hold: 1200, low: 1 },
       { fig: 'soot', text: 'It is small and black and it has very white eyes. "Do not touch me," says Soot. "I come off."' }, { fig: 'soot', text: 'You have never said anything in your life, so you hold out your hand.', hold: 1200 },
       { text: 'Soot looks at it for a long time. Then it takes it.', hold: 1800, tune: 1 }, { fig: 'sootsmile', text: '"It does not show," says Soot. It turns your hand over. "It does not show on you at all."' },
       { fig: 'soot', text: '"I opened for one day," it says. "By noon everything in there was black. They were so angry. So I closed, and waited for him to come back. He said five minutes."' },
-      { note: 'N.', text: 'The glass is clean now, and the light falls on the note. You can read the signature. It is an N.' },
+      { text: 'The glass is clean now, and the light falls on the note. The signature has run all the way down the door and out over the step. Soot has looked at it every day. "I think it was a short name," it says.' },
       { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'All of them are black. That is the point.', hold: 2600 }
     ],
     open: ['Soot sells umbrellas, liquorice and shoes. Everything is black. There is a queue.', 'Soot has put up a sign. TOUCH EVERYTHING.', 'Soot has shaken hands with eleven people today. It has written them down.', 'There is a cake of soap in Soot\'s window. It is not for sale. It is there to be looked at.', 'Soot waves. There is a mark on the glass at the exact height.']

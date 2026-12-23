@@ -1154,7 +1154,7 @@ LINES: {
   // What has to be invented here before the machines work. needs: what must be on the shelf before the page makes sense.
   // ask: the page out of the manual, with holes burnt in it. groups: one thing out of each. else: near misses, [which groups were right, what stood in for the third, what came of it]
   BENCH: {
-    Socket: { cost: 40, make: 'Electricity', page: 'Page twelve',
+    Socket: { cost: 40, make: 'Electricity', page: 'Page twelve', title: 'How the light is made', first: 'At the top there is a small drawing of two round eyes in a wall. The page is about what is behind them. You do not have a pair of those.',
       ask: ['Take something that goes round by itself and never asks to stop.', 'Let it go past something that pulls without hands.', 'Wind something red and soft round the whole of it, three hundred times.'],
       groups: [['Steam engine'], ['Magnet'], ['Copper']],
       done: 'You wind until it is dark. You shut the lid and let the steam in. Somebody shouts in the house across the street. Then somebody shouts in the next one.',
@@ -1164,7 +1164,7 @@ LINES: {
         [[1, 2], ['Rat'], 'It ran for eleven minutes. There was a glow. Then it found out what it was being paid.'],
         [[0, 1], ['Wire', 'Pen on a chain', 'Allen key'], 'Something moved, and then nothing did. It was close. You can smell it.']
       ] },
-    Phone: { cost: 220, make: 'Telephone', needs: 'Wire', page: 'Page forty',
+    Phone: { cost: 220, make: 'Telephone', needs: 'Wire', page: 'Page forty', title: 'How to talk to somebody who is not there', first: 'At the top there is a drawing of a flat black stone, and of a hand that will not let go of it. You do not have one of those.',
       ask: ['You need something that goes in at one end and comes out at the other.', 'And something that can be loud when there is nobody in it.', 'And something to say.'],
       groups: [['Wire'], ['Loudspeaker'], ['Gossip', 'Small talk', 'Secret', 'Opinion', 'Lie', 'Promise', 'Apology', 'Excuse', 'Complaint', 'Argument']],
       done: 'You say it into one end. You run round the block to the other end to hear if it has come. It has. It sounds like you, only further away.',
@@ -1174,7 +1174,7 @@ LINES: {
         [[0, 2], ['Rat', 'Pigeon'], 'It carried what you said as far as the corner and ate it.'],
         [[1, 2], ['Laundry', 'Copper'], 'It works between the kitchen and the hall. You could hear each other before.']
       ] },
-    Car: { cost: 520, make: 'Engine', needs: 'Electricity', page: 'Page two hundred and four',
+    Car: { cost: 520, make: 'Engine', needs: 'Electricity', page: 'Page two hundred and four', title: 'How to get away', first: 'At the top there is a drawing of a very small room on four wheels. There is one person in it, and he looks pleased. You do not have one of those.',
       ask: ['Use what is left at the bottom of the tank.', 'Set fire to it, a very little at a time, with something that comes out of the wall.', 'And do it inside the thing you came here with, only smaller.'],
       groups: [['Petrol'], ['Electricity'], ['Steam engine']],
       done: 'It coughed. It coughed again, and then it went on coughing, and the car stood there and shook like a wet dog. Forty people took a step back. Then somebody got in.',
@@ -1201,32 +1201,32 @@ LINES: {
   // The wire. want: what they ask for. lit: when the light comes. bad: what came of what you gave them, by its tags, the last one for everything else: [the tag that mends it, the letter, how it ended]
   QUARTERS: [
     { id: 'street', name: 'Your own street', cost: 120, want: 'light', at: [700, 132], dark: 'Eleven houses, and a black shop that has never asked for anything.',
-      lit: 'It goes from door to door. In every window somebody stands with one finger on the wall, and takes it away, and puts it back.', ask: 'They have a wire each. Now they want something at the end of it that shines. One kind, for all of them, so that nobody has a better one.',
+      lit: 'It goes from door to door. In every window somebody stands with one finger on the wall, and takes it away, and puts it back.', ask: 'They have a wire each. Now they want something at the end of it that shines. One kind, for all of them, so that nobody has a better one.', took: 'Eleven of them, all alike. Somebody has counted them twice.',
       bad: { loud: ['sleep', 'We are very grateful for the {x}. It hums. There are eleven of them, and each hums its own note. Nobody has slept.', 'They sleep. The one in number four is said to snore in tune.'],
         hot: ['clean', 'The {x} gives a lovely light. It also gives smoke. We have found out what colour our curtains are, and what colour they were.', 'You can see the curtains again. Two families have swapped.'],
         any: ['pretty', 'Thanks to the {x} we can see in to each other. We have now seen each other\'s wallpaper. Something has to be done.', 'They have begun to wave across the street. One of them meant it.'] } },
     { id: 'block', name: 'The tower block', cost: 300, want: 'travel', at: [200, 132], dark: 'Ninety families on top of each other. The ones at the top have not been down since the wedding.',
-      lit: 'It goes up floor by floor. You can follow it from the street. On the thirteenth it stops for a while, and then it goes on.', ask: 'Ninety families want something that gets them somewhere. They do not mind where.',
+      lit: 'It goes up floor by floor. You can follow it from the street. On the thirteenth it stops for a while, and then it goes on.', ask: 'Ninety families want something that gets them somewhere. They do not mind where.', took: 'It takes the lift all day to get ninety of them up.',
       bad: { loud: ['build', 'The {x} is excellent. We have ninety of them now, and they all start at ten to seven. The pictures have come down, and one of the walls.', 'It holds. They have hung the pictures lower.'],
         shelter: ['excuse', 'Everybody has a {x} now, and everybody sleeps in it. Nobody has been at work since Tuesday. The work has begun to ask.', 'The work believed it. The work has had a cold itself.'],
         any: ['official', 'We have all been out with the {x}. Now we are home, and nobody can remember which door was theirs. There are ninety families in the wrong beds.', 'They have papers on their doors now. Two families have decided to stay where they were.'] } },
     { id: 'square', name: 'The square', cost: 550, want: 'music', at: [545, 150], dark: 'A whole square, and not a sound. The statue is pointing at it.',
-      lit: 'It goes round the square once and up the statue\'s leg. He is pointing at a lamp now. Perhaps he always was.', ask: 'They have heard that a square is supposed to have music in it. They have brought chairs.',
+      lit: 'It goes round the square once and up the statue\'s leg. He is pointing at a lamp now. Perhaps he always was.', ask: 'They have heard that a square is supposed to have music in it. They have brought chairs.', took: 'They have put it in front of the statue and sat down. Somebody coughs, the way one does.',
       bad: { sleep: ['loud', 'The {x} was so beautiful that four hundred people have fallen asleep on the square. It is Thursday. Somebody has to wake them.', 'They woke up all at once and clapped. It was the best concert they have slept through.'],
         loud: ['official', 'The {x} can be heard in the town hall. The town hall would like to see a permit. It would like to see four hundred.', 'Four hundred permits. It has never been so loud and so legal.'],
         any: ['sleep', 'We have danced to the {x} since Thursday. We cannot find the end of it. My wife has gone through two pairs of shoes. Help us sit down.', 'They sat down, all of them, in the middle of a step. It is quiet, and nobody has gone home.'] } },
     { id: 'offices', name: 'The offices', cost: 900, want: 'drink', at: [880, 132], dark: 'Forty floors, with a machine at the end of every corridor that everybody stands round.',
-      lit: 'Floor after floor. People look up from their desks, and then down, and for the first time they can see what it says on the paper.', ask: 'It says in the manual that there is something to drink at the end of the corridor. They have been standing there since the Saturday.',
+      lit: 'Floor after floor. People look up from their desks, and then down, and for the first time they can see what it says on the paper.', ask: 'It says in the manual that there is something to drink at the end of the corridor. They have been standing there since the Saturday.', took: 'It is at the end of every corridor now. There is a queue, and it is smiling.',
       bad: { booze: ['excuse', 'After the {x} we held the most honest meeting we have ever had. Eleven of us have resigned and one of us has proposed. We need something to say on Monday.', 'They have all said the same thing, so it must be true. The one who proposed has been accepted.'],
         warm: ['pretty', 'Everybody has the {x} now, and everybody has spilt it. There is a ring on every single paper in the building. Can one do something with rings?', 'They have framed them. Vilde says that it is the only honest thing they have ever made.'],
         any: ['sleep', 'Nine hundred people have had the {x} for four days, and nobody has shut an eye. They have made a plan for everything. Please lay them down.', 'They slept until Tuesday. Nobody can find the plan, and it is going very well.'] } },
     { id: 'park', name: 'The park', cost: 2100, want: 'pretty', at: [1080, 100], dark: 'It is pitch dark in there after four. People say that there is a park.',
-      lit: 'One lamp under each tree. There were more trees than anybody had thought, and one of them was a man.', ask: 'Now that they can see it, they would like there to be something to look at.',
+      lit: 'One lamp under each tree. There were more trees than anybody had thought, and one of them was a man.', ask: 'Now that they can see it, they would like there to be something to look at.', took: 'There is one under every lamp. The ducks have walked round all of them.',
       bad: { shiny: ['trouble', 'The magpies have seen the {x}. They have come from three towns. They have it now, and a bicycle, and my glasses.', 'The magpies have moved on to the next town. They took the {x}. They left the glasses.'],
         pet: ['clean', 'The {x} likes it in the park. On Monday there were forty. There are four hundred now. They have taken the benches, and they have begun on the path.', 'They have moved over a little. One can sit down again.'],
         any: ['scary', 'Everybody comes to look at the {x}, all the time, all of us. One cannot be alone in the park any more. Could it be made a little frightening after ten?', 'It is lovely until ten. After ten there is something in the bushes. It is Bosse. He is paid by the hour.'] } },
     { id: 'hall', name: 'The town hall', cost: 3400, want: 'official', at: [1205, 132], dark: 'Forty rooms, and a cellar. They will not have a wire in the building until they have seen a paper about it.',
-      lit: 'It goes in under the door, up through forty rooms, and down again. At the bottom of the cellar steps a lamp comes on over a door that nobody has opened from this side.', ask: 'Now it is in. Now they want to see the paper.', bad: null }
+      lit: 'It goes in under the door, up through forty rooms, and down again. At the bottom of the cellar steps a lamp comes on over a door that nobody has opened from this side.', ask: 'Now it is in. Now they want to see the paper.', took: 'It has been handed from room to room, through all forty. In the last one it was stamped, and then somebody unlocked the cellar.', bad: null }
   ],
   GIVE: 'One kind of thing, and everybody there gets one.', WRONG: ['They have passed it round. It has come back.', 'Ninety people have shaken their heads. You could feel the draught.', 'They thank you. It is not what they asked for.', 'It says on the note that it has been considered.'],
   MENDED: 'Will this help? It has to help all of them.',
@@ -1234,7 +1234,7 @@ LINES: {
   PULL: { title: 'It blinks', text: 'There are four of them pulling at the wheel now, and between six and seven, when they all come home, the whole city blinks. Somebody has to be dark for an hour, every day. Or you build a bigger wheel.', wheel: 2600, bigger: 'You have built a wheel as big as the shop. The city shines all evening, and nobody has asked how. That is the finest thing they could have said.',
     off: { street: 'Your own street, then. Nobody else could have asked it of them. They sit on the steps for an hour with candles and talk. After a week the other streets have asked if they may have it on Tuesdays.', block: 'Ninety families in the dark between six and seven. They cannot see who is on the stairs, so they say good evening to everybody, to be on the safe side.', square: 'The square goes dark at six. By ten past, every couple in the city is there.',
       offices: 'Nobody in the offices has noticed. They sit there until seven and look at the wall. They say that it is the best hour of the day.', park: 'The park goes dark at six and comes on again at seven. In between something moves the benches.' }, change: 'Let somebody else have the hour' },
-  HOME: { cost: 1500, title: 'A wire home', text: 'Two days by rope. The captain says that he can lay it over the side as he goes, if somebody holds the drum.', done: 'It goes out of the back door, across the quay and down into the water. It comes up in a village where nobody has asked for it.' },
+  HOME: { cost: 1500, title: 'A wire home', text: 'Two days by rope. The captain says that he can lay it over the side as he goes, if somebody holds the drum.', done: 'It goes out of the back door, across the quay and down into the water. It comes up in a village where nobody has asked for it.', after: 'There is a wire home. It is two days long, and it hums a little.' },
 
   // The exchange. from: whose lamp it is. home: needs the wire home. ok: who it is for, and what came of it. make: something no mix can make
   CALLS: [
@@ -1264,6 +1264,24 @@ LINES: {
   // the first time anybody rings from home
   FIRSTCALL: ['The lamp says Home. It is for you.', 'You pick it up, and you say nothing, as you have always done.', '"Hello?" says somebody. "Hello. Who is it?" And then it is quiet at both ends.', '"Ah," says Sundry. "There you are."', '"It is raining here," he says. "The goose is well. I only wanted to hear if you were there."'],
   LASTCALL: ['The lamp says Home. It is for you.', '"I have been thinking," says Sundry. "That meeting. I never went back. Did they get as far as item six?"', 'You say nothing.', '"Good," he says. He sounds like somebody who has put something heavy down. "Good. Then that is all right."', 'He has hung up before you can go on saying nothing.'],
+
+  SELF: 'It is their own lamp. They say good evening to themselves, politely.', TALKED: 'Between two people', HUNGUP: 'You hang up. The lamp goes out a little after the others.',
+  MADE: 'It works', PAID: 'People pay to come and see it.', NOWIRE: 'It shines at your place, and it stops at the door. It needs something to run in.', FIRSTWIRE: 'You have a wire. The city begins outside the door.', DOOR: ['A light under a door', 'At the bottom of the cellar steps there is a lamp now, over a door. You can hear somebody reading out loud.'], MORELEAVES: 'It stops in the middle of the table. The one with the hat has the rest.', CARRIED: 'It has been written down that there were no objections. You did not make a sound.',
+  // What you have at home and never understood, under its right name here: what the tray says the first time, and what the book says at home afterwards
+  TWINS: {
+    'Light bulb': ['Glass pear', 'You have one like it at home. You said that it was an earring.', 'A light bulb. Half the village has one in each ear.'],
+    'Parking meter': ['Iron flower', 'You have one at home. You took it for a flower, and gave it water.', 'A parking meter. It ran out at four minutes past two.'],
+    'Traffic light': ['Three-eyed lantern', 'You have one at home. Everybody stops in front of it there as well.', 'A traffic light. They were waiting for the green one.'],
+    Socket: ['Wall snout', 'You have one at home. You are still looking for the rest of the pig.', 'A socket. There was no pig.'],
+    Phone: ['Flat black stone', 'You have one like it at home. Anton cools his bread on it.', 'A phone. Anton still cools his bread on it.'],
+    'Allen key': ['Bent key', 'You have one at home. There was one in every house there, and it did not open anything.', 'An allen key. There was one in every house. There was a shelf in every house.']
+  },
+  // The first evening
+  LIGHT: [
+    { photo: 'lit', cam: [.5, .85, 2.4], text: 'You wind until it is dark. You shut the lid and let the steam in.', hold: 1100, low: 1 },
+    { photo: 'lit', cam: [.28, .4, 2.4], text: 'Somebody shouts in the house across the street. Then somebody shouts in the next one.', hold: 1500 },
+    { photo: 'lit', cam: null, text: 'They have come out on the balconies, all of them. Nobody says anything. They look at each other. They are a good deal older than they had thought.', hold: 2400 }
+  ],
 
   // The minutes. The inspector hands over one leaf for every paper that is in order
   MINUTES: [

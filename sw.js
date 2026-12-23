@@ -1,7 +1,7 @@
 // Offline support. Online you always get the newest files; offline you get the last ones seen.
 const CACHE = 'mud-v5';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'view.css', 'stage.css', 'places.css', 'yard.css',
-  'data.js', 'below.js', 'places.js', 'kin.js', 'finds.js', 'engine.js', 'art.js', 'view.js', 'game.js', 'stage.js', 'roam.js', 'yard.js',
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'view.css', 'stage.css', 'places.css', 'yard.css', 'works.css',
+  'data.js', 'below.js', 'places.js', 'kin.js', 'finds.js', 'engine.js', 'art.js', 'view.js', 'game.js', 'stage.js', 'roam.js', 'yard.js', 'works.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),
   'icons/faces.webp', 'icons/figures.webp', 'icons/finds.webp', 'icons/grown.webp', 'scenes/bench.webp', 'scenes/ground.webp', 'scenes/ruins.webp', 'scenes/shutter.webp', 'scenes/cellar.webp', 'scenes/finale.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

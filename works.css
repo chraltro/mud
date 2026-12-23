@@ -1,0 +1,27 @@
+/* The works: the dark city, the wire, the exchange, the minutes */
+#alone.dot::before{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#ffc928;box-shadow:0 0 0 2px var(--wall)}
+/* nothing works before you have invented what it needs */
+.t>span:first-child{transition:filter .5s,opacity .5s}.t.off>span:first-child{filter:grayscale(1) brightness(.78);opacity:.55}.t.off{background:#dfe4ea}
+.t.wake{animation:wake .7s cubic-bezier(.3,1.6,.5,1) var(--n,0s) backwards}.t.wake>span:first-child{animation:wakepic .6s var(--n,0s) backwards}
+@keyframes wake{0%{transform:none}35%{transform:scale(1.16);box-shadow:0 0 26px 6px #ffe08a}100%{transform:none}}@keyframes wakepic{0%{filter:grayscale(1) brightness(.78);opacity:.55}30%{filter:brightness(1.7);opacity:1}100%{filter:none;opacity:1}}
+#app{transition:background 1.6s}#hills{transition:filter 1.8s}
+:root[data-place=city] #app.unlit{--wall:#474e59;--wall2:#3b414b;--sky:#565f6c;--hill:#434a54;--on:#f7f9fb}
+#app.unlit #hills{filter:brightness(.42) saturate(.4)}
+/* the strip */
+.wstrip{height:150px;overflow-x:auto;overflow-y:hidden;border-radius:14px;box-shadow:0 0 0 3px var(--rim);background:#0b1024;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.wstrip::-webkit-scrollbar{display:none}
+.wstrip>div{position:relative;width:1060px;height:100%;background:linear-gradient(#0b1024,#1a2140 78%)}
+.wstrip i,.wstrip b{position:absolute;inset:0;background:var(--u) 0 -86px/1060px auto no-repeat}.wstrip i{filter:brightness(.26) saturate(.55)}
+.wstrip b{opacity:0;transition:opacity 1.6s;-webkit-mask:radial-gradient(circle 118px at var(--x) 66%,#000 45%,transparent);mask:radial-gradient(circle 118px at var(--x) 66%,#000 45%,transparent)}.wstrip b::before{content:"";position:absolute;inset:0;background:radial-gradient(circle 118px at var(--x) 60%,#ffd97a99,#ffb84a22 60%,transparent)}.wstrip b.on{opacity:1}
+#body #wsay{min-height:21px;margin:9px 0 2px}.row em,#wsay em{font-style:normal;font-weight:700;color:var(--rim)}
+.wblink{position:static;margin:10px 0 4px}.bench>b{display:block;font:400 17px/1.15 "Bowlby One",sans-serif;margin-bottom:8px}.picks{display:grid;gap:8px;margin-top:12px}.lead{margin:14px 0 8px}
+/* a page out of the manual */
+.leafy{background:#efe4c4}.leafy ol{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:7px}.leafy li{font-size:15.5px;line-height:1.25;padding-left:24px;position:relative}.leafy li::before{content:"";position:absolute;left:1px;top:3px;width:13px;height:13px;border-radius:50%;background:#5a3a1c;box-shadow:0 0 0 3px #b98a4f88}.leafy li.ok{opacity:.55}.leafy li.ok::before{background:var(--rim);box-shadow:none}
+/* the exchange */
+.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px}.lamp{position:relative;border-radius:12px;background:#e6edf4;padding:17px 4px 6px;text-align:center;min-width:0}.lamp>i{position:absolute;top:6px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#8d98a6}.lamp.lit>i{background:#ffc928;box-shadow:0 0 0 3px #ffc92855,0 0 14px 3px #ffc928aa}.lamp>span{display:block;width:52px;height:52px;margin:0 auto}.lamp small{display:block;font-size:12.5px;line-height:1.1;font-weight:700;overflow-wrap:anywhere;min-height:14px}.lamp.no{animation:shake .34s}
+.bench.two>span{display:inline-block;margin:0 5px 6px}
+/* the minutes */
+.leaf{background:#fbf7ec;color:#2b2f38;border-radius:4px;box-shadow:0 2px 0 #cfc6ad,0 0 0 1px #e2d9c0;padding:16px 16px 14px;margin:0 0 14px;font-size:15.5px;line-height:1.35}.leaf b{display:block;margin-bottom:8px;font-size:13px;letter-spacing:0;color:#6d6552}.leaf p{margin:0 0 9px}
+.stain{display:inline-block;width:92px;height:1.1em;vertical-align:-.2em;margin:0 -4px 0 2px;border-radius:48% 52% 45% 55%/60% 50% 60% 45%;background:#8a5a2e;opacity:.62;filter:blur(1.2px)}
+.leaf .h{font-family:"Reenie Beanie",cursive;font-size:25px;line-height:.85;margin:0 0 3px}.leaf .h1{transform:rotate(-1.4deg);font-size:21px;color:#1e4aa8}.leaf .h2{font-size:30px;margin-left:22px}.leaf .h3{font:400 17px/1.1 Georgia,serif;color:#5b3a6a}.leaf .h4{transform:rotate(1.8deg);font-size:23px;margin-left:50px}.leaf .h5{font:700 26px/1 "Familjen Grotesk",sans-serif;color:#c9252d;transform:rotate(-3deg);margin-left:8px}.leaf .h6{font-size:22px;color:#1e4aa8;margin-left:34px}
+@media (prefers-reduced-motion:reduce){.wstrip b,#app,#hills{transition:none}.t.wake,.t.wake>span:first-child{animation:none}}
+#msg .aha{font-weight:700;color:var(--rim)}

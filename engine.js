@@ -296,6 +296,8 @@ function toward(S, want) {
   while (ch) { ch = 0; for (const k in R) { const [a, b] = k.split('+'); if (c[a] !== undefined && c[b] !== undefined && runs(S, k)) put(R[k], 1 + c[a] + (a === b ? 0 : c[b]), [a, b]); } for (const a in ONE) if (c[a] !== undefined) ONE[a].forEach(x => put(x, 1 + c[a], [a])); }
   if (!c[want]) return null; let w = how[want]; for (let n = 0; n < 40; n++) { const m = w.find(x => c[x]); if (!m) return w; w = how[m]; } return null;
 }
+// What you have at home and could not explain has a name here. Said once, when you find it
+function twin(S, id) { const t = (here(S).TWINS || {})[id]; if (!t || S.seen['twin ' + id] || !((S.at.home || {}).got || {})[t[0]]) return ''; S.seen['twin ' + id] = 1; return t[1]; }
 // What the page in the manual still wants that is not on the shelf
 function lacking(S) {
   const T = topics(S), x = home(S) ? null : Object.keys(T).find(x => S.bench[x] !== 1); if (!x) return []; const has = y => S.got[y] || along(S, y);
@@ -400,7 +402,7 @@ const bad = (S, id) => { const q = quarter(S, id), t = BY[S.works.q[id].id].tags
 function supply(S, id, x) {
   const q = quarter(S, id), w = S.works.q[id], st = state(S, id), it = BY[x], b = st === 'trouble' && bad(S, id), want = st === 'open' ? q.want : b && b[0]; S.t = Date.now(); if (!want) return null;
   if (asleep(S, x) || !it.tags.includes(want)) return { type: 'no', text: asleep(S, x) ? pick(here(S).SAY.dead) : pick(here(S).WRONG) };
-  const c = Math.round(q.cost * (b ? .15 : .3) + (4 + it.depth * 3) * (b ? 3 : 6)); S.coins += c; if (b) { w.ok = x; return { type: 'well', c, text: b[2] }; }
+  const c = Math.round(q.cost * (b ? .15 : .3) + (4 + it.depth * 3) * (b ? 3 : 6)); S.coins += c; if (b) { w.ok = x; w.end = Object.keys(q.bad).find(k => q.bad[k] === b); return { type: 'well', c, text: b[2] }; }
   w.id = x; w.turn = S.turn + LATER; if (!q.bad) w.ok = x; return { type: 'given', c, q };
 }
 function darken(S, id) { const P = here(S).PULL; S.t = Date.now(); if (id === 'wheel') { if (S.coins < P.wheel) return { type: 'poor' }; S.coins -= P.wheel; S.works.wheel = 1; S.works.dark = ''; return { type: 'wheel', text: P.bigger }; } S.works.dark = id; return { type: 'dark', text: P.off[id] }; }
@@ -423,4 +425,4 @@ function connect(S, who) {
 const meetable = S => !!here(S).MEETING && !S.works.met && state(S, 'hall') === 'well';
 // Something is waiting on that page: a dot on the sign says so
 const waiting = S => works(S) && (!!calling(S) || pull(S) || !!S.works.unread || meetable(S) || Object.keys(S.works.q).some(id => ['open', 'trouble'].includes(state(S, id))));
-if (typeof module !== 'undefined') module.exports = { nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, connect, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };
+if (typeof module !== 'undefined') module.exports = { twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, connect, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

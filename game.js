@@ -96,7 +96,7 @@ function drawShelf(fresh) {
     b.classList.toggle('on', sel === it.id);
     b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
     b.classList.toggle('done', it.fam !== 'lost' && it.at === S.place && !left(S, it.id)[1] && !puzzle(it.id));
-    b.classList.toggle('far', it.at !== S.place); b.classList.toggle('itch', S.place === 'night' && itches(S, it.id));
+    b.classList.toggle('far', it.at !== S.place && !INVENT.includes(it.id)); b.classList.toggle('off', asleep(S, it.id)); b.classList.toggle('itch', S.place === 'night' && itches(S, it.id));
     b.classList.toggle('fresh', !!S.fresh[it.id]);
     b.classList.toggle('may', !!sel && could(S, sel, it.id));
     if ((b._c || '') !== mark) { b._c = mark; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue${no ? ' no' : ''}">${famIcon(c)}</span>`); }
@@ -129,12 +129,13 @@ function drawPips(i) {
   [...p.querySelectorAll('i')].forEach((d, n) => d.classList.toggle('x', n >= v.left));
 }
 function drawPurse() {
+  G.on.dots?.();
   if (shownCoins === S.coins) return;
   const from = shownCoins < 0 ? S.coins : shownCoins, to = S.coins, t0 = performance.now(); shownCoins = to;
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
   const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
-  $('nBook').classList.toggle('dot', Object.keys(S.deeds).length > S.seen.deeds); $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1] && !crateWaits(S, c))(nextCrate(S)) || (t => !!t && S.coins >= t[1])(nextTow(S)));
+  $('nBook').classList.toggle('dot', Object.keys(S.deeds).length > S.seen.deeds); $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1] && !crateWaits(S, c))(nextCrate(S)) || (t => !!t && !t[3] && S.coins >= t[1])(nextTow(S)));
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
@@ -216,6 +217,7 @@ $('reveal').addEventListener('click', () => { $('reveal').className = ''; const 
 /* ---------- playing ---------- */
 function describe(id) {
   const [now, all] = left(S, id), c = S.clue[id], P = here(S);
+  if (along(S, id)) return msg(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return msg(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} all the same.</p>` : '');
   if (BY[id].at !== S.place) return msg(id, `From ${PLACE[BY[id].at].from}. It does not mix with anything here, but nobody has seen one before.`);
   if (S.dim) return msg(id, 'Tap it again in the dark.');
   if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (LOST[id][2] ? ' Somebody is missing this.' : ''));
@@ -250,7 +252,7 @@ function finish(r, a, b, res) {
     pending = null;
     if (famByClue) { fam = null; famByClue = false; }
     result = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 14);
-    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}${res.first ? `. ${firstOf(res.item)}` : ''}</p>`);
+    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}${res.first ? `. ${firstOf(res.item)}` : ''}</p>` + aha(res.item));
     drawFams(); drawShelf(res.item); drawPurse();
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
   } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
@@ -264,11 +266,12 @@ function finish(r, a, b, res) {
   }
   if (result && sel) setTimeout(() => { if (r === run) { result = null; showOut(null); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
 }
+const aha = id => { const t = twin(S, id); return t ? `<p class="aha">${t}</p>` : ''; };
 const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}`;
 // What came out of one thing alone. from: the thing that went in
 function gained(from, res) {
   flush(); const r = ++run, [a, b] = res.items; sel = null; app.classList.remove('held'); result = a; wells(); showOut(a); snd[res.won ? 'big' : 'hit'](res.streak); sparks(a, res.won ? 40 : 14); G.on.made?.(a);
-  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}${res.first ? `. ${firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a)}` : ''}</p>`); drawFams(); drawShelf(a); drawPurse(); save();
+  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}${res.first ? `. ${firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a)}` : ''}</p>` + res.items.map(aha).join('')); drawFams(); drawShelf(a); drawPurse(); save();
   if (res.won) setTimeout(() => show('win'), 2100);
 }
 function bubble(i, text, mood) {
@@ -314,6 +317,7 @@ function give(i) {
   });
   if (res.why === 'back') { msg('Given back', S.folk[who].news); setTimeout(() => reveal({ face: who, title: res.item, name: PEOPLE.find(p => p.id === who).name, line: res.text, mem: res.mem }), 1500); }
   else if (res.why === 'nobody') { msg('Nobody', res.line); setTimeout(() => G.on.nobody(res), 1300); }
+  else if (res.leaf) msg(PEOPLE.find(p => p.id === who).name, here(S).HANDED);
   else if (aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(PEOPLE.find(p => p.id === who).name, a[4]); }
   else msg('Sold for ' + res.c, folded && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
   if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: STORIES[who].end }), 1500); }
@@ -329,14 +333,14 @@ const pages = {
       (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${crateWaits(S, next) || next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] || crateWaits(S, next) ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>' + (home(S) ? passage() : '')) +
       (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
       (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop. You stay inside and keep dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn" data-pack="${x}">Go there</button></div>`).join('') +
-      (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +
+      (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] || tow[3] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +
       (had.length ? `<h3>Already yours</h3><div class="bk">${had.map(([x]) => `<button data-book="${x}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '') +
       `<h3>Rumours</h3><p>The captain has seen a mix work in another harbour. Everything it takes is already on your shelf.</p><p class="sheetrow">` +
       (o || ones ? `<button class="btn red" data-rumour ${S.coins < rc ? 'disabled' : ''}>${COIN}${rc} for a rumour</button>` : 'He has nothing new to tell you until you buy a crate.') + '</p>'];
   },
   // what comes along when the shop is towed away
   pack(to) {
-    const all = shelf(S).filter(i => i.fam !== 'lost'), t = S.trunk;
+    const all = shelf(S).filter(i => i.fam !== 'lost' && !INVENT.includes(i.id)), t = S.trunk; // what you have invented comes along by itself
     return [`To ${PLACE[to].to}`, `<p>The trunk takes four things. The rest stays here on the shelf until you are back. Over there nobody has seen them, and people pay well for that.</p><div id="trunk">${Array.from({ length: TRUNK }, (_, n) => t[n] ? `<button data-take="${t[n]}" aria-label="Leave ${t[n]} here">${icon(t[n])}</button>` : '<i></i>').join('')}</div>
       <p class="sheetrow"><button class="btn red" data-go="${to}">Cast off</button></p><div class="bk">${all.map(i => `<button data-take="${i.id}" class="${t.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`];
   },

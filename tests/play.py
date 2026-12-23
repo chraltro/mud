@@ -21,8 +21,12 @@ MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.r
  return{things:count(S),tiles:document.querySelectorAll('.t').length,coins:S.coins,shown:+$('#purse span').textContent,left:document.querySelectorAll('.fly,.spark').length,scrolled:$('#app').scrollTop+document.scrollingElement.scrollTop,people:[...document.querySelectorAll('.v')].every((v,i)=>v.dataset.p===S.vis[i].p+S.vis[i].tag),sales:S.sales}}"""
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM')); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(6000)
-    errs = []; g.on('pageerror', lambda e: errs.append(str(e))); url = f'http://127.0.0.1:{srv.server_port}/'; g.goto(url); g.wait_for_timeout(400)
-    def ok(name, v): print('ok  ' if v else 'FAIL', name); assert v, name
+    errs = []; g.on('pageerror', lambda e: errs.append(str(e))); url = f'http://127.0.0.1:{srv.server_port}/'
+    if PART in ('city', 'sea', 'night'): # the other places are not in index.html yet, so they are put in on the way
+        page = open(os.path.join(ROOT, 'index.html')).read(); page = page if 'src="city.js"' in page else page.replace('<script src="finds.js">', '<script src="city.js"></script><script src="sea.js"></script><script src="night.js"></script><script src="finds.js">')
+        c.close(); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.route(lambda u: u.split('?')[0] == url, lambda r: r.fulfill(body=page, content_type='text/html'))
+    g.goto(url); g.wait_for_timeout(400)
+    def ok(name, v): print('ok  ' if v else 'FAIL', name, '' if v else errs); assert v, name
     ok('shutters are down', g.evaluate("!document.querySelector('#shut').hidden")); g.tap('#shut'); g.wait_for_timeout(1300); ok('shop opens', g.evaluate("document.querySelector('#shut').hidden&&!!__game.S.seen.open"))
     def upstairs():
         # a save from the first version: fewer people, no newer fields, and a failed mix that is a recipe today
@@ -61,20 +65,48 @@ with sync_playwright() as p:
         g.evaluate("(()=>{const S=__game.S;S.nob=5;S.body='Golem';__game.draw();__game.down()})()"); g.wait_for_timeout(500); g.evaluate("document.querySelector('.lt[data-id=\"Mud\"]').click()"); g.tap('[data-go]'); g.wait_for_timeout(400)
         for _ in range(4): g.evaluate(skip)
         ok('the end', g.evaluate("!!__game.S.end&&document.querySelector('#cellar').hidden")); g.evaluate("__game.show('village')"); g.wait_for_timeout(300); g.tap('#x'); g.wait_for_timeout(300)
+    def works():
+        # the city: what does not work, the page with holes, the wire and its letters, the exchange, the minutes and the meeting
+        wait = lambda ms: g.wait_for_timeout(ms); ev = g.evaluate; click = lambda s: (ev("s=>document.querySelector(s).click()", s), wait(260)); text = lambda s: ev("s=>document.querySelector(s).textContent", s)
+        def scenes():
+            for _ in range(40):
+                if not ev("document.querySelector('#scene').classList.contains('on')"): return
+                ev("(performance.now=()=>window.__n=(window.__n||1e12)+1e5,document.querySelector('#scene').click())"); wait(60)
+        def shut(): ev("(()=>{const r=document.querySelector('#reveal');if(r.className)r.click()})()"); wait(400)
+        ev("(()=>{const S=__game.S;for(const x of ['Electricity','Telephone','Engine','Wire','Switchboard','Socket'])delete S.got[x];S.bench={};S.works={q:{},done:{},next:0,min:0};['Socket','Magnet','Copper','Light bulb','Phone','Loudspeaker','Coffee','Bicycle','Television','Photo','Old record','Paperwork','Blues','Beer','Park','Modern art'].forEach(x=>S.got[x]=1);S.ev=null;S.coins=30000;PEOPLE.forEach(p=>{if(p.at==='city'&&S.folk[p.id])S.folk[p.id].met=1});document.querySelector('#grid').textContent='';__game.draw()})()"); wait(300)
+        ok('the city is dark', ev("__game.app.classList.contains('unlit')&&document.querySelectorAll('.t.off').length>1")); n = ev("[__game.S.streak,__game.S.vis.map(v=>v.left).join()].join('|')")
+        ev("(()=>{const S=__game.S;Object.assign(S.vis[0],{tag:'light',any:null,want:null,also:null,errand:undefined});__game.draw();document.querySelector('.t[data-id=\"Light bulb\"]').click();document.querySelector('.v').click()})()"); wait(300); ok('nobody buys what does not work', ev("!__game.S.sold['Light bulb']") and ev("[__game.S.streak,__game.S.vis.map(v=>v.left).join()].join('|')") == n); ev("document.querySelector('#w0').click()"); wait(1500)
+        click('#alone'); click('[data-wpage]'); [click(f'[data-wput="{x}"]') for x in ('Bicycle', 'Magnet', 'Copper')]; click('[data-wtry]'); ok('a wrong idea gives a little light', 'pedalled' in text('#wsay') and ev("document.querySelectorAll('.leafy .slots button').length===2"))
+        click('[data-wput="Steam engine"]'); click('[data-wtry]'); ok('the first evening', ev("document.querySelector('#scene').classList.contains('on')")); scenes(); wait(300); shut(); wait(500); ok('everything starts', ev("!!__game.S.got.Electricity&&!__game.app.classList.contains('unlit')&&!asleep(__game.S,'Light bulb')&&!!__game.S.ev"))
+        ev("__game.S.got.Wire=1"); give = {'street': ('Light bulb', None), 'block': ('Bicycle', None), 'square': ('Old record', None), 'offices': ('Coffee', None), 'park': ('Park', None), 'hall': ('Paperwork', None)}
+        click('#alone')
+        for q, (x, _) in give.items():
+            if ev("pull(__game.S)"): ok('it blinks', q == 'park' and ev("!document.querySelector('[data-wlay]')")); click('[data-wdark="square"]'); ok('somebody has the dark hour', ev("__game.S.works.dark==='square'") and 'square' in text('#wsay'))
+            click('[data-wlay]'); wait(500); click(f'[data-wgive={q}]'); click('[data-wthis="Asphalt"]'); assert ev("q=>state(__game.S,q)==='open'", q); click(f'[data-wthis="{x}"]')
+            if q != 'hall':
+                ev("()=>{__game.S.turn+=9;__game.show('works')}"); wait(150); click(f'[data-wgive={q}]'); m = ev("q=>{const t=bad(__game.S,q)[0],i=ITEMS.find(i=>i.at==='city'&&i.fam!=='lost'&&i.tags.includes(t)&&!asleep(__game.S,i.id));__game.S.got[i.id]=1;__game.show('give',q);return i.id}", q); click(f'[data-wthis="{m}"]')
+            assert ev("q=>state(__game.S,q)==='well'", q), q
+        ok('six parts of the city have light, and are well', ev("lit(__game.S)===6")); click('[data-wdoor]'); scenes(); wait(300); ok('the meeting', ev("__game.S.works.met===1"))
+        click('#alone'); click('[data-whome]'); scenes(); wait(300); ok('a wire home', ev("__game.S.works.home===1&&__game.S.coins<30000"))
+        click('#alone'); [click(f'[data-wput="{x}"]') if x else click('[data-wpage="Phone"]') for x in ('', 'Wire', 'Loudspeaker', 'Gossip')]; click('[data-wtry]'); shut(); scenes(); wait(500); ok('the telephone, and what lay under the stones', ev("!!__game.S.got.Telephone&&!!__game.S.seen.poster"))
+        ev("__game.S.got.Switchboard=1"); click('#alone'); click('[data-wboard]'); scenes(); wait(300); ok('somebody rings from home', ev("__game.S.works.first===1&&!__game.S.works.call")); ev("__game.S.turn+=4"); click('#alone'); click('[data-wboard]')
+        f, t = ev("(()=>{const c=PLACE.city.CALLS.find(c=>c.id===__game.S.works.call);return [c.from,Object.keys(c.ok)[0]]})()"); click('[data-wto=nobody]'); ok('nobody is there', ev("__game.S.works.none===1") and 'nobody there' in text('#wsay')); click(f'[data-wto={t}]'); ok('two people are put through', ev("Object.keys(__game.S.works.done).length===1")); click('[data-wcord]'); shut(); ok('and something came of it', ev("!!__game.S.got.Timetable"))
+        for n in range(4): ev("(()=>{const S=__game.S;__game.hide();S.got.Form=1;Object.assign(S.vis[0],{p:'inspector',tag:'',any:PLACE.city.RARE.any,odd:1,want:null,also:null,errand:undefined,left:7});__game.draw();document.querySelector('.t[data-id=Form]').click();document.querySelector('.v').click()})()"); wait(2300)
+        ok('the inspector leaves his papers', ev("__game.S.works.min===4&&__game.S.works.unread===1")); click('#alone'); click('[data-wleaf]'); ok('the minutes', 'on the lid' in text('#body') and ev("!__game.S.works.unread")); ev("__game.hide()"); wait(300)
     def away(to):
         # another harbour: the rope, the trunk, the way to make something out of one thing, and the closed shop to the end
         wait = lambda ms: g.wait_for_timeout(ms)
         def scenes():
             for i in range(60):
                 if not g.evaluate("document.querySelector('#scene').classList.contains('on')"): return
-                g.evaluate("(performance.now=()=>1e12+Date.now(),document.querySelector('#scene').click())"); wait(60)
+                g.evaluate("(performance.now=()=>window.__n=(window.__n||1e12)+1e5,document.querySelector('#scene').click())"); wait(60)
         g.goto(url + '?everywhere'); wait(500)
         frm = g.evaluate(f"PLACE['{to}'].TOW.from")
         g.evaluate(f"""()=>{{const s=newGame();s.seen.open=1;__game.load(s);const S=__game.S;S.tow=['home','city','sea','night'].slice(0,['home','city','sea','night'].indexOf('{to}'));if('{frm}'!=='home')travel(S,'{frm}');
-          PLACE['{frm}'].START.concat(ITEMS.filter(i=>i.at==='{frm}'&&i.fam!=='lost').slice(0,100).map(i=>i.id)).forEach(x=>S.got[x]=1);fix(S);S.coins=9000;S.sales=20;document.querySelector('#grid').textContent='';document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}}"""); wait(300)
+          PLACE['{frm}'].START.concat(ITEMS.filter(i=>i.at==='{frm}'&&i.fam!=='lost').slice(0,100).map(i=>i.id)).forEach(x=>S.got[x]=1);S.end=1;S.got['Steam engine']=1;fix(S);S.coins=9000;S.sales=20;document.querySelector('#grid').textContent='';document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}}"""); wait(300)
         g.evaluate("__game.show('boat')"); wait(350); g.tap('[data-tow]'); wait(300); g.locator('.bk [data-take]').nth(4).tap(); g.locator('.bk [data-take]').nth(9).tap(); ok('two things in the trunk', g.evaluate("__game.S.trunk.length===2")); g.tap('[data-go]'); wait(500); scenes(); wait(900)
-        ok('towed to ' + to, g.evaluate(f"__game.S.place==='{to}'&&__game.S.coins<30&&document.querySelectorAll('#grid .t').length===6")); ok('the old place is kept', g.evaluate(f"__game.S.at['{frm}'].coins>5000"))
-        g.evaluate("(()=>{const t=document.querySelectorAll('#grid .t');t[0].click();t[3].click()})()"); wait(300); ok('strangers do not mix', g.evaluate("Object.keys(__game.S.mixes).length===0"))
+        ok('towed to ' + to, g.evaluate(f"__game.S.place==='{to}'&&__game.S.coins<30&&document.querySelectorAll('#grid .t').length===6+INVENT.filter(x=>along(__game.S,x)).length")); ok('the old place is kept', g.evaluate(f"__game.S.at['{frm}'].coins>5000"))
+        g.evaluate("(()=>{const t=[...document.querySelectorAll('#grid .t')],h=t.find(x=>BY[x.dataset.id].at!==__game.S.place),n=t.find(x=>BY[x.dataset.id].at===__game.S.place);h.click();n.click()})()"); wait(300); ok('strangers do not mix', g.evaluate("Object.keys(__game.S.mixes).length===0"))
         g.evaluate(f"""()=>{{const S=__game.S;PLACE['{to}'].THINGS.filter(i=>i.fam!=='lost').slice(0,70).forEach(i=>{{if(!Object.values(ONE).flat().includes(i.id))S.got[i.id]=1}});Object.keys(PLACE['{to}'].ONE).slice(0,3).forEach(x=>S.got[x]=1);fix(S);S.coins=3000;S.vis.forEach(v=>{{v.any=v.want=null}});document.querySelector('#grid').textContent='';__game.draw()}}"""); wait(300)
         x = g.evaluate(f"Object.keys(PLACE['{to}'].ONE).find(x=>__game.S.got[x]&&itches(__game.S,x))"); y = g.evaluate(f"ONE[{x!r}][0]"); tile = lambda t: f'.t[data-id="{t}"]'
         if to == 'night': g.evaluate("document.querySelector('#alone').click()"); wait(500); ok('the lamp is down', g.evaluate("__game.app.classList.contains('dim')")); g.evaluate(f"document.querySelector('{tile(x)}').click()".replace(tile(x), tile(x).replace("'", "\\'"))); wait(1700)
@@ -82,6 +114,7 @@ with sync_playwright() as p:
             g.evaluate(f"document.querySelector('{tile(x)}').click()".replace(tile(x), tile(x).replace("'", "\\'"))); wait(150); g.evaluate("document.querySelector('#alone').click()"); wait(1500)
             if to == 'sea': ok('the net is out', g.evaluate("__game.S.net.left>0")); g.evaluate("__game.S.net.left=0;__game.draw();document.querySelector('#alone').click()"); wait(1200)
         ok('one thing alone', g.evaluate("y=>!!__game.S.got[y]", y)); wait(1000); g.evaluate("(()=>{const r=document.querySelector('#reveal');if(r.className)r.click()})()"); wait(400); g.evaluate("__game.app.classList.contains('dim')&&document.querySelector('#alone').click()")
+        if to == 'city': works()
         # the closed shop, all of its steps
         g.evaluate("document.querySelector('#across').click()"); wait(400); ok('the closed shop', g.evaluate("!document.querySelector('#door').hidden")); g.evaluate("document.querySelector('[data-more]').click()"); wait(100); g.evaluate("document.querySelector('#door [data-home]').click()"); wait(500)
         n = g.evaluate(f"PLACE['{to}'].ACROSS.steps.forEach(s=>{{s.when=()=>true;if(s.ms)s.ms=1800}}),PLACE['{to}'].ACROSS.steps.length")

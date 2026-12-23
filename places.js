@@ -16,6 +16,7 @@ function grow(id, d) {
   for (const w in d.DEAD) for (const x in d.DEAD[w]) BY[x].wakes = w; if (d.EVEN) d.EVEN.split(/[,\n]/).filter(Boolean).forEach(k => { const q = key(...k.split('+')); if (!R[q]) throw Error('Not a recipe: ' + k); EVEN[q] = 1; });
   d.PEOPLE.forEach(p => { p.at = id; }); PEOPLE.push(...d.PEOPLE); Object.assign(STORIES, d.STORIES); Object.assign(RIDDLES, d.RIDDLES); Object.assign(LOST, d.LOST); Object.assign(LINES, d.LINES); Object.assign(TAGNAME, d.TAGNAME);
   for (const T of [d.DEAD, d.BEFORE]) for (const w in T) for (const x in T[w]) LINES[x] = [[S => !S.got[w], T[w][x]], ...LINES[x] || []];
+  for (const x in d.TWINS) { const [r, , l] = d.TWINS[x]; LINES[r] = [[S => S.seen['twin ' + x], l], ...LINES[r] || []]; }
   for (const p in d.QUIP) QUIP[p] = Object.assign(QUIP[p] || {}, d.QUIP[p]);
   for (const k in d.PAIR) { PAIR[k] = d.PAIR[k]; const [a, b] = k.split('+'), q = key(a, b); if (!R[q]) PAIRS[q] = d.PAIR[k]; }
   DEEDS.push(...d.DEEDS.map(q => [q[0], q[1], q[2], q[3] || id]));
