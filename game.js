@@ -1,0 +1,383 @@
+// Screen, touch, sound and saving. The rules are in engine.js.
+{
+const $ = id => document.getElementById(id), app = $('app'), SAVE = 'mud-and-sundry';
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S, sel = null, fam = null, famByClue = false, result = null, run = 0, open = null, sure = 0, busy = [0, 0, 0], shownCoins = -1, pending = null;
+let mute = false; try { mute = localStorage.getItem(SAVE + '-mute') === '1'; } catch (e) {}
+
+/* ---------- saving: this browser at once, the account a little later ---------- */
+let cloud = null, cloudT = 0;
+const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 1 ? fix(s) : null; } catch (e) { return null; } };
+let toasts = [], toasting = 0;
+function toast() {
+  if (toasting || !toasts.length) return; toasting = 1; const [h, p] = toasts.shift(), t = $('toast');
+  t.innerHTML = `<b>${h}</b> <span>${p} +25</span>`; t.classList.add('on'); tone(660, 0, .1); tone(990, .1, .22); drawPurse();
+  setTimeout(() => { t.classList.remove('on'); setTimeout(() => { toasting = 0; toast(); }, 350); }, 3400);
+}
+function save() {
+  const d = newDeeds(S); if (d.length) { toasts.push(...d); setTimeout(toast, 1100); }
+  try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {}
+  if (cloud && !cloudT) cloudT = setTimeout(push, 4000);
+}
+async function push() { clearTimeout(cloudT); cloudT = 0; if (!cloud) return; try { await cloud.set({ save: JSON.stringify(S), t: S.t }); } catch (e) {} }
+async function connect() {
+  try {
+    const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const doc = db.collection('data/users/' + id).doc('save'), snap = await doc.get();
+    if (snap.exists) {
+      const d = JSON.parse(snap.data().save);
+      if (d && d.v === 1 && (d.made === S.made ? d.t > S.t : d.t > S.made && count(d) > count(S))) { S = fix(d); sel = result = null; save(); draw(); }
+    } else if (snap.metadata?.fromCache) return;
+    cloud = doc;
+  } catch (e) {}
+}
+addEventListener('visibilitychange', () => { if (document.hidden && cloudT) push(); });
+
+/* ---------- sound ---------- */
+let ac;
+function tone(f, at = 0, len = .12, type = 'triangle', vol = .16, to) {
+  if (mute) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len + .02);
+  } catch (e) {}
+}
+const semi = n => 330 * 2 ** (n / 12);
+const snd = {
+  pick: f => tone(f ? 330 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19][FAMS.indexOf(f)] / 12) : 520, 0, .09), miss: () => { tone(170, 0, .16, 'triangle', .22, 90); },
+  hit: n => [0, 4, 7, 12].forEach((x, i) => tone(semi(x + Math.min(n - 1, 8)), i * .065, .2)),
+  coin: () => { tone(1320, 0, .07, 'square', .05); tone(1760, .07, .16, 'square', .05); },
+  no: () => { tone(260, 0, .1, 'triangle', .16); tone(200, .1, .16, 'triangle', .16); }, bye: () => tone(300, 0, .3, 'triangle', .12, 140),
+  big: () => [0, 4, 7, 12, 16, 19, 24].forEach((x, i) => tone(semi(x), i * .1, .5))
+};
+
+/* ---------- drawing ---------- */
+const span = id => `<span>${icon(id)}</span>`;
+const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new left in these. Still good to sell.';
+function tile(id) {
+  if (tiles[id]) return tiles[id];
+  const b = document.createElement('button'); b.className = 't'; b.dataset.id = id;
+  b.innerHTML = span(id) + `<span>${id}</span>`; return tiles[id] = b;
+}
+function drawShelf(fresh) {
+  const g = $('grid'), own = ITEMS.filter(i => S.got[i.id] && i.id !== pending && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
+  // things with something left to give come first, the finished ones wait below a line, still for sale
+  const on = [], off = []; own.forEach(i => (left(S, i.id)[1] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
+  all.forEach((it, n) => {
+    if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
+    const b = tile(it.id), c = S.clue[it.id];
+    if (g.children[n] !== b) g.insertBefore(b, g.children[n] || null);
+    b.classList.toggle('on', sel === it.id);
+    b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
+    b.classList.toggle('done', !left(S, it.id)[1]);
+    b.classList.toggle('fresh', !!S.fresh[it.id]);
+    if ((b._c || '') !== (c || '')) { b._c = c; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue">${famIcon(c)}</span>`); }
+    if (fresh === it.id) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  });
+  while (g.children.length > all.length) g.lastChild.remove();
+}
+let famKey;
+repOf = f => S && S.rep[f];
+function drawFams() {
+  FAMS.forEach(f => { if (!S.rep[f]) { const i = ITEMS.find(i => i.fam === f && S.got[i.id]); if (i) S.rep[f] = i.id; } });
+  const have = FAMS.filter(f => ITEMS.some(i => i.fam === f && S.got[i.id])), k = have.join();
+  if (k !== famKey) { famKey = k; $('fams').innerHTML = `<button data-f="">All</button>` + have.map(f => `<button data-f="${f}" aria-label="${FAM[f][0]}"><span>${famIcon(f)}</span></button>`).join(''); }
+  for (const b of $('fams').children) b.classList.toggle('on', (b.dataset.f || null) === fam);
+}
+function drawVisitor(i, come) {
+  const v = S.vis[i], el = $('folk').children[i], mood = v.left <= 2 ? -1 : 0;
+  el.className = 'v' + (come ? ' come' : '') + (v.any || v.want ? ' special' : ''); el.dataset.p = v.p + v.tag;
+  el.innerHTML = `<div class="say">${v.back ? `<span class="back">${icon(v.back)}</span>` : ''}${v.text}</div><div class="face">${head(v.p, mood)}</div>`;
+  el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); drawPips(i);
+}
+function drawEvent() {
+  const e = S.ev && EVENTS[S.ev.i]; $('stall').classList.toggle('ev', !!e);
+  if (e) $('sign').innerHTML = `<b>${e[0]}</b> Double for ${TAGNAME[e[1]]}`;
+}
+function drawPips(i) {
+  const v = S.vis[i], p = $('sill').children[i];
+  p.classList.toggle('low', v.left <= 2);
+  [...p.querySelectorAll('i')].forEach((d, n) => d.classList.toggle('x', n >= v.left));
+}
+function drawPurse() {
+  if (shownCoins === S.coins) return;
+  const from = shownCoins < 0 ? S.coins : shownCoins, to = S.coins, t0 = performance.now(); shownCoins = to;
+  const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
+  const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, (t - t0) / 420); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
+  step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+  $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(CRATES.find(([x]) => !S.got[x])));
+}
+function msg(h, p, tip) {
+  const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
+  m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');
+}
+const tipFor = ([x, f], short) => `<button class="tip" data-clue="${x}"><span>${famIcon(f)}</span>${short ? 'Wants' : x + ' wants'} something ${FAM[f][1]}${S.hint[x] ? `, starting with ${S.hint[x][0]}` : ''}</button>`;
+function wells(a, b) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x); }); }
+function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
+function idle() {
+  if (S.sales === 0 && count(S) > 4) return msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.');
+  if (count(S) === 4) return msg('Your shop', 'Four things on the shelf. Tap two of them to mix.');
+  if (!openMixes(S).length) return msg('', 'You have mixed everything you can from this shelf. The boat has crates.');
+  msg('', 'Tap two things to mix them. Or one thing, then a customer.');
+}
+function draw() {
+  app.classList.toggle('held', !!sel); drawFams(); drawShelf(); [0, 1, 2].forEach(i => drawVisitor(i)); drawPurse(); drawEvent();
+  wells(sel); showOut(result); if (!sel && !result) idle();
+}
+
+/* ---------- motion ---------- */
+function fly(from, to, html, size, ms, then) {
+  if (calm || !from || !to) return then && then();
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('div');
+  e.className = 'fly'; e.style.width = e.style.height = size + 'px'; e.innerHTML = html; document.body.append(e);
+  const at = r => `translate(${r.left + r.width / 2 - size / 2}px,${r.top + r.height / 2 - size / 2}px)`;
+  const an = e.animate([{ transform: at(a) }, { transform: at(b) }], { duration: ms, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  an.onfinish = an.oncancel = () => { e.remove(); then && then(); };
+}
+function sparks(id, n) {
+  if (calm) return; const it = BY[id];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'), a = i / n * 6.28, d = 48 + Math.random() * 34; s.className = 'spark';
+    s.style.cssText = `left:${66 + 6}px;top:52px;background:${[it.a, it.b, '#ffc928', '#1e4aa8'][i % 4]}`; $('tray').append(s);
+    s.animate([{ transform: 'translate(0,0) scale(1.2)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(200deg) scale(.4)`, opacity: 0 }], { duration: 460 + Math.random() * 200, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+/* ---------- the big moment: a crate, a new family, the end of a story ---------- */
+let after = null;
+function reveal(o) {
+  const pic = o.face ? head(o.face, 1) : icon(o.id); after = o.then || null;
+  $('reveal').innerHTML = `<div class="rays"></div>${o.crate ? `<div class="crate">${CRATE}</div>` : ''}<div class="pic">${pic}</div><p>${o.title}</p><h2>${o.name}</h2><p class="ln">${o.line}</p>`;
+  $('reveal').className = o.crate ? 'on box' : 'on'; if (o.crate) { [0, .16, .32].forEach(t => tone(140, t, .09, 'square', .07)); setTimeout(() => snd.hit(4), 620); } else if (!o.face) snd.hit(3);
+}
+$('reveal').addEventListener('click', () => { $('reveal').className = ''; const f = after; after = null; f && f(); });
+
+/* ---------- playing ---------- */
+function describe(id) {
+  const [now, all] = left(S, id), c = S.clue[id];
+  const n = now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} possible right now.` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
+  msg(id, n, c ? tipFor([id, c], 1) : '');
+}
+// a quick next tap must not swallow a discovery
+function flush() { drawPurse(); if (!pending) return; const p = pending; pending = null; snd.hit(S.streak); drawFams(); drawShelf(p); drawPurse(); }
+function grab(id, el) {
+  flush();
+  run++; result = null; showOut(null); sel = id; snd.pick(BY[id].fam); app.classList.add('held');
+  wells(null); const r = run; fly(el, $('w0'), icon(id), 44, 130, () => { if (r === run) wells(id); });
+  describe(id); drawShelf();
+}
+function drop() { run++; sel = null; app.classList.remove('held'); wells(); drawShelf(); }
+function tap(id, el) {
+  if (!sel) return grab(id, el);
+  const a = sel, res = mix(S, a, id), r = ++run; sel = null; app.classList.remove('held'); save(); snd.pick(BY[id].fam);
+  if (res.type === 'new') { pending = res.item; if (res.won) setTimeout(() => show('win'), 2100); }
+  wells(a); fly(el, $('w1'), icon(id), 44, 120, () => { if (r === run) { wells(a, id); setTimeout(() => finish(r, a, id, res), calm ? 0 : 90); } });
+  // patience always counts, even if the next tap comes before the animation is over
+  if (res.type === 'miss') { [0, 1, 2].forEach(i => { if (S.vis[i].left > 0) { drawPips(i); if (S.vis[i].left === 2 && !busy[i]) drawVisitor(i); } }); res.gone.forEach(i => busy[i] ? (leave(S, i), save()) : walkOff(i)); }
+  drawShelf();
+}
+function finish(r, a, b, res) {
+  if (r !== run) return;
+  if (res.type === 'new') {
+    pending = null;
+    if (famByClue) { fam = null; famByClue = false; }
+    result = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 14);
+    msg(res.item, BY[res.item].line, `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}</p>`);
+    drawFams(); drawShelf(res.item); drawPurse();
+    if (res.first && !res.won) setTimeout(() => { if (r === run) reveal({ id: res.item, title: 'The first of its kind', name: res.item, line: `${FAM[BY[res.item].fam][0]} have their own button above the shelf from now on.` }); }, 900);
+    if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
+  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, 'Another way to make it. +1'); drawPurse(); drawShelf(); }
+  else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, BY[res.item].line); }
+  else {
+    snd.miss(); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
+    msg('', res.type === 'again' ? 'You tried that. It has not changed its mind.' : res.text, res.clue ? tipFor(res.clue) : `<p class="dim">Neither of them has anything new with this shelf.</p>`);
+    drawShelf(); setTimeout(() => { if (r === run) wells(); }, 700);
+  }
+}
+function bubble(i, text, mood) {
+  const el = $('folk').children[i]; el.classList.add('talk'); el.querySelector('.say').textContent = text; el.querySelector('.face').innerHTML = head(el._p, mood);
+}
+function swap(i) {
+  const el = $('folk').children[i]; el.classList.remove('talk', 'come'); el.classList.add('go');
+  setTimeout(() => { busy[i] = 0; drawVisitor(i, true); }, calm ? 0 : 280);
+}
+function walkOff(i) { const el = $('folk').children[i]; el._p = S.vis[i].p; leave(S, i); save(); busy[i] = 1; bubble(i, pick(SAY.bye), -1); snd.bye(); setTimeout(() => swap(i), 1500); }
+function ask(i) {
+  const v = S.vis[i], p = PEOPLE.find(q => q.id === v.p), known = Object.keys(S.good[v.tag] || {}).length; snd.pick();
+  if (v.want) return msg(p.name, 'One thing is the answer. Pick it up and give it to him.');
+  if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.');
+  if (!known) return msg(p.name, 'You have not solved this one before. New things pay double.');
+  fam = '@' + v.tag; famByClue = true; drawFams(); drawShelf(); $('shelf').scrollTop = 0;
+  msg(p.name, 'These worked before. New things pay double.', '<button class="tip" data-all>Show the whole shelf</button>');
+}
+function give(i) {
+  if (busy[i]) return;
+  flush();
+  const id = sel || result, el = $('folk').children[i];
+  if (!id) return ask(i);
+  const from = sel ? $('w0') : $('out'), who = S.vis[i].p; el._p = who;
+  const res = offer(S, i, id); save(); run++;
+  if (res.type === 'no') {
+    snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); drawPips(i);
+    if (res.gone) return walkOff(i);
+    busy[i] = 1; bubble(i, res.text, -1); setTimeout(() => { busy[i] = 0; drawVisitor(i); }, 1500); return;
+  }
+  busy[i] = 1; result = null; showOut(null); if (famByClue) { fam = null; famByClue = false; drawFams(); } drop(); drawEvent();
+  fly(from, el.querySelector('.face'), icon(id), 44, 230, () => {
+    bubble(i, res.text, res.why === 'hate' ? -1 : 1); snd.coin();
+    for (let n = 0; n < Math.min(6, 2 + res.c / 12); n++) setTimeout(() => fly(el.querySelector('.face'), $('purse'), COIN, 20, 420), n * 55);
+    setTimeout(drawPurse, 380);
+  });
+  msg('Sold for ' + res.c, S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
+  if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: STORIES[who].end }), 1500); }
+  setTimeout(() => swap(i), 1700);
+}
+
+/* ---------- the pull-up pages ---------- */
+const pages = {
+  boat() {
+    const o = openMixes(S).length, rc = rumourCost(S), next = CRATES.find(([x]) => !S.got[x]), had = CRATES.filter(([x]) => S.got[x]);
+    return ['The boat', `<p>The captain sells sealed crates. You find out what you bought when it is yours.</p>` +
+      (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>') +
+      (had.length ? `<h3>Already yours</h3><div class="bk">${had.map(([x]) => `<button data-book="${x}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '') +
+      `<h3>Rumours</h3><p>The captain has seen a mix work in another harbour. Both halves are already on your shelf.</p><p class="sheetrow">` +
+      (o ? `<button class="btn red" data-rumour ${S.coins < rc ? 'disabled' : ''}>${COIN}${rc} for a rumour</button>` : 'He has nothing new to tell you until you buy a crate.') + '</p>'];
+  },
+  book(id) {
+    const n = count(S); let top = '';
+    if (id) {
+      const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
+      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${it.line}</p><p class="dim">${made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : START.includes(id) ? 'It was here when you got here.' : 'Came on the boat.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
+    }
+    return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`).join('') : '')];
+  },
+  village() {
+    const met = PEOPLE.filter(p => S.folk[p.id].met), done = met.filter(p => S.folk[p.id].step >= 3).length;
+    return ['The village', `<p>Everyone who has come by, and what your things did to them.${done ? ` ${done} ${done === 1 ? 'story' : 'stories'} told to the end.` : ''}</p>` + met.map((p, n) => {
+      const f = S.folk[p.id], st = STORIES[p.id];
+      return `<div class="home"><div class="plot">${p.id === 'stranger' ? '' : `<div class="hs">${house(PEOPLE.indexOf(p), f.home)}</div>`}<div class="who">${head(p.id, f.home === 'burnt' ? -1 : f.bag.length ? 1 : 0)}</div>${f.bag.map((x, k) => `<span style="left:${42 + k % 6 * 9.4}%;bottom:${k < 6 ? 6 : 40}px;z-index:${k < 6 ? 2 : 1}">${icon(x)}</span>`).join('')}</div>
+        <b>${p.name}</b><p class="dim">${p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${st && f.step >= 3 ? st.end : f.news || 'Has not bought anything yet.'}</p></div>`;
+    }).join('')];
+  },
+  more() {
+    return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
+      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
+      <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
+      <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in one of ${SHEETS.length} sheets. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
+      SHEETS.map((_, n) => `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`).join('') +
+      `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>`];
+  },
+  win() {
+    const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined' };
+    return ["Philosopher's stone", `<div id="win"><span>${icon("Philosopher's stone")}</span><p style="margin:auto">It turns anything into gold. The village will never need a shop again. You did this with mud.</p></div>` +
+      [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
+      `<p style="margin-top:14px">The shop stays open. ${count(S) < ITEMS.length ? 'There are still things nobody has written down.' : 'And the book is full. That is everything there is.'}</p>`];
+  }
+};
+let backTo;
+function show(p, arg) { if (!open) backTo = document.activeElement; const same = open === p, y = $('body').scrollTop; open = p; const [h, b] = pages[p](arg); $('st').textContent = h; $('body').innerHTML = b; $('body').scrollTop = same ? y : 0; app.classList.add('open'); if (!same) $('x').focus({ preventScroll: true }); }
+function hide() { open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); }
+
+/* ---------- painted icon sheets ---------- */
+const idb = () => new Promise((ok, no) => { const r = indexedDB.open(SAVE, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = no; });
+const store = async (mode, f) => { const d = await idb(); return new Promise((ok, no) => { const q = f(d.transaction('s', mode).objectStore('s')); q.onsuccess = () => ok(q.result); q.onerror = no; }); };
+let painting = false; const mine = {}; // sheets loaded by hand in this browser
+function useSheet(n, urls) {
+  mine[n] = !!urls; famKey = null;
+  for (let i = 0; i < 32; i++) { if (urls) PIC[n * 32 + i] = urls[i]; else delete PIC[n * 32 + i]; const t = tiles[ITEMS[n * 32 + i].id]; if (t) t.firstChild.innerHTML = icon(ITEMS[n * 32 + i].id); }
+  draw();
+}
+// Removes the flat background, finds every blob, gives it to the cell its middle is in, crops and centres it.
+function cut(img) {
+  const W = Math.min(1536, img.width), H = Math.round(img.height * W / img.width), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  const im = x.getImageData(0, 0, W, H), d = im.data, clear = d[3] < 20, k = [0, 0, 0], pts = [4, W >> 1, W - 5];
+  let m = 0; for (const px of pts) for (const py of [4, H - 5]) { const o = (py * W + px) * 4; for (let j = 0; j < 3; j++) k[j] += d[o + j]; m++; } for (let j = 0; j < 3; j++) k[j] /= m;
+  const mag = k[0] > 170 && k[2] > 150 && k[1] < 110;
+  if (!clear) for (let i = 0; i < d.length; i += 4) {
+    const dist = Math.hypot(d[i] - k[0], d[i + 1] - k[1], d[i + 2] - k[2]);
+    const a = dist < 70 ? 0 : dist < 150 ? (dist - 70) / 80 : 1; d[i + 3] = Math.round(d[i + 3] * a);
+    if (mag && a > 0 && a < 1) { const lim = d[i + 1] + 30; d[i] = Math.min(d[i], lim); d[i + 2] = Math.min(d[i + 2], lim); }
+  }
+  x.putImageData(im, 0, 0);
+  const seen = new Uint8Array(W * H), box = Array.from({ length: 32 }, () => null), stack = new Int32Array(W * H);
+  for (let s = 0; s < W * H; s++) {
+    if (seen[s] || d[s * 4 + 3] < 90) continue; let top = 0, n = 0, x0 = W, x1 = 0, y0 = H, y1 = 0; stack[top++] = s; seen[s] = 1;
+    while (top) { const p = stack[--top], px = p % W, py = (p / W) | 0; n++; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      if (px && !seen[p - 1] && d[p * 4 - 1] >= 90) { seen[p - 1] = 1; stack[top++] = p - 1; } if (px < W - 1 && !seen[p + 1] && d[p * 4 + 7] >= 90) { seen[p + 1] = 1; stack[top++] = p + 1; }
+      if (py && !seen[p - W] && d[(p - W) * 4 + 3] >= 90) { seen[p - W] = 1; stack[top++] = p - W; } if (py < H - 1 && !seen[p + W] && d[(p + W) * 4 + 3] >= 90) { seen[p + W] = 1; stack[top++] = p + W; } }
+    if (n < 40) continue;
+    const cell = Math.min(3, ((y0 + y1) / 2 / H * 4) | 0) * 8 + Math.min(7, ((x0 + x1) / 2 / W * 8) | 0), b = box[cell];
+    box[cell] = b ? [Math.min(b[0], x0), Math.min(b[1], y0), Math.max(b[2], x1), Math.max(b[3], y1)] : [x0, y0, x1, y1];
+  }
+  const empty = box.filter(b => !b).length; if (empty) throw Error(`${empty} of the 32 cells came out empty. Ask for exactly 8 columns by 4 rows and try again.`);
+  return box.map(([a, b, e, f]) => { const w = e - a + 1, h = f - b + 1, s = Math.max(w, h) + 4, o = document.createElement('canvas'); o.width = o.height = 160; const g = o.getContext('2d'); g.imageSmoothingQuality = 'high'; const z = 160 / s; g.drawImage(c, a, b, w, h, (160 - w * z) / 2, (160 - h * z) / 2, w * z, h * z); return o.toDataURL('image/png'); });
+}
+let fileFor = 0;
+function readSheet(file) {
+  const u = URL.createObjectURL(file), img = new Image(), n = fileFor, say = t => { const e = $('note'); if (e) e.textContent = t; }; say('Cutting it up.');
+  img.onload = () => setTimeout(() => { try { const r = cut(img); store('readwrite', s => s.put(r, n)).catch(() => {}); useSheet(n, r); show('more'); $('note').textContent = `Sheet ${n + 1} is in. Close this and look at the shelf.`; } catch (e) { say(e.message); } URL.revokeObjectURL(u); }, 30);
+  img.onerror = () => say('That file did not open as a picture. PNG, JPEG and WebP work.'); img.src = u;
+}
+
+/* ---------- touch ---------- */
+$('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if (t) tap(t.dataset.id, t.firstChild); });
+// Hold a thing to lift it, then drop it on another thing or on a customer. A plain swipe still scrolls.
+{
+  let id, el, t0, x0, y0, up = null, over = null, timer, raf;
+  const mark = o => { if (o !== over) { over && over.classList.remove('over'); over = o; over && over.classList.add('over'); } };
+  const place = (x, y) => { up.style.transform = `translate(${x - 38}px,${y - 88}px)`; const h = document.elementFromPoint(x, y); mark(h && (h.closest('.t') || h.closest('.v') || h.closest('#tray'))); };
+  const end = () => { clearTimeout(timer); cancelAnimationFrame(raf); if (up) { up.remove(); up = null; el.classList.remove('lifted'); app.classList.toggle('held', !!sel); } mark(null); };
+  let lx, ly; const edge = () => { if (!up) return; const s = $('shelf'), b = s.getBoundingClientRect(); if (ly > b.bottom - 40) s.scrollTop += 7; else if (ly > b.top - 10 && ly < b.top + 34) s.scrollTop -= 7; place(lx, ly); raf = requestAnimationFrame(edge); };
+  $('grid').addEventListener('touchstart', e => {
+    end(); const t = e.target.closest('.t'); if (!t || e.touches.length > 1) return; id = t.dataset.id; el = t; [x0, y0] = [lx, ly] = [e.touches[0].clientX, e.touches[0].clientY];
+    timer = setTimeout(() => { flush(); up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held'); snd.pick(BY[id].fam); try { navigator.vibrate?.(12); } catch (_) {} place(lx, ly); edge(); }, 210);
+  }, { passive: true });
+  $('grid').addEventListener('touchmove', e => { const c = e.touches[0]; lx = c.clientX; ly = c.clientY; if (up) { e.preventDefault(); return; } if (Math.hypot(lx - x0, ly - y0) > 9) clearTimeout(timer); }, { passive: false });
+  $('grid').addEventListener('touchcancel', end);
+  $('grid').addEventListener('touchend', e => {
+    if (!up) return clearTimeout(timer); e.preventDefault(); const o = over, a = id; end();
+    if (!o || (o === el)) return o ? grab(a, el) : undefined;
+    if (o.id === 'tray') return sel ? tap(a, el) : grab(a, el);
+    run++; result = null; showOut(null); sel = a; app.classList.add('held'); wells(a);
+    if (o.classList.contains('t')) tap(o.dataset.id, o.firstChild); else { drawShelf(); describe(a); give([...$('folk').children].indexOf(o)); }
+  });
+  $('grid').addEventListener('contextmenu', e => e.preventDefault());
+}
+$('w0').addEventListener('click', () => { if (sel) { drop(); idle(); } });
+$('out').addEventListener('click', () => { if (result) grab(result, $('out')); });
+$('folk').addEventListener('click', e => { const v = e.target.closest('.v'); if (v) give([...$('folk').children].indexOf(v)); });
+$('fams').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fam = b.dataset.f || null; famByClue = false; drawFams(); drawShelf(); $('shelf').scrollTop = 0; } });
+$('msg').addEventListener('click', e => { if (e.target.closest('[data-all]')) { fam = null; famByClue = false; drawFams(); drawShelf(); return; } const b = e.target.closest('[data-clue]'); if (!b) return; const id = b.dataset.clue; if (!S.clue[id]) return; fam = S.clue[id]; famByClue = true; drawFams(); { const f = $('fams'), o = f.querySelector('.on'); if (o) f.scrollTo({ left: o.offsetLeft - f.clientWidth / 2 + 22, behavior: calm ? 'auto' : 'smooth' }); } if (sel !== id) grab(id, b.firstChild); else drawShelf(); $('shelf').scrollTop = 0; });
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) show(b.dataset.open); });
+$('x').addEventListener('click', hide); $('veil').addEventListener('click', hide);
+addEventListener('keydown', e => { if (e.key === 'Escape') $('reveal').className ? $('reveal').click() : open ? hide() : sel && (drop(), idle()); });
+$('body').addEventListener('change', e => { if (e.target.id === 'file' && e.target.files[0]) readSheet(e.target.files[0]); });
+$('body').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const q = b.dataset;
+  if (q.buy) { if (buy(S, q.buy)) { save(); snd.coin(); const x = q.buy; hide(); result = null; sel = null; draw(); result = x; showOut(x); msg(x, BY[x].line); reveal({ id: x, crate: 1, title: 'In the crate', name: x, line: BY[x].line, then: () => { drawShelf(x); sparks(x, 16); } }); } }
+  else if ('rumour' in q) { const r = rumour(S); if (r) { save(); snd.coin(); drawPurse(); hide(); fam = null; sel = result = null; showOut(null); run++; wells(...r); drawFams(); drawShelf(); msg('The captain says', `${r[0]} and ${r[1] === r[0] ? 'more ' + r[1].toLowerCase() : r[1].toLowerCase()}. He would not say what comes out.`); } }
+  else if (q.book) show('book', q.book), $('body').scrollTop = 0;
+  else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here. Select the text below.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
+  else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
+  else if (q.clear) { store('readwrite', s => s.delete(+q.clear)).catch(() => {}); useSheet(+q.clear, null); show('more'); }
+  else if ('mute' in q) { mute = !mute; try { localStorage.setItem(SAVE + '-mute', mute ? '1' : '0'); } catch (_) {} snd.pick(); show('more'); }
+  else if ('reset' in q) { if (!sure) { sure = 1; show('more'); } else { S = newGame(); S.t = Date.now(); sel = result = fam = null; $('grid').textContent = ''; save(); hide(); draw(); } }
+});
+
+/* ---------- start ---------- */
+$('folk').innerHTML = '<button class="v"></button>'.repeat(3);
+$('sill').innerHTML = `<div class="pips">${'<i></i>'.repeat(FULL)}<b>Give</b></div>`.repeat(3);
+function start() {
+  S = load() || newGame(); draw(); connect();
+  SHEETS.forEach((_, n) => store('readonly', s => s.get(n)).then(r => r && useSheet(n, r)).catch(() => {}));
+}
+for (let n = 1; n < SHEETN; n++) setTimeout(() => { new Image().src = atlas(n); }, n * 150); // so a discovery never pops in empty
+start();
+window.__game = { get S() { return S; }, reveal, cut, load(s) { S = fix(s); sel = result = fam = pending = null; draw(); }, show };
+}
