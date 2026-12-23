@@ -1,8 +1,8 @@
-Make four separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
 
 Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
 
-=== IMAGE 1 OF 4 (icons night 5) ===
+=== IMAGE 1 OF 5 (icons night 5) ===
 Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
 Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
 Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
@@ -43,7 +43,7 @@ Row 4:
 7. Cradle: a small wooden cradle on curved rockers with a white blanket
 8. Mosquito: a skinny long-legged mosquito with a red belly and a very long nose
 
-=== IMAGE 2 OF 4 (icons night 6) ===
+=== IMAGE 2 OF 5 (icons night 6) ===
 Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
 Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
 Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
@@ -84,7 +84,7 @@ Row 4:
 7. Marshmallow: a white marshmallow on a stick, toasted brown on one side with a small flame
 8. First light: a dark blue hill with a thin peach and gold stripe of light behind it
 
-=== IMAGE 3 OF 4 (icons night 7) ===
+=== IMAGE 3 OF 5 (icons night 7) ===
 Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
 Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
 Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
@@ -125,7 +125,7 @@ Row 4:
 7. The dome: a small round white house with an open slit in its domed roof and the end of a telescope looking out
 8. Space junk: a loose cloud of small bent metal bits, screws and half a blue wing panel floating
 
-=== IMAGE 4 OF 4 (icons night 8) ===
+=== IMAGE 4 OF 5 (icons night 8) ===
 Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
 Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
 Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
@@ -165,3 +165,6 @@ Row 4:
 6. The reason: an old brown leather trunk with brass corners, its lid wide open, and nothing at all inside
 7. A soft click: an old round brass door knob, worn very shiny, lying on a folded grey cloth like a treasure
 8. A small sorry: a small drooping bunch of blue flowers tied with grey thread, two petals fallen off
+
+=== IMAGE 5 OF 5 (thirteenth) ===
+Portrait 2:3, filling the whole picture edge to edge. The last and quietest secret of a game, a little frightening and also tender. Far down in the dark, at the foot of a long wooden staircase that comes down from the upper right, stands a small shop of exactly the same shape as the attached closed shop: red and white striped awning, but the colours are pale and the paint is old, as if it had always stood down here. Above the shutters, where the sign should be, there are only two nails. The shutters are pulled all the way down, and under their lower edge there is a line of warm yellow light, with the shadows of two small feet standing in it. In the middle of the shutters one yellowed paper note hangs on a single nail, completely blank, and it looks new. Around the shop there is nothing but darkness and the dark earth floor with small brown footprints leading to the shutters and none leading away. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
