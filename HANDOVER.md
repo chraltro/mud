@@ -21,6 +21,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `kin.js` | The closed shops in the other places, the evening after all three, and what is below the twelfth step |
 | `city.js`, `sea.js`, `night.js` | One place each: things, recipes, people, stories, riddles, texts, lost things, where things stand on the land |
 | `finds.js` | What cannot be mixed: things out of the ground, things people bring home, what the bench makes of them, and all the words and prices for it |
+| `asks.js` | What the people of the village come and ask for besides what is in `data.js`: in their own words, about what goes on that week, small jobs, and the second half of every story |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
 | `below.js` | All content of the hidden half: cellar, lost things, Nobody, small secrets, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
@@ -45,7 +46,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard, works, street, paper. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, asks, engine, art, view, game, stage, roam, yard, works, street, paper. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
@@ -57,7 +58,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb` and `small`. Run four at once
+    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb` and `small`. Run four at once
     node tools/sim.js 4 city         the bot in another place
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
@@ -68,9 +69,9 @@ The scripts are plain scripts that share globals and load in the order data, bel
 
 **Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched.
 
-`check.js` also fails when a customer asks for something in more than 128 letters, when a voice in the cellar needs more than 130, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
+`check.js` also fails when a customer asks for something in more than 128 letters, when a person lacks a line for a tag, when a small job names a thing that is not in the village, when a voice in the cellar needs more than 130, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
 
-`play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too.
+`play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too. `play.py read` opens every page in light and dark and fails when a text cannot be told from what lies behind it. `play.py asks` is about the requests, and also holds every one of them up in a bubble on the smallest phone.
 
 Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, prices or clues, and `play.py` after touching anything on screen.
 
@@ -81,14 +82,21 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 - **Less scrolling.** The arrow beside the families folds the shop away (`fold` in `game.js`, class `fold`): the shelf gets the screen, the customers look in at the top, a white bubble means a request nobody has read, and the first tap on them reads it out in the tray. Keep, under the thing you hold, leaves it in the tray so that every tap tries another thing with it, and what was tried with it already sinks below the line. After a miss both things stay faintly in the tray and can be picked up there. Nothing on the shelf moves between two taps, only when Keep is pressed.
 - **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
-- **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
-- **Stories.** Fourteen villagers, three requests each (`STORIES`). A request only comes up when the shelf can answer it within two mixes.
+- **A wrong thing is put back.** Offer somebody something they do not want, and your hand is empty again, also when you had pressed Keep or it had just been mixed. What they answered stays in the tray. Before, the next thing you picked up was mixed with the wrong one.
+- **Nobody says the same thing twice** before everything else that fits has been said (`unsaid`, `mark`, `S.heard`). The village has about 1,300 lines. In 400 customers 370 say something new, and the rest are stories that are still waiting for what they need.
+- **In their own words** (`PLEAS` in `asks.js`). Two lines for each person and tag that nobody else could have said. They come first, four times in five, until both have been said. While something goes on in the village, a stranger's line about that (`SEASON`).
+- **Small jobs** (`JOBS`). Nine for each person, from the third sale. No tag: a problem, and a list of everything a sensible person would try. The first wrong thing gets a hint, and then it can be heard again by tapping them with empty hands. The list has to be generous: when a reader says something sensible that is not on it, put it on. Jobs are remembered by person and number (`S.jobs`), so only add at the end of somebody's list.
+- **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`, and five more for each tag in `AFTERS`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
+- **Stories.** Fourteen villagers, three requests each (`STORIES`), then a rest, and three more with another ending (`end2`). A request only comes up when the shelf can answer it within two mixes. Jonas's second half answers what Old Tore's asks, so it waits for it (`waits`).
+- **Whoever has just been in stays away for a while** (`rest`), and an errand that cannot be done yet waits 14 sales and then says it another way (`more` in `ERRANDS`). One person used to come back 31 times in 200 customers with the same sentence.
 - **The stranger.** Riddles with one answer, from the ninth sale.
 - **Village events.** From the twelfth sale, one tag fetches double for seven sales (`EVENTS`).
 - **Crates.** Nine, always in the order of `CRATES`. Rumours give one working pair for coins, so nobody can get stuck.
 - **Ending.** The Philosopher's stone. The shop stays open afterwards.
 
-The bot's numbers, for comparison after a change: about 540 mixes for a full run, a hit rate that falls from about 53 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
+New lines are tested on somebody who has not seen them. Which of the 21 tags does this line want: 909 of 913 on the first guess. What would you hand over: 155 of 168. Everything that was missed has been rewritten since, or what the reader said has been put on the list.
+
+The bot's numbers, for comparison after a change: about 540 to 620 mixes for a full run, a hit rate that falls from about 53 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
 
 ## The hidden half (the biggest spoiler here)
 
@@ -132,13 +140,13 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
 - `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
 
-The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the road, and has between 1,200 and 2,600 left at the end, where it used to have 11,000. The spade turns up after 130 to 240 mixes.
+The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the road, and has between 2,000 and 4,700 left at the end now that there are small jobs that pay. Before there was anything to spend it on it had 11,000. The spade turns up after 130 to 240 mixes.
 
 ## The other places
 
 The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and open the game with `?everywhere`. The browser tests put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
 
-There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely.
+There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely. The city needs 60 things and something that pulls, and **not** the ending: when it did, a player was stuck in the village with 140 things. What only happens after the ending still asks for `S.end`.
 
 - **Every place is a game of its own.** 256 things (224 to make, 32 lost), 14 people with stories, its own requests, riddles, deeds, hatch and tune. Things do not mix across places. `S` always holds the place you are in, and `S.at` keeps the others (`travel` in `engine.js`). `BY[x].at` says where a thing belongs, `here(S)` is the place you are in.
 - **The trunk** carries four things. The first sale of a thing from another place pays four times as much. Some doorsteps need something from elsewhere.
@@ -244,6 +252,7 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - `localStorage`, key `mud-and-sundry`, written after every action.
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
 - **Raise `EDITION` in `engine.js` whenever a save changes shape.** A save from another edition is copied word for word before it is touched (`-copy1`, `-copy2`, the two latest). A save that cannot be opened is never written over: the page `stuck` says so and lets the player copy it, and it is kept under `-wont` if they start again.
+- `EDITION` is 5. `S.heard` and `S.said` are the lines that have been said, `S.jobs` the small jobs that are done. An older shop gets the lines of the first version marked as heard.
 - `S.how` says how each thing came and after how many sales, `m12` for mixed after twelve. The letters are at `enter()` in `engine.js`. Every new way of finding things goes through `enter`.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.

@@ -64,6 +64,8 @@ header h1{font-size:16px}
 #folk{position:absolute;inset:18px 6px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .v{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:100%;text-align:left}
 .v .say{background:#fff;color:var(--ink);font-size:13px;line-height:1.2;border-radius:11px;padding:7px 8px;width:100%;position:relative;margin-bottom:5px;transition:background .15s}
+.v .say.much{font-size:12.5px;line-height:1.17}
+@media(max-width:374px){.v .say{padding:6px 6px}.v .say.much{font-size:11.5px;line-height:1.16;letter-spacing:-.1px}}
 .v .say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .v .back{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px}
 .v .face{width:68px;height:62px;flex:none;overflow:hidden}
@@ -225,11 +227,12 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 <script src="below.js?v=6bc461e4"></script>
 <script src="places.js?v=97686137"></script>
 <script src="kin.js?v=92675c79"></script>
-<script src="finds.js?v=70f1d073"></script>
-<script src="engine.js?v=cebf8891"></script>
+<script src="finds.js?v=ee52b7ac"></script>
+<script src="asks.js?v=7adc49ff"></script>
+<script src="engine.js?v=e6385794"></script>
 <script src="art.js?v=2510a90f"></script>
 <script src="view.js?v=6ebfc467"></script>
-<script src="game.js?v=fbfc1b9c"></script>
+<script src="game.js?v=7332b69d"></script>
 <script src="stage.js?v=b7474e68"></script>
 <script src="roam.js?v=6cade8b7"></script>
 <script src="yard.js?v=ea2f334e"></script>

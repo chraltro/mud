@@ -38,6 +38,25 @@ with sync_playwright() as p:
     g.goto(url); g.wait_for_timeout(400)
     def ok(name, v): print('ok  ' if v else 'FAIL', name, '' if v else (errs, g.evaluate("[document.querySelector('#psay2')&&document.querySelector('#psay2').textContent,document.querySelector('#wsay')&&document.querySelector('#wsay').textContent,window.__game&&__game.S.paper&&JSON.stringify([__game.S.paper.b,__game.S.paper.h]).slice(0,600)]"))); assert v, name
     ok('shutters are down', g.evaluate("!document.querySelector('#shut').hidden")); g.tap('#shut'); g.wait_for_timeout(1300); ok('shop opens', g.evaluate("document.querySelector('#shut').hidden&&!!__game.S.seen.open"))
+    def requests():
+        # a small job: what they say with empty hands, after a wrong thing, and when they get it. And a story that goes on after it has ended
+        g.evaluate("""()=>{const s=newGame();s.seen.open=1;__game.load(s);const S=__game.S,J=PLACE.home.JOBS.anton[0];ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').slice(0,120).forEach(i=>S.got[i.id]=1);J[1].concat(STORIES.anton.steps[5][1]).forEach(x=>S.got[x]=1);S.sales=60;S.turn=60;fix(S);
+          S.vis[0]={p:'anton',tag:'',any:J[1],job:'anton0',n:0,text:J[0],back:'',left:9};S.vis[1]={p:'ida',tag:'warm',text:PLACE.home.PLEAS.ida.warm[0],back:'',left:9};S.vis[2]={p:'birte',tag:'drink',text:PLACE.home.PLEAS.birte.drink[0],back:'',left:9};S.folk.anton.met=1;__game.draw()}"""); g.wait_for_timeout(300)
+        J = g.evaluate("PLACE.home.JOBS.anton[0]"); wrong = g.evaluate("Object.keys(__game.S.got).find(x=>!PLACE.home.JOBS.anton[0][1].includes(x)&&!STORIES.anton.steps[5][1].includes(x)&&!(QUIP.anton||{})[x])"); tile = lambda x: g.evaluate("x=>[...document.querySelectorAll('.t')].find(t=>t.dataset.id===x).click()", x)
+        ok('the job is in the bubble', J[0] in g.evaluate("document.querySelector('.v .say').textContent")); g.locator('.v').first.tap(); g.wait_for_timeout(250); ok('one of a few things will do', 'One of a few' in g.evaluate("document.querySelector('#msg').textContent"))
+        tile(wrong); g.locator('.v').first.tap(); g.wait_for_timeout(500); ok('a wrong thing gets an answer that helps', J[2] in g.evaluate("document.querySelector('.v .say').textContent")); hands = "[document.querySelector('#app').classList.contains('held'),!!document.querySelector('#w0').textContent||!!document.querySelector('#w0 *'),!document.querySelector('#out').hidden,Object.keys(__game.S.tried).length]"
+        h = g.evaluate(hands); ok('what they did not want is put back', h[:3] == [False] * 3); ok('and the answer stays in the tray', J[2] in g.evaluate("document.querySelector('#msg').textContent"))
+        tile('Fire'); g.wait_for_timeout(200); h2 = g.evaluate(hands); ok('the next thing is picked up and not mixed', h2[0] and h2[3] == h[3]); g.tap('#w0'); g.wait_for_timeout(1500)
+        g.evaluate("()=>{const S=__game.S;delete S.got.Mud;__game.draw()}"); tile('Earth'); g.wait_for_timeout(150); tile('Water'); g.wait_for_timeout(900); g.evaluate("document.querySelector('#reveal.on')&&document.querySelector('#reveal').click()"); g.wait_for_timeout(300)
+        ok('something new lies in the tray', not g.evaluate("document.querySelector('#out').hidden")); g.locator('.v').nth(2).tap(); g.wait_for_timeout(400); ok('and that is put back too', g.evaluate(hands)[:3] == [False] * 3); g.wait_for_timeout(1500)
+        g.locator('.v').first.tap(); g.wait_for_timeout(250); ok('and it can be heard again', J[2] in g.evaluate("document.querySelector('#msg').textContent"))
+        c0 = g.evaluate("__game.S.coins"); tile(J[1][0]); g.locator('.v').first.tap(); g.wait_for_timeout(600); ok('the job is done', g.evaluate("c=>__game.S.jobs.anton0===1&&__game.S.coins>c+20&&__game.S.folk.anton.news===PLACE.home.JOBS.anton[0][4]", c0) and J[3] in g.evaluate("document.querySelector('.v .say').textContent")); g.wait_for_timeout(1700)
+        g.evaluate("__game.show('village')"); g.wait_for_timeout(350); ok('it is written about in the village', J[4] in g.evaluate("document.querySelector('#home-anton').textContent")); g.tap('#x'); g.wait_for_timeout(350)
+        g.evaluate("""()=>{const S=__game.S,T=STORIES.anton;S.folk.anton.step=5;S.vis[0]={p:'anton',tag:'',any:T.steps[5][1],text:T.steps[5][0],back:'',left:9};__game.draw()}"""); g.wait_for_timeout(250); tile(g.evaluate("STORIES.anton.steps[5][1][0]")); g.locator('.v').first.tap(); g.wait_for_timeout(2100); e2 = g.evaluate("STORIES.anton.end2")
+        ok('the second ending is shown', e2 in g.evaluate("document.querySelector('#reveal.on').textContent")); g.evaluate("document.querySelector('#reveal').click()"); g.wait_for_timeout(400); g.evaluate("__game.show('village')"); g.wait_for_timeout(300); ok('and stays in the village', e2 in g.evaluate("document.querySelector('#home-anton').textContent")); g.tap('#x'); g.wait_for_timeout(300)
+        # the longest thing anybody says has to fit the smallest phone, and nothing under it may be pushed away
+        g.set_viewport_size({'width': 320, 'height': 568}); g.wait_for_timeout(200); r = g.evaluate("""()=>{const P=PLACE.home,all=[...Object.values(P.PLEAS).flatMap(l=>Object.values(l).flat()),...Object.values(P.JOBS).flat().flatMap(j=>[j[0],j[2]]),...Object.values(P.SEASON).flat(),...Object.values(STORIES).filter(s=>s.end2).flatMap(s=>s.steps.map(x=>x[0]))].sort((a,b)=>b.length-a.length).slice(0,40),bad=[];
+          for(const t of all){__game.S.vis[1]={p:'ida',tag:'warm',text:t,back:'',left:9};__game.draw();const v=document.querySelectorAll('.v')[1],s=v.querySelector('.say'),a=s.getBoundingClientRect(),f=v.querySelector('.face').getBoundingClientRect();if(a.height>172||a.top<0||a.bottom>f.top+4)bad.push([t.length,Math.round(a.top),Math.round(a.height),t])}return bad}"""); g.set_viewport_size({'width': 390, 'height': 760}); ok('everything fits in the bubble', not r); [print('      ', x) for x in r[:4]]
     def readable():
         for dark in (0, 1):
             g.emulate_media(color_scheme='dark' if dark else 'light'); nm = 'dark' if dark else 'light'
@@ -425,6 +444,7 @@ with sync_playwright() as p:
     if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs()
     if PART in ('', 'read'): readable()
+    if PART in ('', 'asks'): requests()
     if PART in ('', 'shelf'): shelf()
     if PART in ('', 'cellar'): cellar()
     if PART in ('', 'yard'): yard()

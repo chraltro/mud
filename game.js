@@ -116,7 +116,7 @@ function drawFams() {
 function drawVisitor(i, come) {
   const v = S.vis[i], el = $('folk').children[i], mood = v.left <= 2 ? -1 : 0;
   el.className = 'v' + (come ? ' come' : '') + (v.any || v.want ? ' special' : ''); el.dataset.p = v.p + v.tag;
-  el.innerHTML = `<div class="say">${v.back ? `<span class="back">${icon(v.back)}</span>` : ''}${v.text}</div><div class="face">${head(v.p, mood)}</div>`;
+  el.innerHTML = `<div class="say${v.text.length + (v.back ? 14 : 0) > 84 ? ' much' : ''}">${v.back ? `<span class="back">${icon(v.back)}</span>` : ''}${v.text}</div><div class="face">${head(v.p, mood)}</div>`;
   el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); drawPips(i); unread(i);
 }
 function drawEvent() {
@@ -292,6 +292,7 @@ function ask(i) {
   if (v.nob) return msg('Nobody', 'He is waiting. He is very good at it. The word nobody stands in your book, next to what he wants.');
   if (v.miss) { fam = 'lost'; famByClue = true; drawFams(); drawShelf(); $('shelf').scrollTop = 0; return msg(p.name, `You have ${say('the {x}', v.any[0])}. It came up out of the cellar. Tap it, and then ${p.name}.`, '<button class="tip" data-all>Show the whole shelf</button>'); }
   if (v.want) return msg(p.name, 'One thing is the answer. Pick it up and give it to him.');
+  if (v.job) return msg(p.name, v.no && jobOf(S, v)[2] || 'One of a few things will do. You may have it already.');
   if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.');
   if (v.also) return msg(p.name, `Two things at once: ${TAGNAME[v.tag]} and ${TAGNAME[v.also]}. Pays double.`);
   if (!known) return msg(p.name, 'You have not solved this one before. New things pay double.');
@@ -307,8 +308,9 @@ function give(i) {
   const res = offer(S, i, id); save(); run++;
   if (res.type === 'no') {
     snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); drawPips(i);
-    if (res.gone) return walkOff(i);
-    busy[i] = 1; bubble(i, res.text, -1); if (folded) msg(PEOPLE.find(p => p.id === who).name, res.text); setTimeout(() => { busy[i] = 0; drawVisitor(i); }, 1500); return;
+    result = null; showOut(null); drop(); // what they did not want is put back, so that the next thing you pick up is a new try and not a mix
+    msg(PEOPLE.find(p => p.id === who).name, res.text); if (res.gone) return walkOff(i);
+    busy[i] = 1; bubble(i, res.text, -1); setTimeout(() => { busy[i] = 0; drawVisitor(i); }, 1500); return;
   }
   busy[i] = 1; result = null; showOut(null); if (famByClue) { fam = null; famByClue = false; drawFams(); } drop(); drawEvent();
   fly(from, el.querySelector('.face'), icon(id), 44, 230, () => {
@@ -321,7 +323,7 @@ function give(i) {
   else if (res.leaf) msg(PEOPLE.find(p => p.id === who).name, here(S).HANDED);
   else if (aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(PEOPLE.find(p => p.id === who).name, a[4]); }
   else msg('Sold for ' + res.c, folded && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
-  if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: STORIES[who].end }), 1500); }
+  if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: res.line }), 1500); }
   setTimeout(() => swap(i), 1700);
 }
 
@@ -361,7 +363,7 @@ const pages = {
       const f = S.folk[p.id], st = STORIES[p.id];
       const mine = Object.keys(S.back).find(x => S.back[x] === p.id), nm = p.id === 'stranger' && S.nob ? (S.body ? 'Somebody' : 'Nobody') : p.name;
       return `<div class="home" id="home-${p.id}"><div class="plot">${!st ? '' : `<div class="hs">${house(PEOPLE.indexOf(p), f.home)}</div>`}<div class="who">${head(p.id, f.home === 'burnt' ? -1 : f.bag.length ? 1 : 0)}</div>${f.bag.map((x, k) => `<span style="left:${42 + k % 6 * 9.4}%;bottom:${k < 6 ? 6 : 40}px;z-index:${k < 6 ? 2 : 1}">${icon(x)}</span>`).join('')}</div>
-        <b>${nm}</b><p class="dim">${p.id === 'stranger' && S.nob ? 'made first' : p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${st && f.step >= 3 ? st.end : f.news || 'Has not bought anything yet.'}</p>${mine ? `<p class="mem">${LOST[mine][4]}</p>` : ''}</div>`;
+        <b>${nm}</b><p class="dim">${p.id === 'stranger' && S.nob ? 'made first' : p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${toldOf(p.id, f) || f.news || 'Has not bought anything yet.'}</p>${mine ? `<p class="mem">${LOST[mine][4]}</p>` : ''}</div>`;
     }).join('')];
   },
   // the shop could not be read. Nothing has been written over it, and nothing will be

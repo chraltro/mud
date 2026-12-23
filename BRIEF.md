@@ -20,3 +20,6 @@ The list everything is held up against. Nothing is handed over before somebody w
 16. About 15 to 20 hours from start to end.
 17. Everything is connected: one spine through the village, the city, the sea and the night.
 18. No random popups. Nothing shows up, speaks or covers the shelf unless the player has just done something.
+19. A lot of different requests in the village. The same person does not come back with the same sentence.
+20. Nobody is stuck in the first village. The way on opens long before everything has been found.
+21. A wrong guess to a customer clears what you are holding.

@@ -1328,7 +1328,7 @@ LINES: {
   ]
 },
 { name: 'The city', short: 'City', to: 'the city', from: 'the city', FIRST: ['osman', 'light'],
-  TOW: { from: 'home', need: 60, cost: 500, wants: 'Steam engine', after: 'end', say: 'Two days by rope. He says it smells of sausage and that none of the lights are on.', not: 'He says that he could tow the whole shop, if only somebody had something that pulls.' },
+  TOW: { from: 'home', need: 60, cost: 500, wants: 'Steam engine', say: 'Two days by rope. He says it smells of sausage and that none of the lights are on.', not: 'He says that he could tow the whole shop, if only somebody had something that pulls.' },
   // what will do on the doorstep of the black shop: something dark, something white, something of your own
   LEAVE: [['Coffee', 'Espresso', 'Cold coffee', 'Asphalt', 'Dark alley', 'Power cut', 'Rat', 'Flat battery', 'Old record', 'Pothole', 'Lost umbrella', 'Hangover', 'Monday', 'Blues', 'Suit', 'Getaway car'], ['Form', 'Paperwork', 'Laundry', 'Invoice', 'Contract', 'Washing machine', 'Paper jam', 'Permit', 'Laundrette', 'Laundered money', 'Small print'], ['Mud'], null],
   // where things stand on the land: pavement 92, road below 80, lawn 60 to 100 between 990 and 1170, canal below 70 from 1190
