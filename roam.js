@@ -41,7 +41,7 @@ function lamp() {
 }
 G.on.dark = async (id, el) => {
   const S = G.S, A = here(S).ALONE; if (working) return; if (el.classList.contains('extra')) { S.seen.extra = 1; tone(58, 0, 1.6, 'triangle', .3, 38); buzz([80, 40, 200]); el.classList.add('gone'); working = 1; await wait(500); working = 0; lampUp(1); G.save(); return msg('', A.extra); }
-  const r = alone(S, id); if (r.type !== 'new') { tone(130, 0, .2, 'triangle', .12, 100); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); return msg('', r.text.replace('{x}', id.toLowerCase())); }
+  const r = alone(S, id); if (r.type !== 'new') { tone(130, 0, .2, 'triangle', .12, 100); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); return msg('', say(r.text, id)); }
   working = 1; clearTimeout(dimT); G.save(); el.classList.add('turning'); tone(70, 0, 1.2, 'triangle', .26, 52); buzz([50, 60, 120]); setTimeout(() => { el.firstChild.innerHTML = icon(r.items[0]); }, calm ? 0 : 520); await wait(calm ? 300 : 1300); el.classList.remove('turning'); el.firstChild.innerHTML = icon(id); working = 0; lampUp(1); G.gained(id, r);
 };
 $('grid').addEventListener('click', e => { const t = e.target.closest('.extra'); if (t) { e.stopPropagation(); G.on.dark('', t); } }, true);

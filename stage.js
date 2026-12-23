@@ -73,7 +73,7 @@ G.on.begin = () => {
   el.onclick = () => { el.onclick = null; G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? 'You have done this before. So has he.' : 'You have a feeling you have done this before.'); else morning(); }, calm ? 0 : 900); };
 };
 function morning() {
-  const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
+  gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
   if (a) { G.toast(a.text, `${a.c} coins in the till, counted twice.`); G.drawPurse(); }
   if (d) setTimeout(() => { msg('', d[1]); d[2] && fx(d[2]); }, 700);
@@ -230,7 +230,7 @@ setInterval(() => {
   const o = Object.keys(ODDS).filter(k => k !== lastOdd && ODDS[k][0](G.S) && quiet >= ODDS[k][1]); if (!o.length || Math.random() < .8) return;
   since = 0; lastOdd = pick(o); G.odd(lastOdd);
 }, 1000);
-document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
+document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) gone(G.S); if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
 
 /* ---------- postcards ---------- */
 G.on.passage = () => { const S = G.S, t = POSTCARDS[Math.min(S.cards, POSTCARDS.length - 1)]; S.cards = Math.min(POSTCARDS.length, S.cards + 1); G.save(); scene([{ pic: icon('Ship'), move: 'sail', text: 'You go on board. The captain gives you a dry seat. You take the wet one.', go: () => bar(4, 0, .3, { chords: 1 }) }, { pic: pix('postcard', 'Island'), hand: 1, text: t }, { pic: pix('sundry', 'Sundry'), text: 'You are back. He has kept the shop open. He has also given most of it away.' }], () => G.draw()); };

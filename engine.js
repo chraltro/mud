@@ -1,7 +1,11 @@
 // Rules only, no drawing. Every action changes the save and returns what happened.
 if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.js'), require('./below.js'), require('./places.js'), require('./kin.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}.js`)) Object.assign(globalThis, require(`./${p}.js`)); }
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const say = (s, x) => s.replace(/\{x\}/g, x.toLowerCase()).replace(/\{X\}/g, x);
+// A name inside a sentence: "The {x}" becomes "The kettle", but also "The pea", "Tomorrow" and "Under the bed" instead of "The the pea"
+const OWN = /^(The|A|An) /, BARE = new Set(['Tomorrow', 'Yesterday', 'Sundry', 'Monday', 'Thursday', 'Midnight', 'Father', 'Mother', 'Aunt Inger', 'Under the bed', 'Once upon a time', 'Not tired', 'Half past two', 'Page four', 'Two cups', 'Another meeting', 'One percent', 'One that got away', "St Elmo's fire", "Davy Jones' locker", "That man's name", "An honest day's work", 'His dignity', 'His bearings', 'What she said', 'What she got up for']);
+const NAME = /^(Monday|Thursday|Father|Mother|Sundry|Aunt Inger|North Pole|St Elmo|Davy Jones|Big Bang|Milky Way|[A-Z]{2})/, small = x => NAME.test(x) ? x : x[0].toLowerCase() + x.slice(1);
+const say = (s, x) => s.replace(/\b([Tt]he) \{x\}/g, (m, t) => OWN.test(x) || BARE.has(x) ? (t === 'The' ? x : small(x)) : `${t} ${small(x)}`)
+  .replace(/\b([Yy]our|[Mm]y|[Hh]er|[Hh]is|[Tt]hat|[Tt]his|[Aa]n?) \{x\}/g, (m, t) => `${t} ${small(OWN.test(x) ? x.replace(OWN, '').replace(/^./, c => c.toUpperCase()) : x)}`).replace(/\{x\}/g, () => small(x)).replace(/\{X\}/g, () => x);
 const FULL = 7; // failed mixes a visitor will sit through
 
 // Brings an older save up to date with content added since
@@ -12,6 +16,7 @@ function fix(S) {
   PEOPLE.forEach(p => { const f = S.folk[p.id] = S.folk[p.id] || { bag: [], love: 0, hate: 0, next: null }; if (f.bag.length || S.vis.some(v => v && v.p === p.id)) f.met = 1; f.step = f.step || 0; f.rest = f.rest || 0; });
   S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'warm'].forEach(k => S.low[k] = S.low[k] || {}); // the cellar
   S.back = S.back || {}; S.seen = S.seen || {}; S.nob = S.nob || 0; S.end = S.end || 0; S.goose = S.goose || 0; S.cards = S.cards || 0; // given back, seen once, how far Nobody has got, the ending
+  S.gone = S.gone || { n: 0, max: 0, at: 0 }; // how often the player has been away for more than five minutes, and the longest time
   for (const k in S.tried) if (R[k]) delete S.tried[k]; // a mix that failed then may work now
   for (const k in S.mixes) if (!R[k] || !S.got[R[k]]) delete S.mixes[k]; // a recipe that has been taken out or makes something else now
   if (S.clue) Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x] || (S.hint[x] && !fits(S, x, S.hint[x]))) ['clue', 'hint', 'warm'].forEach(k => delete S[k][x]); });
@@ -200,7 +205,7 @@ function offer(S, i, id) {
   const v = S.vis[i], it = BY[id], f = S.folk[v.p], P = here(S), SAY = P.SAY; S.t = Date.now(); if (S.net && S.net.left > 0) S.net.left--;
   const quip = (QUIP[v.p] || {})[id], fresh = quip && !S.seen[v.p + id], q = t => fresh ? (S.seen[v.p + id] = 1, quip) : t;
   if (LOST[id] && LOST[id][2] === v.p && !S.back[id]) { // it was theirs all along
-    const c = 75, l = LOST[id]; S.back[id] = v.p; delete S.fresh[id]; S.coins += c; S.turn++; S.last = v.p; f.news = `Has ${id.toLowerCase()} back.`; if (v.any && !v.nob) f.rest = S.turn + 2;
+    const c = 75, l = LOST[id]; S.back[id] = v.p; delete S.fresh[id]; S.coins += c; S.turn++; S.last = v.p; f.news = `Has ${small(id)} back.`; if (v.any && !v.nob) f.rest = S.turn + 2;
     S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c, why: 'back', text: l[3], mem: l[4], item: id };
   }
   if (LOST[id] && LOST[id][2]) { v.left--; return { type: 'no', text: pick(['That is not mine. I would remember.', 'Somebody is missing that. It is not me.', 'No. But I know the feeling.']), gone: v.left <= 0 }; }
@@ -221,14 +226,14 @@ function offer(S, i, id) {
   if (v.want) {
     if (id !== v.want) { v.left--; return { type: 'no', text: say(pick(SAY.wrong), id), gone: v.left <= 0 }; }
     const c = 40 + it.depth * 12; S.coins += c; S.sales++; S.turn++; S.riddles++; S.last = 'stranger'; f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
-    f.news = `The answer was ${id.toLowerCase()}.`; S.vis[i] = null; S.vis[i] = visitor(S);
+    f.news = `The answer was ${small(id)}.`; S.vis[i] = null; S.vis[i] = visitor(S);
     return { type: 'sold', c, why: 'riddle', text: say(pick(SAY.riddle), id) };
   }
   if (v.any) {
     if (!v.any.includes(id)) { v.left--; return { type: 'no', text: say(pick(SAY.notit), id), gone: v.left <= 0 }; }
     f.step++; const end = f.step >= 3, c = 30 + it.depth * 9 + (end ? 200 : 0);
     S.coins += c; S.sales++; S.turn++; S.last = v.p; f.rest = S.turn + 4; f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
-    f.news = end ? STORIES[v.p].end : `Got ${id.toLowerCase()}. Will be back about it.`; tick(S); S.vis[i] = null; S.vis[i] = visitor(S);
+    f.news = end ? STORIES[v.p].end : `Got ${small(id)}. Will be back about it.`; tick(S); S.vis[i] = null; S.vis[i] = visitor(S);
     return { type: 'sold', c, why: 'story', end, text: q(say(pick(SAY.story), id)) };
   }
   if (!it.tags.includes(v.tag) || (v.also && !it.tags.includes(v.also))) { v.left--; return { type: 'no', text: q(say(pick(SAY.no), id)), gone: v.left <= 0 }; }
@@ -239,7 +244,7 @@ function offer(S, i, id) {
   f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
   const t = ['hot', 'booze'].find(q => it.tags.includes(q)) || v.tag, af = Math.random() < .5 ? P.AFTER2[t] : P.AFTER[t], guest = p.at !== S.place;
   if (guest) ; else if (af === P.AFTER.hot) f.home = 'burnt'; else if (f.home === 'burnt' && it.tags.includes('shelter')) f.home = 'new';
-  f.news = `The ${id.toLowerCase()} ${af[2]}.`; S.news[t] = (S.news[t] || 0) + 1;
+  f.news = `${say('The {x}', id)} ${af[2]}.`; S.news[t] = (S.news[t] || 0) + 1;
   f.next = !guest && P.WANTS[af[0]] && Math.random() < .8 ? { tag: af[0], text: say(af[1], id), item: id, turn: S.turn + 1 } : null;
   S.last = v.p;
   const text = q(say(pick(SAY[why]), id)); tick(S);
@@ -288,6 +293,7 @@ function lower(S, id) {
 }
 function ending(S) { S.end = Date.now(); S.got.Sundry = 1; S.t = Date.now(); S.low.ask = []; }
 // Somebody looked after things while the player was away
+function gone(S, now = Date.now()) { const g = S.gone, ms = now - Math.max(S.t, g.at); if (!S.t || !(ms > 3e5)) return; g.n++; g.max = Math.max(g.max, ms); g.at = now; } // only counted. Nobody mentions it yet
 function away(S, now = Date.now()) { const h = (now - S.t) / 36e5; if (!S.low.open || !(h >= 5)) return null; const c = Math.min(240, 20 + Math.round(h * 6)); S.coins += c; S.t = now; return { c, text: S.end && home(S) ? ABSENT.open : ABSENT.shut }; }
 const today = (S, now = new Date()) => { const d = DAYS.find(([t]) => t(now)), k = now.toDateString(); if (!d || S.seen.day === k) return null; S.seen.day = k; return d; };
-if (typeof module !== 'undefined') module.exports = { lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };
+if (typeof module !== 'undefined') module.exports = { gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

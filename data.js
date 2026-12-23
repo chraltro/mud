@@ -365,6 +365,7 @@ const SAY = {
   miss:['Nothing. They ignore each other.','A small cough. Then nothing.','They look at you. Then at each other. No.','It fizzled, out of politeness.','Nothing happened, quite firmly.','You stirred. It judged you.'],
   no:['{X}? For that? No.','I will pretend you did not say {x}.','I asked a simple question and you said {x}.','{X}. Interesting. No.','My problem is still here, and now there is {x} in it.'],
   ok:['That will do.','Fine work. Take the money.','I did not expect {x}. Sold.','{X}. Of course. Why did I not think of that.','Wrap it up.','Yes. Before I change my mind.'],
+  far:['{X}? That is not from around here. Four times what you ask.','Nobody in this street has one of those. I will pay four times.','You have been travelling. So has {x}. Four times the price.','I have only heard of {x}. In a song, I think. Four times.','{X}! The neighbours will want to come in and look. Four times.','Did it come on the boat? I thought so. It is looking around. Four times.'],
   first:['I have never seen {x} before. Double.','{X}! Where did you even get that? Double.'],
   love:['{X}! You understand me.','I love it. I love it. Take everything.'],
   hate:['{X}. I hate these. Half price.','It solves my problem and I resent it. Half.'],
@@ -524,4 +525,4 @@ ${ITEMS.slice(s * 32, s * 32 + 32).map((it, n) => (n % 8 ? '' : `Row ${n / 8 + 1
 
 Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`;
 const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => sheetPrompt(s));
-if (typeof module !== 'undefined') module.exports = { plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
+if (typeof module !== 'undefined') module.exports = { has, nFam, plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };

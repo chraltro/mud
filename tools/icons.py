@@ -13,7 +13,7 @@ from PIL import Image
 from scipy import ndimage as N
 
 ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int, nargs='?'); ap.add_argument('--purple', default='')
-ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp')
+ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
 o = ap.parse_args(); purple = [int(x) for x in o.purple.split(',') if x]
 if o.number is None and not o.out: ap.error('give a sheet number or --out')
 cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
@@ -44,8 +44,8 @@ out[crumb] = (20, 40, 79)
 
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
 lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}
-for (y, x), s in zip(N.find_objects(lab), size):
-    if s < 30: continue
+for k, ((y, x), s) in enumerate(zip(N.find_objects(lab), size), 1):
+    if s < o.specks: alpha[lab == k] = 0; continue
     c = min(rows - 1, int((y.start + y.stop) / 2 / H * rows)) * cols + min(cols - 1, int((x.start + x.stop) / 2 / W * cols))
     b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
 missing = [c for c in range(count) if c not in box]
