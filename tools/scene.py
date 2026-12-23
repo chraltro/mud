@@ -1,6 +1,7 @@
 """Prepares the big pictures. Needs Pillow, numpy and scipy.
 
   python3 tools/scene.py land art/land.png            two strips on magenta -> scenes/land.webp, scenes/shore.webp
+  python3 tools/scene.py shutter art/shutter.png      without its awning    -> scenes/shutter.webp
   python3 tools/scene.py cellar art/cellar.png        a full picture        -> scenes/cellar.webp
 """
 import sys
@@ -26,5 +27,7 @@ if kind == 'land':
     for name, top, bottom in (('land', cut - h // 2, cut), ('shore', cut, h)):
         s = im.crop((0, max(0, top), w, bottom)); t = Image.new('RGB', (w, h // 2), (255, 0, 255)); t.paste(s, (0, h // 2 - s.height))
         key(t).resize((1800, 600), Image.LANCZOS).save(f'scenes/{name}.webp', quality=88, method=6); print(name, s.size)
+elif kind == 'shutter':  # the painted awning is cut off, the game has its own
+    im.crop((0, round(h * .1953), w, h)).save('scenes/shutter.webp', quality=84, method=6)
 else:
     s = 1200 / min(w, h); im.resize((round(w * min(1, s)), round(h * min(1, s))), Image.LANCZOS).save(f'scenes/{kind}.webp', quality=84, method=6); print(kind, im.size)

@@ -55,8 +55,8 @@ const BEFORE = 'mud-and-sundry-before'; let before = null; try { before = JSON.p
 G.on.reset = S => { before = { n: ((before && before.n) || 0) + 1, end: S.end || (before && before.end) || 0 }; try { localStorage.setItem(BEFORE, JSON.stringify(before)); } catch (e) {} };
 G.on.begin = () => {
   const S = G.S, el = $('shut'); if (S.seen.open) return morning();
-  el.hidden = false; el.className = ''; if (SCENES.shutter) el.style.backgroundImage = `url(${SCENES.shutter})`; app.classList.add('shutting');
-  el.innerHTML = `<span class="note hand">Back in<br>5 minutes<br>S.</span><span class="openup">Open up</span>`;
+  el.hidden = false; el.className = ''; app.classList.add('shutting');
+  el.innerHTML = `<span class="front" style="background-image:url(${SCENES.shutter})"><span class="note hand">Back in<br>5 minutes<br>S.</span><span class="openup">Open up</span></span>`;
   el.onclick = () => { el.onclick = null; G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? 'You have done this before. So has he.' : 'You have a feeling you have done this before.'); else morning(); }, calm ? 0 : 900); };
 };
 function morning() {

@@ -18,14 +18,14 @@ const shape = (fam, a, b, off) => `<svg viewBox="0 0 64 64" aria-hidden="true" s
 const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'] };
 SH.lost = SH.spirit;
 // Painted sheets and scenes. Set a name to its file once it exists; until then something already painted stands in.
-const SCENES = { shutter: null, land: 'scenes/land.webp', shore: 'scenes/shore.webp', cellar: null, finale: null }, FIGSHEET = null, FACESHEET = 'icons/faces.webp';
+const SCENES = { shutter: 'scenes/shutter.webp', land: 'scenes/land.webp', shore: 'scenes/shore.webp', cellar: null, finale: null }, FIGSHEET = null, FACESHEET = 'icons/faces.webp';
 const FIGS = ['mud', 'mudwave', 'mudwalk', 'mudback', 'sundry', 'sundrylamp', 'sundrysit', 'nisse', 'hood0', 'hood', 'hoodhappy', 'cloak', 'hatch', 'hatchopen', 'parcel', 'parceltied', 'boots', 'rope', 'lamp', 'lampout', 'eyes0', 'eyes1', 'eyes2', 'eyes3', 'shop', 'grave', 'bunting', 'chair', 'postcard', 'note', 'string', 'hole'];
 const FACES = ['gudrun', 'anton', 'ida', 'magnus', 'birte', 'agnes', 'viggo', 'old', 'holm', 'solveig', 'ragnar', 'lund', 'jonas', 'kaja', 'captain', 'stranger'];
 const cell = (url, c) => `<i class="ic" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 const fig = (name, instead) => FIGSHEET ? cell(FIGSHEET, FIGS.indexOf(name)) : instead ? icon(instead) : '';
 const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept up to date by the screen
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
-const SHEETN = 7, atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
+const SHEETN = 8, atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
 const icon = id => {
   const t = BY[id]; if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
   const s = t.i >> 5, c = t.i % 32; if (s >= SHEETN) return shape(t.fam, t.a, t.b);

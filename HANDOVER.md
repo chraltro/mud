@@ -25,9 +25,9 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, odd events |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
-| `icons/sheet1-7.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
+| `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
-| `scenes/` | Big pictures: the two strips of land |
+| `scenes/` | Big pictures: the closed shop and the two strips of land |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts for the pictures that are missing |
 | `tools/`, `tests/` | See Commands |
 
@@ -42,7 +42,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
     python3 tests/play.py shop       one half of it, the other is `cellar`. Run both at once
-    python3 tools/icons.py art/sheet8.png 8     cut a new sheet
+    python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
 
@@ -99,7 +99,7 @@ The jokes are dry, short and told straight. No contrast lines of the "not X but 
 
 Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art in code. Until a picture exists the game leaves it out or uses an icon that is already painted (`pix` in `stage.js`, `fig` in `art.js`).
 
-Still missing, prompts 3 to 7 in `art/PROMPTS.md`: the closed shop (`SCENES.shutter`), icon sheet 8, the figures (`FIGSHEET`), the cellar (`SCENES.cellar`), the last picture (`SCENES.finale`). To add one: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
+Still missing, prompts 5 to 7 in `art/PROMPTS.md`: the figures (`FIGSHEET`), the cellar (`SCENES.cellar`), the last picture (`SCENES.finale`). To add one: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
 ## Icons
 

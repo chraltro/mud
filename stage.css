@@ -42,9 +42,11 @@
 @keyframes fall{to{transform:translate(-14px,260px)}}@keyframes snow{to{transform:translate(20px,260px) rotate(300deg)}}@keyframes rise{to{transform:translate(12px,-240px);opacity:0}}@keyframes gust{from{transform:translateX(-120px)}to{transform:translateX(480px)}}@keyframes flash{0%,14%,30%,100%{opacity:0}6%,20%{opacity:.95}}@keyframes fog{from{transform:translateX(-40%)}to{transform:translateX(30%)}}@keyframes tw{to{opacity:.2}}@keyframes aur{to{transform:translateX(30px) skewX(-8deg)}}@keyframes comet{from{transform:translate(-120px,20px) rotate(14deg)}to{transform:translate(460px,120px) rotate(14deg)}}
 .cap{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}.cap>span{width:84px;height:84px}
 /* shutters */
-#shut{position:absolute;inset:42px 0 0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:#1e4aa8 repeating-linear-gradient(#1e4aa8 0 34px,#173c8a 34px 38px);background-size:cover;background-position:50% 0;transition:transform .85s cubic-bezier(.6,0,.3,1)}
+#shut{position:absolute;inset:42px 0 0;z-index:9;overflow:hidden;background:#0a3aa0;container-type:size;transition:transform .95s cubic-bezier(.6,0,.3,1)}
 #shut.up{transform:translateY(-104%)}#app.shutting header{z-index:10}
-#shut .note{background:#f3e6c0;color:#1b2a5c;font-size:44px;line-height:.9;padding:26px 34px 22px;transform:rotate(-3deg);box-shadow:0 6px 0 #0c1a3655}#shut .openup{white-space:nowrap;background:var(--enamel);color:var(--rim);border-radius:10px;padding:12px 22px;font-weight:700;font-size:17px}
+.front{position:absolute;left:50%;top:0;width:max(100cqw,82.85cqh);aspect-ratio:1024/1236;transform:translateX(-50%);background-size:100% 100%;container-type:inline-size;display:block}
+#shut .note{position:absolute;left:49.9%;top:37%;width:38cqw;transform:translate(-50%,-50%) rotate(-3deg);text-align:center;color:#1b2a5c;font-size:9.6cqw;line-height:.92}
+#shut .openup{position:absolute;left:50%;top:67%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--enamel);color:var(--rim);border-radius:10px;padding:12px 22px;font-weight:700;font-size:17px;box-shadow:0 0 0 3px #1e4aa8,0 0 0 6px #f7f9fb,0 9px 14px #0008}
 /* cellar */
 #cellar{position:absolute;inset:0;z-index:10;background:#070b1a;color:#dfe8f1;display:flex;flex-direction:column;opacity:0;transition:opacity .35s;overflow:hidden}#cellar.on{opacity:1}
 #cellar>.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#26304f,#0b1022 70%);background-size:cover;background-position:50% 0}
@@ -59,7 +61,7 @@
 .gaze{flex:none;width:34px;height:20px;display:flex;gap:7px;align-items:center;justify-content:center;animation:gaze 6s infinite}.gaze i:not(.ic){width:9px;height:9px;border-radius:50%;background:#f4e9b8;box-shadow:0 0 8px #f4e9b8aa}.gaze .ic{width:40px;height:40px}.voice:nth-child(2) .gaze{animation-delay:-2.2s}.voice:nth-child(3) .gaze{animation-delay:-4s}
 @keyframes gaze{0%,46%,50%,100%{transform:none}48%{transform:scaleY(.08)}70%{transform:translateX(3px)}80%{transform:translateX(-2px)}}
 #hole{flex:none;align-self:center;width:128px;height:64px;margin:34px 0 6px;border-radius:50%;background:radial-gradient(#000 58%,#1a223c 60%,#3a4563 72%,#1a223c);display:block}
-#hole::before{content:"";position:absolute;left:50%;top:-54px;width:3px;margin-left:-1.500px;height:84px;background:#b99a6a}#hole .bait{position:absolute;left:50%;top:-18px;width:52px;height:52px;margin-left:-26px;display:block}
+#hole::before{content:"";position:absolute;left:50%;top:-30px;width:3px;margin-left:-1.5px;height:60px;background:#b99a6a}#hole .bait{position:absolute;left:50%;top:-18px;width:52px;height:52px;margin-left:-26px;display:block}
 .bait.tied{animation:tied .5s}.bait.gone{animation:gone 1.4s forwards}.bait.back{animation:gone .5s reverse}@keyframes tied{from{transform:translateY(-34px)}60%{transform:translateY(5px)}}@keyframes gone{to{transform:translateY(52px) scale(.18);opacity:0}}
 #hole.tight{animation:tight .13s infinite}@keyframes tight{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
 #lsay{flex:none;min-height:88px;padding:0 20px;text-align:center;font-size:15px;line-height:1.3;z-index:3}#lsay .btn{margin-top:7px;height:44px}#lsay .btn[disabled]{background:#26304f;color:#8b98a5}

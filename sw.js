@@ -2,8 +2,8 @@
 const CACHE = 'mud-v1';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'view.css', 'stage.css',
   'data.js', 'below.js', 'engine.js', 'art.js', 'view.js', 'game.js', 'stage.js',
-  ...[1, 2, 3, 4, 5, 6, 7].map(n => `icons/sheet${n}.webp`),
-  'icons/faces.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),
+  'icons/faces.webp', 'scenes/shutter.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
 const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const WAIT = 3000; // ms before a slow network gives way to the cache
 
