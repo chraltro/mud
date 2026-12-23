@@ -28,8 +28,8 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
 | `icons/figures.webp` | 32 figures and props for the scenes, in the order of `FIGS` in `art.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
-| `scenes/` | Big pictures: the closed shop, the cellar and the two strips of land |
-| `art/` | The painted originals, and `PROMPTS.md` with the prompts for the pictures that are missing |
+| `scenes/` | Big pictures: the closed shop, the cellar, the last picture and the two strips of land |
+| `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
 | `tools/`, `tests/` | See Commands |
 
 The scripts are plain scripts that share globals and load in the order data, below, engine, art, view, game, stage. The first three also load in Node.
@@ -73,7 +73,7 @@ The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got
 - **The room** is laid out on the painting: `--w` and `--t` in `stage.css` say how wide it hangs and where it starts, and the hole, the niches and the text all follow from them.
 - **Lost things.** 32, family `lost`, not mixable. Fourteen belong to a villager and are given back upstairs for a memory. The rest can be sold.
 - **Nobody** is the stranger. After eight riddles and with the hatch open he asks for nothing: tap him with empty hands. Then four wishes as things are given back, the last one a body (`BODY`).
-- **Ending** (`last` in `stage.js`). With a body for Nobody, lower Mud. The player has to tap the word Mud on the sign. Afterwards `S.end` is set, Sundry sits at the hatch and passages can be bought.
+- **Ending** (`last` in `stage.js`). With a body for Nobody, lower Mud. The player has to tap the word Mud on the sign. The last picture is shown through a camera: `cam: [x, y, zoom]` on a scene step says where to look, `cam: null` shows all of it, and the name on the sign is text laid over the painted one. It hangs in the book afterwards. Then `S.end` is set, Sundry sits at the hatch and passages can be bought.
 - **Tune.** Every hit in a streak plays one bar. One note stays silent until the piano key is given back.
 - **Odd events** (`ODDS` in `stage.js`, words in `ODD`): one now and then, only when nothing else is going on. `__game.odd('goose')` plays one, `__game.fx('rain')` plays weather.
 - **Dates.** `DAYS` in `below.js`, once a day. A visitor of the season comes between 20 and 27 December.
@@ -101,7 +101,7 @@ The jokes are dry, short and told straight. No contrast lines of the "not X but 
 
 Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art in code. Until a picture exists the game leaves it out or uses an icon that is already painted (`pix` in `stage.js`, `fig` in `art.js`).
 
-Still missing, prompt 7 in `art/PROMPTS.md`: the last picture (`SCENES.finale`). To add one: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
+All seven prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
 ## Icons
 

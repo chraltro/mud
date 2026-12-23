@@ -36,14 +36,22 @@ function fx(kinds) {
 G.fx = fx; G.on.made = id => MADE[id] && fx(MADE[id]);
 
 /* ---------- scenes: one thing at a time, tap to go on ---------- */
-let step = null; $('scene').innerHTML = `<div class="drops">${Array.from({ length: 60 }, () => `<i style="left:${rnd(-2, 102)}%;animation-delay:${-rnd(0, 2)}s;--d:${rnd(.75, 1.5)}"></i>`).join('')}</div><div class="say"></div>`; // the rain is its own layer, so it does not start over at every line
+// the last picture, and a camera over it. at: where to look, in parts of the picture, and how close. Without at, all of it
+function camera(at) {
+  const p = $('scene').firstChild.firstChild, W = $('scene').clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
+  if (!p.style.backgroundImage) p.style.backgroundImage = `url(${SCENES.finale})`;
+  const [x, y, z] = at || [.5, 0, all], w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
+  p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
+}
+let step = null; $('scene').innerHTML = `<div class="photo"><div><b class="onsign"><span>Mud</span> &amp; Sundry</b></div></div><div class="drops">${Array.from({ length: 60 }, () => `<i style="left:${rnd(-2, 102)}%;animation-delay:${-rnd(0, 2)}s;--d:${rnd(.75, 1.5)}"></i>`).join('')}</div><div class="say"></div>`; // the rain is its own layer, so it does not start over at every line
 function scene(list, done) {
   const el = $('scene'); let i = -1, ready = 0;
   step = force => {
     if (!force && performance.now() < ready) return; const s = list[++i];
     if (!s) { step = null; el.className = ''; done && done(); return; }
-    el.lastChild.innerHTML = (s.bg ? `<div class="bg" style="background-image:url(${s.bg})"></div>` : '') + (s.pic ? `<div class="pic${s.move ? ' ' + s.move : ''}">${s.pic}</div>` : '') + (s.title ? `<h2>${s.title}</h2>` : '') + `<p class="${s.hand ? 'hand' : ''}">${s.text || ''}</p>`;
-    el.className = 'on' + (s.bg ? ' wide' : '') + (s.cls ? ' ' + s.cls : ''); ready = performance.now() + (s.hold || 450); s.go && s.go();
+    if (s.cam !== undefined) camera(s.cam);
+    el.lastChild.innerHTML = (s.pic ? `<div class="pic${s.move ? ' ' + s.move : ''}">${s.pic}</div>` : '') + (s.title ? `<h2>${s.title}</h2>` : '') + `<p class="${s.hand ? 'hand' : ''}">${s.text || ''}</p>`;
+    el.className = 'on' + (s.cam !== undefined ? ' wide' : '') + (s.cls ? ' ' + s.cls : ''); ready = performance.now() + (s.hold || 450); s.go && s.go();
   };
   step(1);
 }
@@ -120,6 +128,7 @@ function voices(hit) { // what they say stands under the hole, and they sit in t
   const S = G.S, L = S.low, E = $('eyes'); $('voices').innerHTML = L.ask.map(x => { const f = L.clue[x]; return `<div class="voice${x === hit ? ' hit' : ''}${x === 'Sundry' ? ' last' : ''}">${x === 'Sundry' ? '' : `<span class="gaze">${gaze(x)}</span>`}<p>${LOST[x][0]}${f ? ` <small>Last seen with something ${FAM[f][1]}${L.hint[x] ? `, starting with ${L.hint[x]}` : ''}.</small>` : ''}</p></div>`; }).join('');
   const here = L.ask.filter(x => x !== 'Sundry'); E.querySelectorAll('[data-e]').forEach(e => { if (!here.includes(e.dataset.e)) { e.classList.add('left'); e.removeAttribute('data-e'); setTimeout(() => e.remove(), 600); } });
   here.forEach((x, n) => { let e = E.querySelector(`[data-e="${x}"]`); if (!e) { e = document.createElement('span'); e.dataset.e = x; e.innerHTML = gaze(x); e.style.setProperty('--n', n); E.append(e); } e.className = `s${n}${x === hit ? ' hit' : ''}`; });
+  if (ready(S)) new Image().src = SCENES.finale; // so it is there when it is needed
   if (ready(S) && !E.querySelector('.old')) E.insertAdjacentHTML('beforeend', `<span class="old">${fig('lampout')}</span>`);
 }
 function shelfBelow() {
@@ -175,9 +184,10 @@ function last() {
     { cls: 'warm', title: 'Mud', text: '"Yes," he says. "I made you on a wet Tuesday. I had nobody to talk to."', go: () => { [0, 4, 7, 12, 16].forEach((n, i) => box(hz(n - 12), i * .09, 2.4, .13)); }, hold: 1500 },
     { cls: 'warm', pic: b, text: '"You had me," says Nobody.' }, { cls: 'warm', pic: fig('boots', S.got['The other boot'] ? 'The other boot' : 'Sundry'), text: S.got['The other boot'] ? 'There is a boot in the parcel. A yellow one. You have had the other one on the shelf for a while.' : 'There are boots in the parcel. Yellow ones.' },
     { cls: 'warm', pic: him, text: '"So you can go out when it rains," he says.' }, { cls: 'warm', text: 'You made the rain. You have never stood in it.', hold: 1200 },
-    { bg: SCENES.finale, pic: SCENES.finale ? '' : pix('mudback', 'Rain'), cls: 'rainy', text: 'You go out.', go: () => { ending(S); G.save(); melody(.46, { chords: 1, whole: 1, vol: .14, len: 1.6 }, .4); }, hold: 2600 },
-    { bg: SCENES.finale, pic: SCENES.finale ? '' : pix('mudwave', 'Mud'), cls: 'rainy', text: 'Nothing comes off.', hold: 1800 }, { bg: SCENES.finale, pic: SCENES.finale ? '' : head('gudrun', 1), cls: 'rainy', text: '"Morning, Mud," says Gudrun.', hold: 900 }, { bg: SCENES.finale, pic: SCENES.finale ? '' : head('anton', 1), cls: 'rainy', text: '"Morning, Mud," says Anton, as if he had always known.', hold: 900 },
-    { bg: SCENES.finale, pic: SCENES.finale ? '' : head('ida', 1), cls: 'rainy', text: '"Are you allowed to sit down now?" says Little Ida.', hold: 900 }, { bg: SCENES.finale, cls: 'rainy', title: 'Mud &amp; Sundry', text: `Open. ${years()} years and five minutes.`, hold: 1500 }
+    { cam: [.46, .64, 2.7], cls: 'rainy', text: 'You go out.', go: () => { ending(S); G.save(); melody(.46, { chords: 1, whole: 1, vol: .14, len: 1.6 }, .4); }, hold: 2600 },
+    { cam: [.46, .61, 3.3], cls: 'rainy', text: 'Nothing comes off.', hold: 2200 }, { cam: [.1, .295, 2.5], cls: 'rainy', text: '"Morning, Mud," says Gudrun.', hold: 1500 }, { cam: [.23, .285, 2.7], cls: 'rainy', text: '"Morning, Mud," says Anton, as if he had always known.', hold: 1100 },
+    { cam: [.19, .65, 2.5], cls: 'rainy', text: '"Are you allowed to sit down now?" says Little Ida.', hold: 1500 }, { cam: [.76, .73, 2.5], cls: 'rainy', text: S.goose ? 'The goose goes by. It does not mention the coins.' : 'A goose goes by. Nobody has invited it.', hold: 1500 },
+    { cam: [.5, .39, 2.1], cls: 'rainy', text: 'Nobody waves. He has put the cloak back on for the occasion.', hold: 1800 }, { cam: null, cls: 'rainy end', text: `Open. ${years()} years and five minutes.`, hold: 4200 }
   ], () => { up(); G.draw(); msg('', 'He has gone to find you a chair.'); });
 }
 let asking = 0;
