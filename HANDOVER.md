@@ -22,11 +22,11 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `city.js`, `sea.js`, `night.js` | One place each: things, recipes, people, stories, riddles, texts, lost things, where things stand on the land |
 | `finds.js` | What cannot be mixed: things out of the ground, things people bring home, what the bench makes of them, and all the words and prices for it |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
-| `below.js` | All content of the hidden half: cellar, lost things, Nobody, odd events, dates, special miss lines, greetings after the ending |
+| `below.js` | All content of the hidden half: cellar, lost things, Nobody, small secrets, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
 | `view.js`, `view.css` | The land on the village page: where each thing stands and what it says when tapped |
 | `game.js` | Screen, touch, sound, saving, icon sheet loader. Shares what others need through `window.__game` (`G`) |
-| `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, odd events |
+| `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, small secrets |
 | `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
 | `yard.js`, `yard.css` | The page Out the back: the pit, the bench and the road |
 | `index.html` | Markup and the shop's CSS |
@@ -52,7 +52,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `city`, `sea` and `night`. Run them at once
+    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea` and `night`. Run them at once
     node tools/sim.js 4 city         the bot in another place
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With `village` only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
@@ -90,14 +90,14 @@ The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got
 - **Nobody** is the stranger. After eight riddles and with the hatch open he asks for nothing: tap him with empty hands. Then four wishes as things are given back, the last one a body (`BODY`).
 - **Ending** (`last` in `stage.js`). With a body for Nobody, lower Mud. The player has to tap the word Mud on the sign. The last picture is shown through a camera: `cam: [x, y, zoom]` on a scene step says where to look, `cam: null` shows all of it, and the name on the sign is text laid over the painted one. It hangs in the book afterwards. Then `S.end` is set, Sundry sits at the hatch and passages can be bought.
 - **Tune.** Every hit in a streak plays one bar. One note stays silent until the piano key is given back.
-- **Odd events** (`ODDS` in `stage.js`, words in `ODD`): one now and then, only when nothing else is going on. `__game.odd('goose')` plays one, `__game.fx('rain')` plays weather.
+- **Small secrets** (words in `ODD`) answer a tap: the locked hatch knocks back every third time, the goose, the cat and the ghost do something on the Village page (`G.on.tapped` in `stage.js`), and now and then a thing on the shelf is the wrong way round after you have been in the cellar. `__game.fx('rain')` plays weather.
 - **Dates.** `DAYS` in `below.js`, once a day. A visitor of the season comes between 20 and 27 December.
 
 The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
 
 ## The village grows
 
-`GROWN` in `view.js`: six buildings cut out of `art/land-home.png`, which lies on `art/land.png` to the pixel. Each has a rule for when it is there, a line somebody says the first time, and two places to stand: on the hills behind the customers (`hill`) and on the Village page (`land`). `S.seen['up ' + id]` remembers that it has been said.
+`GROWN` in `view.js`: six buildings cut out of `art/land-home.png`, which lies on `art/land.png` to the pixel. Each has a rule for when it is there, a line for the first tap on it, and two places to stand: on the hills behind the customers (`hill`) and on the Village page (`land`). `S.seen['up ' + id]` remembers that it has been said.
 
 ## Out the back (what cannot be mixed)
 
@@ -112,7 +112,7 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - **The chain** (`BEHIND`). When the gate is open the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
 - **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience. A thing is not called finished while one of these is left (`stirs`) or the bench has not settled it (`puzzle` in `game.js`).
 - **Errands** (`ERRANDS`) lead to the three things that open it all.
-- **Said once** (`ASIDES`): somebody says something when nothing else is going on.
+- **Said once** (`ASIDES`): somebody says something in the tray, when they have just bought something.
 - The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
 - `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
 
@@ -150,6 +150,8 @@ A thing is one line in `RAW`:
 - A new tag needs entries in `WANTS`, `AFTER`, `AFTER2`, `TAGNAME` and `ALSO`.
 - A new person needs a painted face (or a `style` in `head()` in `art.js`) and a story.
 - A new thing can get a place on the land: one line in `VIEW` in `view.js`.
+
+**Nothing shows up by itself.** No timers that put anything on the screen, no notes over the shelf, no visitors walking through. What the game wants to say it says as an answer to a tap: in the tray, on a page, or as a yellow dot on a button at the bottom. Deeds are read at the top of the book (`S.seen.deeds` is how many have been read). The full screen is only for a crate, something dug up, worked out or carried home, something given back, and the end of a story. The only note left over the shelf says that the shop cannot be saved. `play.py calm` leaves a grown shop alone for half an hour and fails if anything moves.
 
 The jokes are dry, short and told straight. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
 

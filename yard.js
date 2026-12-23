@@ -18,14 +18,14 @@ const hills = () => {
   const S = G.S, h = $('hills'), l = home(S) ? GROWN.map((q, n) => q.hill && q.when(S) ? n : -1).filter(n => n >= 0) : [], k = 'k' + l; if (h.dataset.k === k) return; const had = h.dataset.k; h.dataset.k = k;
   h.innerHTML = l.map(n => { const [x, y, s] = GROWN[n].hill, w = s * .18; return `<b class="${had && !had.slice(1).split(',').includes('' + n) ? 'up' : ''}" style="right:${(432 - x * .18 - w / 2).toFixed(1)}px;bottom:${((800 - y) * .18).toFixed(1)}px;width:${w.toFixed(1)}px;height:${w.toFixed(1)}px">${grownPic(n)}</b>`; }).join('');
 };
-const floor2 = G.on.floor; G.on.floor = () => { floor2(); hills(); };
-let wait = 0; const early = {}; const fetchFirst = (...l) => l.forEach(u => { if (!early[u]) { early[u] = 1; new Image().src = u; } }); // so that nothing pops in empty
+const floor2 = G.on.floor; G.on.floor = () => { floor2(); hills(); if (home(G.S) && G.S.trip && G.S.trip.who === 'ragnar') fetchFirst(SCENES.ruins); };
+const early = {}; const fetchFirst = (...l) => l.forEach(u => { if (!early[u]) { early[u] = 1; new Image().src = u; } }); // so that nothing pops in empty
 
 /* ---------- the page behind the shop ---------- */
 let lay = null, put = [], who = null; // what lies on the bench, what is put beside it, who is asking to go
 const row = (pic, h, p, b) => `<div class="row"><span>${pic}</span><div><b>${h}</b><small>${p}</small></div>${b || ''}</div>`;
 G.pages.yard = () => {
-  fetchFirst(SCENES.bench, SCENES.ground); const S = G.S, g = nextGround(S), t = S.trip, on = onBench(S), go = goers(S); let h = '';
+  fetchFirst(SCENES.bench, SCENES.ground); if (!G.S.seen.door) { G.S.seen.door = 1; G.save(); } const S = G.S, g = nextGround(S), t = S.trip, on = onBench(S), go = goers(S); let h = '';
   if (S.got.Spade) h += row(icon(S.got['Spade with a twist'] ? 'Spade with a twist' : 'Spade'), 'The hole', g ? digging(S) && S.pit.at ? `${Math.floor(S.pit.at)} spades deep so far. It gets dearer further down.` : g.from ? `Down to ${g.from} spades you know the way. From there it costs ${g.cost} a spade.` : `It starts at the grass and costs ${g.cost} a spade.` : PIT.empty, g ? '<button class="btn red" data-pit>Dig</button>' : '');
   if (S.got.Museum) h += '<h3>The bench</h3>' + (on.length ? `<p>Put something on it and ask what it was for.</p><div class="lie">${on.map(x => `<button data-lay="${x}" class="${knows(S, x) ? '' : 'no'}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '<p>There is nothing on it that you do not understand. That worries you a little.</p>');
   if (S.got.Map) h += `<h3>${ROAD.name}</h3>` + (t ? row(face(t.who), person(t.who).name, t.left > 0 ? next('away', ROAD.away) : 'Is back, and is standing in the doorway.', t.left > 0 ? '' : '<button class="btn red" data-back>Listen</button>') : go.length ? go.map(p => row(face(p), person(p).name, S.trips[p] ? TRIPS[p].no : 'Wants to go and look at the empty houses.', `<button class="btn" data-send="${p}" ${S.coins < TRIPS[p].cost ? 'disabled' : ''}>${money() + TRIPS[p].cost}</button>`)).join('') : `<p>${ROAD.none}</p>`);
@@ -111,9 +111,5 @@ P.addEventListener('pointerdown', e => { if (e.target.closest('#pup') || (e.targ
 for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, release); document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
 addEventListener('keydown', e => { if (P.hidden || $('reveal').className) return; if (e.key === 'Escape') up(); else if (e.key === ' ' || e.key === 'Enter') { if (e.target.id === 'pup') return; e.preventDefault(); if (!e.repeat) press(); } }); addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
 
-/* ---------- said once ---------- */
-setInterval(() => { const S = G.S; if (!P.hidden || !G.free() || G.locked) return; if (home(S) && S.trip && S.trip.who === 'ragnar') fetchFirst(SCENES.ruins); if (performance.now() < wait) return; if (yard(S) && !S.seen.door) { S.seen.door = 1; G.save(); wait = performance.now() + 20000; return G.msg('', 'There is a door behind the shop. You have never had a reason to open it. It is the dark sign beside the shelves.'); }
-  const q = home(S) && GROWN.find(q => q.when(S) && !S.seen['up ' + q.id]); if (q) { S.seen['up ' + q.id] = 1; wait = performance.now() + 40000; G.save(); return G.msg('', q.news); }
-  const a = aside(S); if (!a) return; wait = performance.now() + 40000; S.seen[a[0]] = 1; G.save(); G.reveal({ face: a[2], title: person(a[2]).name, name: a[3], line: a[4] }); }, 5000);
 G.pit = { down, up, press, release }; G.on.floor();
 }

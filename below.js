@@ -136,7 +136,7 @@ const DOWN = { // what the rope says
 const CARVED = 'Somebody has carved into the beam: WHERE DID YOU LAST SEE IT?';
 
 // Things the shop does on its own now and then
-const ODD = { knock: ['Something knocked. It was not at the door.', 'Three knocks. From below.', 'There it is again. Slower.'], hum: ['Somebody is humming. It is not you.', 'That tune again. It stops when you look up.'], turned: ['You did not leave it like that.', 'Somebody has turned it round to look at it.'], cat: ['It has decided this is its shop.', 'You may carry on when it says so.'], goose: ['Honk. It dropped something.', 'Honk. You are not getting an apology.'], flicker: ['The light went. When it came back everything was in its place, but closer.'] };
+const ODD = { knock: ['Something knocked. It was not at the door.', 'Three knocks. From below.', 'There it is again. Slower.'], hum: ['Somebody is humming. It is not you.', 'That tune again. It stops when you look up.'], turned: ['You did not leave it like that.', 'Somebody has turned it round to look at it.'], cat: ['It has decided this is its shop.', 'You may carry on when it says so.'], goose: ['Honk. That was one of your coins.', 'Honk. You are not getting an apology.', 'Honk. It has put it under its wing.', 'Honk. It dropped something.'], flicker: ['The light went. When it came back everything was in its place, but closer.'] };
 const ABSENT = { shut: 'Nobody minded the shop while you were gone.', open: 'Sundry minded the shop while you were gone. He gave half of it away.' };
 
 // Days that mean something: [test, line, effect]

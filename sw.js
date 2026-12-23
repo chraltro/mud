@@ -1,5 +1,5 @@
 // Offline support. Online you always get the newest files; offline you get the last ones seen.
-const CACHE = 'mud-v4';
+const CACHE = 'mud-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'view.css', 'stage.css', 'places.css', 'yard.css',
   'data.js', 'below.js', 'places.js', 'kin.js', 'finds.js', 'engine.js', 'art.js', 'view.js', 'game.js', 'stage.js', 'roam.js', 'yard.js',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),

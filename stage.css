@@ -17,12 +17,6 @@
 #hatch.knock{animation:knock .22s}@keyframes knock{30%{transform:translateY(-4px)}70%{transform:translateY(1px)}}
 #hatch.over{outline:4px solid var(--red);outline-offset:3px;border-radius:10px}
 .t.turned>span:first-child{transform:scaleX(-1) rotate(180deg)}
-/* the shop's own business */
-.odd{position:absolute;z-index:3;transition:opacity .35s,transform .35s}.odd.bye{opacity:0;transform:translateY(12px)}
-.odd.goose{width:58px;height:58px;bottom:14px;left:-70px;animation:goose 9s linear forwards}.odd.goose .ic{animation:waddle .42s ease-in-out infinite alternate;transform-origin:50% 90%}
-@keyframes goose{0%{left:-70px}40%{left:42%}55%{left:42%}100%{left:106%}}@keyframes waddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.odd.cat{width:116px;height:116px;left:12px;bottom:6px;animation:sw .3s}
-@media (prefers-reduced-motion:reduce){.odd.goose{left:40%}}
 #app.quake{animation:quake .5s}@keyframes quake{10%,50%,90%{transform:translate(-5px,3px)}30%,70%{transform:translate(5px,-3px)}}
 #app.flicker::after,#app.eclipse::after{content:"";position:absolute;inset:0;background:#060a18;z-index:11;pointer-events:none;animation:flick .9s forwards}
 #app.eclipse::after{animation:eclipse 3.2s forwards}@keyframes flick{0%,22%,60%,100%{opacity:0}10%,30%,50%{opacity:.86}}@keyframes eclipse{0%,100%{opacity:0}35%,75%{opacity:.94}}

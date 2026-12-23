@@ -1,10 +1,10 @@
 """Plays the game in a phone-sized Chromium. pip install playwright && playwright install chromium; python3 tests/play.py
 Covers: the shutters, an old save, tapping, dragging, selling, opening a crate, every page, 500 fast random taps, and the cellar to the end.
-`play.py shop`, `shelf`, `cellar` and `yard` run one part each, so they can run side by side.
+`play.py shop`, `shelf`, `cellar`, `yard` and `calm` run one part each, so they can run side by side.
 Set CHROMIUM to a browser binary if Playwright has none of its own."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
-PART = (sys.argv + [''])[1] # shop, shelf, cellar, yard, all four, or one of the other places: city, sea, night
+PART = (sys.argv + [''])[1] # shop, shelf, cellar, yard, calm, all five, or one of the other places: city, sea, night
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -150,7 +150,21 @@ with sync_playwright() as p:
         ev("()=>{const S=__game.S;Object.assign(S.vis[1],{left:5,text:'Somebody new said this.',tag:'warm',want:null,any:null,also:null,back:null});__game.reset();__game.showOut(null);__game.wells();__game.draw()}"); wait(150); ok('a new request shows', ev("document.querySelectorAll('.v')[1].classList.contains('unread')"))
         g.locator('.v').nth(1).tap(); wait(200); ok('the first tap reads it out', ev("document.querySelector('#msg').textContent.includes('Somebody new said this.')")); click(ev("shelf(__game.S).find(i=>i.tags.includes('warm')).id")); wait(250); n = ev('__game.S.sales'); g.locator('.v').nth(1).tap(); wait(2300); ok('sold while folded', ev('__game.S.sales') == n + 1)
         ev("""()=>{const s=document.querySelector('#stall'),T=y=>new Touch({identifier:1,target:s,clientX:200,clientY:y});s.dispatchEvent(new TouchEvent('touchstart',{touches:[T(20)],changedTouches:[T(20)],bubbles:true}));s.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(80)],bubbles:true}))}"""); wait(450); ok('pulled down again', not ev("__game.app.classList.contains('fold')"))
+    def calm():
+        # nothing shows up by itself. A grown shop with everything in it is left alone for half an hour, and then used
+        q = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True).new_page(); q.on('pageerror', lambda e: errs.append(str(e))); q.clock.install(); q.goto(url); q.clock.run_for(600)
+        q.evaluate("""()=>{const s=newGame();s.seen={open:1};s.sales=400;s.coins=900;s.misses=300;s.low.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').forEach(i=>s.got[i.id]=1);s.bench={'Flat black stone':1,'Glass pear':1};s.sold['Glass pear']=1;['holm','old','magnus','birte','viggo'].forEach(x=>s.folk[x]={bag:['Fire'],love:0,hate:0,next:null,met:1,step:3,rest:0});__game.load(fix(s));document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.save()}"""); q.clock.run_for(3000)
+        q.evaluate("""()=>{window.moved=[];new MutationObserver(l=>l.forEach(m=>moved.push((m.target.id||m.target.className||m.target.nodeName)+' '+m.type+' '+(m.attributeName||'')))).observe(document.body,{subtree:true,childList:true,attributes:true,characterData:true})}""")
+        for _ in range(30): q.clock.run_for(60000)
+        n = q.evaluate('moved'); print('    ', n[:6]) if n else None; ok('nothing shows up by itself', not n)
+        ok('the book has a dot', q.evaluate("document.querySelector('#nBook').classList.contains('dot')")); q.evaluate("document.querySelector('#nBook').click()"); q.clock.run_for(600)
+        ok('and says why', q.evaluate("document.querySelector('#body').textContent.startsWith('Just written down')&&!document.querySelector('#nBook').classList.contains('dot')")); q.evaluate("__game.hide()"); q.clock.run_for(600)
+        q.evaluate("()=>{const S=__game.S;Object.assign(S.vis[0],{p:'holm',tag:'warm',left:7,any:null,want:null,also:null,back:null,errand:undefined});__game.draw();document.querySelector('.t[data-id=\"Blanket\"]').click();document.querySelectorAll('.v')[0].click()}"); q.clock.run_for(900)
+        ok('the doctor says it when he has bought something', q.evaluate("document.querySelector('#msg').textContent").find('RSI') > 0 and not q.evaluate("document.querySelector('#reveal').className"))
+        q.evaluate("document.querySelector('#nPlace').click()"); q.clock.run_for(600); T = "document.querySelector('[data-v=\"#mill\"] span').click(),document.querySelector('#viewsay').textContent"; a, b2 = q.evaluate(T), q.evaluate(T); ok('a new building is news once', 'yesterday' in a and a != b2)
+        n = q.evaluate('__game.S.coins'); q.evaluate("document.querySelector('[data-v=Goose] span').click()"); ok('the goose takes a coin when you go near it', q.evaluate('__game.S.coins') == n - 1); q.context.close()
     if PART in ('city', 'sea', 'night'): away(PART)
+    if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs()
     if PART in ('', 'shelf'): shelf()
     if PART in ('', 'cellar'): cellar()

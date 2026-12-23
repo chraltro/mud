@@ -75,8 +75,8 @@ G.on.begin = () => {
 function morning() {
   gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
-  if (a) { G.toast(a.text, `${a.c} coins in the till, counted twice.`); G.drawPurse(); }
-  if (d) setTimeout(() => { msg('', d[1]); d[2] && fx(d[2]); }, 700);
+  if (a) { msg('', `${a.text} ${a.c} coins in the till, counted twice.`); G.drawPurse(); }
+  if (d) { msg('', d[1]); d[2] && fx(d[2]); }
 }
 
 /* ---------- the floor ---------- */
@@ -88,13 +88,15 @@ G.on.draw = () => {
   p.className = FIGSHEET ? 'pic' : 'plain'; p.innerHTML = FIGSHEET ? fig('parcel') : '<span class="hand">for</span>'; p.hidden = !!S.end || !home(S); app.classList.toggle('over', !!S.end);
 };
 const knock = (n = 3, gap = .34) => { for (let i = 0; i < n; i++) { tone(92, i * gap, .1, 'triangle', .34, 60); setTimeout(() => { const h = $('hatch'); h.classList.remove('knock'); void h.offsetWidth; h.classList.add('knock'); buzz(18); }, i * gap * 1000); } };
+let hits = 0;
 G.on.hatch = () => {
   const S = G.S, s = G.sel;
   if (S.end && home(S)) { snd.pick(); return msg('Sundry', next('he', SUNDRY), '<button class="tip" data-down>Go down to the cellar</button>'); }
   if (S.low.open) { if (s) G.drop(); return down(); }
   if (s === here(S).KEY) { G.drop(); return unlock(); }
   tone(110, 0, .08, 'triangle', .3, 70); $('hatch').classList.remove('knock'); void $('hatch').offsetWidth; $('hatch').classList.add('knock');
-  msg('', s ? 'It does not fit the lock.' : lineFor('hatch' + S.place, here(S).HATCH));
+  msg('', s ? 'It does not fit the lock.' : lineFor('hatch' + S.place, here(S).HATCH)); if (s || S.sales < 4 || ++hits % 3) return;
+  setTimeout(() => { if (!free()) return; if (S.got.Tune && hits % 2) { melody(.34, { vol: .045 }); msg('', next('hum', ODD.hum)); } else { knock(); msg('', next('knock', ODD.knock)); } }, 900); // every third time something answers
 };
 $('hatch').addEventListener('click', G.on.hatch); $('parcel').addEventListener('click', () => { snd.pick(); msg('', lineFor('parcel', PARCEL)); });
 $('msg').addEventListener('click', e => { if (e.target.closest('[data-down]')) down(); });
@@ -128,7 +130,7 @@ function down() {
   C.hidden = false; void C.offsetWidth; C.classList.add('on'); breath(1); voices(); shelfBelow(); rest();
   lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 ? here(S).DOWN.first || 'There is a hole in the floor, and a rope. Lost things are down there, and they talk. Tie on what one of them was last seen with, and it will hold on.' : STEPS(S.low.trips) + ' Tie something to the rope.' : here(S).DOWN.quiet); C.dataset.place = S.place; if (S.table && home(S) && !S.step13) lsay(STEP13.ask, `<button class="btn" data-deeper>${STEP13.button}</button>`);
 }
-function up() { breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', 'Twelve steps up.'); }
+function up() { breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', 'Twelve steps up.'); if (!G.S.end && G.S.low.trips % 5 === 3) { const t = [...document.querySelectorAll('.t')].slice(5, 20); t.length && t[G.S.low.trips * 7 % t.length].classList.add('turned'); } } // somebody has been at the shelf while you were down there
 const lsay = (t, b = '') => { $('lsay').innerHTML = `<p>${t}</p>${b}`; $('lcoin').innerHTML = COIN + G.S.coins; };
 const look = {}, gaze = x => { if (look[x] === undefined) { const used = G.S.low.ask.filter(y => y !== x).map(y => look[y]); look[x] = [0, 1, 2, 3].map(n => (BY[x].i + n) % 4).find(n => !used.includes(n)); } return fig('eyes' + look[x]); }; // no two of them look alike
 function voices(hit) { // what they say stands under the hole, and they sit in the niches
@@ -208,34 +210,23 @@ $('shopsign').addEventListener('click', e => {
 });
 $('purse').addEventListener('click', () => { if (G.open || step) return; snd.coin(); msg('', Math.random() < .03 ? 'You flip a coin. It lands on its edge. You leave it.' : Math.random() < .5 ? 'You flip a coin. Heads.' : 'You flip a coin. Tails.'); });
 
-/* ---------- things the shop does on its own ---------- */
-let quiet = 0, since = 0, lastOdd = '';
-for (const ev of ['pointerdown', 'touchstart', 'keydown', 'wheel']) addEventListener(ev, () => { quiet = 0; }, { passive: true, capture: true });
+/* ---------- small secrets. Nothing here happens by itself: it answers a tap ---------- */
 for (const ev of ['touchend', 'click']) addEventListener(ev, G.wake, { once: true, capture: true });
 const free = () => !document.hidden && !G.open && !G.sel && !step && C.hidden && $('shut').hidden && !$('reveal').className.includes('on') && !app.classList.contains('held');
-const visitorBit = (cls, html, ms, tapped, left) => { const e = document.createElement('button'); let done = 0; e.className = 'odd ' + cls; e.innerHTML = html; e.setAttribute('aria-label', cls); const end = f => { if (done) return; done = 1; e.classList.add('bye'); setTimeout(() => e.remove(), 400); f && f(); }; e.onclick = ev => { ev.stopPropagation(); end(tapped); }; setTimeout(() => end(left), ms); return e; };
 const honk = () => { tone(330, 0, .16, 'sawtooth', .09, 240); tone(300, .2, .22, 'sawtooth', .09, 200); };
-const ODDS = {
-  knock: [S => !S.low.open && S.sales >= 4, 7, () => { knock(); setTimeout(() => free() && msg('', next('knock', ODD.knock)), 1100); }],
-  hum: [S => S.got.Tune, 9, () => { melody(.34, { vol: .045 }); setTimeout(() => free() && msg('', next('hum', ODD.hum)), 2600); }],
-  turned: [S => S.low.open && !S.end, 6, () => { const v = [...document.querySelectorAll('.t')].slice(0, 25), t = v[Math.random() * v.length | 0]; if (t) t.classList.add('turned'); }],
-  goose: [S => S.got.Goose && S.coins > 5, 6, S => { honk(); $('stall').append(visitorBit('goose', icon('Goose'), calm ? 5000 : 9000, () => { honk(); S.coins += 5; G.save(); G.drawPurse(); msg('', next('goose', ODD.goose)); }, () => { S.coins -= 1; S.goose++; G.save(); G.drawPurse(); })); }],
-  cat: [S => S.got.Cat, 16, () => { $('tray').append(visitorBit('cat', icon('Cat'), 12000, () => { for (let i = 0; i < 14; i++) tone(48, i * .07, .06, 'sawtooth', .07); msg('', next('cat', ODD.cat)); })); }],
-  flicker: [S => S.got.Ghost && !S.end, 10, () => { fx('flicker'); tone(420, 0, .1, 'sine', .06, 90); setTimeout(() => free() && msg('', ODD.flicker[0]), 1000); }]
+G.on.tapped = v => { // on the Village page
+  const S = G.S;
+  if (v === 'Goose') { honk(); if (S.coins < 6) return; S.goose++; S.coins += S.goose % 4 ? -1 : 5; G.save(); G.drawPurse(); $('viewsay').textContent = ODD.goose[(S.goose - 1) % 4]; }
+  else if (v === 'Cat') { for (let i = 0; i < 14; i++) tone(48, i * .07, .06, 'sawtooth', .07); $('viewsay').textContent = next('cat', ODD.cat); }
+  else if (v === 'Ghost' && !S.end) { fx('flicker'); tone(420, 0, .1, 'sine', .06, 90); $('viewsay').textContent = ODD.flicker[0]; }
 };
-G.odd = k => ODDS[k][2](G.S);
 $('grid').addEventListener('click', e => { const t = e.target.closest('.turned'); if (!t) return; t.classList.remove('turned'); e.stopPropagation(); tone(200, 0, .2, 'triangle', .14, 160); msg('', next('turned', ODD.turned)); }, true);
-setInterval(() => {
-  if (!free()) return; quiet++; since++; if (since < 75) return;
-  const o = Object.keys(ODDS).filter(k => k !== lastOdd && ODDS[k][0](G.S) && quiet >= ODDS[k][1]); if (!o.length || Math.random() < .8) return;
-  since = 0; lastOdd = pick(o); G.odd(lastOdd);
-}, 1000);
 document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) gone(G.S); if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
 
 /* ---------- postcards ---------- */
 G.on.passage = () => { const S = G.S, t = POSTCARDS[Math.min(S.cards, POSTCARDS.length - 1)]; S.cards = Math.min(POSTCARDS.length, S.cards + 1); G.save(); scene([{ pic: icon('Ship'), move: 'sail', text: 'You go on board. The captain gives you a dry seat. You take the wet one.', go: () => bar(4, 0, .3, { chords: 1 }) }, { pic: pix('postcard', 'Island'), hand: 1, text: t }, { pic: pix('sundry', 'Sundry'), text: 'You are back. He has kept the shop open. He has also given most of it away.' }], () => G.draw()); };
 
-Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, visitorBit, camera, hz, TUNES }); G.scene = scene; G.up = up; G.finale = last; G.down = down; G.odds = ODDS;
+Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, camera, hz, TUNES }); G.scene = scene; G.up = up; G.finale = last; G.down = down;
 console.log('%cBack in 5 minutes. S.', 'font:28px cursive;color:#1e4aa8'); console.log('You are looking behind the shelf. Nobody comes here.');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

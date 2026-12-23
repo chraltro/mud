@@ -18,6 +18,7 @@ function fix(S) {
   PEOPLE.forEach(p => { const f = S.folk[p.id] = S.folk[p.id] || { bag: [], love: 0, hate: 0, next: null }; if (f.bag.length || S.vis.some(v => v && v.p === p.id)) f.met = 1; f.step = f.step || 0; f.rest = f.rest || 0; });
   S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'warm'].forEach(k => S.low[k] = S.low[k] || {}); // the cellar
   S.back = S.back || {}; S.seen = S.seen || {}; S.nob = S.nob || 0; S.end = S.end || 0; S.goose = S.goose || 0; S.cards = S.cards || 0; // given back, seen once, how far Nobody has got, the ending
+  if (S.seen.deeds === undefined) S.seen.deeds = Object.keys(S.deeds).length; // how many of them have been read in the book
   S.gone = S.gone || { n: 0, max: 0, at: 0 }; // how often the player has been away for more than five minutes, and the longest time
   for (const k in S.tried) if (R[k]) delete S.tried[k]; // a mix that failed then may work now
   for (const k in S.mixes) if (!R[k] || !S.got[R[k]]) delete S.mixes[k]; // a recipe that has been taken out or makes something else now
@@ -355,5 +356,5 @@ function back(S) {
   const t = S.trip; if (!t || t.left > 0) return null; const T = TRIPS[t.who]; S.trip = null; S.t = Date.now();
   if (!BY[t.id].tags.includes(T.tag)) { S.trips[t.who] = 1; return { type: 'none', who: t.who, text: T.no }; } delete S.trips[t.who]; return { type: 'new', who: t.who, item: T.find, text: T.back, ...gain(S, T.find, 'x') };
 }
-const aside = S => yard(S) && ASIDES.find(a => !S.seen[a[0]] && a[1](S)) || null; // said once, when nothing else is going on
+const aside = (S, who) => yard(S) && ASIDES.find(a => a[2] === who && !S.seen[a[0]] && a[1](S)) || null; // said once, by that person, when they have just bought something
 if (typeof module !== 'undefined') module.exports = { yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

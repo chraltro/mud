@@ -49,13 +49,13 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.extra');
 /* ---------- the rope ---------- */
 const placeTune = (p, n = 8, beat = .34, o = {}) => { let at = .2; for (let i = 0; i < n; i++) at = bar(i, at, beat, { tune: p, vol: .1, ...o }); };
 G.on.go = to => {
-  const S = G.S, P = PLACE[to], first = !S.at[to]; lampUp(1); G.odds && document.querySelectorAll('.odd').forEach(e => e.remove()); const sea = SCENES.tow ? { photo: 'tow' } : { pic: icon('Boat'), move: 'sail' };
+  const S = G.S, P = PLACE[to], first = !S.at[to]; lampUp(1); const sea = SCENES.tow ? { photo: 'tow' } : { pic: icon('Boat'), move: 'sail' };
   const look = (x, y, z) => SCENES.tow ? { cam: [x, y, z] } : {}; // never a camera without its own picture: without one it shows the last picture of the village
   const list = first ? [
     { ...sea, ...look(.3, .5, 1.6), text: S.tow.length === 2 ? 'The captain ties a rope round the shop. You hold on to the shelves. Two of the things on them hold on to you.' : 'The captain ties on the rope. You know where to hold by now.', hold: 900, go: () => { tone(98, 0, 1.8, 'sawtooth', .1); tone(74, .1, 1.8, 'sawtooth', .1); } },
     { ...sea, ...look(.6, .5, 1.6), text: P.CROSSING, hold: 1200, go: () => placeTune(to) }, { title: P.name, text: P.ARRIVE, cls: 'at-' + to, hold: 1200 }
   ] : [{ ...sea, ...look(.5, .5, 1.3), title: P.name, text: next('back' + to, P.BACK), cls: 'at-' + to, hold: 500, go: () => placeTune(to, 4) }];
-  scene(list, () => { G.reset(); $('grid').textContent = ''; travel(S, to); document.documentElement.classList.add('moved'); G.save(); G.draw(); $('shelf').scrollTop = 0; G.fetchArt(); app.classList.remove('arrive'); void app.offsetWidth; app.classList.add('arrive'); if (first) setTimeout(() => G.toast(P.name, P.FIRSTTIP || 'Four new things on the shelf.'), 900); });
+  scene(list, () => { G.reset(); $('grid').textContent = ''; travel(S, to); document.documentElement.classList.add('moved'); G.save(); G.draw(); $('shelf').scrollTop = 0; G.fetchArt(); app.classList.remove('arrive'); void app.offsetWidth; app.classList.add('arrive'); if (first) msg(P.name, P.FIRSTTIP || 'Four new things on the shelf.'); });
 };
 
 /* ---------- the closed shop ---------- */
@@ -146,10 +146,5 @@ G.on.deeper = () => {
 const again = { kin_city: 'The black shop', kin_sea: 'The white shop', kin_night: 'The open shop', quay: 'The quay', table: 'The table' };
 G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><div class="hung" role="img" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></div>`).join('') + (S.step13 === 2 ? `<h3>A note</h3><p class="hand card">Back in 5 minutes. M.</p>` : ''); };
 
-/* ---------- what each place does on its own ---------- */
-Object.assign(G.odds, {
-  local: [S => (here(S).ODD || []).length && S.sales > 6, 7, S => { const o = here(S).ODD, n = next('odd' + S.place, o); if (n[1]) fx(n[1]); setTimeout(() => G.free() && msg('', n[0]), n[1] ? 900 : 0); }],
-  window: [S => here(S).ACROSS && !kin(S).includes(S.place) && S.sales > 10, 8, S => { const x = $('across'); x.classList.add('lit'); setTimeout(() => x.classList.remove('lit'), 4000); setTimeout(() => G.free() && msg('', { city: 'There is a light on across the street. It goes out when you look.', sea: 'The light stops at your window. Then it moves on.', night: 'The lamp in the open shop swings a little. There is no wind.' }[S.place]), 1500); }]
-});
 G.draw(); G.on.begin(); G.fetchArt();
 }

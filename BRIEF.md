@@ -19,3 +19,4 @@ The list everything is held up against. Nothing is handed over before somebody w
 15. Not the idea any model would have come up with. It should only be possible in this game. No slop.
 16. About 15 to 20 hours from start to end.
 17. Everything is connected: one spine through the village, the city, the sea and the night.
+18. No random popups. Nothing shows up, speaks or covers the shelf unless the player has just done something.

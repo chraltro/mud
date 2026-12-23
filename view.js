@@ -112,7 +112,7 @@ const VIEW = [
   ['Shark', 1318, 22, 36, 'swim', 'It swims in circles. It thinks of it as a career.', { sea: 1, wet: 1, d: 40, t: 19 }],
   ['Pirate', 1376, 18, 28, 'bob', 'They left without him. He is telling people it was his idea.', { sea: 1, wet: 1 }]
 ];
-/* What the village has built because of you, icons/grown.webp in this order. when it is there, what is said the first time, what a tap says.
+/* What the village has built because of you, icons/grown.webp in this order. when it is there, what the first tap says, what the next ones say.
    hill: middle, foot and size on the hills behind the customers, in the painting's own 2400 by 800. land: x, bottom, size on the Village page, where there is more in the way */
 const GROWN = [
   { id: 'workshop', when: S => S.got['Printing press'], news: 'Solveig has built a workshop on the hill. It has a chimney. She says it is for thinking.', tap: 'There is always light in there. She says she is nearly done.', hill: [501, 494, 197], land: [112, 70, 58] },
@@ -191,7 +191,7 @@ function viewHTML(S, now = new Date()) {
 function viewTap(target, S) {
   const el = target && target.closest && target.closest('.view [data-v]'); if (!el) return null;
   const v = el.dataset.v;
-  if (v[0] === '@') return { person: v.slice(1) }; if (v[0] === '#') return GROWN.find(q => q.id === v.slice(1)).tap;
+  if (v[0] === '@') return { person: v.slice(1) }; if (v[0] === '#') { const q = GROWN.find(q => q.id === v.slice(1)), k = 'up ' + q.id; if (S.seen[k]) return q.tap; S.seen[k] = 1; return q.news; }
   return {
     '*shop': S.end ? 'Your shop. Somebody has put a chair outside.' : 'Your shop. From out here it looks as if there is nobody in it.',
     '*square': 'A square with no stars in it. About the size of a crate.', '*body': 'Nobody. He waves.', '*you': 'You. In boots.',

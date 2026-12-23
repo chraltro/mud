@@ -22,14 +22,14 @@ function load() {
 }
 const code = raw => 'MUD' + btoa(unescape(encodeURIComponent(raw)));
 let warned = 0;
-let toasts = [], toasting = 0;
+let toasts = [], toasting = 0; // only for what cannot wait: that nothing is being saved
 function toast() {
-  if (toasting || !toasts.length) return; toasting = 1; const [h, p, o] = toasts.shift(), t = $('toast');
-  t.innerHTML = `<b>${h}</b> <span>${p}${o === 1 ? '' : ' +25'}</span>`; t.classList.add('on'); tone(660, 0, .1); tone(990, .1, .22); drawPurse();
+  if (toasting || !toasts.length) return; toasting = 1; const [h, p] = toasts.shift(), t = $('toast');
+  t.innerHTML = `<b>${h}</b> <span>${p}</span>`; t.classList.add('on'); tone(660, 0, .1); tone(990, .1, .22);
   setTimeout(() => { t.classList.remove('on'); setTimeout(() => { toasting = 0; toast(); }, 350); }, 3400);
 }
 function save() {
-  const d = newDeeds(S); if (d.length) { toasts.push(...d); setTimeout(toast, 1100); }
+  if (newDeeds(S).length) setTimeout(drawPurse, 1100); // the book gets a dot, and says the rest when it is opened
   if (locked) return; const t = JSON.stringify(S);
   if (!put(SAVE, t)) { COPY.forEach(bin); if (!put(SAVE, t) && !warned) { warned = 1; setTimeout(() => cloud || G.toast('Nothing is being written down', 'This browser has no room, or will not let the shop use it.'), 9000); } }
   if (cloud && !cloudT) cloudT = setTimeout(push, 4000);
@@ -134,7 +134,7 @@ function drawPurse() {
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
   const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
-  $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(here(S).CRATES.find(([x]) => !S.got[x])) || (t => !!t && S.coins >= t[1])(nextTow(S)));
+  $('nBook').classList.toggle('dot', Object.keys(S.deeds).length > S.seen.deeds); $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(here(S).CRATES.find(([x]) => !S.got[x])) || (t => !!t && S.coins >= t[1])(nextTow(S)));
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
@@ -169,8 +169,7 @@ function fold(on) {
 }
 const unread = i => { const v = S.vis[i], el = $('folk').children[i]; if (!v || !el) return; if (!folded) heard.add(v.p + v.text); el.classList.toggle('unread', !!folded && !heard.has(v.p + v.text)); };
 function foldKnob() {
-  const n = shelf(S).length, k = $('fold'); k.hidden = n < 16 && !folded; k.setAttribute('aria-pressed', !!folded); k.setAttribute('aria-label', folded ? 'Show the whole shop' : 'More shelf'); if (n < 24 || folded) return;
-  try { if (localStorage.getItem(FOLD) !== null || $('reveal').className || open) return; localStorage.setItem(FOLD, 0); } catch (e) { return; } setTimeout(() => folded || G.toast('The shelf is getting long', 'The arrow beside it folds the shop away.'), 1500);
+  const n = shelf(S).length, k = $('fold'); k.hidden = n < 16 && !folded; k.setAttribute('aria-pressed', !!folded); k.setAttribute('aria-label', folded ? 'Show the whole shop' : 'More shelf');
 }
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 function idle() {
@@ -178,6 +177,7 @@ function idle() {
   if (count(S) === 4) return msg(home(S) ? 'Your shop' : here(S).name, home(S) ? 'Four things on the shelf. Tap two of them to mix.' : here(S).HELLO);
   if (!openMixes(S).length && !openOnes(S).length && here(S).CRATES.every(([x]) => S.got[x])) return msg('', 'There is nothing left to mix. There are still people with problems.');
   if (!openMixes(S).length) return msg('', openOnes(S).length ? here(S).ALONE.nudge : 'You have mixed everything you can from this shelf. The boat has crates.');
+  if (yard(S) && !S.seen.door) return msg('', 'There is a door behind the shop. You have never had a reason to open it. It is the dark sign beside the shelves.');
   msg('', 'Tap two things to mix them. Or one thing, then a customer.');
 }
 function draw() {
@@ -250,9 +250,8 @@ function finish(r, a, b, res) {
     pending = null;
     if (famByClue) { fam = null; famByClue = false; }
     result = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 14);
-    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}</p>`);
+    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}${res.first ? `. ${firstOf(res.item)}` : ''}</p>`);
     drawFams(); drawShelf(res.item); drawPurse();
-    if (res.first && !res.won) firstOf(res.item, r);
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
   } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
   else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item)); }
@@ -265,12 +264,12 @@ function finish(r, a, b, res) {
   }
   if (result && sel) setTimeout(() => { if (r === run) { result = null; showOut(null); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
 }
-const firstOf = (id, r) => setTimeout(() => { if (r === run) reveal({ id, title: 'The first of its kind', name: id, line: `${FAM[BY[id].fam][0]} have their own button above the shelf from now on.` }); }, 900);
+const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}`;
 // What came out of one thing alone. from: the thing that went in
 function gained(from, res) {
   flush(); const r = ++run, [a, b] = res.items; sel = null; app.classList.remove('held'); result = a; wells(); showOut(a); snd[res.won ? 'big' : 'hit'](res.streak); sparks(a, res.won ? 40 : 14); G.on.made?.(a);
-  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}</p>`); drawFams(); drawShelf(a); drawPurse(); save();
-  if (res.won) setTimeout(() => show('win'), 2100); else if (res.first) firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a, r);
+  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}${res.first ? `. ${firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a)}` : ''}</p>`); drawFams(); drawShelf(a); drawPurse(); save();
+  if (res.won) setTimeout(() => show('win'), 2100);
 }
 function bubble(i, text, mood) {
   const el = $('folk').children[i]; el.classList.add('talk'); el.querySelector('.say').textContent = text; el.querySelector('.face').innerHTML = head(el._p, mood);
@@ -315,6 +314,7 @@ function give(i) {
   });
   if (res.why === 'back') { msg('Given back', S.folk[who].news); setTimeout(() => reveal({ face: who, title: res.item, name: PEOPLE.find(p => p.id === who).name, line: res.text, mem: res.mem }), 1500); }
   else if (res.why === 'nobody') { msg('Nobody', res.line); setTimeout(() => G.on.nobody(res), 1300); }
+  else if (aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(PEOPLE.find(p => p.id === who).name, a[4]); }
   else msg('Sold for ' + res.c, folded && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
   if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: STORIES[who].end }), 1500); }
   setTimeout(() => swap(i), 1700);
@@ -341,12 +341,13 @@ const pages = {
       <p class="sheetrow"><button class="btn red" data-go="${to}">Cast off</button></p><div class="bk">${all.map(i => `<button data-take="${i.id}" class="${t.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`];
   },
   book(id) {
-    const n = count(S); let top = '';
+    newDeeds(S); const n = count(S), deed = d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`, fresh = Object.keys(S.deeds).slice(S.seen.deeds).map(x => DEEDS.find(d => d[0] === x)).filter(Boolean); let top = '';
     if (id) {
       const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
       top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'It came out of the ground.', r: 'It came off the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here when you got here.' : PLACE[it.at].CRATES.some(c => c[0] === id) ? 'Came on the boat.' : 'Made a long time ago. Nobody wrote down how.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
     }
-    return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><div class="hung" role="img" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></div>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`).join('') : '')];
+    if (fresh.length) { S.seen.deeds = Object.keys(S.deeds).length; save(); drawPurse(); top += `<h3>Just written down</h3>${fresh.map(deed).join('')}<p class="dim">${fresh.length * 25} coins went in the till for it.</p>`; }
+    return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><div class="hung" role="img" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></div>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(deed).join('') : '')];
   },
   village() {
     const met = PEOPLE.filter(p => S.folk[p.id].met && (p.at === S.place || p.at === '*')), done = met.filter(p => S.folk[p.id].step >= 3).length;
@@ -361,7 +362,7 @@ const pages = {
   stuck() { return ['The door is stuck', `<p>Your shop is in there, and nothing is lost. This version of the game could not open it. Close the page and try again later, or copy the shop and keep the text somewhere safe.</p><div class="sheetrow"><button class="btn" data-wont>Copy my shop</button><button class="btn red" data-fresh>${sure ? 'Tap again for a new shop' : 'Open a new shop'}</button></div><p id="movesay" class="dim" aria-live="polite">If you open a new one, the old one is kept in Settings.</p>`]; },
   more() {
     return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
-      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
+      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p><p>When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there is something new behind that button.</p>
       ${iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${read(WONT) ? '<button class="btn" data-wont>Copy the shop that is stuck</button>' : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
@@ -465,7 +466,7 @@ $('x').addEventListener('click', hide); $('veil').addEventListener('click', hide
 addEventListener('keydown', e => { if (e.key === 'Escape') $('reveal').className ? $('reveal').click() : open ? hide() : sel && (drop(), idle()); });
 $('body').addEventListener('change', e => { if (e.target.id === 'file' && e.target.files[0]) readSheet(e.target.files[0]); });
 $('body').addEventListener('click', async e => {
-  if (open === 'village') { const v = viewTap(e.target, S); if (v) { if (v.person) { $('home-' + v.person)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); } else { $('viewsay').textContent = v; snd.pick(); } return; } }
+  if (open === 'village') { const v = viewTap(e.target, S); if (v) { if (v.person) { $('home-' + v.person)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); } else { $('viewsay').textContent = v; snd.pick(); G.on.tapped?.(e.target.closest('[data-v]').dataset.v); } return; } }
   const b = e.target.closest('button'); if (!b) return; const q = b.dataset;
   if (q.buy) { if (buy(S, q.buy)) { save(); snd.coin(); const x = q.buy; hide(); result = null; sel = null; draw(); result = x; showOut(x); msg(x, BY[x].line); reveal({ id: x, crate: 1, title: 'In the crate', name: x, line: BY[x].line, then: () => { drawShelf(x); sparks(x, 16); } }); } }
   else if ('tow' in q) { const n = nextTow(S); if (n && payTow(S)) { save(); snd.coin(); drawPurse(); show('pack', n[0]); } }
