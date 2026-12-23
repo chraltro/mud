@@ -8,6 +8,9 @@ let mute = false; try { mute = localStorage.getItem(SAVE + '-mute') === '1'; } c
 
 /* ---------- saving: this browser at once, the account a little later ---------- */
 let cloud = null, cloudT = 0;
+// iPhones throw away what a page has saved when it has not been used for a week, unless it is on the home screen
+const home = matchMedia('(display-mode: standalone)').matches || navigator.standalone, iphone = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+addEventListener('click', () => { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {} }, { once: true });
 const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 1 ? fix(s) : null; } catch (e) { return null; } };
 let toasts = [], toasting = 0;
 function toast() {
@@ -41,7 +44,7 @@ let ac;
 function tone(f, at = 0, len = .12, type = 'triangle', vol = .16, to) {
   if (mute) return;
   try {
-    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); // iPhones say 'interrupted' after a call or a locked screen
     const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + len);
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.001, t + len);
@@ -207,7 +210,7 @@ function finish(r, a, b, res) {
     drawFams(); drawShelf(res.item); drawPurse();
     if (res.first && !res.won) setTimeout(() => { if (r === run) reveal({ id: res.item, title: 'The first of its kind', name: res.item, line: `${FAM[BY[res.item].fam][0]} have their own button above the shelf from now on.` }); }, 900);
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
-  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, 'Another way to make it. +1'); drawPurse(); drawShelf(); }
+  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
   else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item)); }
   else if (res.type === 'lost') { snd.no(); msg('', 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) wells(); }, 700); }
   else {
@@ -292,7 +295,7 @@ const pages = {
   more() {
     return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
       <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
-      <h3>Move your shop</h3><p>Your shop lives in this browser. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
+      ${iphone && !home && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${home ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
       SHEETS.map((_, n) => n === 7 && !S.low.open ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`).join('') +

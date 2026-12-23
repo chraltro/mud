@@ -46,6 +46,7 @@ with sync_playwright() as p:
         g.tap('.t[data-id="Rain"]'); g.wait_for_timeout(300); lit = g.evaluate("[...document.querySelectorAll('.t.may')].map(t=>t.dataset.id).sort().join()"); ok('clue rules out its picture', 'Air will not do' in g.evaluate("document.querySelector('.tip').textContent") and lit == 'Cloud,Smoke,Steam,Wind')
         g.tap('.t[data-id="Smoke"]'); g.wait_for_timeout(700); ok('a followed clue is answered', 'Air and Smoke will not do' in g.evaluate("document.querySelector('.tip').textContent")); g.wait_for_timeout(300)
         g.evaluate("(()=>{const s=JSON.parse(JSON.stringify(newGame()));s.seen.open=1;['Paper','Boat','Wolf'].forEach(x=>s.got[x]=1);s.mixes={'Water+Paper':1};s.clue={Paper:'water'};s.hint={Paper:'Water'};__game.load(s)})()"); ok('recipe taken out', g.evaluate("__game.S.got.Boat&&!__game.S.mixes['Water+Paper']&&!__game.S.clue.Paper"))
+        g.evaluate("(()=>{const s=newGame();s.seen.open=1;s.got.Ice=1;__game.load(s)})()"); g.wait_for_timeout(200); g.tap('.t[data-id="Fire"]'); g.tap('.t[data-id="Ice"]'); g.wait_for_timeout(700); ok('back to where it came from', 'shouting' in g.evaluate("document.getElementById('msg').textContent") and g.evaluate("__game.S.coins") == 1)
         for n in ('boat', 'book', 'village', 'more', 'win'): g.evaluate(f"__game.show('{n}')"); g.wait_for_timeout(80)
         g.tap('#x'); g.wait_for_timeout(400); r = g.evaluate(MONKEY); print('    ', r)
         ok('random taps', r['things'] == r['tiles'] and r['coins'] == r['shown'] and not r['left'] and not r['scrolled'] and r['people'])

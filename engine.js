@@ -128,7 +128,7 @@ function mix(S, a, b) {
   if (S.tried[k]) return { type: 'again', clue: told ? [told[0], S.clue[told[0]], told[1]] : S.clue[a] ? [a, S.clue[a]] : S.clue[b] ? [b, S.clue[b]] : null };
   if (r) {
     S.mixes[k] = 1;
-    if (S.got[r]) { S.coins += 1; return { type: 'other', item: r }; }
+    if (S.got[r]) { S.coins += 1; return { type: 'other', item: r, text: PAIR[a + '+' + b] || PAIR[b + '+' + a] }; }
     S.got[r] = 1; S.fresh[r] = 1; S.streak++; S.best = Math.max(S.best, S.streak);
     const bonus = Math.min(S.streak, 6); S.coins += bonus;
     Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x]) { delete S.clue[x]; delete S.hint[x]; delete S.warm[x]; } else if (S.hint[x] && S.got[R[key(x, S.hint[x])]]) { delete S.hint[x]; S.warm[x] = 0; } });

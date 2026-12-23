@@ -89,7 +89,9 @@ A thing is one line in `RAW`:
 - **Only add at the end.** The last 32 are the lost things, so new ones come after them. Saves and icons depend on the order. Recipe keys are ordered by position too.
 - Add in blocks of 32, one icon sheet. Until a sheet exists its things show the stand-in shape for their family.
 - A recipe is `A+B`. A thing can be mixed with itself. A pair may only be used once, and `data.js` throws if it is not.
-- **A recipe has to make sense.** Anyone who sees the two things and the result should say "of course". No mammals out of eggs, no recipes that only fill a quota. A joke is fine when it is understood at once. A recipe can be taken out or changed: `fix` cleans old saves, and nobody loses a thing they have.
+- **A recipe has to make sense.** Anyone who sees the two things and the result should say "of course". No mammals out of eggs, no recipes that only fill a quota. A joke is fine when it is understood at once. A recipe can be taken out or changed: `fix` cleans old saves, and nobody loses a thing they have. Fewer good recipes beat more bad ones. What works for checking: give the list to somebody who has not seen it and ask which lines make them say "what?".
+- **A tag has to make sense too.** Whatever a sensible person would hand over should be taken: honey is sweet, ice cream is food.
+- A recipe may lead back to one of the four starters (fire and ice make water). It pays one coin, and a line for that pair in `PAIR` is shown as the reply.
 - Give each thing three to five recipes. Fewer makes the late game a guessing game.
 - `hot` and `booze` are hidden tags that only decide the aftermath.
 - A new tag needs entries in `WANTS`, `AFTER`, `AFTER2`, `TAGNAME` and `ALSO`.
@@ -120,6 +122,7 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.
+- iPhones clear what a page has saved after about a week without a visit, unless it is on the home screen. Settings says so on an iPhone, and the game asks the browser to keep the data (`persist`).
 - Settings, Move your shop, copies a save as text and pastes it on another device.
 - `S.low`, `S.back`, `S.seen`, `S.nob`, `S.body`, `S.end`, `S.goose`, `S.cards` belong to the hidden half. `mud-and-sundry-before` remembers that a shop was emptied.
 

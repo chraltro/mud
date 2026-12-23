@@ -14,6 +14,6 @@ d.ITEMS.forEach(i => { if (i.fam === 'lost' && !b.LOST[i.id]) bad.push(`${i.id}:
 d.PEOPLE.forEach(p => { if (d.STORIES[p.id] && !Object.values(b.LOST).some(l => l[2] === p.id)) bad.push(`${p.name} has not lost anything`); });
 Object.entries(b.QUIP).forEach(([p, q]) => { if (!d.PEOPLE.some(z => z.id === p)) bad.push(`quip: no such person ${p}`); Object.keys(q).forEach(x => real(x, 'quip of ' + p)); });
 Object.keys(b.PAIR).forEach(k => k.split('+').forEach(x => real(x, 'pair ' + k))); Object.keys(b.LINES).forEach(x => real(x, 'changed line')); b.NOBODY.forEach(n => n[2].forEach(x => real(x, 'Nobody'))); b.NISSE.any.forEach(x => real(x, 'nisse'));
-const wasted = Object.keys(b.PAIR).filter(k => d.R[d.key(...k.split('+'))]); if (wasted.length) console.log('These pairs are recipes, their lines are never shown: ' + wasted.join(', '));
+const wasted = Object.keys(b.PAIR).filter(k => { const r = d.R[d.key(...k.split('+'))]; return r && !d.START.includes(r); }); if (wasted.length) console.log('These pairs are recipes, their lines are never shown: ' + wasted.join(', '));
 const text = JSON.stringify([b.LOST, b.QUIP, b.PAIR, b.DAYS, b.NOBODY, b.BODY, d.ITEMS.map(i => i.line)]); if (/\u2014|\u2013/.test(text)) bad.push('a long dash in the text');
 console.log(bad.length ? bad.join('\n') : `Fine. ${d.ITEMS.length} things, ${Object.keys(d.R).length} recipes, ${d.PEOPLE.length} people, ${d.DEEDS.length} deeds.`); process.exit(bad.length ? 1 : 0);

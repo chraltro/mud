@@ -68,7 +68,8 @@ G.on.begin = () => {
   el.onclick = () => { el.onclick = null; G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? 'You have done this before. So has he.' : 'You have a feeling you have done this before.'); else morning(); }, calm ? 0 : 900); };
 };
 function morning() {
-  const S = G.S, a = away(S), d = today(S); G.save();
+  const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
+  G.save();
   if (a) { G.toast(a.text, `${a.c} coins in the till, counted twice.`); G.drawPurse(); }
   if (d) setTimeout(() => { msg('', d[1]); d[2] && fx(d[2]); }, 700);
 }
