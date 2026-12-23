@@ -96,10 +96,11 @@ The bot finishes the ending in every game, at about the time the shelf is full, 
 Three ways to find things that no mix makes. They are what the money is for. The words, prices and tables are in `finds.js`, the rules in `engine.js` (`dig`, `letGo`, `study`, `send`, `back`), the screens in `yard.js`. The sign beside the families opens the page once there is a Spade, a Museum or a Map.
 
 - **The gate.** Nobody meets any of it until its icon sheet is painted: `SHEETOF.finds` in `finds.js` is empty, so the recipes are taken out when the game loads. Put `'icons/finds.webp'` there and it opens to everybody, and add the picture to `sw.js`. `?everywhere` opens it with stand-in shapes.
-- **The pit** (Spade). Hold to dig, let go when it rings. Every metre costs. Within `NEAR` metres it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), two of them behind a better tool. The hole stays as it was when you leave.
+- **The pit** (Spade). Hold to dig, let go when it rings. It is counted in spades, about a hand each, so that a road can lie two metres down. Every spade costs. Within `NEAR` it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), two of them behind a better tool. The hole stays as it was when you leave.
 - **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, which pays the first time. Otherwise it says how many belong and names a family.
 - **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
-- **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience.
+- **The chain** (`BEHIND`). When the gate is open the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
+- **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience. A thing is not called finished while one of these is left (`stirs`) or the bench has not settled it (`puzzle` in `game.js`).
 - **Errands** (`ERRANDS`) lead to the three things that open it all.
 - **Said once** (`ASIDES`): somebody says something when nothing else is going on.
 - The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
@@ -150,7 +151,7 @@ All seven prompts in `art/PROMPTS.md` are painted. To add another picture: cut i
 
 ## Icons
 
-Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies them. ChatGPT paints them on flat magenta. `tools/icons.py` cuts them.
+Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies them. That part of Settings only shows with `?everywhere`: it names ChatGPT and shows what has not been found. ChatGPT paints them on flat magenta. `tools/icons.py` cuts them.
 
 When a new sheet is added, raise `SHEETN` in `art.js`.
 

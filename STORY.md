@@ -170,6 +170,20 @@ It is the same crate. It always was. That is the last picture.
 - `AGI` and `RSI` are new things, at the end of the last place file. AGI is mixed on a bench of its own with four things, since things do not mix across places.
 - Whoever has finished the village already gets the new parts afterwards, as things that turn up. Nobody starts again.
 
+### Found by the outside reader, for the steps where they belong
+
+Read against `BRIEF.md` in December, with the village's first hours built. What was wrong in the village is mended. This is left:
+
+- **The city, the sea and the night are the living present as they are written:** television, cameras, a cruise ship with four thousand passengers, a satellite, a night bus. They have to become what the table under "Who was left" says. The village goes there on holiday today, and that has to go.
+- **The city sells the village's riddles under their real names:** parking meter, traffic light, light bulb, allen key. It may do that only after the village has had its turn with them, and then it has to be a scene: the city knows exactly what they are and has a form for each.
+- **The ordered spine is in none of the three places.** They hang together through the closed shops only.
+- **Nothing in the village needs the end of the bench's chain** except four things. The ending under the shop can be reached before the steam engine.
+- **You do the same thing in hour six as in minute six.** From the city on, what you do has to change, as the table under "You grow" says.
+- **A drill that digs up what you have just built** is still only the plan for hour 17. The village has one seed: at the bottom of the rock the digging goes on for a moment after you have stopped.
+- **Riddles anybody could have written** are left in the night: Footsteps, Echo, Coffin. In the city Monday, the printer and driving to the gym.
+- The year on the last picture (139 and rising) is right by the village's own counting, two to a year. Old Tore's birthday is the only thing that says so in the village.
+- The reader wanted Doctor Holm's RSI out, as too plain for those who know and odd for those who do not. It stays because it has been approved. Ask again when the whole is there.
+
 ## Order of building
 
 1. A safe copy of every save before a new version touches it, and a record of what is found where and when.

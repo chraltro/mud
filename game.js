@@ -76,6 +76,8 @@ const snd = {
 
 /* ---------- drawing ---------- */
 const span = id => `<span>${icon(id)}</span>`;
+// something out of the ground that still has something to say, or that the bench has not settled
+const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf knows it.' + (b ? ' So might the bench out the back.' : '') : b ? 'Nobody knows what it was for. The bench is out the back.' : ''; };
 const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new left in these. Still good to sell.';
 function tile(id) {
   if (tiles[id]) return tiles[id];
@@ -85,7 +87,7 @@ function tile(id) {
 function drawShelf(fresh) {
   const g = $('grid'), own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
-  const on = [], off = []; own.forEach(i => ((left(S, i.id)[1] && !(seen && seen.has(i.id))) || i.at !== S.place ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
+  const on = [], off = []; own.forEach(i => (((left(S, i.id)[1] || puzzle(i.id)) && !(seen && seen.has(i.id))) || i.at !== S.place ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
   rule.textContent = kept ? `Already tried with ${kept}, or nothing new left.` : 'Nothing new left in these. Still good to sell.';
   all.forEach((it, n) => {
     if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
@@ -93,7 +95,7 @@ function drawShelf(fresh) {
     if (g.children[n] !== b) g.insertBefore(b, g.children[n] || null);
     b.classList.toggle('on', sel === it.id);
     b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
-    b.classList.toggle('done', it.fam !== 'lost' && it.at === S.place && !left(S, it.id)[1]);
+    b.classList.toggle('done', it.fam !== 'lost' && it.at === S.place && !left(S, it.id)[1] && !puzzle(it.id));
     b.classList.toggle('far', it.at !== S.place); b.classList.toggle('itch', S.place === 'night' && itches(S, it.id));
     b.classList.toggle('fresh', !!S.fresh[it.id]);
     b.classList.toggle('may', !!sel && could(S, sel, it.id));
@@ -152,7 +154,7 @@ function wells(a, b, g) { [a, b].forEach((x, n) => { const w = $('w' + n); w.inn
    Fold: the shop goes away and the shelf gets the screen. The customers look in at the top and can still be served. */
 let kept = null, seen = null, ghost = null, folded = 0; const FOLD = SAVE + '-fold'; try { folded = +localStorage.getItem(FOLD) || 0; } catch (e) {}
 function hand() { // the small button under what you are holding
-  if (kept && kept !== sel) { kept = seen = null; drawShelf(); } const k = $('keep'), can = sel && !S.dim && BY[sel].at === S.place && BY[sel].fam !== 'lost' && left(S, sel)[1];
+  if (kept && kept !== sel) { kept = seen = null; drawShelf(); } const k = $('keep'), can = sel && !S.dim && BY[sel].at === S.place && BY[sel].fam !== 'lost' && (left(S, sel)[1] || stirs(S, sel));
   k.hidden = !can; k.textContent = kept ? 'Kept' : 'Keep'; k.setAttribute('aria-pressed', !!kept); $('wells').classList.toggle('kept', !!kept);
 }
 function keep() {
@@ -219,7 +221,7 @@ function describe(id) {
   if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (LOST[id][2] ? ' Somebody is missing this.' : ''));
   if (id === 'Crystal ball') return msg(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return msg(id, lineOf(S, id));
-  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.${itch}` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
+  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.${itch}` : puzzle(id) || (all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.');
   msg(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery
@@ -235,7 +237,7 @@ function drop() { run++; sel = null; app.classList.remove('held'); wells(); draw
 function tap(id, el) {
   if (!sel) return grab(id, el);
   flush(); if (result) { result = null; showOut(null); }
-  const a = sel, res = mix(S, a, id), r = ++run; if (kept !== a || !left(S, a)[1]) { sel = null; app.classList.remove('held'); } save(); snd.pick(BY[id].fam);
+  const a = sel, res = mix(S, a, id), r = ++run; if (kept !== a || !(left(S, a)[1] || stirs(S, a))) { sel = null; app.classList.remove('held'); } save(); snd.pick(BY[id].fam);
   if (res.type === 'new') { pending = [res.item]; if (res.won) setTimeout(() => show('win'), 2100); }
   wells(a); fly(el, $('w1'), icon(id), 44, 120, () => { if (r === run) { wells(a, id); setTimeout(() => finish(r, a, id, res), calm ? 0 : 90); } });
   // patience always counts, even if the next tap comes before the animation is over
@@ -362,9 +364,9 @@ const pages = {
       <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
       ${iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${read(WONT) ? '<button class="btn" data-wont>Copy the shop that is stuck</button>' : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
-      <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
+      ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
       SHEETS.map((_, n) => { const at = ITEMS[n * 32].at; return !S.tow.includes(at) || (ITEMS[n * 32].fam === 'lost' && !(at === S.place ? S.low : (S.at[at] || {}).low || {}).open) ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`; }).join('') +
-      `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>`];
+      `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>` : ''}`];
   },
   win() {
     const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined', excuse: 'Excuses found out', money: 'Fortunes lost', official: 'Forms filled in', luck: 'Luck used up', wake: 'People woken', quiet: 'Silences broken' };

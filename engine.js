@@ -51,6 +51,8 @@ function left(S, id) {
   BY[id].uses.forEach(([o, r]) => { if (!S.got[r]) { all++; if (S.got[o]) now++; } }); (ONE[id] || []).forEach(r => { if (!S.got[r]) { all++; now++; } });
   return [now, all];
 }
+// how many things on the shelf would make x say something. x is not finished while there are any
+const stirs = (S, x) => BY[x].own ? Object.keys(WONDER).filter(k => { const [a, b] = k.split('+'); return (a === x || b === x) && S.got[a] && S.got[b] && !S.tried[k]; }).length : 0;
 function openMixes(S) { return Object.keys(R).filter(k => { const [a, b] = k.split('+'); return S.got[a] && S.got[b] && !S.got[R[k]]; }); }
 // How far away things are, counted in mixes: 0 on the shelf, 1, or 2. Nothing further is ever asked for.
 // own, one, near: the tags that can be served with 0, up to 1 and up to 2 mixes. have: the things themselves
@@ -262,7 +264,7 @@ function offer(S, i, id) {
   f.news = `${say('The {x}', id)} ${af[2]}.`; S.news[t] = (S.news[t] || 0) + 1;
   f.next = !guest && P.WANTS[af[0]] && Math.random() < .8 ? { tag: af[0], text: say(af[1], id), item: id, turn: S.turn + 1 } : null;
   S.last = v.p;
-  const text = q(say(pick(SAY[why]), id)); tick(S);
+  const text = q(say(pick(why === 'first' && !it.depth ? SAY.plain : SAY[why]), id)); tick(S);
   S.vis[i] = null; S.vis[i] = visitor(S);
   return { type: 'sold', c, why, text };
 }

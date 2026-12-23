@@ -39,7 +39,7 @@ Lens|craft|#bfe6ea|#c9a24a|write,light||Makes small things big. The mayor has as
 Printing press|craft|#5c3b26|#c3ced8|write,loud||Says the same thing to everybody. They still hear different things.|a small old wooden printing press with a big screw and a lever, a blank sheet of paper lying in it
 Clockwork|metal|#d9a02e|#9a6a14|loud,build||Does one thing, over and over, and never asks why.|three brass cogs of different sizes biting into each other with a small coiled spring
 Steam engine|metal|#2f6d4d|#c9252d|loud,warm,hot||Does the work of ten horses and shouts like eleven.|a small green steam engine with a brass boiler, one red flywheel and a chimney with a white puff
-Spade with a twist|metal|#c3ced8|#c9252d|sharp,loud|Spade+Clockwork,Spade+Steam engine,Clockwork+Knife,Clockwork+Sword|The spade, but it means it.|a big hand-cranked drill with a red frame, a brass cog and a long spiral steel bit
+Spade with a twist|metal|#c3ced8|#c9252d|sharp,loud|Spade+Clockwork,Spade+Steam engine,Clockwork+Knife,Clockwork+Sword|It no longer asks the ground first.|a big hand-cranked drill with a red frame, a brass cog and a long spiral steel bit
 `, 'home').map((it, n) => Object.assign(it, { own: 'finds', c: n, depth: 8 })); // own: the sheet they are painted on. c: the cell
 FINDS[0].depth = 5;
 
@@ -47,10 +47,13 @@ FINDS[0].depth = 5;
 const MORE = {
   Museum: "Glass pear+House,Giant's coin+House,Clock with a belt+House,Flat black stone+House,Board of teeth+House,Elk shield+House,Rune stone+House,Clock with two faces+House",
   City: 'Three-eyed lantern+Village', Wizard: "Wizard's hat+Person", Castle: 'Smallest brick+Toddler', House: 'Bent key+Wood', Boat: 'Broken door+Sea', Rainbow: 'Rainbow with a hole+Sun', Knight: 'Elk shield+Person,Elk shield+Horse', Treasure: 'Loud vest+Thief,Spade+Pirate,Spade+Map',
-  Coin: 'Iron flower+Hammer', Clock: 'Clock with two faces+Hammer,Clock with a belt+Wall,Clockwork+Wood', Cart: 'Cage on wheels+Horse', Genie: 'Cloth drum+Ghost', Pig: 'Wall snout+Mud', Rope: 'Snake with two teeth+Knife', Mirror: 'Flat black stone+Soap', Newspaper: 'Printing press+Paper,Printing press+Village',
-  Book: 'Printing press+Ink', Telescope: 'Lens+Lens,Lens+Star', Glasses: 'Lens+Person', Fire: 'Lens+Sun', Robot: 'Clockwork+Person,Clockwork+Golem', Train: 'Steam engine+Wheel,Steam engine+Cart', Ship: 'Steam engine+Boat', Steam: 'Steam engine+Water', Well: 'Spade+Water', Garden: 'Spade+Flower,Spade+Seed',
+  Coin: 'Iron flower+Hammer', Clock: 'Clock with two faces+Hammer,Clock with a belt+Wall,Clockwork+Wood', Cart: 'Cage on wheels+Horse', Genie: 'Cloth drum+Ghost', Pig: 'Wall snout+Mud', Rope: 'Snake with two teeth+Knife', Mirror: 'Flat black stone+Soap', Newspaper: 'Printing press+Paper,Printing press+Village,Printing press+City,Printing press+Thief',
+  Book: 'Printing press+Ink', Telescope: 'Lens+Lens,Lens+Star,Lens+Moon,Lens+Pirate', Glasses: 'Lens+Person', Fire: 'Lens+Sun', Robot: 'Clockwork+Person,Clockwork+Golem,Clockwork+Statue', Train: 'Steam engine+Wheel,Steam engine+Cart,Steam engine+Horse', Ship: 'Steam engine+Boat', Steam: 'Steam engine+Water', Well: 'Spade+Water', Garden: 'Spade+Flower,Spade+Seed',
   Geyser: 'Spade with a twist+Water', Volcano: 'Spade with a twist+Mountain', Dentist: 'Spade with a twist+Person', Fossil: 'Spade with a twist+Stone', Dinosaur: 'Golden tear+Egg,Print in slate+Egg', Unicorn: 'Long tooth+Horse', History: 'Rune stone+Book', Viking: 'Rune stone+Person'
 };
+// What the bench makes is the only way to these. Whoever has one already keeps it
+const BEHIND = ['Telescope', 'Newspaper', 'Train', 'Robot'];
+if (yardOpen()) { for (const k in R) if (BEHIND.includes(R[k])) delete R[k]; for (const x in BY) { BY[x].rec = BY[x].rec.filter(k => R[k]); BY[x].uses = BY[x].uses.filter(([, r]) => !BEHIND.includes(r)); } }
 for (const r in MORE) MORE[r].split(',').forEach(p => { const [a, b] = p.split('+'); if (!BY[r] || !BY[a] || !BY[b]) throw Error('Unknown thing in ' + r + ' = ' + p); const k = key(a, b); if (R[k]) throw Error(`Double recipe ${k} for ${R[k]} and ${r}`); R[k] = r; BY[r].rec.push(k); BY[a].uses.push([b, r]); if (a !== b) BY[b].uses.push([a, r]); });
 for (const x in BY) BY[x].uses.sort((a, b) => (b[1] === 'Spade' || (b[1] === 'Museum' && BY[x].own)) - (a[1] === 'Spade' || (a[1] === 'Museum' && BY[x].own))); // clues speak of these first: a whole branch hangs on each of them
 PAIR['Lens+Sun'] = 'The ants would like a word.';
@@ -71,7 +74,7 @@ const WONDER = {
 for (const k in WONDER) { const [a, b] = k.split('+'); if (!BY[a] || !BY[b]) throw Error('Unknown thing in ' + k); const q = key(a, b); if (R[q]) throw Error('A wonder is a recipe: ' + k); if (q !== k) { WONDER[q] = WONDER[k]; delete WONDER[k]; } }
 
 /* ---------- the ground ---------- */
-const GROUND = [ // from, to in metres, what a metre costs, what you need, how it looks, what lies in it
+const GROUND = [ // from, to in spades (a spade is about a hand, so a road can lie two metres down), what a spade costs, what you need, how it looks, what lies in it
   { from: 0, to: 11, cost: 3, need: 'Spade', col: ['#6b4a2c', '#5a3d25'], name: 'Garden', in: ['Glass pear', "Giant's coin", "Wizard's hat", 'Clock with a belt'] },
   { from: 11, to: 26, cost: 6, need: 'Spade', col: ['#54555a', '#45464b'], name: 'Something grey and flat, with a white line on it', in: ['Flat black stone', 'Board of teeth', 'Rainbow with a hole', 'Elk shield', 'Clock with two faces'] },
   { from: 26, to: 48, cost: 10, need: 'Spade with a twist', col: ['#7a4a35', '#643b2a'], name: 'Bricks, lying down', in: ['Snake with two teeth', 'Wall snout', 'Iron flower', 'Bent key'] },
@@ -83,9 +86,9 @@ const PIT = {
   start: ['It smells of rain and coins.', 'Somebody has walked here. Everybody has walked here.', 'The hole looks at you.'],
   near: ['Something rings.', 'There is something. Close.', 'The spade says a new word.'],
   got: 'Out of the ground',
-  through: ['You went through it. It was at {m} metres. There is never only one of anything.', 'Crack. That was something, at {m} metres. You will know next time.', 'Too far. It was at {m} metres, and now it is in two places.'],
+  through: ['You went through it. It was {m} spades down. There is never only one of anything.', 'Crack. That was something, {m} spades down. You will know next time.', 'Too far. It was {m} spades down, and now it is in two places.'],
   stop: ['Earth.', 'More earth.', 'A root. It lets go of you.', 'A stone. An ordinary one. You check.', 'Nothing. It is good earth, though.', 'A worm. You both apologise.'],
-  end: { 'Spade with a twist': 'The spade says no. It needs something that means it.', 'Steam engine': 'It is rock from here. You would need ten horses.', '': 'It goes on. You do not.' },
+  end: { 'Spade with a twist': 'The spade says no. It needs something that means it.', 'Steam engine': 'It is rock from here. You would need ten horses.', '': 'You stop. Somewhere below you the digging goes on for a moment.' },
   poor: 'The purse is empty. So is the hole.', empty: 'You have had everything out of this ground that wanted to come.'
 };
 
@@ -94,13 +97,13 @@ const PIT = {
 const BENCH = {
   'Glass pear': { cost: 30, ask: 'Something hung from this end. It weighs nothing. What was it for?', settle: 'An earring. Everybody agrees. The doctor has taken two.', line: 'An earring. Half the village has one by now.', right: [],
     shine: ['Fire', 'Candle', 'Sun', 'Star', 'Lightning', 'Lighthouse', 'Moon', 'Firework', 'Night', 'Comet'], glow: 'It ought to shine. You are nearly sure of it. You wait until it is dark. It does not. You write down: earring.' },
-  'Flat black stone': { cost: 60, make: 'Lens', ask: 'On the back it has three small round eyes. What was it for?', right: ['Glasses', 'Glass', 'Window', 'Telescope', 'Mirror', 'Crystal ball', 'Bottle', 'Star'], done: 'It was for looking. You take out one of the small eyes and grind a big one like it.', line: 'Something to look through. You feel there was more to it.',
+  'Flat black stone': { cost: 60, make: 'Lens', ask: 'On the back it has three small round eyes. What was it for?', right: ['Glasses', 'Glass', 'Window', 'Mirror', 'Crystal ball', 'Bottle', 'Star'], done: 'It was for looking. You take out one of the small eyes and grind a big one like it.', line: 'Something to look through. You feel there was more to it.',
     else: [[['Bread', 'Dough', 'Oven', 'Pie', 'Cake', 'Pizza', 'Flour', 'Gingerbread house'], 'A cooling stone. Anton has never been so sure of anything.'], [['Night', 'Moon', 'Obsidian', 'Stone', 'Dream', 'Witch'], 'A piece of the night. It fell off. Sister Agnes has written to somebody about it.']] },
-  'Board of teeth': { cost: 150, needs: 'Lens', make: 'Printing press', ask: 'Under the lens every tooth has a mark, and no two are alike. What was it for?', right: ['Book', 'Ink', 'Paper', 'Newspaper', 'History', 'Map', 'Opera'], done: 'The marks are letters. If you can move them about, you can say anything, and say it twice.', line: 'Letters, one to each tooth. Somebody bit words into something.',
+  'Board of teeth': { cost: 150, needs: 'Lens', make: 'Printing press', ask: 'Under the lens every tooth has a mark, and no two are alike. What was it for?', right: ['Book', 'Ink', 'Paper', 'History', 'Map', 'Opera'], done: 'The marks are letters. If you can move them about, you can say anything, and say it twice.', line: 'Letters, one to each tooth. Somebody bit words into something.',
     else: [[['Dentist', 'Sugar', 'Caramel', 'Shark', 'Wolf', 'Vampire', 'Person', 'Bear'], 'The jaw of a giant. The dentist has put it in his window and raised his prices.'], [['Violin', 'Drum', 'Tune', 'Trumpet', 'Bagpipes', 'Singer', 'Band', 'Lullaby'], 'An instrument. Fru Lund practises on it every evening. It goes click.']] },
   'Clock with two faces': { cost: 300, needs: 'Printing press', make: 'Clockwork', ask: 'It has small wheels in its stomach, and each of them bites the next. What was it for?', right: ['Clock', 'Wheel', 'Iron', 'Hourglass', 'Bell', 'Hammer', 'Rust', 'Cart', 'Time'], done: 'You take it apart and put it together again. Three wheels are left over. They turn anyway.', line: 'It told the same time to people going different ways.',
     else: [[['King', 'Queen', 'Lawyer', 'Mirror', 'Thief', 'Prince', 'Person', 'Statue'], 'A judge. It hangs between people who disagree and takes both sides.'], [['Bird', 'Nest', 'Owl', 'Egg', 'Nightingale', 'Chicken', 'Goose', 'Duck'], 'A birdhouse. The rest is decoration.']] },
-  'Cage on wheels': { cost: 600, needs: 'Clockwork', make: 'Steam engine', ask: 'The handle is worn where somebody pushed. They must have dreamt of something that did it for them. What?', right: ['Steam', 'Fire', 'Train', 'Horse', 'Lava', 'Geyser', 'Oven', 'Pot', 'Water', 'Cart', 'Coal'].filter(x => BY[x]), done: 'You put a fire where the shopping was. It shakes, it shouts, and it goes. It still turns left.', line: 'People pushed it, and then one day they did not have to.',
+  'Cage on wheels': { cost: 600, needs: 'Clockwork', make: 'Steam engine', ask: 'The handle is worn where somebody pushed. They must have dreamt of something that did it for them. What?', right: ['Steam', 'Fire', 'Horse', 'Lava', 'Geyser', 'Oven', 'Pot', 'Water', 'Cart', 'Coal'].filter(x => BY[x]), done: 'You put a fire where the shopping was. It shakes, it shouts, and it goes. It still turns left.', line: 'People pushed it, and then one day they did not have to.',
     else: [[['Goat', 'Dog', 'Cat', 'Chicken', 'Monkey', 'Bear', 'Wolf', 'Sheep', 'Pig'], 'For animals that are tired. Old Tore takes the goat out in it on Sundays.'], [['Toddler', 'Family', 'Grandmother', 'Person', 'Blanket', 'Farmer'], 'For children. There is even a seat. It is the first thing here that makes sense.']] }
 };
 const NOTYET = ['You turn it over three times. You do not know enough to ask it anything.', 'Not yet. Something comes before this.', 'It lies there. It is patient. It has been patient for a long time.'];
@@ -130,11 +133,12 @@ const ERRANDS = [
 /* ---------- said once, along the way ---------- */
 const ASIDES = [ // name in S.seen, when, whose face, title, what is said
   ['rsi', S => Object.keys(S.mixes).length + S.misses >= 190, 'holm', 'He looks at your hand', 'RSI, he says. You get it from doing the same thing to the same thing. It does not end well. Rest.'],
-  ['law', S => S.sales >= 60, 'magnus', 'He reads out the oldest law', 'It is one line long. No phones. Nobody knows what a phone is. Nobody has one, so it works.'],
+  ['years', S => S.sales >= 45, 'old', 'It is his birthday', 'He is a hundred and sixty-one. He has one when the leaves come and one when they go, like everybody.'],
+  ['law', S => S.sales >= 60 && S.bench['Flat black stone'] === 1, 'magnus', 'He reads out the oldest law', 'It is one line long. No phones. Nobody knows what a phone is. Nobody has one, so it works.'],
   ['pears', S => S.bench['Glass pear'] && S.sold['Glass pear'], 'birte', 'Everybody wants one', 'You have sold a glass pear. By evening the whole village has them in their ears.']
 ];
 DEEDS.push(['Down to earth', 'You dug something up on purpose.', S => Object.values(S.how).some(h => h[0] === 'd'), 'home'], ['Good ears', 'You stopped in time, three times running.', S => S.pit.row >= 3, 'home'], ['Entirely certain', 'You were certain, and people paid to hear it.', S => S.seen.wrong, 'home'], ['Somebody before you', 'You opened a stone. It had been cleaned.', S => S.got['Hollow stone'], 'home'], ['Everybody home', 'All of them came back. One of them more than once.', S => Object.values(TRIPS).every(t => S.got[t.find]), 'home']);
 { const L = (id, f) => { LINES[id] = [...(LINES[id] || []), f]; }; for (const x in BENCH) { L(x, [S => S.bench && S.bench[x] === 1, BENCH[x].line]); (BENCH[x].else || []).forEach((e, n) => L(x, [S => S.bench && S.bench[x] === 'e' + n, e[1]])); } }
 // The gate. Until the sheet is painted nothing here can be made, so no player meets a stand-in shape. ?everywhere opens it for trying it out
 if (!yardOpen()) { const own = x => BY[x].own; for (const k in R) { const [a, b] = k.split('+'); if (own(a) || own(b) || own(R[k])) delete R[k]; } for (const x in BY) { BY[x].rec = BY[x].rec.filter(k => R[k]); BY[x].uses = BY[x].uses.filter(([o, r]) => !own(x) && !own(o) && !own(r)); } }
-if (typeof module !== 'undefined') module.exports = { ERRANDS, FINDS, MORE, WONDER, GROUND, PIT, BENCH, NOTYET, HITS, TRIPS, ROAD, LONG, ASIDES, SHEETOF, yardOpen };
+if (typeof module !== 'undefined') module.exports = { ERRANDS, FINDS, MORE, BEHIND, WONDER, GROUND, PIT, BENCH, NOTYET, HITS, TRIPS, ROAD, LONG, ASIDES, SHEETOF, yardOpen };

@@ -18,9 +18,9 @@ let lay = null, put = [], who = null; // what lies on the bench, what is put bes
 const row = (pic, h, p, b) => `<div class="row"><span>${pic}</span><div><b>${h}</b><small>${p}</small></div>${b || ''}</div>`;
 G.pages.yard = () => {
   const S = G.S, g = nextGround(S), t = S.trip, on = onBench(S), go = goers(S); let h = '';
-  if (S.got.Spade) h += row(icon(S.got['Spade with a twist'] ? 'Spade with a twist' : 'Spade'), 'The hole', g ? digging(S) && S.pit.at ? `${Math.floor(S.pit.at)} metres so far. It gets dearer further down.` : `It starts at ${g.from ? g.from + ' metres' : 'the grass'}, and costs ${g.cost} a metre from there.` : PIT.empty, g ? '<button class="btn red" data-pit>Dig</button>' : '');
+  if (S.got.Spade) h += row(icon(S.got['Spade with a twist'] ? 'Spade with a twist' : 'Spade'), 'The hole', g ? digging(S) && S.pit.at ? `${Math.floor(S.pit.at)} spades deep so far. It gets dearer further down.` : g.from ? `Down to ${g.from} spades you know the way. From there it costs ${g.cost} a spade.` : `It starts at the grass and costs ${g.cost} a spade.` : PIT.empty, g ? '<button class="btn red" data-pit>Dig</button>' : '');
   if (S.got.Museum) h += '<h3>The bench</h3>' + (on.length ? `<p>Put something on it and ask what it was for.</p><div class="lie">${on.map(x => `<button data-lay="${x}" class="${knows(S, x) ? '' : 'no'}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '<p>There is nothing on it that you do not understand. That worries you a little.</p>');
-  if (S.got.Map) h += `<h3>${ROAD.name}</h3>` + (t ? row(face(t.who), person(t.who).name, t.left > 0 ? next('away', ROAD.away) : 'Is back, and is standing in the doorway.', t.left > 0 ? '' : '<button class="btn red" data-back>Listen</button>') : go.length ? go.map(p => row(face(p), person(p).name, S.trips[p] ? TRIPS[p].no : 'Wants to go and look at the empty houses.', `<button class="btn" data-send="${p}" ${S.coins < TRIPS[p].cost ? 'disabled' : ''}>${TRIPS[p].cost ? money() + TRIPS[p].cost : 'No'}</button>`)).join('') : `<p>${ROAD.none}</p>`);
+  if (S.got.Map) h += `<h3>${ROAD.name}</h3>` + (t ? row(face(t.who), person(t.who).name, t.left > 0 ? next('away', ROAD.away) : 'Is back, and is standing in the doorway.', t.left > 0 ? '' : '<button class="btn red" data-back>Listen</button>') : go.length ? go.map(p => row(face(p), person(p).name, S.trips[p] ? TRIPS[p].no : 'Wants to go and look at the empty houses.', `<button class="btn" data-send="${p}" ${S.coins < TRIPS[p].cost ? 'disabled' : ''}>${money() + TRIPS[p].cost}</button>`)).join('') : `<p>${ROAD.none}</p>`);
   return ['Out the back', h];
 };
 // everything on the shelf, to choose from. skip: what is no use here
@@ -59,15 +59,15 @@ $('body').addEventListener('click', e => {
 const P = $('pit'); let held = 0, raf = 0, last = 0, v = 0, rung = 0, chop = 0, busy = 0;
 const psay = t => { $('psay').innerHTML = '<span></span>'; $('psay').firstChild.textContent = t; };
 const bottom = () => Math.max(...openGround(G.S).map(g => g.to));
-function down() {
-  const S = G.S, fresh = !digging(S); if (fresh && !hole(S)) return; G.save();
+function down(again) {
+  const S = G.S, fresh = again === true || !digging(S); if (!digging(S) && !hole(S)) return; G.save();
   const deep = GROUND[GROUND.length - 1].to; P.innerHTML = `<div id="ground"><div class="top"></div>${GROUND.map(g => `<div class="lay" style="top:${g.from * PX}px;height:${(g.to - g.from) * PX}px;background:linear-gradient(${g.col[0]},${g.col[1]})"><b>${S.got[g.need] || g.from <= bottom() ? g.name : ''}</b></div>`).join('')}<div class="lay" style="top:${deep * PX}px;height:900px;background:#14181f"></div>${Array.from({ length: Math.floor(deep / 5) }, (_, i) => `<div class="m" style="top:${(i + 1) * 5 * PX}px"><s>${(i + 1) * 5}</s></div>`).join('')}${S.pit.hole.filter(h => S.pit.known[h.x] && !h.gone).map(h => `<div class="chalk" style="top:${h.d * PX - 2}px"></div>`).join('')}<div id="shaft"></div></div><div id="glow"></div><div id="tool">${icon(S.got['Spade with a twist'] ? 'Spade with a twist' : 'Spade')}</div><h2 id="deep"></h2><div id="pcoin"></div><div id="pbox"><p id="psay" aria-live="polite"></p><button id="phold">Hold to dig</button><button id="pup">Go up</button></div>`;
   P.hidden = false; void P.offsetWidth; P.classList.add('on'); tone(98, 0, .9, 'triangle', .14, 70); draw(); psay(S.seen.pit ? fresh ? next('pits', PIT.start) : 'You are where you left it.' : PIT.first); S.seen.pit = 1; G.save();
   const b = $('phold'); b.addEventListener('contextmenu', e => e.preventDefault()); $('pup').addEventListener('click', up);
 }
 function up() { stop(); P.classList.remove('on'); tone(140, 0, .4, 'sine', .1, 260); setTimeout(() => { P.hidden = true; P.innerHTML = ''; }, calm ? 0 : 300); G.save(); G.draw(); }
 function draw() {
-  const S = G.S, at = S.pit.at, r = ring(S); $('ground').style.transform = `translate3d(0,${P.clientHeight * .44 - at * PX}px,0)`; $('shaft').style.height = Math.max(0, at * PX) + 'px'; $('deep').innerHTML = `${Math.floor(at)} m<small>${costAt(at)} a metre</small>`; $('pcoin').innerHTML = money() + S.coins; P.style.setProperty('--ring', r * .85); P.classList.toggle('rings', !!held && r > 0);
+  const S = G.S, at = S.pit.at, r = ring(S); $('ground').style.transform = `translate3d(0,${P.clientHeight * .44 - at * PX}px,0)`; $('shaft').style.height = Math.max(0, at * PX) + 'px'; $('deep').innerHTML = `${Math.floor(at)}<small>spades down, ${costAt(at)} a spade</small>`; $('pcoin').innerHTML = money() + S.coins; P.style.setProperty('--ring', r * .85); P.classList.toggle('rings', !!held && r > 0);
 }
 const speed = () => G.S.got['Steam engine'] ? 11 : G.S.got['Spade with a twist'] ? 7.5 : 4.2; // metres a second, when it has got going
 function press() { const S = G.S; if (held || busy || P.hidden) return; if (!digging(S)) return again(); held = 1; v = 1.5; last = performance.now(); chop = rung = 0; P.classList.add('digging'); raf = requestAnimationFrame(run); }
@@ -85,7 +85,7 @@ function happened(e) {
 }
 // nothing more in this hole: the button offers the next one, or goes grey
 function ends() { if (digging(G.S)) return; const b = $('phold'); if (nextGround(G.S)) b.textContent = 'Start another hole'; else { b.textContent = 'Nothing more down here'; b.disabled = true; } }
-function again() { if (hole(G.S)) { G.save(); P.classList.remove('on'); setTimeout(down, calm ? 0 : 260); } }
+function again() { if (hole(G.S)) { G.save(); P.classList.remove('on'); setTimeout(down, calm ? 0 : 260, true); } }
 function release() {
   if (!held) return; stop(); const S = G.S, r0 = ring(S), r = letGo(S); G.save(); draw();
   if (r.type === 'new') { busy = 1; G.drawPurse(); buzz([20, 30, 60]); return setTimeout(() => { busy = 0; G.reveal({ id: r.item, title: PIT.got, name: r.item, line: BY[r.item].line, then: () => { draw(); psay(digging(S) ? 'It goes on further down.' : nextGround(S) ? 'That was all there was in this one.' : PIT.empty); ends(); } }); }, calm ? 0 : 260); }
@@ -96,6 +96,6 @@ for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, rele
 addEventListener('keydown', e => { if (P.hidden || $('reveal').className) return; if (e.key === 'Escape') up(); else if (e.key === ' ' || e.key === 'Enter') { if (e.target.id === 'pup') return; e.preventDefault(); if (!e.repeat) press(); } }); addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release(); });
 
 /* ---------- said once ---------- */
-setInterval(() => { const S = G.S; if (!P.hidden || !G.free() || G.locked) return; const a = aside(S); if (!a) return; S.seen[a[0]] = 1; G.save(); G.reveal({ face: a[2], title: person(a[2]).name, name: a[3], line: a[4] }); }, 5000);
+setInterval(() => { const S = G.S; if (!P.hidden || !G.free() || G.locked) return; if (yard(S) && !S.seen.door) { S.seen.door = 1; G.save(); return G.msg('', 'There is a door behind the shop. You have never had a reason to open it. It is the dark sign beside the shelves.'); } const a = aside(S); if (!a) return; S.seen[a[0]] = 1; G.save(); G.reveal({ face: a[2], title: person(a[2]).name, name: a[3], line: a[4] }); }, 5000);
 G.pit = { down, up, press, release }; G.on.floor();
 }
