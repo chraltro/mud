@@ -109,15 +109,18 @@ const light = (x, y) => { const l = $('lamp'); if (l) l.style.transform = `trans
 const rest = () => { const h = $('hole')?.getBoundingClientRect(), b = C.getBoundingClientRect(); if (h) light(h.left - b.left + h.width / 2, h.top - b.top + h.height / 2); };
 function down() {
   const S = G.S; if (!C.hidden) return; S.low.trips++; asks(S); G.save(); bait = lfam = null; busy = 0; dimmed = 0;
-  C.innerHTML = `<div class="bg"></div><div id="ltop"><button id="up">Up</button><p>${STEPS(S.low.trips)}</p><b id="lcoin"></b></div><p id="beam" class="hand">Where did you last see it?</p><div id="voices"></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="lsay" aria-live="polite"></div><div id="lfams"></div><div id="lgrid"></div><div id="lamp"></div>`;
-  if (SCENES.cellar) C.querySelector('.bg').style.backgroundImage = `url(${SCENES.cellar})`;
+  C.innerHTML = `<div id="cave"><div class="bg" style="background-image:url(${SCENES.cellar})"></div><div id="eyes"><span class="stray">${fig('eyes2')}</span></div></div><div id="lamp"></div><div id="ltop"><button id="up">Up</button><p id="beam" class="hand">Where did you last see it?</p><b id="lcoin"></b></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="voices"></div><div id="lsay" aria-live="polite"></div><div id="lfams"></div><div id="lgrid"></div>`;
   C.hidden = false; void C.offsetWidth; C.classList.add('on'); breath(1); voices(); shelfBelow(); rest();
-  lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 ? 'There is a hole in the floor, and a rope. Lost things are down there, and they talk. Tie on what one of them was last seen with, and it will hold on.' : 'Tie something to the rope.' : DOWN.quiet);
+  lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 ? 'There is a hole in the floor, and a rope. Lost things are down there, and they talk. Tie on what one of them was last seen with, and it will hold on.' : STEPS(S.low.trips) + ' Tie something to the rope.' : DOWN.quiet);
 }
 function up() { breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && G.S.low.trips === 4) msg('', 'Twelve steps up.'); }
 const lsay = (t, b = '') => { $('lsay').innerHTML = `<p>${t}</p>${b}`; $('lcoin').innerHTML = COIN + G.S.coins; };
-function voices(hit) {
-  const S = G.S, L = S.low; $('voices').innerHTML = L.ask.map(x => { const f = L.clue[x]; return `<div class="voice${x === hit ? ' hit' : ''}${x === 'Sundry' ? ' last' : ''}"><span class="gaze">${FIGSHEET ? fig('eyes' + BY[x].i % 4) : `<i></i><i></i>`}</span><p>${LOST[x][0]}${f ? `<small>Last seen with something ${FAM[f][1]}${L.hint[x] ? `, starting with ${L.hint[x]}` : ''}.</small>` : ''}</p></div>`; }).join('');
+const look = {}, gaze = x => { if (look[x] === undefined) { const used = G.S.low.ask.filter(y => y !== x).map(y => look[y]); look[x] = [0, 1, 2, 3].map(n => (BY[x].i + n) % 4).find(n => !used.includes(n)); } return fig('eyes' + look[x]); }; // no two of them look alike
+function voices(hit) { // what they say stands under the hole, and they sit in the niches
+  const S = G.S, L = S.low, E = $('eyes'); $('voices').innerHTML = L.ask.map(x => { const f = L.clue[x]; return `<div class="voice${x === hit ? ' hit' : ''}${x === 'Sundry' ? ' last' : ''}">${x === 'Sundry' ? '' : `<span class="gaze">${gaze(x)}</span>`}<p>${LOST[x][0]}${f ? ` <small>Last seen with something ${FAM[f][1]}${L.hint[x] ? `, starting with ${L.hint[x]}` : ''}.</small>` : ''}</p></div>`; }).join('');
+  const here = L.ask.filter(x => x !== 'Sundry'); E.querySelectorAll('[data-e]').forEach(e => { if (!here.includes(e.dataset.e)) { e.classList.add('left'); e.removeAttribute('data-e'); setTimeout(() => e.remove(), 600); } });
+  here.forEach((x, n) => { let e = E.querySelector(`[data-e="${x}"]`); if (!e) { e = document.createElement('span'); e.dataset.e = x; e.innerHTML = gaze(x); e.style.setProperty('--n', n); E.append(e); } e.className = `s${n}${x === hit ? ' hit' : ''}`; });
+  if (ready(S) && !E.querySelector('.old')) E.insertAdjacentHTML('beforeend', `<span class="old">${fig('lampout')}</span>`);
 }
 function shelfBelow() {
   const S = G.S, own = shelf(S).filter(i => i.fam !== 'lost').sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i), have = FAMS.filter(f => own.some(i => i.fam === f));
@@ -140,7 +143,7 @@ async function go() {
 }
 const melodyBit = () => { bar(found(G.S) % 8, .5, .2, { dark: 1, vol: .1 }); };
 // once in a while the light goes, and something has changed places
-function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay('The light went.'); setTimeout(() => { if (C.hidden) return; L.ask.push(L.ask.shift()); voices(); C.classList.remove('out'); breath(1); lsay('There. Everything is where it was. Nearly.'); busy = 0; }, 1900); }, 700); }
+function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay('The light went.'); setTimeout(() => { if (!C.hidden) { L.ask.push(L.ask.shift()); voices(); } }, 700); setTimeout(() => { if (C.hidden) return; C.classList.remove('out'); breath(1); lsay('There. Everything is where it was. Nearly.'); busy = 0; }, 2600); }, 700); }
 C.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lgrid').scrollTop = 0; } });
 for (const ev of ['pointermove', 'pointerdown', 'touchmove']) C.addEventListener(ev, e => { const p = e.touches ? e.touches[0] : e, b = C.getBoundingClientRect(); light(p.clientX - b.left, p.clientY - b.top); }, { passive: true });
 
@@ -148,7 +151,7 @@ for (const ev of ['pointermove', 'pointerdown', 'touchmove']) C.addEventListener
 G.on.nothing = i => {
   const S = G.S; nothing(S, i); G.save(); const hood = (e, m) => { LOOK.nob = 1; return FIGSHEET ? fig(e) : head('stranger', m); };
   scene([
-    { text: 'You hold out your hands. There is nothing in them.' }, { pic: hood('hood0', 0), text: 'He takes it. He turns it over. "It fits," he says.' }, { text: 'He takes down the hood.', go: () => tone(58, 0, 1.8, 'triangle', .24, 40), hold: 900 },
+    { text: 'You hold out your hands. There is nothing in them.' }, { pic: cell(FACESHEET, 15), text: 'He takes it. He turns it over. "It fits," he says.' }, { text: 'He takes down the hood.', go: () => tone(58, 0, 1.8, 'triangle', .24, 40), hold: 900 },
     { cls: 'black', text: '', hold: 1100 }, { pic: hood('hood0', 0), text: 'There is nobody under it.', go: () => buzz([30, 60, 30]) }, { pic: hood('hood', 0), text: 'Then two eyes open, about where you would expect them.', go: () => bar(0, 0, .3, { dark: 1 }) },
     { pic: hood('hood', 0), text: '"He made me first," says Nobody. "He remembered the breath. He forgot the rest."' }, { pic: hood('hoodhappy', 1), text: '"I have been to every party in this village. I am all over your book. Look me up."' }
   ], () => { G.draw(); msg('Nobody', 'He is all over your book. Look him up.'); });

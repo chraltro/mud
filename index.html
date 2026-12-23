@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="stage.css">
 <style>
 /* Source: a village grocer's stall. Enamel signs and trays (white, cobalt rim), a yellow painted wall, a red striped awning. */
-:root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#69c410;--veil2:0}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62}}
-:root[data-theme=dark]{color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62}
+:root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#69c410;--veil2:0;--tint:#0000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99}}
+:root[data-theme=dark]{color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--wall);color:var(--on);font:500 15px/1.35 "Familjen Grotesk",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -175,7 +175,7 @@ nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width
 #card{position:sticky;top:0;z-index:2;background:#ffe08a;border-radius:16px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
 #card>span{width:72px;height:72px}#card h3{margin:0 0 3px}
 .home{padding:14px 0}.home b{font-size:17px}
-.plot{position:relative;height:122px;border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky) 56%,var(--hill) 56%);margin-bottom:8px}
+.plot{position:relative;height:122px;border-radius:16px;overflow:hidden;background:linear-gradient(var(--tint),var(--tint)),url(scenes/land.webp) 78% calc(100% + 34px)/500px 166px no-repeat,linear-gradient(var(--sky),var(--sky));margin-bottom:8px}.plot:nth-of-type(3n){background-position:0 0,88% calc(100% + 34px),0 0}.plot:nth-of-type(3n+1){background-position:0 0,99% calc(100% + 34px),0 0}
 .plot>*{position:absolute}.plot .hs{width:100px;height:100px;left:4px;bottom:10px}.plot .who{width:58px;height:58px;left:27%;bottom:0;z-index:3}.plot span{width:10.5%;aspect-ratio:1}
 .smoke{animation:smoke 4s ease-in-out infinite alternate}@keyframes smoke{to{transform:translate(6px,-5px)}}
 summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}

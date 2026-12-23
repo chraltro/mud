@@ -200,7 +200,8 @@ function rumour(S) {
 function nothing(S, i) { S.nob = 1; S.riddles++; S.turn++; S.t = Date.now(); S.last = 'stranger'; S.folk.stranger.news = 'There was nobody under the hood.'; S.vis[i] = null; S.vis[i] = visitor(S); }
 
 /* ---------- the cellar: a rope, a hole, and things that were last seen with other things ---------- */
-const shelf = S => ITEMS.filter(i => S.got[i.id] && !(i.fam === 'lost' && S.back[i.id]));
+const shelf = S => ITEMS.filter(i => S.got[i.id] && i.id !== 'Sundry' && // he is in the book, and not for sale
+  !(i.fam === 'lost' && S.back[i.id]));
 const ropeCost = S => 6 + Object.keys(LOST).filter(x => S.got[x]).length * 3;
 const ready = S => !!S.body && !S.end;
 function asks(S) { // the three that are talking
