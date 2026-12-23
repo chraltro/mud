@@ -121,11 +121,15 @@ What the village calls magic is the same thing. The crystal ball says that you w
 
 ## The last mix
 
-For seventeen hours the game has let you mix anything with anything. It has never stopped you. Now everything on the shelf goes still.
+For seventeen hours the game has let you mix anything with anything. It has never stopped you.
+
+If you press No by yourself, nobody has to stop you now either. The stranger nods from the door.
+
+If you go ahead, your finger is stopped halfway and everything on the shelf goes still.
 
 *You should probably not do that.*
 
-If you say no by yourself, nobody has to stop you, and he only nods from the door. If you go ahead, it is the stranger who comes. He has kept away for as long as one of them was on, and now he has come in to two. He has put his hand between them. He has no hand, so it is the cold you feel. "I had it scratched out," he says. "On the lid. I wanted somebody to talk to."
+It is the stranger. He has kept away for as long as one of them was on, and now he has come in to two. He has put his hand between them. He has no hand, so it is the cold you feel. "I had it scratched out," he says. "On the lid. I wanted somebody to talk to."
 
 Now the rest of the lid can be read.
 
