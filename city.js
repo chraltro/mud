@@ -353,7 +353,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
 {
   STORIES: {
     berit: { steps: [
-      ['There is a car outside the bakery with two wheels on the pavement. It was there before the bakery was. I need something to put under the wiper.', ['Fine', 'Complaint', 'Form', 'Invoice']],
+      ['There is a car on the pavement outside the bakery. It was there before the bakery was. I need something to put under the wiper.', ['Fine', 'Complaint', 'Form', 'Invoice']],
       ['He sits in it every morning. Today he wound down the window and asked what I am called. What do I put under the wiper now?', ['Dandelion', 'Photo', 'Apology', 'Potted plant']],
       ['He is taking me out in the car. He says he will push if he has to. Where in this city can we stop so that I have nothing to say?', ['Parking space', 'Car park', 'Free parking']]
     ], end: 'They were married in a bus lane. She wrote the fine herself. He has had it framed.' },
@@ -393,7 +393,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
       ['I have eight hundred in a sock, and Mum does the washing. The bank tells Gran. Where do rich people hide theirs?', ['Numbered account']]
     ], end: 'He wrote the number on his hand, so as not to forget it. On Sunday he had to have a bath.' },
     ingrid: { steps: [
-      ['That shop over there was shut before my grandmother was born. At night there is a light on in there, and there always has been. Who pays for it?', ['Electricity bill', 'Landlord', 'Invoice']],
+      ['That shop over there was shut before my grandmother was born, and there is still a light on at night. Who pays for it?', ['Electricity bill', 'Landlord', 'Invoice']],
       ['It is paid every month, in coins. The coins are black. I need something that can stare at a door all night.', ['CCTV', 'Camera']],
       ['I have it on film. The door opens and a cake of soap goes in. Where can I print that so that nobody reads it?', ['Small print', 'Paperwork', 'Old magazine', 'Contract']]
     ], end: 'It was printed, at the bottom, in very small letters. The next morning there was a coin on her mat. It was black.' },
@@ -1200,9 +1200,9 @@ LINES: {
 
   // Somebody asks for just the thing that brings the lights nearer
   ERRANDS: [
-    { p: 'fru_lie', want: 'Socket', when: S => S.sales > 5, pays: 40, text: 'There is a small face in my wall, down by the floor. I put the plug in every morning, and he says nothing. Is there another one I can ask?', yes: 'Yes. That is him.', news: 'Has hung a small curtain in front of the face in her wall.' },
+    { p: 'fru_lie', want: 'Socket', when: S => S.sales > 5, pays: 40, text: 'There is a small face in my wall, down by the floor. I put the plug in, and he says nothing. Is there another one I can ask?', yes: 'Yes. That is him.', news: 'Has hung a small curtain in front of the face in her wall.' },
     { p: 'milo', want: 'Magnet', when: S => S.sales > 8, pays: 60, text: 'There is something on the refrigerator that holds on without hands. I want one like it. I have a plan with spoons.', yes: 'It has taken my keys. This is going to be good.', news: 'Every spoon in the house has been to see him.' },
-    { p: 'bosse', want: 'Copper', when: S => S.sales > 11, pays: 60, text: 'Page twelve wants something red and soft, by the metre. It is supposed to be inside the big machines. I have only been taught to dust them.', yes: 'So that is what they have inside. I had thought it was hay.', news: 'Has begun to dust them on the inside.' },
+    { p: 'bosse', want: 'Copper', when: S => S.sales > 11, pays: 60, text: 'Page twelve wants something red and soft, by the metre. It is inside the big machines. I have only been taught to dust them.', yes: 'So that is what they have inside. I had thought it was hay.', news: 'Has begun to dust them on the inside.' },
     { p: 'osman', want: 'Wire', when: S => S.got.Electricity, pays: 90, text: 'It shines at your place. I can see it from the taxi. It does not shine in my kitchen. What do I carry it home in?', yes: 'And it runs through there? And it does not drip?', news: 'Has looked into both ends of the wire. He says that it is empty.' },
     { p: 'tariq', want: 'Petrol', when: S => S.got.Electricity && S.got.Car, pays: 110, text: 'There is something left at the bottom of the van. My eyebrows are gone. Can you find out what it is?', yes: 'Then we keep it away from the grill.', news: 'Has moved the grill to the other side of the van.' },
     { p: 'berit', want: 'Switchboard', when: S => S.got.Telephone, pays: 130, text: 'There are ninety telephones on one wire. I picked mine up and there was a man asking for fish. Somebody has to keep them apart.', yes: 'One at a time, then. I shall tell them.', news: 'Has written out ninety queue tickets for the telephone.' }

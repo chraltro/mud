@@ -40,7 +40,7 @@ function enter2() {
   T.hidden = false; void T.offsetWidth; T.classList.add('on'); purse(); look(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frames);
 }
 function goIn() { stopAll(); cancelAnimationFrame(raf); raf = 0; T.classList.remove('on'); setTimeout(() => { T.hidden = true; T.innerHTML = ''; T.className = ''; }, calm ? 0 : 300); G.save(); G.draw(); if (G.later) { G.msg('', G.later); G.later = ''; } }
-const speak = (t, go) => { const e = $('ssay'); e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('sgo').innerHTML = go; };
+let spoke = 0; const speak = (t, go) => { spoke = performance.now(); const e = $('ssay'); e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('sgo').innerHTML = go; };
 const far = () => T.querySelector('.far'), near = () => T.querySelector('.near');
 // How the street looks now. was: how many windows were dark a moment ago, so that the sky opens while one looks at it
 function paint(was) {
@@ -112,7 +112,7 @@ function puff(out, len) { // air, and nothing else
 // W: the lamp. h: how high the flame is. top: how high it can go. H: how far the thumb goes from full to dark. up, waked: how often they have stirred, and got up. wick() in engine.js decides what the thumb does
 const reach2 = () => { const r = T.querySelector('.wheel').getBoundingClientRect(); return Math.max(140, Math.min(260, innerHeight - r.top - r.height / 2 - 56)); }; // clear of the strip at the bottom that belongs to the phone
 function hand(id, who, o = {}) {
-  W = { id, who, h: 1, top: o.waked > 1 ? .5 : 1, H: reach2(), up: 0, waked: 0, held: 0, trail: [], deaf: 0, turned: 0, tock: 0, moved: 0, t: 0, trace: [], grip: 0, ...o }; W.h = Math.min(W.top, W.h); B = lungs(who, W.quick); if (W.waked) { B.slow = 1.2; T.classList.add('helped'); } if (who === 'sverre') B.turn = p => { if (p === 'out' && W && !W.done) { W.n = 412 - B.n; speak(`${W.n}.`); } };
+  W = { id, who, h: 1, top: o.waked > 1 ? .5 : 1, H: reach2(), up: 0, waked: 0, held: 0, trail: [], deaf: 0, turned: 0, tock: 0, moved: 0, t: 0, trace: [], grip: 0, ...o }; W.h = Math.min(W.top, W.h); B = lungs(who, W.quick); if (W.waked) { B.slow = 1.2; T.classList.add('helped'); } if (who === 'sverre') B.turn = p => { if (p === 'out' && W && !W.done) { W.n = 412 - B.n; if (/^\d+\.$/.test($('ssay').textContent) || performance.now() - spoke > 5000) speak(`${W.n}.`); } };
   if (id === 'ward' && !G.S.seen.wheel) { G.S.seen.wheel = 1; speak(here(G.S).STREET.thumb); } T.classList.add('live'); wheelNow();
 }
 const wheelNow = () => { if (!W) return; T.style.setProperty('--h', W.h.toFixed(3)); T.style.setProperty('--turn', W.turned.toFixed(0) + 'px'); };
@@ -167,13 +167,13 @@ addEventListener('keyup', e => { if (e.key === 'ArrowDown') { keys = 0; lift({})
 
 /* ---------- what comes over the church every ninety minutes ---------- */
 let pass0 = null; const LONG14 = 14, REACH2 = 44;
-const tape = (E, m) => `<span class="tape">${[...E.text].map((c, i) => `<i class="${m[i] === '1' || c === ' ' ? 'h' : ''}">${c}</i>`).join('')}</span>`;
+const tape = (E, m) => `<span class="tape"><u>${[...E.text].map((c, i) => c === ' ' ? '</u><i class="h"> </i><u>' : `<i class="${m[i] === '1' ? 'h' : ''}">${c}</i>`).join('')}</u></span>`; // a word is never broken in two
 function sky() {
   const S = G.S, E = earOpen(S), n = E.text.length, had = (S.works.ear || {})[E.id] || ''; if (!adds(S, E)) { snd.no(); return speak(here(S).EARLIGHT); }
   if (S.coins < passCost(S)) return snd.no(); S.coins -= passCost(S); G.save(); purse(); snd.coin(); mode = 'pass'; T.classList.add('passing'); const m = [...E.text].map((c, i) => had[i] === '1' ? '1' : '0'); $('ssay').innerHTML = tape(E, m); $('sgo').innerHTML = ''; pass0 = { t: 0, n, E, m, sees: i => seen_(S, i, n), at: null, on: 0, off: 0, i: -1 };
 }
 function fly(dt) {
-  const P = pass0, s = T.querySelector('.sat'), f = far(), r = f.getBoundingClientRect(), b = T.getBoundingClientRect(); P.t += dt; const q = P.t / LONG14, step = calm ? Math.floor(q * 12) / 12 : q, x = 4 + step * 92, top = Math.max(10, (b.top - r.top + 72) / r.height * 100), y = Math.max(31, top + 5) - Math.sin(step * Math.PI) * (Math.max(31, top + 5) - top); s.style.left = x + '%'; s.style.top = y + '%'; const i = Math.min(P.n - 1, Math.floor(q * P.n)), sees = P.sees(i); s.classList.toggle('faint', !sees);
+  const P = pass0, s = T.querySelector('.sat'), f = far(), r = f.getBoundingClientRect(), b = T.getBoundingClientRect(); P.t += dt; const q = P.t / LONG14, step = calm ? Math.floor(q * 12) / 12 : q, x = 4 + step * 92, top = Math.max(10, (T.querySelector('.scoin').getBoundingClientRect().bottom + 24 - r.top) / r.height * 100), y = Math.max(31, top + 5) - Math.sin(step * Math.PI) * (Math.max(31, top + 5) - top); s.style.left = x + '%'; s.style.top = y + '%'; const i = Math.min(P.n - 1, Math.floor(q * P.n)), sees = P.sees(i); s.classList.toggle('faint', !sees);
   const px = r.left - b.left + r.width * x / 100, py = r.top - b.top + r.height * y / 100, hit = sees && (P.key || (P.at && Math.hypot(P.at[0] - px, P.at[1] - py) < REACH2)); s.classList.toggle('held', !!hit);
   if (hit) { P.on = 1; P.off = 0; if (P.m[i] !== '1') { P.m[i] = '1'; const e = $('ssay').querySelectorAll('i')[i]; e && e.classList.add('h'); } if (i !== P.i) { P.i = i; if (P.E.text[i] !== ' ') tone(420 + (P.E.text.charCodeAt(i) * 37 % 9) * 44, 0, .05, 'sine', .05); } } else P.off += dt;
   if (q >= 1 || (P.on && !P.at && !P.key && P.off > 2)) landed();
@@ -268,7 +268,7 @@ T.addEventListener('click', e => {
 $('body').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !street(G.S)) return; const q = b.dataset, S = G.S; if ('street' in q) { if (open(S)) { G.hide(); G.drop(); return G.on.alone(); } $('viewsay').textContent = here(S).STREET.lead[0].split('. ')[0] + '.'; return; }
   if (q.sit) {
-    const [id, x] = q.sit.split('|'), r = watch(S, id, x); if (!r) return; if (r.type === 'no') { snd.no(); const w = $('wsay'), p = person(spot(S, id).who); w.textContent = fill(here(S).STREET.none.replace('{x}', small(x)), p.id); $('body').scrollTop = 0; return; }
+    const [id, x] = q.sit.split('|'), r = watch(S, id, x); if (!r) return; if (r.type === 'no') { snd.no(); const w = $('wsay'), p = person(spot(S, id).who); w.textContent = fill(here(S).STREET.none, p.id, x); $('body').scrollTop = 0; return; }
     (S.good[r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want] ||= {})[x] = 1; G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c} "${p.rest}" ${here(S).STREET.thumb}`, btn('street', 'Back')); }
   } else if (q.big) answered(+q.big);
   else if (q.wage !== undefined) { const H = here(S).SHIFT, was = S.wage; if (q.wage === '2') { $('wsay').textContent = H.stood; return; } if (+q.wage) delete S.wage; else S.wage = 0; G.save(); G.show('shift'); $('wsay').textContent = was === 0 ? H.again : H.struck; }
@@ -283,7 +283,7 @@ function dimTurn(d, now) {
   if (D.h < .5 && D.trail.reduce((n, x) => n + x[1], 0) / .16 > 90) { D.deaf = now + 2000; D.trail = []; app.classList.add('heard'); snd.no(); G.msg('', here(G.S).ALONE.heard); setTimeout(() => app.classList.remove('heard'), 2000); return; }
   D.h = Math.max(.12, Math.min(1, D.h - d / 200)); D.turned += d; if (D.h < .5) G.lampLow(); const k = Math.floor(D.turned / 13); if (k !== D.tock) { D.tock = k; tone(1250 + D.h * 300, 0, .02, 'square', .02); buzz(3); } dimNow();
 }
-dw.addEventListener('pointerdown', e => { if (!D) return; e.preventDefault(); e.stopPropagation(); D.held = 1; D.y = e.clientY; try { dw.setPointerCapture(e.pointerId); } catch (_) {} }); dw.addEventListener('pointermove', e => { if (D && D.held) { const d = e.clientY - D.y; D.y = e.clientY; if (d) dimTurn(d, performance.now()); } }); for (const x of ['pointerup', 'pointercancel']) dw.addEventListener(x, () => { if (D) D.held = 0; });
+dw.addEventListener('pointerdown', e => { if (!D) return; e.preventDefault(); e.stopPropagation(); if (D.held && D.finger !== e.pointerId && performance.now() - D.moved < 400) return; D.finger = e.pointerId; D.held = 1; D.y = e.clientY; try { dw.setPointerCapture(e.pointerId); } catch (_) {} }); dw.addEventListener('pointermove', e => { if (D && D.held && e.pointerId === D.finger) { D.moved = performance.now(); const d = e.clientY - D.y; D.y = e.clientY; if (d) dimTurn(d, performance.now()); } }); for (const x of ['pointerup', 'pointercancel']) dw.addEventListener(x, e => { if (D && e.pointerId === D.finger) D.held = 0; });
 dw.addEventListener('keydown', e => { if (D && /ArrowDown|ArrowUp/.test(e.key)) { e.preventDefault(); dimTurn(e.key === 'ArrowDown' ? 6 : -6, performance.now()); } });
 G.street = { enter: enter2, goIn, look, visit, turn, get W() { return W; }, get B() { return B; }, get D() { return D; } }; G.on.floor();
 }

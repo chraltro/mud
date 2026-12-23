@@ -18,7 +18,8 @@ function come(text) {
   P.hidden = false; fit(); void P.offsetWidth; P.classList.add('on'); sel = null; draw(); purse(); if (typeof text === 'string') psay(text + (S.seen.hepays ? '' : (S.seen.hepays = 1, ' ' + W0().HEPAYS)), btn('back', 'Yes')); else greet(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frame); S.seen.paper = 1; if (S.paper.due) (S.paper.due === 'cable' ? theCable : theWord)();
 }
 function away2() { let_go(); dialOff(); cancelAnimationFrame(raf); raf = 0; cargo = null; P.classList.remove('on'); setTimeout(() => { P.hidden = true; P.innerHTML = ''; }, calm ? 0 : 300); G.save(); G.draw(); }
-function fit() { px = Math.min(P.clientWidth / 100, (P.clientHeight - 150) / 170); P.style.setProperty('--px', px.toFixed(3) + 'px'); }
+function fit() { px = Math.min(P.clientWidth / 100, (P.clientHeight - 150) / 170); P.style.setProperty('--px', px.toFixed(3) + 'px'); P.style.setProperty('--tx', TX().toFixed(2) + 'px'); }
+const TX = () => Math.max(3.1, 11 / px); // the names are never smaller than eleven on the screen
 addEventListener('resize', () => { if (!P.hidden) { fit(); draw(); } });
 const psay = (t, go) => { const e = $('psay2'); if (!e) return; e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('pgo').innerHTML = go; };
 
@@ -31,11 +32,19 @@ function shore() { // one pencil line, as far as somebody has seen it
   const k = G.S.paper.k; let d = '', on = 0; for (let x = 0; x <= 100; x += 2) { const y = U.coast(x), near = Object.keys(k).some(c => Math.hypot(c % 20 * 5 + 2.5 - x, Math.floor(c / 20) * 5 + 2.5 - y) < 15); d += near ? `${on ? 'L' : 'M'}${x} ${y.toFixed(1)}` : ''; on = near; } P.querySelector('.shore').innerHTML = `<path d="${d}"/>`;
 }
 function marks() {
-  const S = G.S, Q = S.paper; let h = ''; for (const [x, y, n] of Q.s) h += `<text class="no" x="${x}" y="${y}">${['9', '5', '3', '1'][n]}</text>`;
+  const S = G.S, Q = S.paper; let h = '';
   if (Q.c.path.length > 1) h += `<path class="cable" d="M${Q.c.path.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L')}"/>`; for (const i of Q.c.seen) { const l = [...C.old, ...C.inn]; if (l[i + 1] && i !== C.old.length - 1) h += `<path class="cable old" d="M${l[i].join(' ')}L${l[i + 1].join(' ')}"/>`; }
   for (const [x, y, deg] of Q.l) { const a = deg * Math.PI / 180; h += `<path class="line" d="M${x} ${y}l${(Math.cos(a) * 200).toFixed(1)} ${(Math.sin(a) * 200).toFixed(1)}"/>`; } if (Q.way) for (const w of Q.way) h += `<path class="line way" d="M${w.map(p => p.join(' ')).join('L')}"/>`;
-  for (const i in Q.r) { const [x, y] = C.rocks[i], n = U.rockName(S, i); h += `<path class="rock${i == Q.wet ? ' new' : ''}" d="M${x - 1.5} ${y - 1.5}l3 3m0-3l-3 3"/>` + (n ? `<text class="nm" x="${x > 70 ? x - 2.4 : x + 2.4}" y="${y + 1}"${x > 70 ? ' text-anchor="end"' : ''}>${esc(n)}</text>` : ''); }
+  // a rock has a name, and it is written where there is room for it: the newest first, never on top of another one or over the edge
+  const tx = TX(), full = C.harbours.filter(H => Q.h[H.id]).map(H => { const w = W0().HARBOURS[H.id].name.length * tx * .6, r = H.at[0] > 70; return [r ? H.at[0] - 4 - w : H.at[0] - 3, H.at[1] - tx, r ? H.at[0] + 3 : H.at[0] + 4 + w, H.at[1] + tx]; });
+  for (const i in Q.r) { const [x, y] = C.rocks[i]; full.push([x - 1.5, y - 1.5, x + 1.5, y + 1.5]); }
+  for (const i of Object.keys(Q.r).sort((a, b) => (b == Q.wet) - (a == Q.wet))) {
+    const [x, y] = C.rocks[i], n = U.rockName(S, i), w = n.length * tx * .54; h += `<path class="rock${i == Q.wet ? ' new' : ''}" d="M${x - 1.5} ${y - 1.5}l3 3m0-3l-3 3"/>`;
+    const at = n && [x > 60, x <= 60].map(r => [r, r ? [x - 2.4 - w, y - tx * .7, x - 2.4, y + tx * .5] : [x + 2.4, y - tx * .7, x + 2.4 + w, y + tx * .5]]).find(([, b]) => b[0] > 1 && b[2] < 99 && !full.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])); if (!at) continue;
+    full.push(at[1]); h += `<text class="nm" x="${at[0] ? x - 2.4 : x + 2.4}" y="${y + tx * .33}"${at[0] ? ' text-anchor="end"' : ''}>${esc(n)}</text>`;
+  }
   for (const H of C.harbours) if (Q.h[H.id]) h += `<circle class="hb" cx="${H.at[0]}" cy="${H.at[1]}" r="2.4"/><text class="hn" x="${H.at[0] > 70 ? H.at[0] - 4 : H.at[0] + 4}" y="${H.at[1] + 1.2}"${H.at[0] > 70 ? ' text-anchor="end"' : ''}>${W0().HARBOURS[H.id].name}</text>`;
+  for (const [x, y, n] of Q.s) if (!full.some(q => x + tx * .35 > q[0] && x - tx * .35 < q[2] && y + tx * .4 > q[1] && y - tx * .4 < q[3])) h += `<text class="no" x="${x}" y="${y}">${['9', '5', '3', '1'][n]}</text>`;
   if (Q.put) h += `<circle class="ring" cx="${Q.put.at[0]}" cy="${Q.put.at[1]}" r="4"/>`; if (Q.c.at && !Q.c.done && !Q.b.some(b => b.hold)) h += `<circle class="ring" cx="${Q.c.at[0]}" cy="${Q.c.at[1]}" r="4"/>`; if (U.wordReady(S)) h += `<circle class="ring" cx="${C.first[0]}" cy="${C.first[1]}" r="4"/>`;
   h += `<path class="cable old" d="M${C.old[0].join(' ')}l3.4 -3.6"/><path class="jetty" d="M52 170V160M46 160H58"/>`; P.querySelector('.marks').innerHTML = h;
   // where no lamp reaches it is dark
@@ -81,7 +90,7 @@ function frame(t) {
 }
 const turned = (a, b, most) => { const d = ((b - a) % 360 + 540) % 360 - 180; return a + Math.max(-most, Math.min(most, d)); };
 function call(b, n) { // what whoever sits in the bow shouts back
-  const S = G.S, w = W0().CALLED[b.w][n], e = el(S.paper.b.indexOf(b)); if (e) { const m = e.querySelector('em'); m.textContent = w; m.className = ''; void m.offsetWidth; m.className = 'cry n' + n; } if (held && last > mute) psay(b.last.map(c => W0().CALLED[b.w][c]).join(' '), ''); tone([330, 294, 247, 196][n], 0, .16, 'triangle', .1 + n * .03); if (n > 1) buzz([10, 30, 10]); const near = S.paper.s.some(q => Math.hypot(q[0] - b.x, q[1] - b.y) < 4); if (!near) S.paper.s.push([+b.x.toFixed(1), +b.y.toFixed(1), n]);
+  const S = G.S, w = W0().CALLED[b.w][n], e = el(S.paper.b.indexOf(b)); if (e) { const m = e.querySelector('em'); m.textContent = w; m.className = ''; m.style.marginLeft = ''; const r = m.getBoundingClientRect(), p = P.getBoundingClientRect(); m.style.marginLeft = Math.min(0, p.right - 8 - r.right) + Math.max(0, p.left + 8 - r.left) + 'px'; m.className = 'cry n' + n; } if (held && last > mute) psay(b.last.map(c => W0().CALLED[b.w][c]).join(' '), ''); tone([330, 294, 247, 196][n], 0, .16, 'triangle', .1 + n * .03); if (n > 1) buzz([10, 30, 10]); const near = S.paper.s.some(q => Math.hypot(q[0] - b.x, q[1] - b.y) < 4); if (!near) S.paper.s.push([+b.x.toFixed(1), +b.y.toFixed(1), n]);
 }
 // the hand is taken away: they take in the oars, look up and wait
 function let_go() {
@@ -111,8 +120,9 @@ function handed(r, n) { const S = G.S, b = S.paper.b[n]; held = null; G.save(); 
 function woken(l) { draw(); if (l && l.length) { woke0 = l; psay('', btn('woke', W0().WOKEN)); } else psay(next('home', W0().HOME)); }
 
 /* ---------- the slip: one boat, close up ---------- */
+let opened = 0; // the box may rise under the finger that asked for it, and that finger must not press anything in it
 function slip(n) {
-  const S = G.S, b = S.paper.b[n], T = W0(), q = U.out(b); sel = n; boats(); snd.pick(); if (!q) {
+  const S = G.S, b = S.paper.b[n], T = W0(), q = U.out(b); sel = n; boats(); snd.pick(); opened = performance.now(); if (!q) {
     if (cargo) { const r = U.load(S, n, cargo), x = cargo; if (r.type === 'ok') { cargo = null; G.save(); boats(); return psay(say(T.ABOARD, x), quayGo(S, n)); } snd.no(); return psay(say(r.type === 'hate' ? T.HATES.replace('{P}', first(b.w)) : T.NOTTHAT, x), quayGo(S, n)); }
     return psay(`${first(b.w)}. ${b.id ? say(T.HAS, b.id) : T.EMPTY}`, quayGo(S, n)); }
   if (!S.paper.oar) return psay(S.paper.lifts ? T.WAITS.short[0] + ' ' + T.FINGER : `${T.TAPBOAT} ${T.FINGER}`, '');
@@ -120,7 +130,9 @@ function slip(n) {
   psay(waits(S, b), (b.net ? btn(`haul:${n}`, b.net.left > 0 ? 'The net is down' : 'Haul in', 1, b.net.left > 0) : '') + (S.got.Wireless ? btn(`dial:${n}`, `${money()}10 to listen`) : '') + (S.got.Sonar ? btn(`ping:${n}`, `${money()}25 to ask the bottom`) : '') + (b.at ? harbourGo(S, b.at) : ''));
 }
 const waits = (S, b) => { const T = W0().WAITS, n = S.paper.now - (b.since || 0); if (S.seen.word) return W0().FISHING; if (S.seen.tables && !b.plates) { b.plates = 1; return W0().PLATES; } if (b.at && b.at !== 'shore') return there(S, b.at); return n > 150 ? T.long : n > 40 ? T.own[b.w] : n > 9 ? next('mid', T.mid) : next('short', T.short); };
-const quayGo = (S, n) => { const b = S.paper.b[n]; return btn(`load:${n}`, b.id ? 'Something else' : 'Put something on board', !b.id) + btn(`who:${n}`, 'Somebody else in front') + (b.id && BY[b.id].at !== S.place && !S.paper.ship && S.got.Wireless ? Object.values(PLACE).filter(p => p.id !== 'sea' && S.tow.includes(p.id)).map(p => btn(`ship:${n}:${p.id}`, `${money()}200 to ${p.to}`)).join('') : '') + U.fits(S).map(k => btn(`fit:${k}`, `${money()}${U.COST[k]} for ${W0().FIT[k].name}`)).join(''); };
+const abroad = (S, n) => { const b = S.paper.b[n]; return b.id && BY[b.id].at !== S.place && !S.paper.ship && S.got.Wireless ? Object.values(PLACE).filter(p => p.id !== 'sea' && S.tow.includes(p.id)) : []; };
+const quayGo = (S, n) => { const b = S.paper.b[n], far = abroad(S, n).length, fit = U.fits(S).length, more = far && fit ? T_().ELSE : far ? T_().FURTHER : fit ? T_().BIGGER : ''; return btn(`load:${n}`, b.id ? 'Something else' : 'Put something on board', !b.id) + btn(`who:${n}`, 'Somebody else in front') + (more ? btn(`yard:${n}`, more) : '') + btn('back', 'Back'); }, T_ = () => W0().YARD;
+G.pages.quay = n => { const S = G.S, T = W0(), row = (pic, name, small, k, c) => `<div class="row"><span>${icon(pic)}</span><div><b>${name}</b><small>${small}</small></div><button class="btn" data-quaydo="${k}"${S.coins < c ? ' disabled' : ''}>${money()}${c}</button></div>`; return [T.YARD.title, abroad(S, n).map(p => row(S.paper.b[n].id, up2(p.to), T.YARD.send, `ship:${n}:${p.id}`, 200)).join('') + U.fits(S).map(k => row(k === 'dinghy' ? 'Dinghy' : 'Trawler', up2(T.FIT[k].name), T.FIT[k].ask, `fit:${k}`, U.COST[k])).join('')]; }, up2 = t => t[0].toUpperCase() + t.slice(1);
 G.pages.aboard = n => { const S = G.S, b = S.paper.b[n], own = shelf(S).filter(i => i.fam !== 'lost' && !asleep(S, i.id)); return [first(b.w), `<div class="bench"><span>${head(b.w)}</span><p id="wsay" aria-live="polite">${W0().LOAD}</p></div><div class="bk" style="margin-top:14px">${own.map(i => `<button data-stow="${n}|${i.id}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`]; };
 G.pages.bow = n => { const S = G.S, l = U.crew(S); return ['In the bow', `<p>${W0().BOW}</p>` + l.map(p => `<div class="row"><span><span class="face2">${head(p)}</span></span><div><b>${person(p).name}</b><small>${W0().CALLED[p].join(' ')}</small></div>${S.paper.b[n].w === p ? '' : `<button class="btn" data-bow="${n}|${p}">Choose</button>`}</div>`).join('')]; };
 G.pages.wanted = () => { const S = G.S, s = S.paper.ship, a = S.at[s.to] || { got: {} }; return [PLACE[s.to].name, `<p>${W0().BRING}</p><div class="bk">${ITEMS.filter(i => a.got[i.id] && i.at === s.to && i.fam !== 'lost').map(i => `<button data-want="${i.id}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`]; };
@@ -163,13 +175,13 @@ function greet() {
   psay(((S.sib.sea || 0) >= 1 && !S.got.Wireless ? once('blink', T.SEEBLINK) : '') + (U.wordReady(S) ? T.CHANGE : l.length ? T.LETTER : Q.put ? T.STILLOUT : S.seen.word ? next('quiet', T.QUIET) : next('paper', T.LEAD)), (n >= 0 ? btn(`haul:${n}`, 'Haul in the net', 1) : '') + (S.got['Calculating machine'] && (Q.asked || Q.heard.forecast) ? btn('strip', Q.asked ? 'The machine' : `${money()}150 ${T.ASKFIRST}`) : '') + (U.bookOpen(S) && onBench(S).length ? btn('book', 'The notebook') : ''));
 }
 P.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || quiet) return; const S = G.S, T = W0(); if (b.dataset.b && e.detail === 0) return slip(+b.dataset.b); if (b.dataset.letter) { snd.pick('old'); const q = U.wants(S, b.dataset.letter); return psay(wish2(S, b.dataset.letter, q), btn('back', 'Fold it up')); } if ('far' in b.dataset) { if (pointing && S.paper.heard.forecast) return way('shore'); snd.pick(); return psay(next('far', T.LIGHT), btn('back', 'Yes')); } if ('stub' in b.dataset) { snd.pick(); return psay(T.CABLE.tap, btn('back', 'Yes')); }
+  const b = e.target.closest('button'); if (!b || quiet || (e.detail && b.closest('.pbox') && performance.now() - opened < 350)) return; const S = G.S, T = W0(); if (b.dataset.b && e.detail === 0) return slip(+b.dataset.b); if (b.dataset.letter) { snd.pick('old'); const q = U.wants(S, b.dataset.letter); return psay(wish2(S, b.dataset.letter, q), btn('back', 'Fold it up')); } if ('far' in b.dataset) { if (pointing && S.paper.heard.forecast) return way('shore'); snd.pick(); return psay(next('far', T.LIGHT), btn('back', 'Yes')); } if ('stub' in b.dataset) { snd.pick(); return psay(T.CABLE.tap, btn('back', 'Yes')); }
   if (!b.dataset.p) return; const [k, a, c] = b.dataset.p.split(':');
   if (k === 'out') away2(); else if (k === 'back') { cargo = null; sel = null; boats(); greet(); } else if (k === 'load') G.show('aboard', +a); else if (k === 'who') G.show('bow', +a); else if (k === 'book') G.show('page', onBench(S).find(x => knows(S, x)) || onBench(S)[0]);
   else if (k === 'net') { const x = cargo; cargo = null; const r = U.cast(S, x, +a); G.save(); if (r === null) return snd.no(); tone(300, 0, .3, 'sine', .14, 90); boats(); psay(T.ALONE.cast, ''); }
   else if (k === 'haul') { const r = U.haul(S, +a); G.save(); if (!r) return; for (let i = 0; i < 6; i++) tone(150 + i * 26, i * .09, .06, 'triangle', .14); boats(); if (r.type === 'new') { away2(); return setTimeout(() => G.gained(r.from, r), calm ? 0 : 320); } snd.miss(); psay(r.text, ''); }
   else if (k === 'dial') dialOn(+a); else if (k === 'undial') { dialOff(); greet(); } else if (k === 'ping') ping(+a); else if (k === 'hand') handed(U.give(S, +a, c), +a);
-  else if (k === 'fit') { if (!U.fit(S, a)) return snd.no(); G.save(); purse(); draw(); snd.coin(); psay(T.FIT[a].done, ''); } else if (k === 'ship') { if (!U.sail(S, +a, c)) return snd.no(); G.save(); purse(); draw(); G.show('wanted'); }
+  else if (k === 'yard') G.show('quay', +a);
   else if (k === 'want') G.show('wanted'); else if (k === 'shipback') { const x = U.unload(S); G.save(); G.draw(); psay(say(T.UNLOADED, x), ''); } else if (k === 'strip') { if (S.paper.asked) machine(); else way('shore'); } else if (k === 'way') way(a); else if (k === 'thwart') psay(`${T.NOTEBOOK} ${T.PAYS}`, btn('back', 'Yes')); else if (k === 'feed') { S.paper.fed = 1; G.save(); snd.pick(); psay(T.FIVEEAT, ''); } else if (k === 'woke') { away2(); setTimeout(() => G.works && G.works.wake && G.works.wake(woke0 || []), calm ? 0 : 340); }
   else if (k === 'rock') { const i = U.askRock(S); if (i === null) return snd.no(); G.save(); purse(); marks(); snd.coin(); psay(T.ROCK60[1], harbourGo(S, 'pilots')); } else if (k === 'heard') { const V = T.VOICES[a]; G.reveal({ id: V.gives, title: V.title, name: V.gives, line: BY[V.gives].line, then: () => psay(V.then, btn('back', 'Yes')) }); }
 });
@@ -185,7 +197,8 @@ function wick0(done) { // the last one is not lit. Keep your finger on it until 
 }
 $('body').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !U.has(G.S)) return; const q = b.dataset, S = G.S, T = W0();
-  if (q.stow) { const [n, x] = q.stow.split('|'), r = U.load(S, +n, x); if (r.type !== 'ok') { snd.no(); $('wsay').textContent = say(r.type === 'hate' ? T.HATES.replace('{P}', first(S.paper.b[n].w)) : T.NOTTHAT, x); $('body').scrollTop = 0; return; } G.save(); snd.pick(BY[x].fam); G.hide(); boats(); psay(say(T.ABOARD, x), quayGo(S, +n)); }
+  if (q.quaydo) { const [k, a, c] = q.quaydo.split(':'); if (k === 'fit') { if (!U.fit(S, a)) return snd.no(); G.save(); G.hide(); purse(); draw(); snd.coin(); psay(T.FIT[a].done, ''); } else { if (!U.sail(S, +a, c)) return snd.no(); G.save(); purse(); draw(); G.show('wanted'); } }
+  else if (q.stow) { const [n, x] = q.stow.split('|'), r = U.load(S, +n, x); if (r.type !== 'ok') { snd.no(); $('wsay').textContent = say(r.type === 'hate' ? T.HATES.replace('{P}', first(S.paper.b[n].w)) : T.NOTTHAT, x); $('body').scrollTop = 0; return; } G.save(); snd.pick(BY[x].fam); G.hide(); boats(); psay(say(T.ABOARD, x), quayGo(S, +n)); }
   else if (q.bow) { const [n, p] = q.bow.split('|'); U.man(S, +n, p); G.save(); snd.pick(); G.hide(); boats(); psay(T.INFRONT.replace('{P}', first(p)), quayGo(S, +n)); } else if (q.want) { S.paper.ship.want = q.want; G.save(); snd.pick(); G.hide(); psay(T.SAILED, ''); }
 });
 // from the outside: the captain sends you here to fetch a crate

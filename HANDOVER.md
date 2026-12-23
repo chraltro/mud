@@ -33,7 +33,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `paper.js`, `paper.css` | The paper at sea: the boats, the pencil line, the harbours, the wireless, the cable |
 | `street.js`, `street.css` | The street in the night: the windows, the wheel, what goes over the church, who minds whom, the shift book. Also the wheel at the lamp over the shelf (`G.dimWheel`) |
 | `index.html` | Markup and the shop's CSS |
-| `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
+| `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new picture must be added to `FILES` in `sw.js`. Scripts and stylesheets are taken from `index.html` by `tools/stamp.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
 | `icons/finds.webp` | The 32 finds, in the order of `FINDS` in `finds.js` |
 | `icons/grown.webp` | Six buildings the village puts up, in the order of `GROWN` in `view.js` |
@@ -50,13 +50,14 @@ The scripts are plain scripts that share globals and load in the order data, bel
 ## Commands
 
     python3 -m http.server 8000      run it
+    node tools/stamp.js              after every change to a script or a stylesheet, before anything else
     node tools/check.js              content check, instant
     node tools/night.js              the rules of the street, one by one, instant
     node tools/sim.js                a bot plays 12 full games, cellar and ending too, about a minute
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky` and `ring`. Run four at once
+    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb` and `small`. Run four at once
     node tools/sim.js 4 city         the bot in another place
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
@@ -64,6 +65,12 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
     python3 tools/scene.py ground art/ground.png      the five bands of earth
     python3 tools/scene.py grown art/land-home.png    cut out what differs from art/land.png, into icons/grown.webp
+
+**Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched.
+
+`check.js` also fails when a customer asks for something in more than 128 letters, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
+
+`play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too.
 
 Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, prices or clues, and `play.py` after touching anything on screen.
 
@@ -156,6 +163,9 @@ Everybody out there has lost their way, and nobody knows where anything is. You 
 - **Harbours** (`HARBOURS`) want something for everybody and complain about it afterwards, as the parts of the city do. Things have to be rowed out (`load`, `land`).
 - **Crates** are put down where there is water enough for the captain, and have to be fetched (`S.paper.put`, `come`).
 - **The wireless** (`VOICES`, `CABLE`) has a dial, and what is heard is a line to follow. Then the sonar, the cable in pieces, and the machine that is asked for a course.
+- **At the slip** (`G.pages.quay`, `YARD`, `FIT`). Boats are fitted out and sent to other places on a page of its own, behind the button for the rest in the box.
+- **Names on the paper** are only written where there is room: never over another name, a cross or the edge, and a depth that would lie under one is left out (`marks`).
+- **Told once, but told.** `S.paper.due` is a big moment that has happened and not been shown yet. It plays the next time the paper is opened, if the page went away in the middle.
 - **What is found** is told in pictures: `laid`, `lamps`, `fleet`. The captain has a hill of his own.
 - `S.paper` holds all of it: the line, the boats, what has been sounded, the harbours.
 
@@ -169,7 +179,7 @@ Nobody in the street has slept for seventy years, because the relief never came.
 - **One lamp.** The overtime, then something of yours that sits there instead (`watch`), then the thumb on the wheel. Down while they breathe out, still while they breathe in (`wick`: too fast above 44 px a second, 12 px too much on the breath in, three times and they get up, three times up and they put it out themselves). What they have bought in the shop decides how they lie (`bed`). Six mixes later what you left there has done something, and wants something else (`bad`, `amiss`).
 - **What it does.** For each dark window the haze over the sky gets thinner, in the street and behind the customers. They are the same painting with the same patches.
 - **What goes over the church** (`EAR`, `passCost`, `share`). Follow the light with a finger and read what it says. How much can be read depends on how dark it is.
-- **Arvid** (`LAMP`). Two buttons of the same size. `S.no` is 1 for No and 2 for built, and then one star is missing.
+- **Arvid** (`LAMP`). Two buttons of the same size. `S.works.cap` remembers that he has paid, so that he only does it once. `S.no` is 1 for No and 2 for built, and then one star is missing.
 - **Who minds whom** (`SEES`, `thread`, `round`, `helpTie`). A thread from window to window until it goes round all eight. After that nobody needs the thumb, and there is one lamp left (`OWN`, `S.lampOn`).
 - **The shift book** (`SHIFT`, `shifts`). Every night the shop was left alone for five hours is a line in it, from `S.gone.log`. `S.wage` is 0 when it is struck out, `S.works.flour` is the flour on the floor.
 - **The captain's bucket** (`FETCH`) brings half of what is in the other tills, three for one.

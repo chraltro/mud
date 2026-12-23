@@ -1,5 +1,5 @@
 /* The street in the night: seven windows, one wheel, a sky */
-#street{--bh:190px;--pw:max(100cqw,calc((100cqh - var(--bh))/1.5));--h:1;--k:0;--turn:0deg;--low:0;position:absolute;inset:0;z-index:7;background:#070b1c;color:#f7f9fb;overflow:hidden;opacity:0;transition:opacity .3s;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#street{--bh:190px;--pw:max(100cqw,calc((100cqh - var(--bh) + 14px)/1.5));--h:1;--k:0;--turn:0deg;--low:0;position:absolute;inset:0;z-index:7;background:#070b1c;color:#f7f9fb;overflow:hidden;opacity:0;transition:opacity .3s;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #street.on{opacity:1}#street[hidden]{display:none}
 #street .sp{position:absolute;bottom:calc(var(--bh) - 14px);left:50%;width:var(--pw);aspect-ratio:2/3;transform:translateX(-50%)}#street .sp[hidden]{display:none}
 #street .paint{position:absolute;inset:0;background-size:100% 100%}
@@ -38,11 +38,13 @@
 /* what is said about it */
 #street .sbox{position:absolute;left:0;right:0;bottom:0;min-height:var(--bh);background:var(--enamel);color:var(--ink);border-top:6px solid var(--rim);border-radius:22px 22px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 #ssay{font-size:16px;line-height:1.32;margin:0;animation:sw .25s;text-wrap:pretty}#sgo{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}#sgo .btn .money,#sgo .btn .money .ic{width:20px;height:20px}#sgo .bi{width:28px;height:28px;display:block}#sgo .bi .ic{width:100%;height:100%;display:block}
-.tape{font-weight:700;letter-spacing:.01em;line-height:1.5}.tape i{font-style:normal;display:inline-block;min-width:.32em;white-space:pre;color:#0000;border-bottom:2px solid #c4d0de}.tape i.h{color:inherit;border-color:#0000}
+.tape{font-weight:700;letter-spacing:.01em;line-height:1.5}.tape i{font-style:normal;display:inline-block;min-width:.32em;white-space:pre;color:#0000;border-bottom:2px solid #c4d0de}.tape i.h{color:inherit;border-color:#0000}.tape u{text-decoration:none;white-space:nowrap}
 .scoin{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--enamel);color:var(--ink);border:3px solid var(--rim);border-radius:7px;height:36px;padding:0 11px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;z-index:2}.scoin svg,.scoin .money,.scoin .ic{width:20px;height:20px}
 .shiftbook .hw{margin:0 0 12px}.shiftbook .hw1{font-variation-settings:"wght" 600;letter-spacing:.02em}.shiftbook .hw2{font-variation-settings:"wght" 420;letter-spacing:-.01em}.hw3{font-weight:700;margin:0 0 6px}.struck{text-decoration:line-through}
 .tiny{font-size:13px!important;color:var(--dim)}.btn.no{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--rim)}.picks .btn{height:54px}
 @media (max-height:640px){#street{--bh:168px}#ssay{font-size:15px}}
+@media (max-width:340px){#street{--bh:204px}}
+@media (max-width:360px){#sgo{gap:6px}#sgo .btn{padding-left:9px;padding-right:9px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){#street .haze,#street .put button::before{transition-duration:.01s}#street.stirs .near{animation:none}}
 .near.mine .bed{opacity:.75}#street .near.mine .room{display:none}
 /* the same street behind the customers, and on the page with everybody in it */
