@@ -1,0 +1,167 @@
+Make four separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 4 (icons sea 5) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Trawler: a stout blue and red fishing boat with a net hanging from a crane at the back
+2. Anglerfish: a dark brown round fish with huge teeth and a small glowing lamp on its forehead
+3. Seasickness: a round light green face with puffed cheeks leaning over a white railing
+4. Ice floe: a flat white and pale blue slab of ice floating in dark water
+5. Foghorn: a big red and brass horn on a small white tower with sound rings
+6. Pineapple: one golden pineapple with a green leafy crown
+7. Bad omen: a black bird sitting on an empty rocking chair on a ship's deck
+8. Packed lunch: a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
+Row 2:
+1. Parrot: a red parrot with blue and yellow wings sitting on a wooden perch
+2. Barrel: one brown wooden barrel with dark iron hoops
+3. Motorboat: a small white motorboat with a red stripe, nose up, foam behind
+4. Otter: a brown otter floating on its back with a mussel on its belly
+5. Fishwife: a stout woman with a headscarf and apron holding up a big fish and shouting
+6. Iceberg: a white iceberg with a small tip above the water and a huge blue lump below
+7. Lifebuoy: one orange and white ring lifebuoy with a rope around it
+8. Rescue: a hand in a yellow sleeve pulling another wet hand up over the edge of a boat
+Row 3:
+1. Fishing rod: a bent brown fishing rod with a line and a small red and white float
+2. Old boot: a wet brown leather boot hanging on a fish hook, dripping, with seaweed on it
+3. Blizzard: a swirl of white snow and grey wind around a half buried signpost
+4. Oilskins: an empty yellow raincoat and rain hat hanging on a peg
+5. Buoy: a red and white striped cone buoy with a bell on top, tilting in the water
+6. Diving helmet: a round copper diving helmet with a small round window and bolts
+7. One that got away: a snapped fishing line and a huge blue tail disappearing in the water
+8. Sail: one triangular cream sail full of wind on a short mast
+Row 4:
+1. Dinghy: a small round green rowing dinghy with a white rim
+2. Calculating machine: a big brass and grey machine of cogwheels and pulleys with a crank at the side and a small window with a paper strip coming out
+3. Bait: a shiny fish hook with half a shrimp on it
+4. Log line: a wooden reel of thin rope with knots in it at even distances and a small flat wooden board at the end
+5. Eider: a plump black and white duck with a pale green neck floating on water
+6. Walrus: a big brown walrus with two long white tusks and a thick moustache
+7. Fish story: two hands held very far apart with a tiny silver fish between them
+8. Concertina: a six-sided red and brass concertina, half open
+
+=== IMAGE 2 OF 4 (icons sea 6) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Hammock: a striped green and cream hammock hanging between two posts with a round bulge in it
+2. Spyglass: a brass and leather spyglass pulled out to full length
+3. Customs officer: a stern man in a dark blue uniform and cap looking into a suitcase with a torch
+4. Lighthouse keeper: a thin old man in a dark blue jumper with a ring of keys and an oil can
+5. Oars: two crossed wooden oars with red blades
+6. Ship's cat: a grey striped cat with a white chest asleep in a coil of rope
+7. Word from land: a small paper speech bubble cut out of newspaper with a yellow glow round it and no letters
+8. Sailing boat: a small blue sailing boat with one white sail heeling over
+Row 2:
+1. Eiderdown: a thick puffy cream quilt with one small feather sticking out
+2. Narwhal: a grey-blue spotted small whale with one long twisted cream tusk
+3. Sailor: a young sailor in a blue and white striped shirt and round white cap
+4. Deck mop: a mop with a brown handle and grey stringy head in a tin bucket
+5. Rower: a sweating man with his back turned forward, pulling two oars in a narrow boat
+6. Draugen: a dark figure in yellow oilskins with seaweed for a face, rowing half a boat
+7. Headwind: a puffing grey cloud face blowing straight at a tiny rowing boat
+8. North Pole: a red and white striped pole with a gold ball on top standing in white snow
+Row 3:
+1. Rubber duck: one bright yellow rubber duck with an orange beak
+2. Sea serpent: a green sea serpent with three humps above the water and a small surprised head
+3. Cod liver oil: a brown medicine bottle with a yellow oil drop on a big spoon and a small fish beside it
+4. Ferry: a chunky white and green car ferry with an open bow
+5. Harpoon: a long wooden harpoon with a barbed iron tip and a coil of rope
+6. Tall ship: a big brown wooden ship with three masts full of cream sails
+7. Polar explorer: a man in a big brown fur hood with icicles in his beard, holding ski poles
+8. Captain: an old captain with a white beard, a dark blue cap and gold buttons
+Row 4:
+1. Whale song: a blue whale with its mouth slightly open and three soft round sound rings drifting away
+2. Lifeboat: a covered orange lifeboat with a white stripe and a rope along the side
+3. Cabin boy: a small boy in a far too big striped shirt, bare feet, saluting
+4. Ghost ship: a pale green see-through sailing ship with torn sails on a patch of mist
+5. Icebreaker: a heavy red ship with a white top pushing through cracked ice
+6. Tugboat: a small sturdy red tugboat with a black funnel and tyres along the side
+7. Buccaneer: a grinning man with a red headscarf, gold earring and a striped sash
+8. Shanty: three small sailors with open mouths pulling on the same rope in a row
+
+=== IMAGE 3 OF 4 (icons sea 7) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Return ticket: a small stiff cream coloured ticket with one corner clipped and a red stripe
+2. Ship's biscuit: one round hard yellow-brown biscuit with holes and a bite mark that failed
+3. Ship's cook: a fat cook with a white hat, a wooden spoon and a tattoo on his arm
+4. Logbook: a thick dark blue book with a brass anchor on the cover and a wet corner
+5. Polar bear: a large white polar bear holding one paw in front of its black nose
+6. Compass: a round brass compass with a red and white needle, lid open
+7. Wooden leg: one turned wooden peg leg with a leather cup on top
+8. Jig: a sailor dancing with folded arms and one leg kicked high, sweat drops flying
+Row 2:
+1. Longing: a small lit window with a curtain and an empty chair turned towards the sea
+2. Sea chart: a rolled out cream chart with blue coastlines, a pair of brass dividers on it
+3. St Elmo's fire: the top of a dark wooden ship's mast with small cold blue flames at the tips
+4. Fiddler crab: an orange crab with one giant claw held like a violin under its chin
+5. Signal flag: a square flag in yellow and blue halves flying from a short stick
+6. Medal: a star-shaped gold medal on a blue and white ribbon
+7. Tattoo: a thick bare upper arm with a blue anchor and a red heart drawn on it
+8. Cutlass: a short wide curved sword with a brass hand guard
+Row 3:
+1. Siren: a woman with long dark green hair sitting on a rock, singing, with bird wings and a golden comb
+2. Grog: a dented tin mug with steaming brown drink and a slice of lime
+3. Swordfish: a blue fish with a very long pointed sword for a nose
+4. Sweetheart: a woman in a red dress and wind-blown brown hair waving a white handkerchief
+5. Lime: one bright green lime with a cut half showing its segments
+6. Scurvy: a yellowish smiling mouth with only three teeth left and one tooth falling
+7. Aquavit: a clear bottle of golden spirit with a sprig of dill and one tiny stemmed glass
+8. Long voyage: a wooden globe with a small ship on it and a dotted line going all the way round
+Row 4:
+1. Homecoming: an open house door with warm yellow light and a sea bag on the step, a brown dog jumping
+2. Figurehead: a carved wooden lady with a blue dress and yellow hair from the bow of a ship
+3. Emigrant: a man in a brown coat and cap sitting on a wooden trunk with a small bundle
+4. Farewell: a white handkerchief waving from a hand over the end of a wooden jetty
+5. Mutiny: a captain's blue hat being lifted off by three raised fists, one holding a spoon
+6. Equator: a small globe wearing a thick golden belt round the middle with a buckle
+7. Edge of the world: a flat disc of blue ocean with water pouring off the rim and a tiny ship turning round
+8. The horizon: a thin glowing golden line between blue sea and pale sky, held in two cupped hands
+
+=== IMAGE 4 OF 4 (icons sea 8) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. The innocent shark: a small grey toy shark standing on its tail, fins folded, looking deeply hurt
+2. The best chip: one fat golden chip on a small wooden fork, a little bite out of the top
+3. Day twelve: a loose yellowed logbook page with a big round bite out of the side and three green sucker marks
+4. The plug: a big black rubber bath plug with a heavy rusty anchor chain
+5. The actual length: a very small silver fish lying at one end of a very long plain wooden ruler
+6. The last long summer: one small red child's sandal full of yellow sand, with a daisy stuck in it
+7. The line: a thin red thread wound round a small blue globe, the loose end hanging down
+8. The crew: five small pale blue see-through sailors in a row, each holding a soup spoon
+Row 2:
+1. The eighth sea: a small blue sea with one white wave and one tiny island, inside an enamel washing-up bowl
+2. A heart: a round red tin heart with a brass wind-up key in its side
+3. The pillowcase: a white pillowcase with blue stripes, hanging from a clothes line by two wooden pegs
+4. Good advice: a fat yellow tube of sun cream, quite full, with a small orange sun on it
+5. The other 29 999: a high heap of small yellow rubber ducks, all looking the same way
+6. Verse twenty-three: a rolled up sheet of yellowed paper with a red lobster claw sticking out of the end
+7. The fortieth herring: a silver herring standing on its tail, with a small red bundle on a stick over its shoulder
+8. The last match: one big wooden match with a round red head, standing upright, not lit
+Row 3:
+1. The X: two rough planks nailed together in a slanting cross, painted bright red, sand on them
+2. His dignity: a stiff white shirt collar with a black bow tie, dripping, standing upright on its own
+3. What she said: a white speech bubble with a small steaming plate of dinner in it, water dripping from its edge
+4. The key to room six: an old iron key chained to a shiny brass ball as big as an apple
+5. A pinch of nutmeg: a round brown nutmeg leaning on a tiny silver grater
+6. A reason to stay in: a pair of worn red checked slippers in front of a small black glowing stove
+7. His bearings: a thick shiny ring of steel balls, a ball bearing, with a red compass needle in the middle
+8. A good omen: one very long white feather standing upright, with a small golden sun shining on its tip
+Row 4:
+1. The name of a whale: an enormous blue dog collar with a brass tag in the shape of a whale
+2. The H in Mother: a blue and red tattoo heart with a ribbon across it, and a hole in the middle of the ribbon
+3. Thursday: a brass speaking trumpet with one small white calendar leaf fluttering out of the wide end
+4. Lesson two: one orange blown-up swimming armband with a silver whistle hanging from it
+5. A postscript: a torn strip of yellowed paper with a small drawing of a wooden chair on it
+6. The sixth minute: an old brass pocket watch, open, half covered in a crust of white salt crystals
+7. The other end: the loose end of a thick pale rope, quite clean, bound with blue thread, rising up like a snake
+8. A tear: one big clear blue drop inside a small glass bottle with a cork in it

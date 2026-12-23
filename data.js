@@ -508,6 +508,7 @@ DEEDS.push(
   ['Every last one of them', 'All fourteen stories, told to the end.', S => Object.values(S.folk).filter(f => f.step >= 3).length >= 14],
   ['Insurance job', 'You sold the fire and then you sold the new house.', S => Object.values(S.folk).some(f => f.home === 'new')]
 );
+const ALONG = { any: ['You need that yourself. You put it back under the counter.', 'There is only the one, and you carried it all the way here.'] };
 SAY.story = ['{X}. Yes. That is exactly it.', '{X}! I will tell you how it goes.', 'That will do it. Come and see.'];
 SAY.notit = ['It is a good {x}. It is not what I need.', 'Did you listen to any of that?', '{X} will not get me out of this.'];
 // The second half of a picky request
@@ -526,4 +527,4 @@ ${ITEMS.slice(s * 32, s * 32 + 32).map((it, n) => (n % 8 ? '' : `Row ${n / 8 + 1
 
 Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`;
 const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => sheetPrompt(s));
-if (typeof module !== 'undefined') module.exports = { has, nFam, plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
+if (typeof module !== 'undefined') module.exports = { ALONG, has, nFam, plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };

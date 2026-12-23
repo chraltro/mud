@@ -29,7 +29,9 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, small secrets |
 | `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
 | `yard.js`, `yard.css` | The page Out the back: the pit, the bench and the road |
-| `works.js`, `works.css` | The page The works in the city: the manual, the wire, the exchange and the minutes |
+| `works.js`, `works.css` | The page The works in the city: the manual, the wire, the exchange and the minutes. The page with a question (`page`) is used in all three places |
+| `paper.js`, `paper.css` | The paper at sea: the boats, the pencil line, the harbours, the wireless, the cable |
+| `street.js`, `street.css` | The street in the night: the windows, the wheel, what goes over the church, who minds whom, the shift book. Also the wheel at the lamp over the shelf (`G.dimWheel`) |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
@@ -43,19 +45,20 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard, works. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard, works, street, paper. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
     python3 -m http.server 8000      run it
     node tools/check.js              content check, instant
+    node tools/night.js              the rules of the street, one by one, instant
     node tools/sim.js                a bot plays 12 full games, cellar and ending too, about a minute
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea` and `night`. Run them at once
+    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky` and `ring`. Run four at once
     node tools/sim.js 4 city         the bot in another place
-    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With `village` or `city` only that one
+    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
@@ -121,20 +124,18 @@ The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the
 
 ## The other places
 
-The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and open the game with `?everywhere`. The browser tests `city`, `sea` and `night` put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
+The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and open the game with `?everywhere`. The browser tests put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
 
 There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely.
 
 - **Every place is a game of its own.** 256 things (224 to make, 32 lost), 14 people with stories, its own requests, riddles, deeds, hatch and tune. Things do not mix across places. `S` always holds the place you are in, and `S.at` keeps the others (`travel` in `engine.js`). `BY[x].at` says where a thing belongs, `here(S)` is the place you are in.
 - **The trunk** carries four things. The first sale of a thing from another place pays four times as much. Some doorsteps need something from elsewhere.
-- **One-thing ways** (`ONE` in each place file, `ALONE` for the words, `#alone` on the screen): the city takes things apart, the sea has a net that needs time, and in the night you turn the lamp down and tap the shadow that is wrong. It only nudges while it would work on what you hold.
+- **One-thing ways** (`ONE` in each place file, `ALONE` for the words, `#alone` on the screen): the city takes things apart, the sea has a net that is cast from a boat, and in the night you turn the lamp down with the wheel and tap the shadow that comes too late. It only nudges while it would work on what you hold.
 - **Closed shops** (`ACROSS` in `kin.js`): one in each place, opened in four or five steps, some of them things to leave on the doorstep (`LEAVE`), some of them to be done by hand (`wipe`, `signal`, `still` in `roam.js`). `S.sib[place]` is how far one is, `kin(S)` who has come out.
 - **After the ending and all three:** the captain offers one more thing (`TABLE`), then a step that was not there before (`STEP13`).
 - **The gate.** A place is only offered to the player when it is in `READY` in `places.js`, and it goes in there when its pictures are painted. `?everywhere` in the address opens all of them, for testing. Stand-in shapes are for testing only, the player never sees them.
 
 ### The city
-
-Rebuilt after `STORY.md`. The sea and the night are still the old versions and will be rebuilt the same way.
 
 - **It is dark when you arrive.** The machines are there and nobody knows what they were for. `BY[x].wakes` names the invention that wakes a thing; until then `asleep(S, x)` is true, it is grey on the shelf, nobody buys it (`offer` answers `dead`, and it costs no patience), and mixing it only makes you wonder. `INVENT` in `places.js` holds the four inventions. They go along to every place without taking up room in the trunk (`along`).
 - **The manual** (`BENCH` in `city.js`, `page` in `engine.js`). A page with three holes. Three things from three different groups, one from each. What is right stays in its hole, a near miss says something of its own (`else`), and otherwise you get a family. Electricity, then the Telephone and the Engine.
@@ -147,9 +148,39 @@ Rebuilt after `STORY.md`. The sea and the night are still the old versions and w
 
 The bot's numbers in the city: Electricity after 150 to 210 mixes, the Telephone and the Engine between 200 and 310, everything after about 550, a hit rate from 55 percent down to 37, and between 8,000 and 14,000 coins left, which the rope to the sea is meant to take.
 
+### The sea
+
+Everybody out there has lost their way, and nobody knows where anything is. You have one sheet of paper. The rules are `BOATS` in `engine.js`, the tables are in `sea.js`, the screen is `paper.js`.
+
+- **The paper** (`CHART`). Tap a boat lying at the quay, and keep the finger on the paper: they row where the finger goes, and they sing out how many fathoms there are. The pencil line stays. When the finger is lifted they lie still, wherever they are. Nobody comes home by themselves, and the game does not remind anybody of it. That is the point.
+- **Harbours** (`HARBOURS`) want something for everybody and complain about it afterwards, as the parts of the city do. Things have to be rowed out (`load`, `land`).
+- **Crates** are put down where there is water enough for the captain, and have to be fetched (`S.paper.put`, `come`).
+- **The wireless** (`VOICES`, `CABLE`) has a dial, and what is heard is a line to follow. Then the sonar, the cable in pieces, and the machine that is asked for a course.
+- **What is found** is told in pictures: `laid`, `lamps`, `fleet`. The captain has a hill of his own.
+- `S.paper` holds all of it: the line, the boats, what has been sounded, the harbours.
+
+The bot's numbers at sea: about 550 mixes, the Wireless after 150 to 160, the cable after 340 to 375, the machine after about 480, 36 trips, 13 to 14 minutes with the finger down, and 1,400 to 1,700 coins left.
+
+### The night
+
+Nobody in the street has slept for seventy years, because the relief never came. The rules begin at `street` in `engine.js`, the tables are in `night.js`, the screen is `street.js`.
+
+- **The street** opens behind the lamp beside the families when there is a Night shift. Seven windows (`POSTS`). From the first dark one on two people ask at a time, and whoever is left standing costs more (`OWED`, `asking`, `settle`).
+- **One lamp.** The overtime, then something of yours that sits there instead (`watch`), then the thumb on the wheel. Down while they breathe out, still while they breathe in (`wick`: too fast above 44 px a second, 12 px too much on the breath in, three times and they get up, three times up and they put it out themselves). What they have bought in the shop decides how they lie (`bed`). Six mixes later what you left there has done something, and wants something else (`bad`, `amiss`).
+- **What it does.** For each dark window the haze over the sky gets thinner, in the street and behind the customers. They are the same painting with the same patches.
+- **What goes over the church** (`EAR`, `passCost`, `share`). Follow the light with a finger and read what it says. How much can be read depends on how dark it is.
+- **Arvid** (`LAMP`). Two buttons of the same size. `S.no` is 1 for No and 2 for built, and then one star is missing.
+- **Who minds whom** (`SEES`, `thread`, `round`, `helpTie`). A thread from window to window until it goes round all eight. After that nobody needs the thumb, and there is one lamp left (`OWN`, `S.lampOn`).
+- **The shift book** (`SHIFT`, `shifts`). Every night the shop was left alone for five hours is a line in it, from `S.gone.log`. `S.wage` is 0 when it is struck out, `S.works.flour` is the flour on the floor.
+- **The captain's bucket** (`FETCH`) brings half of what is in the other tills, three for one.
+
+The bot's numbers in the night: about 540 mixes, the rocket after 240 to 280, the satellite after 280 to 340, the ring after 390 to 430, 12 lamps in about 60 breaths, and 9,000 to 17,000 coins left. The numbers for the thumb have never been tried on a real phone. They are at `FAST` in `engine.js` and `reach2` in `street.js`.
+
 ### Opening a place
 
-What a place needs before it goes into `READY`: eight icon sheets (add the numbers to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file.
+What a place needs before it goes into `READY`: eight icon sheets (add the numbers to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
+
+The orders are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before.
 
 ## Adding content
 
@@ -201,6 +232,7 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - Loaded icon sheets live in IndexedDB.
 - iPhones clear what a page has saved after about a week without a visit, unless it is on the home screen. Settings says so on an iPhone, and the game asks the browser to keep the data (`persist`).
 - Settings, Move your shop, copies a save as text and pastes it on another device.
+- `S.gone.log` remembers when the shop was left alone for more than five hours: from, to, and what was in the till.
 - `S.low`, `S.back`, `S.seen`, `S.nob`, `S.body`, `S.end`, `S.goose`, `S.cards` belong to the hidden half. `mud-and-sundry-before` remembers that a shop was emptied.
 
 ## Look

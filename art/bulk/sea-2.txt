@@ -1,0 +1,37 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (chart) ===
+Portrait 2:3, filling the whole picture edge to edge. An old sheet of sea chart paper lying flat on a dark wooden table, seen from straight above. It is the background of a page the player draws on, so the paper has to be calm. It is yellowed, has been folded twice each way, one corner is torn off, there is the ring from a coffee cup near the lower right and there are two small brown spots. The paper is completely blank: no lines, no compass rose, no coast, no letters and no numbers. The table shows as a narrow border all the way round.
+
+=== IMAGE 2 OF 5 (laid) ===
+Portrait 2:3, filling the whole picture edge to edge. A very quiet picture in a game that is otherwise funny. The kitchen of a house where nobody has been for a very long time, in grey light through a dusty window.
+In the middle, from two fifths of the way down to four fifths: a table laid for four with plates, glasses, forks and knives, all of it under a thin even layer of dust, and four chairs drawn up. Beside every plate lies one flat black stone with rounded corners, the size of a hand. Nobody is sitting there.
+In the upper left an open door, and in it the captain from the attached sheet of faces, full figure, with his cap in his hand. On the right a cupboard with a few jars.
+No other people, no bones, nothing frightening. No calendar and no clock. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== IMAGE 3 OF 5 (lamps) ===
+Portrait 2:3, filling the whole picture edge to edge. The most beautiful picture in this part of a game, and also the saddest. Night. We stand at the top of a long green hill and look down towards the sea. Straight rows of low wooden posts, and on every post a small oil lamp that is lit, row behind row, all the way down to the shore, like a street with no houses. No crosses, no stones, no names.
+In the lowest quarter, on the right, the captain from the attached sheet of faces bends over the last post with a burning match in his hand and an oil can beside him: that one lamp is dark.
+The middle of the picture, without him, has to work as a picture of its own, because it is shown alone first. Across the upper quarter dark water, and on it a dozen small rowing boats lying still, all of them with the bow towards the hill. No text and no letters anywhere.
+
+=== IMAGE 4 OF 5 (fleet) ===
+Portrait 2:3, filling the whole picture edge to edge. The end of a long story in a game, and a happy one. Evening at sea, low golden light.
+In the lower half a small jetty and eleven wooden houses on bare rock, seen from the water. Many small rowing boats and a few larger ones are coming in side by side, far too many for the jetty, all of them with the bow the same way, and people are standing up in them.
+In the upper part, far out, a very large old white passenger ship lying still with its steps let down to the water. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== IMAGE 5 OF 5 (boats) ===
+Landscape 2:1. A sprite sheet of 8 separate pictures, 4 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 80 percent of it and never touching another cell. No text, no letters, no numbers, no lines.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Every boat is seen from straight above, exactly from above, with its bow pointing straight up. No water, no waves, no shadow under them.
+Row 1:
+1. a small wooden rowing boat with three people in yellow oilskins, two of them rowing with the oars out to both sides, the third sitting in the bow
+2. the same boat and the same three people, sitting still, the oars laid in
+3. a smaller black tarred dinghy with three people in dark blue jerseys, two rowing with the oars out, one in the bow
+4. the same dinghy, everybody sitting still, the oars laid in
+Row 2:
+1. a short stubby fishing trawler with a small wheelhouse
+2. the same trawler with one thick black cable running out over its stern, straight down
+3. a small old grey rowing boat with one person in it, sitting still, the oars laid in
+4. a round brass dial seen flat from the front with one black pointer pointing straight up, no letters and no numbers on it

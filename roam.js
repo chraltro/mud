@@ -32,13 +32,14 @@ G.on.alone = async () => {
 $('alone').addEventListener('click', () => G.on.alone());
 
 /* ---------- the lamp: the shelf in the dark, where some things look like something else ---------- */
-function lampUp(quiet) { if (!dim) return; dim = 0; clearTimeout(dimT); delete G.S.dim; app.classList.remove('dim'); $('grid').querySelector('.extra')?.remove(); G.breath(0); if (!quiet) { tone(500, 0, .12, 'sine', .08, 900); msg('', next('lampup', here(G.S).ALONE.up)); } G.drawShelf(); }
+function lampUp(quiet) { if (!dim) return; dim = 0; clearTimeout(dimT); delete G.S.dim; app.classList.remove('dim'); G.dimWheel(0); $('grid').querySelector('.extra')?.remove(); G.breath(0); if (!quiet) { tone(500, 0, .12, 'sine', .08, 900); msg('', next('lampup', here(G.S).ALONE.up)); } G.drawShelf(); }
 function lamp() {
   const S = G.S, A = here(S).ALONE, c = lampCost(S); if (dim) return lampUp(); if (S.coins < c) return msg('The lamp', A.poor);
-  G.drop(); S.coins -= c; dim = 1; Object.defineProperty(S, 'dim', { value: 1, configurable: true, enumerable: false }); G.save(); G.drawPurse(); G.drawShelf(); app.classList.add('dim'); G.breath(1); tone(420, 0, .5, 'sine', .1, 70); $('shelf').scrollTop = 0; msg('', next('lamp', A.what2));
+  G.drop(); S.coins -= c; dim = 1; Object.defineProperty(S, 'dim', { value: 1, configurable: true, enumerable: false }); G.save(); G.drawPurse(); G.drawShelf(); app.classList.add('dim'); G.dimWheel(1); $('shelf').scrollTop = 0; msg('', next('lampturn', A.turn));
   if (Math.random() < .12 && count(S) > 30) setTimeout(() => { if (!dim) return; const e = document.createElement('button'), g = $('grid'); e.className = 't extra'; e.innerHTML = `<span>${G.pix('eyes2') || ''}</span><span></span>`; g.insertBefore(e, g.children[Math.min(g.children.length, 6 + Math.random() * 9 | 0)] || null); }, 2600);
-  dimT = setTimeout(() => lampUp(), 15000);
+  G.lampLow = () => { if (!dim) return; if (!quiet_) { quiet_ = 1; G.breath(1); tone(420, 0, .5, 'sine', .1, 70); msg('', next('lamp', A.what2)); } burn(); }; let quiet_ = 0; burn();
 }
+const burn = () => { clearTimeout(dimT); dimT = setTimeout(() => lampUp(), 15000); }; // it burns for a quarter of a minute after you have let go of it
 G.on.dark = async (id, el) => {
   const S = G.S, A = here(S).ALONE; if (working) return; if (el.classList.contains('extra')) { S.seen.extra = 1; tone(58, 0, 1.6, 'triangle', .3, 38); buzz([80, 40, 200]); el.classList.add('gone'); working = 1; await wait(500); working = 0; lampUp(1); G.save(); return msg('', A.extra); }
   const r = alone(S, id); if (r.type !== 'new') { tone(130, 0, .2, 'triangle', .12, 100); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); return msg('', say(r.text, id)); }

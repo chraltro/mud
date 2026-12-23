@@ -1,0 +1,53 @@
+/* The paper: a chart on a dark table, a box of words under it */
+#paper{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:7;background:#12161f;overflow:hidden;opacity:0;transition:opacity .3s;touch-action:none;-webkit-user-select:none;user-select:none;--pen:#1b2740}
+#paper.on{opacity:1}#paper[hidden]{display:none}
+#paper .tbl{position:absolute;inset:0;background:#2a1d16 50% 100%/cover no-repeat}
+#paper .sheet2{position:absolute;left:0;top:0;width:calc(100*var(--px));height:calc(170*var(--px));left:50%;translate:-50% 0;background:#efe4c8;box-shadow:0 8px 30px #0009;transition:background .8s}
+#paper .sheet2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#paper .wash circle{fill:#d3dfe0}
+#paper .shore path,#paper .cable,#paper .line,#paper .jetty{fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}
+#paper .shore path{stroke-width:.7}#paper .jetty{stroke-width:1.1}
+#paper .cable{stroke:#8a4a2c;stroke-width:.6}#paper .cable.old{stroke-dasharray:1.4 1.6;stroke:#6d6557}
+#paper .line{stroke-width:.35;opacity:.55}#paper .line.way{stroke-dasharray:.4 1.6;stroke-width:.7;opacity:.8;stroke:#2147b8}
+#paper .rock{stroke:#c3262f;stroke-width:.9;stroke-linecap:round;fill:none}#paper .rock.new{stroke-width:1.2}
+#paper text{font-family:'Familjen Grotesk',sans-serif;fill:var(--pen)}
+#paper .no{font-size:3px;text-anchor:middle;dominant-baseline:middle;opacity:.62}
+#paper .nm{font-size:3.1px;fill:#8d1c23}#paper .hn{font-size:3.4px;font-weight:700}
+#paper .hb{fill:#fbf4dd;stroke:var(--pen);stroke-width:.6}
+#paper .ring{fill:none;stroke:#c3262f;stroke-width:.55}
+#paper .dim>rect{fill:#16213d;opacity:.5}
+#paper .wire{font-size:6.2px;paint-order:stroke;stroke:#efe4c8;stroke-width:1.6px;font-weight:700;text-anchor:middle;fill:#7c3115;animation:wireIn .3s both}
+@keyframes wireIn{from{opacity:0}}
+#paper .top{position:absolute;inset:0}
+#paper .top>*{position:absolute;left:calc(var(--x)*var(--px));top:calc(var(--y)*var(--px))}
+#paper .boat{width:56px;height:64px;margin:-32px 0 0 -28px;background:none;border:0;padding:0;touch-action:none;z-index:2}
+#paper .boat s{position:absolute;left:8px;top:12px;width:40px;height:40px;rotate:var(--a,0deg);transition:scale .16s}
+#paper .ic{display:block;width:100%;height:100%}
+#paper .boat.pull s{scale:1.07 .95}#paper .boat.sel::before,#paper .boat:focus-visible::before{content:"";position:absolute;left:4px;top:8px;width:48px;height:48px;border-radius:50%;border:2px solid #f5bb30}
+#paper .boat:focus{outline:0}
+#paper .boat>i{position:absolute;left:36px;top:34px;width:22px;height:22px;filter:drop-shadow(0 1px 1px #0006)}
+#paper .boat em{position:absolute;left:50%;top:-14px;translate:-50% 0;white-space:nowrap;font:700 14px/1 'Familjen Grotesk',sans-serif;color:#fff;background:#1b2740;border-radius:12px;padding:5px 9px;opacity:0;pointer-events:none}
+#paper .boat em.cry{animation:shout 1.5s both}#paper .boat em.n2{background:#a8540f}#paper .boat em.n3{background:#c3262f}
+@keyframes shout{0%{opacity:0;transform:translateY(5px)}10%,72%{opacity:1;transform:none}100%{opacity:0}}
+#paper .light{width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:radial-gradient(circle,#fff6d2 0 9%,#f6b940aa 14%,#f6b94000 62%);animation:seen 3.4s infinite}
+@keyframes seen{50%{opacity:.62}}
+#paper .five{width:26px;height:26px;margin:-13px 0 0 -13px;rotate:var(--a);transition:rotate 1.4s}
+#paper .letter{width:44px;height:44px;margin:-22px 0 0 -22px;background:none;border:0;padding:8px}#paper .letter .ic{width:28px;height:28px}
+#paper .pingo{width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #2147b8;border-radius:50%;animation:pingo 1.1s ease-out both;pointer-events:none}
+@keyframes pingo{to{transform:scale(calc(5.2*var(--px)/1px));opacity:0;border-width:.3px}}
+#paper .sbox{position:absolute;left:0;right:0;bottom:0;min-height:132px;z-index:4;background:var(--enamel);color:var(--ink);border-top:6px solid var(--rim);border-radius:22px 22px 0 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+#psay2{font-size:16px;line-height:1.3;margin:0;text-wrap:pretty}#pgo{display:flex;flex-wrap:wrap;gap:8px}#pgo:empty{display:none}#pgo .btn .money,#pgo .btn .money .ic{width:20px;height:20px}
+#paper .pbox p{animation:traySay .24s both}@keyframes traySay{from{opacity:0;transform:translateY(4px)}}
+#paper .strip{display:inline-block;background:#fdf6e0;color:#1b2740;border-radius:3px;padding:6px 10px;font-variant-numeric:tabular-nums;box-shadow:0 1px 4px #0005;white-space:pre-wrap}
+#paper .dial{position:absolute;left:50%;bottom:158px;translate:-50% 0;width:190px;height:190px;border-radius:50%;background:#0f1522e6;z-index:3;touch-action:none}
+#paper .sheet2::after{content:"";position:absolute;inset:0 -100vw -100vh;background:#0b0f18;opacity:0;transition:opacity .3s;pointer-events:none}#paper.dials .sheet2::after{opacity:.62}
+#paper .dial>i{position:absolute;inset:14px;display:grid}
+#paper.crunch .sheet2{animation:crunch .42s}@keyframes crunch{20%{transform:translate(5px,-3px)}45%{transform:translate(-6px,2px)}70%{transform:translate(3px,1px)}}
+#paper.still .top{pointer-events:none}#paper.all .boat s{transition:rotate .2s}
+#paper.looks .boat s,#paper.looks .five,#paper.rowhome .boat s,#paper.rowhome .five{rotate:180deg!important;transition:rotate 1.4s}
+#paper.rowhome .boat,#paper.rowhome .five{transition:left 4.4s ease-in-out 1s,top 4.4s ease-in-out 1s,translate 4.4s 1s,opacity .8s 4.8s;left:calc(52*var(--px));top:calc(160*var(--px));translate:0 0!important;opacity:0}
+#paper.rowhome .boat.leads{transition-delay:0s,0s,0s,4s}#paper .stub{width:44px;height:40px;margin:-20px 0 0 -8px;background:none;border:0;z-index:1}#paper.points .boat{pointer-events:none}#paper.wickonly{background:#05070d}
+#paper .wick0{position:absolute;inset:0;background:#05070d;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:0;transition:opacity .4s;color:#f1ead8;text-align:center}
+#paper .wick0.on{opacity:1}#paper .wick0 button{position:relative;width:150px;height:150px;background:none;border:0;touch-action:none}
+#paper .wick0 button>i:last-child{position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,#ffd77a,#ffd77a00 62%);opacity:calc(var(--q,0)*.6);pointer-events:none;scale:calc(.3 + var(--q,0)*.7)}
+@media (prefers-reduced-motion:reduce){#paper *{animation-duration:.01s!important;transition-duration:.01s!important}#paper .light{animation:none}}

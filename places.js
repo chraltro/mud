@@ -5,14 +5,14 @@ if (typeof module !== 'undefined') Object.assign(globalThis, require('./below.js
 // Everything that has its own version in every place. here(S) gives the one the shop is in
 const PLACE = {}, ONE = {}, EVEN = {}; // ONE: thing -> what one thing alone can turn into. EVEN: mixes that need a machine, but not that it works
 // What you have invented yourself comes along wherever the shop goes, and takes up no room in the trunk
-const INVENT = ['Steam engine', 'Electricity', 'Telephone', 'Engine'];
+const INVENT = ['Steam engine', 'Electricity', 'Telephone', 'Engine', 'Wireless', 'Sonar', 'Calculating machine'];
 const here = S => PLACE[S.place] || PLACE.home, home = S => here(S) === PLACE.home;
 PEOPLE.forEach(p => p.at = p.id === 'stranger' ? '*' : 'home');
 PLACE.home = { id: 'home', name: 'The village', short: 'Village', to: 'the village', from: 'the village', road: 'Where you came from.', BACK: ['The captain ties you up where you were. There is a square on the quay that has stayed dry.', 'Everybody has been standing outside, looking at the place where the shop was. They act as if they were just passing.', 'You are back. Somebody has left a pear on the step.', 'It smells of rain and bread. It is a little longer than you remember.'], START, CRATES, WANTS, AFTER, AFTER2, ALSO, EVENTS, SAY, DEEP, DOWN, HATCH, KEY: 'Key', FIRST: ['anton', 'build'], WIN: "Philosopher's stone" };
 
 function grow(id, d) {
   const last = FAMS.pop(); Object.assign(FAM, d.FAM); FAMS.push(...Object.keys(d.FAM), last); // the lost ones stay last
-  d.THINGS = plant(d.RAW, id); delete d.RAW; d.THINGS.forEach(i => { if (i.fam === 'lost') i.depth = 10; }); Object.assign(ONE, d.ONE); const made = [...Object.values(d.BENCH || {}), ...d.CALLS || []].map(x => x.make).filter(Boolean); deepen(d.START, [...d.CRATES, ...made.map(x => [x])], d.ONE); // what nobody can mix: it comes off the bench or out of a talk
+  d.THINGS = plant(d.RAW, id); delete d.RAW; d.THINGS.forEach(i => { if (i.fam === 'lost') i.depth = 10; }); Object.assign(ONE, d.ONE); const made = [...Object.values(d.BENCH || {}), ...d.CALLS || [], ...d.EAR || [], ...(d.PAPERS || []).map(x => ({ make: x }))].map(x => x.make).filter(Boolean); deepen(d.START, [...d.CRATES, ...made.map(x => [x])], d.ONE); // what nobody can mix: it comes off the bench or out of a talk
   for (const w in d.DEAD) for (const x in d.DEAD[w]) BY[x].wakes = w; if (d.EVEN) d.EVEN.split(/[,\n]/).filter(Boolean).forEach(k => { const q = key(...k.split('+')); if (!R[q]) throw Error('Not a recipe: ' + k); EVEN[q] = 1; });
   d.PEOPLE.forEach(p => { p.at = id; }); PEOPLE.push(...d.PEOPLE); Object.assign(STORIES, d.STORIES); Object.assign(RIDDLES, d.RIDDLES); Object.assign(LOST, d.LOST); Object.assign(LINES, d.LINES); Object.assign(TAGNAME, d.TAGNAME);
   for (const T of [d.DEAD, d.BEFORE]) for (const w in T) for (const x in T[w]) LINES[x] = [[S => !S.got[w] && !((S.at[id] || {}).got || {})[w], T[w][x]], ...LINES[x] || []];
@@ -29,6 +29,6 @@ function grow(id, d) {
 // A place is only for sale when its pictures are painted. ?everywhere in the address opens them all, for trying things out
 const READY = ['home'], openTo = p => READY.includes(p) || READY.all;
 if (typeof location !== 'undefined' ? /everywhere/.test(location.search) : true) READY.all = 1; // and so does Node, for the bot
-const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare', 'pit', 'bench', 'trip', 'trips', 'works'];
+const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare', 'pit', 'bench', 'trip', 'trips', 'works', 'paper'];
 const TRUNK = 4;
 if (typeof module !== 'undefined') module.exports = { READY, openTo, PLACE, ONE, EVEN, INVENT, here, home, grow, LOCAL, TRUNK };

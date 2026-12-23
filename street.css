@@ -1,0 +1,53 @@
+/* The street in the night: seven windows, one wheel, a sky */
+#street{--bh:190px;--pw:max(100cqw,calc((100cqh - var(--bh))/1.5));--h:1;--k:0;--turn:0deg;--low:0;position:absolute;inset:0;z-index:7;background:#070b1c;color:#f7f9fb;overflow:hidden;opacity:0;transition:opacity .3s;container-type:size;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#street.on{opacity:1}#street[hidden]{display:none}
+#street .sp{position:absolute;bottom:calc(var(--bh) - 14px);left:50%;width:var(--pw);aspect-ratio:2/3;transform:translateX(-50%)}#street .sp[hidden]{display:none}
+#street .paint{position:absolute;inset:0;background-size:100% 100%}
+#street .dusk,.dusk{position:absolute;inset:0}
+.haze{position:absolute;inset:-60% 0 46%;background:linear-gradient(#5f6f9c,#7585ad 60%,#8a94b2 78%,#8a94b200);transition:opacity 2.4s ease-out;pointer-events:none}
+.hill{position:absolute;aspect-ratio:1.5;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#0a1130 40%,#0a1130cc 62%,#0a113000);mix-blend-mode:multiply;opacity:0;transition:opacity 2.6s ease-out .5s;pointer-events:none}.hill.out{opacity:.92}
+.hill.win{width:28.5%;aspect-ratio:1;background:radial-gradient(closest-side,#0d1638 34%,#16214fd9 56%,#2436718a 78%,#24367100)}.gap{position:absolute;left:24%;top:33%;width:3.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#0b1330 45%,#0b133000 72%);transform:translate(-50%,-50%);pointer-events:none}
+#street .put{position:absolute;inset:0}#street .put button{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0}
+#street .put button::before{content:"";position:absolute;inset:-52%;border-radius:50%;background:radial-gradient(closest-side,#0d1638 34%,#16214fd9 56%,#2436718a 78%,#24367100);mix-blend-mode:multiply;opacity:0;transition:opacity var(--fade,1.6s) ease-out;pointer-events:none}#street .put button.out::before{opacity:1}
+#street .put span{position:absolute;left:22%;top:12%;width:56%;aspect-ratio:1;filter:drop-shadow(0 1px 2px #0007)}#street .put span .ic,#street .put b .ic,#street .put b svg,#street .put span svg{width:100%;height:100%;display:block}
+#street .put b{position:absolute;left:14%;bottom:-14%;width:46%;aspect-ratio:1;filter:drop-shadow(0 2px 2px #0009)}#street .put b.two{left:46%}
+#street .put .there{transform:translate(-50%,-100%);aspect-ratio:1;border-radius:8px}#street .put .there::before{display:none}#street .put .there .ic,#street .put .there svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px #0008);transition:rotate .5s}#street .put .there svg,#street .put .there .ic{rotate:inherit}
+#street .put .door>span{transform:translateY(6%) scale(1.12);filter:drop-shadow(0 0 5px #ffd76e)}#street .put .who{width:13%}#street .put .who .ic,#street .put .who svg{width:100%;height:100%;display:block}
+#street .put .ask::after{content:"";position:absolute;right:4%;top:2%;width:13px;height:13px;border-radius:50%;background:#ffc928;border:2px solid #14284f}
+#street .threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}#street .threads path,#street .threads circle{fill:none;stroke:#ffe08a;stroke-width:.7;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #ffc928)}#street .threads .now{stroke-dasharray:1.6 1.6;opacity:.8}#street .threads .bad{stroke:#ff9b3d;stroke-width:1.1}
+#street .put .dome::before{display:none}#street .put .goes{filter:brightness(1.5) drop-shadow(0 0 14px #ffe08a)}#street .put .nods{opacity:.35;transition:opacity .5s}
+#street .sat{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(#fff 14%,#cfe3ff88 26%,#cfe3ff00 66%);opacity:0;pointer-events:none}#street.passing .sat{opacity:1}#street.passing .sat.faint{opacity:.16}#street .sat.held{background:radial-gradient(#fff 24%,#ffe08acc 40%,#ffe08a00 70%);transform:scale(1.9)}#street.passing .put{pointer-events:none}
+/* the window */
+#street .room{position:absolute;left:25%;top:13%;width:23%;aspect-ratio:1;opacity:.55;filter:brightness(.34) saturate(.55)}#street .room .ic,#street .room svg{width:100%;height:100%;display:block}
+#street .bed{position:absolute;left:12%;top:33%;width:46%;aspect-ratio:1;transform:translateY(calc(var(--k)*-3px)) scale(calc(1 + var(--k)*.012));transform-origin:50% 100%}#street .bed .ic,#street .bed svg,#street .lies{width:100%;height:100%;display:block}#street .lies{background-size:400% 200%}#street .near.up .bed{left:18%;width:36%;top:39%}
+#street .shade{position:absolute;inset:-30% 0 0;pointer-events:none;background:radial-gradient(circle at 76% 66%,#0a113000 calc(6% + var(--h)*20% + var(--g)*var(--h)*3%),#0a1130f2 calc(26% + var(--h)*60% + var(--g)*var(--h)*7%));opacity:calc(1 - var(--h)*.42)}
+#street .shade.full{background:#0a1130;opacity:calc((1 - var(--h))*(1 - var(--h))*.86)}
+#street .flame{position:absolute;left:76%;top:59%;width:80%;aspect-ratio:1;transform:translate(-50%,-50%) scale(calc(.25 + var(--h)*.75 + var(--g)*var(--h)*.06));border-radius:50%;background:radial-gradient(#fff6d8aa 2%,#ffd76e88 9%,#ffb43c44 26%,#ffb43c00 66%);opacity:calc(.06 + var(--h)*.9);mix-blend-mode:screen;pointer-events:none}
+#street.dark .flame{animation:bead 1.3s forwards}@keyframes bead{0%{opacity:.5;filter:none}30%{opacity:.9;filter:hue-rotate(180deg) saturate(2);transform:translate(-50%,-50%) scale(.12)}100%{opacity:0;transform:translate(-50%,-90%) scale(.2)}}#street.bead .flame{opacity:.9;filter:hue-rotate(180deg) saturate(2);transform:translate(-50%,-50%) scale(.14)}
+#street .lampx{position:absolute;left:58%;top:47%;width:42%;aspect-ratio:1;pointer-events:none}
+.lamp3{position:absolute;inset:0;display:block;pointer-events:none}.lamp3 b{position:absolute;inset:0;display:block}.lamp3 .ic,.lamp3 svg{width:100%;height:100%;display:block}.lamp3 .glass{position:absolute;left:32.5%;top:27%;width:20.5%;height:27%;border-radius:50%;background:radial-gradient(#8d8193 52%,#8d819300 74%)}
+.lamp3 .wick{clip-path:ellipse(8.4% 13.6% at 42.7% 42.2%);transform-origin:42.7% 54.5%;transform:scale(calc(.12 + var(--h,1)*.88))}#street.dark .lamp3 .wick{opacity:0;transition:opacity .5s}
+.lamp3 .glint{position:absolute;left:61.5%;top:53%;width:19%;height:24%;border-radius:50%;background:repeating-linear-gradient(#fff0 0 14px,#fff9 20px,#fff0 26px);background-position:0 var(--turn,0px);mix-blend-mode:soft-light}
+#street .wheel{position:absolute;left:87.8%;top:65.2%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;touch-action:none;outline-offset:6px}
+#street .on1{position:absolute;left:8%;top:73%;width:22%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #0008)}#street .on1.on2{left:29%}#street .on1 .ic,#street .on1 svg{width:100%;height:100%;display:block}
+#street.stirs .near{animation:creak .3s}@keyframes creak{25%{transform:translateX(calc(-50% - 3px)) rotate(-.4deg)}75%{transform:translateX(calc(-50% + 3px)) rotate(.4deg)}}
+#street .wheel::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:4px solid #ffc928;opacity:0;transition:opacity .25s}#street.helped.breathes .wheel::after{opacity:1}
+#street.corner .room{display:none}
+#street.white .haze{opacity:1!important;background:linear-gradient(#f3f2ec 70%,#f3f2ecb8);inset:-60% 0 0;transition-duration:.6s}#street.white .hill,#street.white .there{opacity:0!important;transition-duration:.6s}
+#scene.whited{background:#f4f1e4;color:#14284f}
+/* what is said about it */
+#street .sbox{position:absolute;left:0;right:0;bottom:0;min-height:var(--bh);background:var(--enamel);color:var(--ink);border-top:6px solid var(--rim);border-radius:22px 22px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+#ssay{font-size:16px;line-height:1.32;margin:0;animation:sw .25s;text-wrap:pretty}#sgo{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}#sgo .btn .money,#sgo .btn .money .ic{width:20px;height:20px}#sgo .bi{width:28px;height:28px;display:block}#sgo .bi .ic{width:100%;height:100%;display:block}
+.tape{font-weight:700;letter-spacing:.01em;line-height:1.5}.tape i{font-style:normal;display:inline-block;min-width:.32em;white-space:pre;color:#0000;border-bottom:2px solid #c4d0de}.tape i.h{color:inherit;border-color:#0000}
+.scoin{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--enamel);color:var(--ink);border:3px solid var(--rim);border-radius:7px;height:36px;padding:0 11px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;z-index:2}.scoin svg,.scoin .money,.scoin .ic{width:20px;height:20px}
+.shiftbook .hw{margin:0 0 12px}.shiftbook .hw1{font-variation-settings:"wght" 600;letter-spacing:.02em}.shiftbook .hw2{font-variation-settings:"wght" 420;letter-spacing:-.01em}.hw3{font-weight:700;margin:0 0 6px}.struck{text-decoration:line-through}
+.tiny{font-size:13px!important;color:var(--dim)}.btn.no{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--rim)}.picks .btn{height:54px}
+@media (max-height:640px){#street{--bh:168px}#ssay{font-size:15px}}
+@media (prefers-reduced-motion:reduce){#street .haze,#street .put button::before{transition-duration:.01s}#street.stirs .near{animation:none}}
+.near.mine .bed{opacity:.75}#street .near.mine .room{display:none}
+/* the same street behind the customers, and on the page with everybody in it */
+#app[data-place=night] #hills{background:#0b1330;overflow:hidden}#hills>.sp{position:absolute;left:0;right:0;top:44%;aspect-ratio:2/3;transform:translateY(-44%)}#hills .paint,.nightland .paint{position:absolute;inset:0;background-size:100% 100%}
+.nightland{display:block;position:relative;width:100%;height:240px;border-radius:16px;overflow:hidden;background:#0b1330;isolation:isolate}.nightland .sp{position:absolute;left:0;right:0;top:58%;aspect-ratio:2/3;transform:translateY(-58%)}
+.selma{position:relative}.selma .flour{position:absolute;right:6px;top:18px;width:60px;height:60px}.selma .flour .ic{width:100%;height:100%;display:block}.asked>b{font:700 18px/1.3 "Familjen Grotesk",sans-serif!important;text-align:left;display:block}
+/* two buttons, the same size and the same white enamel. No is the lower one */
+.same{display:grid;gap:12px;margin-top:16px}.same button{height:60px;border-radius:12px;background:var(--enamel);color:var(--ink);border:4px solid var(--rim);font:400 19px "Bowlby One",sans-serif;box-shadow:inset 0 -5px 0 #dbe4ee}.same button:active{transform:translateY(2px)}

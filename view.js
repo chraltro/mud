@@ -176,6 +176,8 @@ function viewHTML(S, now = new Date()) {
     const f = S.folk[p.id], q = VPLOTS[i]; if (!f || !f.met || !q) return;
     L.near += vPut(house(PEOPLE.indexOf(p), f.home) + (night && f.home !== 'burnt' ? '<em></em><em></em>' : ''), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 13, cls: 'vw-house' });
   });
+  if (along(S, 'Wireless')) L.far += vPut(icon('Mast'), { v: '*mast', x: 700, b: 112, s: 58, pad: 4, cls: 'vw-noshade' }); // what the other places have sent home
+  if (night && ((S.at.night || {}).got || {}).Satellite) L.sky += `<b class="vw-s vw-over" data-v="*over"><span></span></b>`;
   GROWN.forEach((q, n) => { if (q.when(S)) L.near += vPut(grownPic(n), { v: '#' + q.id, x: q.land[0], b: q.land[1], s: q.land[2], pad: 4, cls: 'vw-noshade' }); });
   const gr = S.folk.birte && S.folk.birte.step || 0;
   if (gr) VGRAVES.slice(0, gr > 2 ? 5 : 4).forEach(q => L.near += vPut(vFig('grave', 'Stone'), { v: '*graves', x: q[0], b: q[1], s: 20, pad: 12 }));
@@ -194,6 +196,7 @@ function viewTap(target, S) {
   if (v[0] === '@') return { person: v.slice(1) }; if (v[0] === '#') { const q = GROWN.find(q => q.id === v.slice(1)), k = 'up ' + q.id; if (S.seen[k]) return q.tap; S.seen[k] = 1; return q.news; }
   return {
     '*shop': S.end ? 'Your shop. Somebody has put a chair outside.' : 'Your shop. From out here it looks as if there is nobody in it.',
+    '*mast': S.seen.word ? 'It is quiet up there. They have gone home.' : 'Somebody is talking up there. It is about the weather.', '*over': S.seen.queue === 3 ? 'It says that we are number three.' : 'It goes over us as well.',
     '*square': 'A square with no stars in it. About the size of a crate.', '*body': 'Nobody. He waves.', '*you': 'You. In boots.',
     '*graves': S.folk.birte && S.folk.birte.step > 2 ? 'Five. There is room for one more. She had it measured.' : 'Four. They all liked her cooking.',
     Sun: S.got.Ragnarok ? 'Somebody has taken a bite out of it.' : 'It goes down over there every evening. Nobody has gone to look.', Moon: 'You put that up there. It is a little crooked.'

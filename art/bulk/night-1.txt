@@ -1,0 +1,56 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (street) ===
+Portrait 2:3, filling the whole picture edge to edge. The most important picture in this part of a game. A street at night, seen from a little above, climbing from a stone quay at the bottom of the picture to a hill.
+The top two fifths are sky: deep blue black, full of small stars, with a clear Milky Way slanting from the lower left to the upper right.
+Below it stand seven houses. Each has exactly one large window, about a seventh of the width of the picture, warm yellow, with a small lamp on its sill and a soft pool of light on the wall round it, and nobody in it. The centre of each window has to be in this place, in per cent from the left and from the top: a white hospital house (22, 47); a tall narrow grey house with a flat roof (56, 48); a small round house with a dome, the only one whose window is dark (80, 40); a porter's lodge beside a gate (41, 61); a chapel beside a churchyard wall, with a round empty pit behind it (86, 60); a bakery with a broad chimney (16, 73); a small railway station with one track (60, 74).
+Behind and above the seven houses the whole hill is covered with small windows no bigger than grains of rice, all of them lit, far too many to count, thinning out towards the top.
+In the middle at the bottom an empty street corner with cobblestones (38, 86). At the lower right, on the quay, our own shop from the attached picture with its red and white striped awning, small, with one lit window (80, 90). Between the hospital and the grey house a church tower with a clock whose hands say four minutes past two.
+No people, no animals, no cars and no street lamps. The windows are the only light, so that the picture still works when one of them is covered. The hill and the wall have calm places where small things can be set. The band between 35 and 60 per cent of the height is also shown alone, wide and low, and has to work as a picture. No text and no letters anywhere.
+
+=== IMAGE 2 OF 5 (window) ===
+Portrait 2:3, filling the whole picture edge to edge. The background of a page in a game. One window seen from just outside, very close and straight on. A dark blue wooden frame, and a deep worn window sill across the lowest quarter, calm and empty.
+Behind the glass is a dark room with no furniture: only a plain back wall, a floor that one can just make out, and one empty hook on the left. The light comes from the right side of the sill, where a lamp will stand. The lamp is not in the picture. Everything is lit warmly, so that it can be made darker afterwards. Nobody is there. No text and no letters.
+
+=== IMAGE 3 OF 5 (faces night) ===
+Landscape 3:2. A sprite sheet of 32 separate character busts, like the attached sheet of faces. Head and shoulders, seen from the front, cut off straight at the chest, all heads the same size.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+There are 16 people. Rows 1 and 2 show each of them calm with a small friendly smile. Rows 3 and 4 show the same 16 again in the same order, same clothes, same pose, but cross: lowered eyebrows and a turned down mouth.
+Row 1 (and again in row 3):
+1. a girl of five with wild red hair standing up on one side, red cheeks, light blue pyjamas with yellow stars, eyes wide open and slightly crossed from tiredness
+2. a big soft man of fifty with a double chin, a dark blue uniform cap a little too large, a jacket with a shiny badge, clutching a torch under his chin so that it lights his worried face
+3. a tiny old woman with a white bun and enormous thick glasses that make her eyes huge, a crocheted shawl in many colours, a wicked little smile
+4. a round shaggy blue grey monster with two short horns, six small yellow eyes in two rows, one big underbite tooth, holding the corner of a white blanket under its chin, shy
+5. a woman of forty with brown skin and black hair in a net, a pale green nurse tunic, a small watch pinned upside down on her chest, dark rings under kind eyes
+6. a thin man of forty with completely flat hair on one side and a crease from the pillow on his cheek, purple bags under his eyes, a grey uniform jacket with a pencil behind one ear, a sleep mask on his forehead
+7. a strong young man with a blond beard full of flour, a white cap, a white shirt with rolled up sleeves, a tea towel over one shoulder, whistling
+8. a pale teenager with a long black fringe over one eye, a black hoodie, a silver chain, black nail polish on a hand holding the hood, deeply unimpressed
+Row 2 (and again in row 4):
+1. a woman of sixty with a long silver plait with small star pins in it, very pale skin, a dark violet coat, a round ring mark from a telescope around one eye
+2. a tall gaunt man of sixty with a long chin and gentle eyes, a black felt hat, a dark brown coat with earth on the shoulders, a small white snowdrop in the buttonhole
+3. a cheerful woman of fifty with green tinted skin and frizzy black hair with one white streak, a crooked dark green pointed hat with a cloakroom ticket stuck in the band, a wart on her nose
+4. a ghost lady in pale blue white, half transparent looking, painted in solid light colours, with an old fashioned high hairstyle and a high lace collar with a cameo, a polite faraway smile
+5. a woman of thirty five with both eyes closed and long loose brown hair, a white nightdress, one wellington boot tucked under her arm, a peaceful smile
+6. a man of fifty five with a coal black beard and a scar through one eyebrow, a dark red conductor cap with a brass wheel, a black coat with two rows of buttons, a whistle between his teeth
+7. exactly the lilac dust figure from the attached figure sheet: round and soft, made of grey lilac dust and fluff with woolly edges, big round pale eyes looking to the side, a dress of the same dust, a few loose tufts floating beside it, shy
+8. a very small, very old lady with dragonfly wings folded behind her, a white top hat, a black coat lined with hundreds of tiny white milk teeth like buttons, a jeweller loupe in one eye, a businesslike smile
+
+=== IMAGE 4 OF 5 (door night) ===
+Portrait 2:3, filling the whole picture edge to edge. A small old shop at night whose door stands open, though nobody is there, seen straight from the front. It has exactly the same shape as the attached closed shop with the blue shutters, as if it were its lost twin.
+Across the very top, over the full width: a striped awning with round scallops, stripes in faded lilac and grey, covered in dust and a few cobwebs.
+Just under the awning, centred, about 70 percent of the picture wide and one tenth of its height: a blank white enamel sign with a cobalt blue rim. The left half of the sign is hidden under a thick soft layer of dust.
+Exactly in the middle of the picture, its top edge at 40 percent of the height and its bottom edge at 76 percent, 56 percent of the picture wide: one wide open doorway in a dark violet frame, the door swung open inwards. Inside it is dark, one can only just see an old wooden counter with an even layer of pale dust on it and an unlit lamp hanging above.
+To the upper right of it, beside its corner, one small old yellowed paper note on a single nail, completely blank.
+The wall around it is dark blue violet wood. Along the bottom one broad doorstep with soft grey dust on it, untouched, without a single footprint, and under it dark cobblestones in pale moonlight. Quiet, sad and gentle, not horrible.
+No people, no animals, no text, no letters.
+
+=== IMAGE 5 OF 5 (under night) ===
+Portrait 2:3, filling the whole picture edge to edge. The place under a bed, as large as a room, seen straight on, where everything that people lose in the night ends up. It is the background of a phone game screen, and everything has to sit in exactly the same places as in the attached cellar picture. Mysterious and a little scary, never bloody or ugly.
+Top fifth: the thick wooden side of a bed frame across the whole width with a plain empty front, and the edge of a striped mattress bulging a little over it. In the upper right corner the lowest steps of a staircase with a little warm light falling on them from above.
+Upper middle: a wall with old dark violet wallpaper with faded stars, and a few deep dark mouse holes and cracks in it, empty, darker towards the sides.
+Exactly in the middle of the picture: a round hole in the floor with a low rim of torn floorboards, about one third of the picture wide, seen slightly from above, completely black inside.
+Lower half: plain dark floorboards with a thin even layer of dust and without any objects, very calm, getting darker towards the bottom edge.
+One faint warm light from the stairs, everything else cold, violet and blue. No people, no eyes, no animals, no rope, no text.

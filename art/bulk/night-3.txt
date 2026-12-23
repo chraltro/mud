@@ -1,0 +1,167 @@
+Make four separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 4 (icons night 1) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Dark: a round dark blue blot of night with two small stars and a soft wobbly edge
+2. Silence: a grey stone garden statue of an old man holding one finger to his lips
+3. Lamplight: a brass table lamp with a green shade throwing a warm yellow cone of light
+4. Bed: a small wooden bed with a white pillow and a blue cover
+5. Pitch dark: a square black wooden box with its lid open and only blackness inside
+6. Creak: a brown wooden door hinge, rusty and bent, with three curved noise lines
+7. Shadow: a small blue tin man with a long dark shadow stretching away from his feet, much taller than him
+8. Child: a small child in blue striped pyjamas holding a corner of a blanket
+Row 2:
+1. Dead silence: a church bell wrapped tightly in grey cloth and tied with string
+2. Under the bed: the lower half of a wooden bed with a black gap beneath it and one lost slipper sticking out
+3. Good book: a thick green book lying open and face down like a small tent on a white pillow
+4. Sleep: a round sleeping face with a blue nightcap and closed eyes
+5. Fear of the dark: two wide white eyes peering over the edge of a dark blue blanket
+6. Woods: a dense clump of tall black-green fir trees with a narrow path leading in
+7. Held breath: a round face with puffed red cheeks and lips pressed tight
+8. Fairy lights: a looped green wire with small yellow, red and blue bulbs glowing
+Row 3:
+1. Night light: a small round glowing yellow lamp shaped like a mushroom house
+2. Heartbeat: a red tin heart with a wind-up key in its side
+3. Stairs: a short wooden staircase with a red runner and a round knob on the banister
+4. Deep sleep: a tiny bed at the bottom of a deep blue well, somebody asleep in it
+5. Once upon a time: an old brown book with a golden clasp, glowing stars and a tiny castle rising from the pages
+6. Dark figure: a tall black silhouette of a man in a hat, standing in an open doorway of pale light
+7. Monster: a round furry green monster with two horns, big yellow eyes and a worried mouth
+8. Torch: a red metal pocket torch with a wide yellow beam
+Row 4:
+1. Bedtime story: a red picture book lying open on a small blue cushion
+2. Just one more: a wobbly tower of nine picture books in red, blue and yellow with a tiny hand on top
+3. Insomnia: a man lying flat in bed with huge round open eyes, blanket up to his chin
+4. Nightmare: a white pillow with a purple thundercloud above it and two orange eyes in the cloud
+5. Bunk bed: a wooden bunk bed with a ladder and two blue blankets
+6. Extra step: a wooden staircase whose bottom step hangs loose in black air with a foot reaching for it
+7. Fridge: a rounded white old refrigerator with the door open and yellow light coming out
+8. Growl: a dark open muzzle with white teeth and three rumbling red noise lines
+
+=== IMAGE 2 OF 4 (icons night 2) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Ghost story: an open dark blue book with a small white ghost rising out of its pages
+2. Shadow puppet: two hands crossed at the thumbs casting a black bird shadow on a yellow circle
+3. Not tired: a child sitting upright in a tiny bed with arms crossed and heavy half-closed eyes
+4. Dust bunny: a fluffy grey ball of dust with two long ears of lint
+5. Rustle: a round green bush with leaves flying off it and one bent twig
+6. Snoring: a sleeping man's big red nose with a saw cutting through a log above it
+7. Eyes in the dark: a black round shape with three pairs of glowing yellow eyes of different sizes
+8. Nap: a man's face hidden under a folded grey newspaper that puffs upwards
+Row 2:
+1. Prowler: a tiptoeing burglar in a striped jersey and black mask, shoes in one hand
+2. Worry: a small grey pebble with a frowning face sitting heavily on a dented white pillow
+3. Loose floorboard: a row of brown floorboards with one plank sticking up and a bent nail
+4. Scream: a wide open red mouth with a wobbling tonsil and jagged yellow noise lines around it
+5. Starry sky: a tall rounded slice of dark blue sky full of small yellow stars over a black hill
+6. Whisper: a hand cupped beside a small mouth with a tiny blue curl of breath
+7. Ceiling stars: a dark blue bedroom ceiling corner with five pale green glowing plastic stars, one peeling off
+8. Wolf on the wall: a black wolf-shaped shadow with open jaws on a patch of flowered cream wallpaper
+Row 3:
+1. Cottage: a tiny crooked cottage with a mossy roof and smoke from the chimney between fir trees
+2. Midnight snack: a cold chicken leg and a wedge of cheese on a plate lit from one side
+3. Sigh: a small pale blue cloud of breath drifting out of an empty armchair
+4. Mouse: a small grey mouse with round ears holding a crumb
+5. Father: a father with a brown beard and round glasses in a checked blue nightshirt
+6. Gravestone: a grey rounded gravestone with green moss, a small carved bird and a crooked lean
+7. Pile of clothes: a messy heap of green, red and blue clothes on the floor with one sleeve sticking up
+8. End of the world: a small blue globe cracked in two with orange fire inside and a tiny library book on top
+Row 4:
+1. Armchair: a big worn green armchair with wooden feet and a deep dent in the seat
+2. Coat on a chair: a dark brown overcoat and hat hung over the back of a wooden chair, looking like shoulders
+3. UFO: a round silver flying saucer with green lights and a pale beam beneath
+4. Fairy: a tiny glowing fairy with green dress, moth-like wings and hands on her hips
+5. Footsteps: a line of four dark shoe prints walking across pale floorboards
+6. Ogre: a big green-brown ogre in a nightshirt holding one foot and hopping
+7. Lost child: a small child in a yellow coat between two huge dark tree trunks, holding a shoe
+8. Mother: a mother in a green dressing gown with messy brown hair and open arms
+
+=== IMAGE 3 OF 4 (icons night 3) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Sleeping beauty: a sleeping blonde lady on a stone bed with green thorny vines growing round it
+2. Sandman: a small old man in a blue cloak sprinkling golden sand from a sack
+3. Black dog: a huge shaggy black dog with glowing red eyes sitting very upright
+4. Teddy bear: a worn brown teddy bear with one button eye and a patched ear
+5. Glass of water: a clear glass of water with small air bubbles
+6. Man in the corner: a hunched dark man-shape with a hat sitting in a room corner, two faint pale eyes
+7. Little brother: a small grinning boy in red pyjamas hanging upside down from a top bunk
+8. Echo: a small tin man shouting into a round stone arch with three fading copies of his open mouth
+Row 2:
+1. Moth: a fat beige moth with feathery antennae and two dark spots on its wings
+2. Moonlight: a pale silver-blue beam falling on a wooden floor in the shape of a window
+3. Imaginary friend: an empty small red chair with a paper party hat floating above it
+4. Bodyguard: a brown teddy bear standing at attention with a wooden sword and a saucepan helmet
+5. Phantom: a see-through pale blue lady-shaped mist with hollow dark eyes and trailing hem
+6. Lit window: a single glowing yellow four-pane window in a dark blue wall
+7. Hole in the floor: a jagged black hole in brown floorboards with splintered edges
+8. Black cat: a sleek black cat with yellow eyes and an arched back
+Row 3:
+1. Sleepwalker: a man in a white nightshirt walking with his arms stretched out and eyes closed
+2. Big secret: a small violet box wrapped in too much string with a big padlock on it
+3. Sheep number 412: a woolly white sheep in mid-jump over a small wooden fence, looking bored
+4. Cellar: a grey stone cellar hatch open in a floor with steps leading down into black
+5. Grandfather: an old man with white whiskers and a brown cardigan holding a pipe
+6. Goodnight kiss: a child's forehead with one red lip mark on it, eyes closed and smiling
+7. Wardrobe: a big brown wooden wardrobe with two doors, one slightly open
+8. Spinning wheel: a wooden spinning wheel with a sharp golden spindle and cream thread
+Row 4:
+1. Cold breath: the back of a man's neck with raised hairs and a pale blue curl of air touching it
+2. Knock: a brown door with an iron door knocker shaped like a ring and three noise lines
+3. Blackout: a pulled-out black plug and a dark light bulb with a curl of smoke
+4. Empty chair: a plain wooden kitchen chair with a folded brown cardigan over its back, alone
+5. Howl: a small grey dog on a red kennel roof, nose straight up, mouth open, three curved noise lines
+6. Pillow: one plump white pillow with thin blue stripes and a dent in the middle
+7. Baby: a round baby in a pale blue sleepsuit with one curl and a wide open crying mouth
+8. Crumbs in bed: a scatter of golden bread crumbs and a crust on a white wrinkled sheet
+
+=== IMAGE 4 OF 4 (icons night 4) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Old house: a tall narrow grey wooden house, slightly crooked, with one lit window at the top
+2. Giant: a huge man with a red beard holding a tiny church between two fingers
+3. Wet bed: a mattress hanging over a washing line with a round pale blue patch on it
+4. Outer space: a wooden crate with its lid off, full of deep violet-blue space and tiny stars
+5. Face at the window: a pale round face with wide eyes pressed against a dark four-pane window
+6. Door ajar: a cream painted door standing slightly open with a strip of yellow light in the gap
+7. Rocking chair: a brown wooden rocking chair tipped backwards with a small cushion
+8. Clean sheets: a neat stack of folded white bed sheets tied with a blue ribbon
+Row 2:
+1. Magic lamp: a golden oil lamp with a curved spout and a curl of blue smoke
+2. Branch at the window: a bare crooked black branch scratching against a white-framed window
+3. Hoot: a round brown owl leaning out of a hole in a tree trunk, beak wide open, three curved noise lines
+4. Missing hour: a round white clock face with one clean slice missing like a cake
+5. Astronomer: a man in a long scarf and blue coat bent over a big brass telescope
+6. Family secret: a brown family portrait with one face carefully cut out of it
+7. Poltergeist: a pale blue ghost throwing a plate, a spoon and a teapot in all directions
+8. Good dog: a shaggy black dog lying on its back with its tongue out and paws in the air
+Row 3:
+1. Diary: a small blue book with a brass lock and a pencil on a string
+2. Word in the dust: a wooden shelf thick with grey dust and a wavy finger line drawn through it
+3. Pillow fight: two white pillows crashing together with feathers flying out
+4. Grandfather clock: a tall brown wooden standing clock with a round face and a brass pendulum
+5. White lady: a pale woman in a long white gown holding a candlestick, hair floating
+6. Coffin: a brown wooden coffin with brass handles, the lid slightly open
+7. Long fingers: a long thin bony dark hand with twig-like fingers reaching round a window frame
+8. Wardrobe monster: a violet furry monster peeking out between two wardrobe doors, wearing a yellow raincoat
+Row 4:
+1. Draught: a candlestick with its flame bent flat sideways by a pale blue curl of air
+2. Hill: a round green hill like a sleeping back with one small tree on top
+3. Seance: a small round table with a purple cloth, a candle, and four hands laid flat on it
+4. Cave: a grey rocky cave opening like a yawning mouth with a black inside
+5. Grave: a fresh mound of brown earth with a plain stone and one yellow flower
+6. Spell: a rolled parchment tied with violet ribbon, teal sparks escaping from its end
+7. Silent wish: a dandelion clock with small golden star seeds blowing off
+8. Falling star: a yellow star diving down with a long blue and white tail

@@ -7,8 +7,8 @@ const price = c => `${money()}${c}`, off = c => G.S.coins < c ? 'disabled' : '';
 let topic = null, put = [], where = null, through = null, told = ''; // what lies on the page, which part of the city you are giving to, who was just put through, what was just said about the wire
 
 /* ---------- the sign beside the families: with something in your hand it takes it apart, with nothing it opens this page ---------- */
-const floor = G.on.floor, alone = G.on.alone, dark = S => !!here(S).DEAD && !S.got[Object.keys(here(S).DEAD)[0]];
-G.on.dots = () => { const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
+const floor = G.on.floor, alone = G.on.alone, dark = S => !!here(S).QUARTERS && !S.got[Object.keys(here(S).DEAD)[0]];
+G.on.dots = () => { if (here(G.S).POSTS) return; const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
 G.on.floor = () => { floor(); app.classList.toggle('unlit', dark(G.S)); G.on.dots(); };
 G.on.alone = () => {
   const S = G.S, id = G.sel; if (!works(S)) return alone();
@@ -53,7 +53,7 @@ const speak = (t, id = 'wsay') => { const e = $(id); if (!e) return; e.textConte
 const choose = (attr, on, skip) => `<div class="bk">${shelf(G.S).filter(i => i.fam !== 'lost' && !skip(i)).map(i => `<button data-${attr}="${i.id}" class="${on.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
 G.pages.page = x => {
   const S = G.S; if (x && x !== topic) { topic = x; put = []; } const B = here(S).BENCH[topic], ok = knows(S, topic);
-  return [B.page, `<div class="bench leafy"><b>${B.title}</b>${ok ? `<ol>${B.ask.map((t, n) => `<li class="${(S.bench['ok' + topic] || []).includes(n) ? 'ok' : ''}">${t}</li>`).join('')}</ol></div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> to try it</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? 'The names are burnt away. Three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id))) : ''}`];
+  const own = !!here(S).QUARTERS; return [own ? B.page : B.title || 'A question', `<div class="bench leafy${own ? '' : ' asked'}"><b>${own ? B.title : B.page}</b>${ok ? `<ol>${B.ask.map((t, n) => `<li class="${(S.bench['ok' + topic] || []).includes(n) ? 'ok' : ''}">${t}</li>`).join('')}</ol></div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> ${here(S).LAMP ? here(S).LAMP.build.toLowerCase() : 'to try it'}</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? own ? 'The names are burnt away. Three things of your own, in any order.' : 'Three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id))) : ''}`];
 };
 G.pages.give = id => {
   const S = G.S; where = id || where; const q = quarter(S, where), st = state(S, where), b = st === 'trouble' && bad(S, where), want = b ? b[0] : q.want, good = S.good[want] || {};
@@ -90,14 +90,16 @@ function wake(l) {
   e.forEach((b, n) => { b.style.setProperty('--n', n * at + 's'); b.classList.add('wake'); tone(196 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12 + Math.floor(n / 5)), n * at, .3, 'triangle', .12); tone(70, n * at, .1, 'square', .04); }); if (e.length) buzz([20, 40, 20]);
   setTimeout(() => e.forEach(b => b.classList.remove('wake')), (e.length * at + 1.2) * 1000);
 }
+// the picture it sends down: first one light, then all four, then the fifth, and the whole of it at last
+const aboveScene = l => { const u = SCENES.above_night, cam = [0, [.5, .5, 1.5], [.2, .74, 2.4], [.68, .5, 2.4], [.68, .5, 3.4], null, null, null]; return l.map((t, n) => ({ text: t, ...(u && n ? { photo: 'above_night', cam: cam[n] } : {}), hold: 800 })); };
 function invented(r) {
   const S = G.S, P = here(S), x = r.item, woke = r.woke; G.hide(); G.drawFams(); G.drawPurse();
-  const show = () => G.reveal({ id: x, title: P.MADE, name: x, line: x === 'Electricity' ? lineOf(S, x) : r.text, then: () => { const go = () => { G.draw(); G.msg(x, lineOf(S, x)); wake(woke); }; if (x === 'Telephone' && !S.seen.poster) { S.seen.poster = 1; G.save(); return scene(P.STONE.map(G.dressUp), go); } go(); } });
-  if (x === 'Electricity') scene(P.LIGHT.map(G.dressUp), show); else show();
+  const show = () => G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: x === 'Electricity' ? lineOf(S, x) : r.text, then: () => { const go = () => { G.draw(); G.msg(x, lineOf(S, x)); wake(woke); }; if (x === 'Telephone' && !S.seen.poster) { S.seen.poster = 1; G.save(); return scene(P.STONE.map(G.dressUp), go); } go(); } });
+  if (x === 'Electricity') scene(P.LIGHT.map(G.dressUp), show); else if (x === 'Satellite') G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: r.text, then: () => scene(aboveScene(P.ABOVE), () => { G.draw(); G.msg(x, lineOf(S, x)); }) }); else show();
 }
 
 $('body').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !works(G.S)) return; const q = b.dataset, S = G.S, P = here(S);
+  const b = e.target.closest('button'); if (!b || home(G.S) || !here(G.S).BENCH) return; const q = b.dataset, S = G.S, P = here(S);
   if (q.wpage) { snd.pick('old'); G.show('page', q.wpage); }
   else if (q.wput) { const n = put.indexOf(q.wput); if (n >= 0) put.splice(n, 1); else if (put.length < 3) put.push(q.wput); else return snd.no(); snd.pick(BY[q.wput].fam); again('page'); }
   else if ('wtry' in q) {

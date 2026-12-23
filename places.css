@@ -21,14 +21,15 @@ body{transition:background .6s}
 .t.far{box-shadow:0 0 0 2px #c98a4a inset,0 3px 0 var(--wall2)}
 #trunk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px;padding:12px;border-radius:14px;background:#9a6331;border:4px solid #14284f;box-shadow:inset 0 8px 0 #7c4f24}#trunk>*{aspect-ratio:1;border-radius:10px;background:#7c4f24;display:block;padding:6px}#trunk button{background:#f3e6c0}
 /* the lamp turned down: only outlines are left on the shelf */
-#app{transition:background .4s}#app.dim{background:#05060f}#app.dim #shelf,#app.dim #row,#app.dim #floor{position:relative;z-index:1}#app.dim .t{background:#0d1026;color:#0000;box-shadow:none;transition:background .4s}
-#app.dim .t>span:first-child{filter:brightness(0) drop-shadow(0 0 1.5px #8f9be0) drop-shadow(0 0 7px #5b66b8)}#app.dim .t .clue,#app.dim .t::before,#app.dim .t::after,#app.dim .rule,#app.dim #fams,#app.dim #floor{visibility:hidden}
-#app.dim .t.itch>span:first-child{animation:wrong 3.6s infinite}#app.dim .t.itch:nth-child(3n)>span:first-child{animation-delay:-1.3s}#app.dim .t.itch:nth-child(3n+1)>span:first-child{animation-delay:-2.4s}
-@keyframes wrong{0%,62%,100%{transform:none}68%{transform:scaleX(-1)}72%{transform:scaleX(-1) skewX(6deg)}78%{transform:none}84%{transform:translateY(-3px) scaleY(1.09)}90%{transform:none}}
-#app.dim #tray{filter:brightness(.42)}#app.dim #stall{filter:brightness(.22) saturate(.6)}#app.dim #alone{background:#ffc928;color:#14284f;box-shadow:0 0 26px #ffc92899}#tray{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}#stall{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}
+#app{transition:background .4s}#app.dim{--f:1;background:color-mix(in srgb,var(--wall) calc(var(--f)*100%),#05060f)}#app.dim.low{background:#05060f}#app.dim #shelf,#app.dim #row,#app.dim #floor{position:relative;z-index:1}#app.dim .t>span:first-child{filter:brightness(calc(.25 + var(--f)*.75))}#app.dim #fams,#app.dim #floor{visibility:hidden}
+#app.dim.low .t{background:#0d1026;color:#0000;box-shadow:none;transition:background .4s}#app.dim.low .t .clue,#app.dim.low .t::before,#app.dim.low .t::after,#app.dim.low .rule{visibility:hidden}
+#app.dim.low .t>span:first-child{filter:brightness(0) drop-shadow(0 0 1.5px #8f9be0) drop-shadow(0 0 7px #5b66b8);transform:translateX(var(--sh,0px));transition:transform .14s linear}
+#app.dim.low .t.itch>span:first-child{transition:transform .3s .4s}#app.dim.heard .t>span:first-child{transition:none;transform:none}
+#app.dim #tray{filter:brightness(calc(.42 + var(--f)*.5))}#app.dim #stall{filter:brightness(calc(.22 + var(--f)*.7)) saturate(calc(.6 + var(--f)*.4))}#app.dim #alone{background:#ffc928;color:#14284f;box-shadow:0 0 26px #ffc92899}#tray{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}#stall{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}
 #app.dim .t.turning>span:first-child{animation:turning 1.3s forwards}@keyframes turning{40%{transform:scale(1.2,.1)}60%{transform:scale(1.35,1.35)}100%{transform:scale(1.25)}}#app.dim .t.no>span:first-child{animation:shake .34s}
 #app.dim .t.extra>span:first-child{filter:none;animation:peek .8s}.t.extra.gone{opacity:0;transition:opacity .4s}
-@media (prefers-reduced-motion:reduce){#app.dim .t.itch>span:first-child{transform:scaleX(-1)}}
+#app.dim #w0,#app.dim #w1,#app.dim #plus{visibility:hidden}#dimwheel{position:absolute;z-index:6;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 0 calc(var(--f,1)*22px) #ffc928cc)}#dimwheel[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#app.dim.low .t>span:first-child{transition:none}#app.dim.low .t.itch>span:first-child{transform:scaleX(-1)}}
 /* the closed shop, as it stands on the floor of yours */
 #across{width:104px;height:88px;align-self:flex-end}#across.plain{height:62px;border-radius:7px;border:3px solid #14284f;background:linear-gradient(#17181d 0 21px,#2a2c33 21px);position:relative;color:#f7f9fb;font-family:"Bowlby One",sans-serif;font-size:9.5px;display:block}
 #across.plain b{position:absolute;left:4px;right:4px;top:4px;font-weight:400;white-space:nowrap;text-align:center}#across s,.sign2 s{display:inline-block;min-width:26px;text-decoration:none}#across:not(.open) s,.sign2 s:empty{height:.7em;background:#fff2;border-radius:3px;filter:blur(1px)}

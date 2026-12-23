@@ -1,0 +1,174 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (icons sea 1) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Tide: a blue sheet of water sliding up over yellow sand with a thin white edge
+2. Skerry: a low rounded grey rock sticking out of flat blue water
+3. Breeze: a pale blue curl of wind lifting one small white feather
+4. Sunshine: a yellow sun peeking over a cloud with three broad beams
+5. Wave: one curling blue wave with a white crest, about to fall over
+6. Ocean: a square block of deep blue water cut out like a slice of cake, tiny waves on top
+7. Tide pool: a small round pool of turquoise water in a grey rock, one orange starfish at the bottom
+8. Sea salt: a small wooden scoop with a heap of coarse white salt crystals
+Row 2:
+1. Archipelago: five small grey-green islands in blue water, one tiny red cabin
+2. Warm rock: a smooth sloping red-brown rock with a folded towel and a small sun above
+3. Gale: three hard grey swirls of wind blowing a brown hat away
+4. Fine weather: a barometer with a brass rim, its needle pointing at a small sun
+5. Sunburn: a round red man's back with the white outline of a vest on it
+6. Ebb: wet rippled sand with a small wooden boat lying on its side, water far behind
+7. Sunset: half an orange sun sinking into dark blue water with a golden stripe
+8. Spray: a fan of white water drops bursting up behind a grey rock
+Row 3:
+1. Reef: a jagged orange and green reef just under a thin blue waterline
+2. Current: a thick blue ribbon of water bending like an arrow, a small leaf riding on it
+3. Sea glitter: blue ripples covered in small golden four-pointed sparkles
+4. Foam: a soft heap of white bubbles on wet sand
+5. Seaweed: a brown-green branch of bladderwrack with round bubbles on it
+6. Plankton: a round drop of green-blue water with six tiny funny creatures inside
+7. Sea mist: a bank of white mist with only the top of a mast sticking out
+8. Herring: one slim silver-blue fish seen from the side
+Row 4:
+1. Whirlpool: a round blue spiral of water going down like in a sink
+2. Rogue wave: one huge dark blue wave towering over a tiny white boat
+3. Shrimp: one curled orange shrimp with long feelers
+4. Starfish: one plump orange starfish with small white dots
+5. Holiday: an overfull turquoise suitcase with a yellow sleeve and a flipper sticking out
+6. Grit: a small spilled heap of coarse yellow and brown grains beside a tipped over shoe
+7. Coral: a branching orange-red coral on a small grey stone
+8. Sideways rain: a grey cloud blowing long slanted blue drops sideways into a small open umbrella
+
+=== IMAGE 2 OF 5 (icons sea 2) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Barnacle: three small white volcano-shaped barnacles on a piece of brown wood
+2. Dead calm: a white sailing boat with a limp sail on water as flat as a mirror
+3. Seabed: a strip of rippled sand under dark blue water with a plate, a spoon and a shell on it
+4. The deep: a dark blue well of water seen from above with two faint yellow eyes far down
+5. Pebble: one smooth oval grey stone with a white stripe around it
+6. Cliff: a steep grey cliff with a tuft of green grass on top and white foam below
+7. Passenger: a man in a straw hat and a ship blanket with a cabin key on a string round his neck
+8. Twine: a round ball of brown twine with a loose end
+Row 2:
+1. Pearl: one large round white pearl with a soft shine on a small blue cushion
+2. Seagull: a white and grey seagull standing on a post with a chip in its yellow beak
+3. Waterspout: a tall thin twisting column of blue water between a grey cloud and the sea
+4. Light on the rock: a dark rock at dusk with one small house and a single bright yellow window
+5. Postcard: a small card with a painted orange sunset and a blue stamp in the corner
+6. Beach: a curved strip of yellow sand between green grass and blue water
+7. Eel: one long dark green eel curled in an S shape
+8. Shoal: a round cloud of about twelve small silver fish all facing the same way
+Row 3:
+1. Sandbank: a low yellow hump of sand in blue water with a tiny boat stuck on it
+2. Mussel: a half open blue-black mussel with orange inside
+3. Flying fish: a blue fish with wide wing-like fins leaping over a wave
+4. Driftwood: a bleached grey-brown twisted branch with one sprig of seaweed
+5. Parasol: an open yellow and blue striped beach parasol stuck in sand
+6. Weather forecast: a small sheet of paper with a sun and a little cloud drawn on it in ink, blank otherwise
+7. Swimmer: a man with a red bathing cap up to his chest in water, blue lips and a stiff smile
+8. Doubloon: one thick uneven gold coin with a worn ship stamped on it
+Row 4:
+1. Seashell: one cream fan-shaped seashell with brown stripes
+2. Hurricane: a grey spiral of cloud seen from above with a small round eye in the middle
+3. Amber: a clear golden lump of amber with a tiny black mosquito inside
+4. Jellyfish: a see-through blue jellyfish with long thin threads
+5. Ginger beer: a green glass bottle with white foam pouring out of the neck
+6. Lobster: a dark blue lobster with two big claws raised, one of them turning red
+7. Storm warning: a mast with a black ball and a black cone hoisted, a red lamp on top
+8. Sea cave: a dark arched opening in a grey cliff with blue water running in
+
+=== IMAGE 3 OF 5 (icons sea 3) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Seal: a chubby grey seal lying on a rock with its tail up and big black eyes
+2. Sea urchin: one round dark purple ball covered in long spikes
+3. Flounder: a flat oval brown fish with both eyes on the same side
+4. Oyster: an open grey rough oyster with shiny white inside and a wedge of lemon
+5. Fjord: two steep green mountainsides with a narrow strip of blue water between them
+6. Sea glass: three smooth frosted pieces of glass in green, blue and white
+7. Coconut: one hairy brown coconut cut open with white inside, a half beside it
+8. Lead line: a heavy grey lead weight on a coiled line with small coloured rags tied to it at even distances
+Row 2:
+1. Beach fire: a small orange fire on crossed grey sticks in a ring of stones
+2. Palm: a leaning palm tree with green leaves and two brown coconuts
+3. Octopus: an orange-red octopus with a clever look holding a jar in one arm
+4. Skinny-dipper: an embarrassed man on a beach holding a big bunch of green seaweed in front of himself
+5. Hermit crab: a small orange crab peeping out of a cream spiral shell
+6. Sandcastle: a yellow sandcastle with four towers and a small red paper flag
+7. Sea anemone: an orange sea anemone with many wavy fingers on a grey stone
+8. Cormorant: a black bird on a rock with both wings spread wide open
+Row 3:
+1. Pickled herring: a glass jar with silver herring pieces, onion rings and red berries
+2. Boat engine: a small red outboard engine with a grey propeller and a puff of smoke
+3. Cod: a fat olive-brown spotted fish with an open mouth and a little beard on its chin
+4. Shrimp sandwich: a slice of bread with a tall heap of small orange shrimps, mayonnaise and dill
+5. Net: a green fishing net hanging in a bunch with three brown cork floats
+6. Raft: five logs tied together with rope floating on blue water
+7. Diver: a heavy diver in a grey canvas suit with a copper helmet and lead boots
+8. Sea chest: a closed brown wooden chest with brass corners and a rope handle
+Row 4:
+1. Knot: one fat complicated knot on a piece of brown rope
+2. Jetty: a short wooden jetty on posts over blue water with one iron ring at the end
+3. Oil slick: a black shiny puddle with a rainbow shimmer and one sad drop beside it
+4. Dolphin: a grey-blue dolphin jumping in an arch
+5. Humpback: a dark blue whale tail with white patches standing up out of the water
+6. Swimming trunks: orange swimming trunks with small blue anchors drying on a line
+7. Beach towel: a folded turquoise and white striped towel with fringes
+8. Desert island: a tiny round yellow island with one palm tree and nothing else, in blue water
+
+=== IMAGE 4 OF 5 (icons sea 4) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Sonar: a round green glass dial in a brass ring with three pale rings on it and one bright dot
+2. Lobster pot: a half-round wooden cage with netting and a rope on top
+3. Pufferfish: a perfectly round yellow fish with short spikes and an offended face
+4. Anchor: one dark grey iron anchor with a piece of rope through the ring
+5. Mast: a tall wooden ship mast with a crossbar, two ropes and a small platform near the top
+6. Bucket and spade: a red tin bucket with a yellow spade standing in it
+7. Tide table: a thin open booklet with rows of small blue waves instead of letters and a string through one corner
+8. Pilot: a straight-backed man in a dark blue coat with brass buttons, a white cap under his arm and a coffee cup in his hand
+Row 2:
+1. Puffin: a small black and white puffin with a big orange striped beak
+2. Deckchair: a red and white striped deckchair standing slightly crooked
+3. Salmon: a silver salmon with an orange belly leaping up a small waterfall
+4. Icicle: one long pointed pale blue icicle with a drop at the tip
+5. Davy Jones' locker: a rusty green metal cupboard on the seabed with a crooked door, a skeleton hand and a lost watch
+6. Sea turtle: a green sea turtle with a brown patterned shell, swimming
+7. Castaway: a thin man with a very long beard and torn trousers holding a coconut under his arm
+8. Lutefisk: a white plate with a wobbling see-through pale fish portion and green peas
+Row 3:
+1. Fisherman: a bearded fisherman in a yellow rain hat with arms folded and a pipe
+2. Wireless: a wooden box with a round cloth grille, one big brass dial without numbers and a wire going up out of it
+3. Umbrella drink: an orange drink in a round glass with a tiny paper umbrella and a red cherry
+4. Message in a bottle: a corked green bottle with a rolled up cream paper inside, floating
+5. Midnight sun: a round orange sun resting on a dark blue sea behind a black mountain, a clock beside it
+6. Stockfish: two stiff yellow-brown dried fish tied together at the tails hanging from a wooden pole
+7. Albatross: a large white bird with very long narrow dark-tipped wings, gliding
+8. Wreck: half a broken brown wooden ship with ribs showing, lying on a rock
+Row 4:
+1. A reply: a small opened cream letter with a red wax seal sticking out of a wet green bottle neck
+2. Lamp oil: a dented brass oil can with a long thin spout and one golden drop at the end of it
+3. Smuggler: a man in a dark coat and pulled down hat carrying a small barrel, finger to his lips
+4. Fish soup: a blue enamel bowl of creamy orange soup with a shrimp and a fish tail sticking up
+5. Fish and chips: a paper cone with golden chips and a piece of battered fish
+6. Treasure map: a burnt-edged brown parchment with a dotted line and a red cross
+7. Submarine: a small round yellow-grey submarine with a periscope and one porthole
+8. Storm lantern: a red metal storm lantern with a yellow flame behind glass
+
+=== IMAGE 5 OF 5 (kin sea) ===
+Portrait 2:3, filling the whole picture edge to edge. An important, warm and quiet picture in a game. Evening at sea after a clear day, seen from inside a shop that floats on the water: along the very top edge one can just see the scallops of our own red and white awning.
+In the middle, on a grey rock: a small white lighthouse with a white shop at its foot, the one from the door picture, now open, with warm light in the window and a clean blank white sign. The big lamp on top shines straight towards us, a soft wide golden beam over the water.
+Up on the gallery by the lamp stands Salt, exactly as on the attached figure sheet: small, stiff, made of white salt crystals, pale grey apron, waving with one very straight arm. Next to it stands an ordinary wooden chair, with a cushion, in the place of honour.
+Three small rowing boats are on their way to the shop with people from the attached sheet of faces: a strong woman in a yellow oilskin apron with a crate of fish, an old skipper with a huge brown beard, a girl with an eye patch on her forehead. A line runs from the lighthouse towards us with a small basket hanging on it.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.

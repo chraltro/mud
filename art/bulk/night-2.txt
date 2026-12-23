@@ -1,0 +1,34 @@
+Make four separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 4 (lying) ===
+Landscape 2:1. A sprite sheet of 8 separate pictures, 4 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 90 percent of it and never touching another cell. No text, no letters, no lines.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+They are the same people as on the attached sheet of faces, exactly the same faces, each of them lying on a big white pillow, seen from straight above, with the blanket up to the chin and the hair pressed flat. All mouths are straight, nobody smiles. Everybody but the boy has the eyes open and looks at the ceiling.
+Row 1:
+1. a woman of forty with brown skin and black hair in a net, a pale green nurse tunic, a small watch pinned upside down on her chest, dark rings under kind eyes
+2. a strong young man with a blond beard full of flour, a white shirt with rolled up sleeves, flour in the hair
+3. a man of fifty five with a coal black beard and a scar through one eyebrow, a dark red conductor cap with a brass wheel, a black coat with two rows of buttons, still with the cap on
+4. a tall gaunt man of sixty with a long chin and gentle eyes, a dark brown coat with earth on the shoulders, a small white snowdrop in the buttonhole
+Row 2:
+1. a pale teenager with a long black fringe over one eye, a black hoodie, a silver chain, with the eyes squeezed shut much too hard, as when somebody pretends to be asleep
+2. a thin man of forty with completely flat hair on one side and a crease from the pillow on his cheek, purple bags under his eyes, a grey uniform jacket with a pencil behind one ear, a sleep mask on his forehead
+3. a big soft man of fifty with a double chin, a dark blue uniform cap a little too large, a jacket with a shiny badge, holding the edge of the blanket with both hands
+4. the same pillow and the same blanket with nobody there, and a dent in the pillow
+
+=== IMAGE 2 OF 4 (above) ===
+Portrait 2:3, filling the whole picture edge to edge. The land seen from very high up at night, as if somebody had painted it from memory after seeing one photograph. Black sea, black land, a coastline one can just make out, and at the very top the round edge of the earth with a thin blue line. All of it is dark.
+Four small warm lights, each of them alone and far from the others: one inland in the lower left (20, 74), one by a river mouth in the middle (42, 52), one out in the open sea on the right (82, 64), one in the hills at the top (56, 24). The numbers are per cent from the left and from the top.
+By the coast, apart from the four, a small slanting field of the tiniest warm dots in straight rows on a hill (68, 50), together brighter than any of the four.
+Nothing else at all: no roads of light, no other towns, no clouds, no aircraft, no grid, no text and no letters.
+
+=== IMAGE 3 OF 4 (kin night) ===
+Portrait 2:3, filling the whole picture edge to edge. An important, tender and slightly ghostly picture in a game. Night, moonlight, seen from inside a shop: along the very top edge one can just see the scallops of our own red and white awning.
+In the middle: the small old shop from the door picture with its open door, dusty lilac awning and blank white sign. Now the lamp over the counter is lit, and its warm light falls out over the doorstep in a cone, full of slowly dancing specks of dust.
+In that cone of light, on the doorstep, stands Dust, exactly as on the attached figure sheet: small, soft, grey lilac, blurry woolly edges, faint round eyes, a small smile, arms a little out as if it were dancing, half made of loose specks. One can almost see the counter through it.
+Outside in the dark, sitting very still on the ground in a half circle so as not to make a draught, are people from the attached sheet of faces: a little girl in star pyjamas, a shaggy blue grey monster with six small eyes under a blanket, a night watchman with his torch turned off, a pale ghost lady, a thin man in a grey uniform jacket with a pencil behind his ear, wide awake. All of them hold their breath and look at Dust. One of them holds his own nose so as not to sneeze.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== IMAGE 4 OF 4 (quay) ===
+Portrait 2:3, filling the whole picture edge to edge. One of the last pictures of a game. A long stone quay in the evening, soft violet sky, everything calm. Next to each other along the quay, their lights reflected in the still water below, lie four small shops of exactly the same shape: the yellow one with the red and white awning, the black one with the black and charcoal awning, the white one with the white and pale grey awning, and the lilac dusty one, which is a little see-through. All four have the same blank white enamel sign with a cobalt blue rim, and all four are open and lit. A small red boat with a great many ropes lies in front of them. On the quay in front of each shop stands the one who minds it, small: the mud person from the attached figure sheet in yellow rubber boots, Soot, Salt under its umbrella, and Dust in the shelter of a barrel. They look at each other. None of them has moved yet. At the right end of the quay, a little apart, stands an empty dark navy hooded cloak with two glowing eyes looking down. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
