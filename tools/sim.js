@@ -22,7 +22,7 @@ function works(S, L, acts) {
   const q = E.nextWire(S); if (q && S.coins > q.cost * 1.6) { const c0 = S.coins; E.layWire(S); note('wire', c0); L.wire[q.id] = [acts]; }
   for (const id in W.q) { const st = E.state(S, id), Q = E.quarter(S, id), want = st === 'open' ? Q.want : st === 'trouble' ? E.bad(S, id)[0] : ''; if (!want) continue; const c = all.filter(x => BY[x].tags.includes(want) && !E.asleep(S, x)); if (!c.length) { L.wait++; continue; } const r = E.supply(S, id, p(c)); if (r.type === 'no') throw Error('refused ' + id); L.earned += r.c; if (E.state(S, id) === 'well') L.wire[id].push(acts); return; }
   if (E.canHome(S) && S.coins > 1500) { const c0 = S.coins; E.wireHome(S); note('wire', c0); L.home = acts; }
-  const c = E.calling(S); if (c && c[0] === '@') { W[c.slice(1)] = 1; E.hangUp(S); L.calls[c] = acts; } else if (c) { const C = CALLSOF.find(z => z.id === c), good = Object.keys(C.ok), l = [...E.lamps(S), 'nobody'].filter(z => z !== C.from), r = E.connect(S, Math.random() < .4 ? p(l) : p(good.map(g => g === 'any' ? p(l) : g).filter(g => l.includes(g)))); if (r && r.type === 'yes') { L.calls[c] = acts; L.earned += r.c; if (r.item) L.finds[r.item] = [acts, S.coins]; } }
+  const c = E.calling(S); if (c && c[0] === '@') { W[c.slice(1)] = 1; E.hangUp(S); L.calls[c] = acts; } else if (c) { const C = CALLSOF.find(z => z.id === c), good = Object.keys(C.ok), l = [...E.lamps(S), 'nobody'].filter(z => z !== C.from), r = E.putThrough(S, Math.random() < .4 ? p(l) : p(good.map(g => g === 'any' ? p(l) : g).filter(g => l.includes(g)))); if (r && r.type === 'yes') { L.calls[c] = acts; L.earned += r.c; if (r.item) L.finds[r.item] = [acts, S.coins]; } }
   if (E.meetable(S)) { W.met = 1; L.met = acts; }
 }
 const CALLSOF = P.CALLS || [], LOSTN = ITEMS.filter(i => i.at === PL && i.fam === 'lost').length;
@@ -51,7 +51,7 @@ function play(smart) {
     { const v = S.vis.find(v => v.errand !== undefined && !S.got[v.any[0]]), w = v && E.toward(S, v.any[0]), k = w && w.length > 1 && open.find(k => k === key(...w)); if (k && Math.random() < .12) { E.mix(S, ...k.split('+')); got(q); continue; } const o1 = w && w.length === 1 && ones.includes(w[0]) && w[0]; if (o1 && Math.random() < .12 && S.coins >= E.aloneCost(S)) { E.alone(S, o1); one++; got(q); continue; } } // somebody asks for a thing, and a player goes looking for it
     if (!open.length) { stuck++; continue; }
     const held = c && E.crateWaits(S, c) && S.coins >= c[1] && E.lacking(S).length && Math.random() < .2; // the crate is within reach and he will not bring it: ask him
-    if ((dry >= 8 || held) && S.coins > E.rumourCost(S)) { const r = E.rumour(S); if (r) { rum++; r[1] ? E.mix(S, r[0], r[1]) : E.alone(S, r[0]); dry = 0; continue; } }
+    if ((dry >= 8 || held) && S.coins > E.rumourCost(S)) { const r = E.rumour(S); if (!r) throw Error('paid for a rumour and got none'); { rum++; r[1] ? E.mix(S, r[0], r[1]) : E.alone(S, r[0]); dry = 0; continue; } }
     E.reps(S); const own = Object.keys(S.got).filter(x => E.left(S, x)[1]); let a, b, n = 0;
     do { if (smart && Object.keys(S.clue).length && Math.random() < .85) { a = p(Object.keys(S.clue)); const c = Object.keys(S.got).filter(x => E.could(S, a, x)); b = c.length ? p(c) : p(own); } else { a = p(own); b = p(own); } n++; } while ((S.tried[key(a, b)] || S.mixes[key(a, b)]) && n < 200);
     const m = E.mix(S, a, b); if (m.type === 'new') { got(q); } else if (m.type === 'miss') { miss++; dry++; bucket[q][1]++; m.gone.forEach(i => E.leave(S, i)); }

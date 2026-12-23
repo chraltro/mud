@@ -8,7 +8,7 @@ const say = (s, x) => s.replace(/\b([Tt]he) \{x\}/g, (m, t) => OWN.test(x) || BA
   .replace(/\b([Yy]our|[Mm]y|[Hh]er|[Hh]is|[Tt]hat|[Tt]his|[Aa]n?) \{x\}/g, (m, t) => `${t} ${small(OWN.test(x) ? x.replace(OWN, '').replace(/^./, c => c.toUpperCase()) : x)}`).replace(/\{x\}/g, () => small(x)).replace(/\{X\}/g, () => x);
 const FULL = 7; // failed mixes a visitor will sit through
 
-const EDITION = 3; // raise it whenever a save changes shape: the browser then keeps a copy of the shop as it was before
+const EDITION = 4; // raise it whenever a save changes shape: the browser then keeps a copy of the shop as it was before
 // Brings an older save up to date with content added since
 function fix(S) {
   if (S.ed > EDITION) throw Error('from a later version'); S.ed = EDITION;
@@ -48,7 +48,7 @@ function nextTow(S) { const p = Object.values(PLACE).find(p => p.TOW && openTo(p
 function payTow(S) { const n = nextTow(S); if (!n || n[3] || S.coins < n[1]) return false; S.coins -= n[1]; S.tow.push(n[0]); S.t = Date.now(); return true; }
 const count = S => Object.keys(S.got).length;
 // A machine that does nothing until what it needs has been invented, and a mix that waits for one
-const asleep = (S, x) => !!BY[x].wakes && !S.got[BY[x].wakes], runs = (S, k) => { if (EVEN[k]) return true; const [a, b] = k.split('+'); return !asleep(S, a) && !asleep(S, b); };
+const asleep = (S, x) => !!BY[x].wakes && !S.got[BY[x].wakes] && !along(S, BY[x].wakes), runs = (S, k) => { if (EVEN[k]) return true; const [a, b] = k.split('+'); return !asleep(S, a) && !asleep(S, b); };
 // Invented somewhere else, and here all the same
 const along = (S, x) => INVENT.includes(x) && !!BY[x] && BY[x].at !== S.place && !!((S.at[BY[x].at] || {}).got || {})[x];
 // Mixes still to be found with this thing: [with what is on the shelf now, in total]
@@ -92,7 +92,7 @@ function visitor(S, who, tag) {
     S.seen.nisse = d.getFullYear(); S.folk.nisse.met = 1; return { p: 'nisse', tag: '', any: NISSE.any, nisse: 1, text: NISSE.text, back: '', left: FULL + 5 };
   }
   // somebody who needs exactly what opens the pit, the bench or the road, as soon as it is one mix away
-  if (!who && home(S) && yardOpen() && !inn.some(v => v.any)) {
+  if (!who && (yardOpen() || !home(S)) && !inn.some(v => v.any)) {
     const n = ERRANDS.findIndex((e, i) => !S.seen['errand' + i] && PEOPLE.some(p => p.id === e.p && p.at === S.place) && far[e.want] < (home(S) ? 2 : 3) && !S.got[e.want] && e.when(S) && S.last !== e.p && !inn.some(v => v.p === e.p)); if (n >= 0 && Math.random() < .5) { S.folk[ERRANDS[n].p].met = 1; return { p: ERRANDS[n].p, tag: '', any: [ERRANDS[n].want], errand: n, text: ERRANDS[n].text, back: '', left: FULL + 5 }; }
   }
   // somebody who comes seldom, and is not quite like the others
@@ -132,7 +132,7 @@ function visitor(S, who, tag) {
     tag = pick((hard >= (most > 1 ? 2 : 1) || !n.length || Math.random() < .5) && a.length ? a : n.length ? n : a.length ? a : Object.keys(WANTS).filter(t => own[t]));
     // later on they get particular: two things at once, from something you could have within two mixes
     if (!text && S.sales >= 20 && !inn.some(v => v.also) && Math.random() < Math.min(.4, S.sales / 200)) {
-      const o = {}; for (const x in far) if (BY[x].tags.includes(tag) && !(x in S.back)) BY[x].tags.forEach(t => { if (t !== tag && ALSO[t]) o[t] = (o[t] || 0) + 1; });
+      const o = {}; for (const x in far) if (BY[x].tags.includes(tag) && !(x in S.back) && !asleep(S, x)) BY[x].tags.forEach(t => { if (t !== tag && ALSO[t]) o[t] = (o[t] || 0) + 1; });
       const p = Object.keys(o); if (p.length) { S.folk[who].met = 1; const also = pick(p); return { p: who, tag, also, text: pick(WANTS[tag]) + ' ' + ALSO[also], back: '', left: FULL + 2 }; }
     }
   }
@@ -168,7 +168,9 @@ function clueFor(S, id) {
 // Something new on the shelf: a streak that grows, clues that have done their work, and whether it is the first of its kind
 function gain(S, r, how = 'm') {
   enter(S, r, how); S.fresh[r] = 1; S.streak++; const woke = Object.keys(S.got).filter(x => BY[x].wakes === r);
-  if (here(S).DEAD && here(S).DEAD[r]) { for (const k in S.tried) if (R[k]) delete S.tried[k]; } const ev = here(S).EVENTS.findIndex(e => e[2] === r); if (ev >= 0) { S.ev = { i: ev, left: 9 }; S.evLast = ev; } // the machines start, and that is what everybody talks about S.best = Math.max(S.best, S.streak);
+  if (here(S).DEAD && here(S).DEAD[r]) { for (const k in S.tried) if (R[k]) delete S.tried[k]; }
+  const ev = here(S).EVENTS.findIndex(e => e[2] === r); if (ev >= 0) { S.ev = { i: ev, left: 9 }; S.evLast = ev; } // the machines start, and that is what everybody talks about
+  S.best = Math.max(S.best, S.streak);
   const bonus = Math.min(S.streak, 6); S.coins += bonus;
   Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x]) { delete S.clue[x]; delete S.hint[x]; delete S.warm[x]; } else if (S.hint[x] && S.got[R[key(x, S.hint[x])]]) { delete S.hint[x]; S.warm[x] = 0; } });
   const first = ITEMS.filter(i => i.fam === BY[r].fam && S.got[i.id]).length === 1, won = r === here(S).WIN; if (won && !S.won) S.won = Date.now();
@@ -305,7 +307,9 @@ function lacking(S) {
 }
 function rumour(S) {
   const o = openMixes(S), c = rumourCost(S), l = o.length ? o : openOnes(S); if (!l.length || S.coins < c) return null;
-  S.coins -= c; S.t = Date.now(); const w = lacking(S).map(x => toward(S, x)).find(w => w && l.includes(w.length > 1 ? key(...w) : w[0])); if (w && (crateWaits(S, nextCrate(S)) || Math.random() < .5)) return w; // when he will not bring more before it is done, he is interested in getting it done return pick(l).split('+'); // one name alone: something for the machine, the net or the lamp
+  S.coins -= c; S.t = Date.now(); const w = lacking(S).map(x => toward(S, x)).find(w => w && l.includes(w.length > 1 ? key(...w) : w[0]));
+  if (w && (crateWaits(S, nextCrate(S)) || Math.random() < .5)) return w; // when he will not bring more before it is done, he is interested in getting it done
+  return pick(l).split('+'); // one name alone: something for the machine, the net or the lamp
 }
 // He asked for nothing and got it
 function nothing(S, i) { S.nob = 1; S.riddles++; S.turn++; S.t = Date.now(); S.last = 'stranger'; S.folk.stranger.news = 'There was nobody under the hood.'; S.vis[i] = null; S.vis[i] = visitor(S); }
@@ -417,7 +421,7 @@ function calling(S) { // the lamp that is lit now, or nothing
   const l = lamps(S), c = here(S).CALLS.find(c => !W.done[c.id] && l.includes(c.from) && Object.keys(c.ok).some(p => p === 'any' || p === 'nobody' || l.includes(p))); if (!c) return null; W.wrong = 0; return W.call = c.id;
 }
 function hangUp(S) { const W = S.works; W.call = null; W.wrong = 0; W.next = S.turn + 3; S.t = Date.now(); }
-function connect(S, who) {
+function putThrough(S, who) {
   const W = S.works, c = here(S).CALLS.find(c => c.id === W.call); S.t = Date.now(); if (!c) return null; if (who === c.from) return { type: 'self' };
   const t = c.ok[who] || (who !== 'nobody' && c.ok.any); if (who === 'nobody') W.none = 1; if (!t) { if (who !== 'nobody') W.wrong = (W.wrong || 0) + 1; return { type: 'no', text: who === 'nobody' ? here(S).NOBODY : c.no[who] || pick(here(S).NOTTHEM), hint: W.wrong > 1 ? c.hint : '' }; }
   W.done[c.id] = who; hangUp(S); const pays = 60 + Object.keys(W.done).length * 15; S.coins += pays; const x = c.make && !S.got[c.make] ? c.make : ''; return { type: 'yes', text: t, c: pays, item: x, ...x && gain(S, x, 't') };
@@ -425,4 +429,4 @@ function connect(S, who) {
 const meetable = S => !!here(S).MEETING && !S.works.met && state(S, 'hall') === 'well';
 // Something is waiting on that page: a dot on the sign says so
 const waiting = S => works(S) && (!!calling(S) || pull(S) || !!S.works.unread || meetable(S) || Object.keys(S.works.q).some(id => ['open', 'trouble'].includes(state(S, id))));
-if (typeof module !== 'undefined') module.exports = { twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, connect, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };
+if (typeof module !== 'undefined') module.exports = { twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

@@ -71,7 +71,7 @@ let given = null; // what came out of a talk
 function plug(who, el) {
   const S = G.S, P = here(S), c = calling(S); tone(180, 0, .05, 'square', .1); tone(240, .05, .05, 'square', .08);
   if (!c) { if (who === 'nobody') { S.works.none = 1; G.save(); tone(58, 0, 2.4, 'sine', .16, 52); return speak(P.NOLAMP); } return speak(`${person(who).name}: ${S.folk[who].news || 'Nobody picks up.'}`); }
-  const r = connect(S, who); if (r.type === 'self') return speak(P.SELF); G.save();
+  const r = putThrough(S, who); if (r.type === 'self') return speak(P.SELF); G.save();
   if (r.type === 'no') { if (who === 'nobody') tone(58, 0, 2, 'sine', .16, 52); else { el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); snd.miss(); } return speak(r.text + (r.hint ? ` ${r.hint}` : '')); }
   through = c; given = r; snd.coin(); G.drawPurse(); again('board'); $('body').scrollTop = 0; $('body').querySelector('.bench>span').insertAdjacentHTML('afterend', `<span>${who === 'nobody' ? '' : head(who, 1)}</span>`); $('body').querySelector('.bench').classList.add('two'); speak(r.text); [0, 4, 7].forEach((n, i) => box(392 * 2 ** (n / 12), i * .14, .8, .08));
 }

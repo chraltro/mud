@@ -1,5 +1,5 @@
 // Content check: node tools/check.js. The data files themselves throw on an unknown name or a recipe used twice.
-require('../engine.js'); const all = Object.assign({}, require('../below.js'), require('../places.js'), require('../kin.js')), { LOST, NOBODY, NISSE, DAYS, BODY, ACROSS } = all, bad = [];
+const E = require('../engine.js'); const all = Object.assign({}, require('../below.js'), require('../places.js'), require('../kin.js')), { LOST, NOBODY, NISSE, DAYS, BODY, ACROSS } = all, bad = [];
 const real = (x, where) => { if (!BY[x]) bad.push(`${where}: no such thing as ${x}`); };
 const at = (x, p, where) => { real(x, where); if (BY[x] && BY[x].at !== p) bad.push(`${where}: ${x} belongs to ${BY[x].at}`); };
 if (ITEMS.length % 32) bad.push(`${ITEMS.length} things, which does not fill whole sheets of 32`);
@@ -37,4 +37,7 @@ const basic = new Set(Object.values(PLACE).flatMap(P => P.START)), wasted = Obje
 const text = JSON.stringify([LOST, QUIP, PAIR, DAYS, NOBODY, BODY, STORIES, RIDDLES, ACROSS, ITEMS.map(i => i.line), DEEDS.map(d => d[1]), WONDER, GROUND, PIT, BENCH, NOTYET, HITS, TRIPS, ROAD, ASIDES, ERRANDS, Object.values(PLACE).map(P => [P.WANTS, P.AFTER, P.AFTER2, P.SAY, P.DOWN, P.CRATES, P.ALONE, P.RARE, P.BENCH, P.QUARTERS, P.CALLS, P.PULL, P.HOME, P.MINUTES, P.MEETING, P.BOX, P.EARRINGS, P.STONE, P.DEAD, P.BEFORE])]); if (/\u2014|\u2013/.test(text)) bad.push('a long dash in the text');
 // in the browser all the files share one set of names, so the same name twice stops the second file from loading
 { const fs = require('fs'), dir = __dirname + '/../', list = [...fs.readFileSync(dir + 'index.html', 'utf8').matchAll(/<script src="([^"]+)"/g)].map(m => m[1]); ['city.js', 'sea.js', 'night.js'].forEach(f => list.includes(f) || list.splice(list.indexOf('finds.js'), 0, f)); try { new (require('vm').Script)(list.map(f => fs.readFileSync(dir + f, 'utf8')).join('\n;')); } catch (e) { bad.push('all files together: ' + e.message); } }
+// a comment that has swallowed the code after it: once it cost the player coins and gave nothing back
+for (const f of require('fs').readdirSync(__dirname + '/..').filter(f => f.endsWith('.js'))) require('fs').readFileSync(__dirname + '/../' + f, 'utf8').split('\n').forEach((l, n) => { const c = l.match(/(?:^|[;{}),\s])\/\/ (.*)$/); if (c && /\breturn [\w[{(]+.*;|\bS\.\w+ [-+]?= |\bconst \w+ = /.test(c[1])) bad.push(`${f}:${n + 1} a comment may have swallowed code: ${c[1].slice(0, 80)}`); });
+for (const p in PLACE) { const S = E.newGame(); if (p !== 'home') E.travel(S, p); S.coins = 1e4; if (!E.rumour(S)) bad.push(`${PLACE[p].name}: a rumour is paid for and says nothing`); }
 console.log(bad.length ? bad.join('\n') : `Fine. ${Object.keys(PLACE).length} places, ${ITEMS.length} things, ${Object.keys(R).length} recipes, ${PEOPLE.length} people, ${DEEDS.length} deeds.`); process.exit(bad.length ? 1 : 0);
