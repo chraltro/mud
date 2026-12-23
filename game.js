@@ -11,7 +11,17 @@ let cloud = null, cloudT = 0;
 // iPhones throw away what a page has saved when it has not been used for a week, unless it is on the home screen
 const onHome = matchMedia('(display-mode: standalone)').matches || navigator.standalone, iphone = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 addEventListener('click', () => { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {} }, { once: true });
-const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 1 ? fix(s) : null; } catch (e) { return null; } };
+// A new version never touches a shop before a copy of it lies safely beside it. Two copies, the newest first
+const COPY = [SAVE + '-copy1', SAVE + '-copy2'], WONT = SAVE + '-wont'; let locked = null; // locked: a shop that would not open. Nothing is written while it is set
+const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, bin = k => { try { localStorage.removeItem(k); } catch (e) {} };
+const put = (k, t) => { try { localStorage.setItem(k, t); return true; } catch (e) { return false; } };
+function spare(raw) { const a = read(COPY[0]); if (!raw || raw === a) return; if (a) { bin(COPY[1]); put(COPY[1], a); } if (!put(COPY[0], raw)) { bin(COPY[1]); put(COPY[0], raw); } }
+function load() {
+  const raw = read(SAVE); if (!raw) return null;
+  try { const s = JSON.parse(raw); if (s.v !== 1) throw 0; if (s.ed !== EDITION) spare(raw); return fix(s); } catch (e) { locked = raw; return null; }
+}
+const code = raw => 'MUD' + btoa(unescape(encodeURIComponent(raw)));
+let warned = 0;
 let toasts = [], toasting = 0;
 function toast() {
   if (toasting || !toasts.length) return; toasting = 1; const [h, p, o] = toasts.shift(), t = $('toast');
@@ -20,11 +30,13 @@ function toast() {
 }
 function save() {
   const d = newDeeds(S); if (d.length) { toasts.push(...d); setTimeout(toast, 1100); }
-  try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {}
+  if (locked) return; const t = JSON.stringify(S);
+  if (!put(SAVE, t)) { COPY.forEach(bin); if (!put(SAVE, t) && !warned) { warned = 1; setTimeout(() => cloud || G.toast('Nothing is being written down', 'This browser has no room, or will not let the shop use it.'), 9000); } }
   if (cloud && !cloudT) cloudT = setTimeout(push, 4000);
 }
 async function push() { clearTimeout(cloudT); cloudT = 0; if (!cloud) return; try { await cloud.set({ save: JSON.stringify(S), t: S.t }); } catch (e) {} }
 async function connect() {
+  if (locked) return;
   try {
     const [db, user] = await Promise.all([window.claude?.use('db'), window.claude?.use('user')]);
     if (!db || !user) return;
@@ -32,7 +44,7 @@ async function connect() {
     const doc = db.collection('data/users/' + id).doc('save'), snap = await doc.get();
     if (snap.exists) {
       const d = JSON.parse(snap.data().save);
-      if (d && d.v === 1 && (d.made === S.made ? d.t > S.t : d.t > S.made && count(d) > count(S))) { S = fix(d); sel = result = null; save(); draw(); }
+      if (d && d.v === 1 && (d.made === S.made ? d.t > S.t : d.t > S.made && count(d) > count(S))) { if (count(S) > 4) spare(JSON.stringify(S)); if (d.ed !== EDITION) spare(snap.data().save); S = fix(d); sel = result = null; save(); draw(); }
     } else if (snap.metadata?.fromCache) return;
     cloud = doc;
   } catch (e) {}
@@ -342,10 +354,12 @@ const pages = {
         <b>${nm}</b><p class="dim">${p.id === 'stranger' && S.nob ? 'made first' : p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${st && f.step >= 3 ? st.end : f.news || 'Has not bought anything yet.'}</p>${mine ? `<p class="mem">${LOST[mine][4]}</p>` : ''}</div>`;
     }).join('')];
   },
+  // the shop could not be read. Nothing has been written over it, and nothing will be
+  stuck() { return ['The door is stuck', `<p>Your shop is in there, and nothing is lost. This version of the game could not open it. Close the page and try again later, or copy the shop and keep the text somewhere safe.</p><div class="sheetrow"><button class="btn" data-wont>Copy my shop</button><button class="btn red" data-fresh>${sure ? 'Tap again for a new shop' : 'Open a new shop'}</button></div><p id="movesay" class="dim" aria-live="polite">If you open a new one, the old one is kept in Settings.</p>`]; },
   more() {
     return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
       <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
-      ${iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
+      ${iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${read(WONT) ? '<button class="btn" data-wont>Copy the shop that is stuck</button>' : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
       SHEETS.map((_, n) => { const at = ITEMS[n * 32].at; return !S.tow.includes(at) || (ITEMS[n * 32].fam === 'lost' && !(at === S.place ? S.low : (S.at[at] || {}).low || {}).open) ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`; }).join('') +
@@ -363,7 +377,7 @@ const placeIcon = x => icon(PLACE[x].START[0]), CRATE_ROPE = () => icon('Boat');
 const ONE_FROM = id => { const a = Object.keys(here(S).ONE || {}).find(a => S.was[a] && ONE[a].includes(id)); return a && `${a} ${here(S).ALONE.did}.`; };
 let backTo;
 function show(p, arg) { if (!open) backTo = document.activeElement; const same = open === p, y = $('body').scrollTop; open = p; const [h, b] = pages[p](arg); $('st').textContent = h; $('body').innerHTML = b; $('body').scrollTop = same ? y : 0; app.classList.add('open'); if (p === 'village') viewStart($('body').querySelector('.view')); if (!same) $('x').focus({ preventScroll: true }); }
-function hide() { open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); }
+function hide() { if (locked) return; open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); }
 
 /* ---------- painted icon sheets ---------- */
 const idb = () => new Promise((ok, no) => { const r = indexedDB.open(SAVE, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = no; });
@@ -462,23 +476,25 @@ $('body').addEventListener('click', async e => {
   else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
   else if (q.clear) { store('readwrite', s => s.delete(+q.clear)).catch(() => {}); useSheet(+q.clear, null); show('more'); }
   else if ('passage' in q) { if (S.end && S.coins >= PASSAGE) { S.coins -= PASSAGE; save(); hide(); drawPurse(); G.on.passage(); } }
-  else if ('export' in q) { const t = 'MUD' + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); try { await navigator.clipboard.writeText(t); $('movesay').textContent = 'Copied. It is long. Paste it in one piece.'; } catch (_) { $('movesay').innerHTML = '<textarea id="pre" readonly></textarea>'; $('pre').value = t; } }
+  else if ('fresh' in q) { if (!sure) { sure = 1; show('stuck'); } else if (!put(WONT, locked) && (COPY.forEach(bin), !put(WONT, locked))) $('movesay').textContent = 'There is no room here to keep the old one. Copy it first, and paste it somewhere safe.'; else { locked = null; hide(); $('x').hidden = false; save(); draw(); connect(); G.on.begin?.(); } }
+  else if ('export' in q || 'wont' in q) { const t = code('wont' in q ? locked || read(WONT) : JSON.stringify(S)); try { await navigator.clipboard.writeText(t); $('movesay').textContent = 'Copied. It is long. Paste it in one piece.'; } catch (_) { $('movesay').innerHTML = '<textarea id="pre" readonly></textarea>'; $('pre').value = t; } }
   else if ('import' in q) { $('movesay').innerHTML = '<textarea id="pre" aria-label="Paste your shop here"></textarea><br><button class="btn red" data-load>Replace this shop with it</button>'; $('pre').focus(); }
-  else if ('load' in q) { try { const t = $('pre').value.trim(), s = JSON.parse(decodeURIComponent(escape(atob(t.slice(3))))); if (t.slice(0, 3) !== 'MUD' || s.v !== 1 || !s.got || !s.vis) throw 0; S = fix(s); S.t = Date.now(); sel = result = fam = null; save(); hide(); draw(); msg('', 'Your shop has moved in.'); } catch (_) { $('movesay').insertAdjacentHTML('beforeend', '<p>That is not a shop. Copy all of it and try again.</p>'); } }
+  else if ('load' in q) { try { const t = $('pre').value.trim(), s = JSON.parse(decodeURIComponent(escape(atob(t.slice(3))))); if (t.slice(0, 3) !== 'MUD' || s.v !== 1 || !s.got || !s.vis) throw 0; const was = JSON.stringify(S); fix(s); spare(was); S = s; S.t = Date.now(); sel = result = fam = null; save(); hide(); draw(); msg('', 'Your shop has moved in.'); } catch (_) { $('movesay').insertAdjacentHTML('beforeend', '<p>That is not a shop. Copy all of it and try again.</p>'); } }
   else if ('mute' in q) { mute = !mute; try { localStorage.setItem(SAVE + '-mute', mute ? '1' : '0'); } catch (_) {} snd.pick(); show('more'); }
-  else if ('reset' in q) { if (!sure) { sure = 1; show('more'); } else { G.on.reset?.(S); S = newGame(); S.t = Date.now(); sel = result = fam = null; $('grid').textContent = ''; save(); hide(); draw(); G.on.begin?.(); } }
+  else if ('reset' in q) { if (!sure) { sure = 1; show('more'); } else { G.on.reset?.(S); [...COPY, WONT].forEach(bin); S = newGame(); S.t = Date.now(); sel = result = fam = null; $('grid').textContent = ''; save(); hide(); draw(); G.on.begin?.(); } }
 });
 
 /* ---------- start ---------- */
 $('folk').innerHTML = '<button class="v"></button>'.repeat(3);
 $('sill').innerHTML = `<div class="pips">${'<i></i>'.repeat(FULL)}<b>Give</b></div>`.repeat(3);
 function start() {
-  S = load() || newGame(); draw(); connect();
+  S = load() || newGame(); try { draw(); } catch (e) { if (locked || !read(SAVE)) throw e; locked = read(SAVE); S = newGame(); draw(); }
+  if (locked) { show('stuck'); $('x').hidden = true; } connect();
   SHEETS.forEach((_, n) => store('readonly', s => s.get(n)).then(r => r && useSheet(n, r)).catch(() => {}));
 }
 const fetched = {}; function fetchArt() { PLACE_SHEETS(S.place).forEach((n, k) => { if (!fetched[n] && painted(n)) { fetched[n] = 1; setTimeout(() => { new Image().src = atlas(n); }, k * 150); } }); } // so a discovery never pops in empty
 Object.defineProperty(G, 'S', { get: () => S });
 Object.defineProperties(G, Object.getOwnPropertyDescriptors({ reveal, cut, load(s) { S = fix(s); sel = result = fam = pending = null; draw(); }, show, hide, $, app, calm, save, draw, msg, tone, box, snd, fly, drawPurse, drawShelf, drawFams, tiles, drop, flush, span,
-  gained, fetchArt, pages, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = fam = pending = null; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
+  gained, fetchArt, pages, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = fam = pending = null; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get locked() { return !!locked; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
 start();
 }

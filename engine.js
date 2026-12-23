@@ -8,8 +8,10 @@ const say = (s, x) => s.replace(/\b([Tt]he) \{x\}/g, (m, t) => OWN.test(x) || BA
   .replace(/\b([Yy]our|[Mm]y|[Hh]er|[Hh]is|[Tt]hat|[Tt]his|[Aa]n?) \{x\}/g, (m, t) => `${t} ${small(OWN.test(x) ? x.replace(OWN, '').replace(/^./, c => c.toUpperCase()) : x)}`).replace(/\{x\}/g, () => small(x)).replace(/\{X\}/g, () => x);
 const FULL = 7; // failed mixes a visitor will sit through
 
+const EDITION = 2; // raise it whenever a save changes shape: the browser then keeps a copy of the shop as it was before
 // Brings an older save up to date with content added since
 function fix(S) {
+  if (S.ed > EDITION) throw Error('from a later version'); S.ed = EDITION;
   S.place = PLACE[S.place] ? S.place : 'home'; S.at = S.at || {}; S.tow = S.tow || ['home']; S.trunk = (S.trunk || []).filter(x => BY[x]); S.sib = S.sib || {}; // where the shop is, what the other places look like, where it can go, what is in the trunk, the shops across the street
   if (S.net && !BY[S.net.id]) S.net = null; S.was = S.was || {};
   S.folk = S.folk || {}; ['hint', 'warm', 'asked', 'deeds', 'good', 'rep'].forEach(k => S[k] = S[k] || {}); S.riddles = S.riddles || 0; S.evNext = S.evNext || S.sales + 6;
@@ -20,12 +22,15 @@ function fix(S) {
   for (const k in S.tried) if (R[k]) delete S.tried[k]; // a mix that failed then may work now
   for (const k in S.mixes) if (!R[k] || !S.got[R[k]]) delete S.mixes[k]; // a recipe that has been taken out or makes something else now
   if (S.clue) Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x] || (S.hint[x] && !fits(S, x, S.hint[x]))) ['clue', 'hint', 'warm'].forEach(k => delete S[k][x]); });
+  S.how = S.how || {}; for (const x in S.got) if (!S.how[x]) S.how[x] = 'o'; // how each thing came and after how many sales: m12. The letters are at enter()
   reps(S);
   return S;
 }
+// s was here from the start, m mixed, a out of one thing alone, c crate, l from below, o older than the list
+function enter(S, id, how) { S.got[id] = 1; S.how[id] = how + S.sales; }
 const empty = () => ({ coins: 0, got: {}, mixes: {}, tried: {}, clue: {}, sold: {}, fresh: {}, vis: [], news: {}, sales: 0, lost: 0, misses: 0, turn: 0, won: 0 });
 function open1st(S) { // a place nobody has been to: four things, and three people who have seen the sign
-  here(S).START.forEach(x => S.got[x] = 1); fix(S); const [who, tag] = here(S).FIRST;
+  S.how = S.how || {}; here(S).START.forEach(x => enter(S, x, 's')); fix(S); const [who, tag] = here(S).FIRST;
   S.vis = [visitor(S, who, tag), null, null]; S.vis[1] = visitor(S); S.vis[2] = visitor(S); return S;
 }
 const newGame = () => open1st({ v: 1, t: 0, made: Date.now(), folk: {}, streak: 0, best: 0, place: 'home', ...empty() });
@@ -146,8 +151,8 @@ function clueFor(S, id) {
   return BY[o[0][0]].fam;
 }
 // Something new on the shelf: a streak that grows, clues that have done their work, and whether it is the first of its kind
-function gain(S, r) {
-  S.got[r] = 1; S.fresh[r] = 1; S.streak++; S.best = Math.max(S.best, S.streak);
+function gain(S, r, how = 'm') {
+  enter(S, r, how); S.fresh[r] = 1; S.streak++; S.best = Math.max(S.best, S.streak);
   const bonus = Math.min(S.streak, 6); S.coins += bonus;
   Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x]) { delete S.clue[x]; delete S.hint[x]; delete S.warm[x]; } else if (S.hint[x] && S.got[R[key(x, S.hint[x])]]) { delete S.hint[x]; S.warm[x] = 0; } });
   const first = ITEMS.filter(i => i.fam === BY[r].fam && S.got[i.id]).length === 1, won = r === here(S).WIN; if (won && !S.won) S.won = Date.now();
@@ -162,7 +167,7 @@ function alone(S, id) {
   if (S.was[id] && S.place !== 'night' && !itches(S, id)) return { type: 'no', text: pick(A.again) };
   if (S.coins < c) return { type: 'poor', text: A.poor };
   S.coins -= c; S.was[id] = 1; if (!out) return { type: 'none', text: pick(A.none) };
-  const items = out.filter(x => !S.got[x]); return { type: 'new', items, all: out, ...items.map(x => gain(S, x)).reduce((a, b) => ({ bonus: a.bonus + b.bonus, streak: b.streak, won: a.won || b.won, first: a.first || b.first }), { bonus: 0, streak: 0 }) };
+  const items = out.filter(x => !S.got[x]); return { type: 'new', items, all: out, ...items.map(x => gain(S, x, 'a')).reduce((a, b) => ({ bonus: a.bonus + b.bonus, streak: b.streak, won: a.won || b.won, first: a.first || b.first }), { bonus: 0, streak: 0 }) };
 }
 const TIDE = 9; // mixes and sales until the tide has turned
 function cast(S, id) { if (S.net) return false; S.net = { id, left: TIDE }; S.t = Date.now(); return true; }
@@ -258,7 +263,7 @@ function tick(S) {
   const { own } = reach(S), EVENTS = here(S).EVENTS, o = EVENTS.map((e, i) => i).filter(i => own[EVENTS[i][1]] && i !== S.evLast);
   if (o.length) { S.ev = { i: pick(o), left: 7 }; S.evLast = S.ev.i; }
 }
-function buy(S, id) { const c = here(S).CRATES.find(x => x[0] === id)[1]; if (S.got[id] || S.coins < c) return false; S.coins -= c; S.got[id] = 1; S.fresh[id] = 1; S.t = Date.now(); return true; }
+function buy(S, id) { const c = here(S).CRATES.find(x => x[0] === id)[1]; if (S.got[id] || S.coins < c) return false; S.coins -= c; enter(S, id, 'c'); S.fresh[id] = 1; S.t = Date.now(); return true; }
 const openOnes = S => Object.keys(here(S).ONE || {}).filter(a => S.got[a] && ONE[a].some(r => !S.got[r]));
 const rumourCost = S => 6 + Math.floor(count(S) / 4);
 function rumour(S) {
@@ -284,16 +289,16 @@ function lower(S, id) {
   const L = S.low, c = ropeCost(S), DOWN = here(S).DOWN; S.t = Date.now(); if (L.tried[id]) return { type: 'again', text: pick(DOWN.again) }; if (S.coins < c) return { type: 'poor' };
   if (id === 'Mud' && home(S)) { if (S.got.Sundry) return { type: 'again', text: 'He is up here now.' }; S.coins -= c; if (!ready(S)) { S.seen.tug = 1; return { type: 'tug', text: DOWN.tug[0] }; } return { type: 'sundry' }; }
   S.coins -= c; const x = lostHere(S).find(x => !S.got[x] && LOST[x][1].includes(id));
-  if (x) { S.got[x] = 1; S.fresh[x] = 1; ['clue', 'hint', 'warm'].forEach(k => delete L[k][x]); asks(S); return { type: 'up', item: x }; }
+  if (x) { enter(S, x, 'l'); S.fresh[x] = 1; ['clue', 'hint', 'warm'].forEach(k => delete L[k][x]); asks(S); return { type: 'up', item: x }; }
   // Nothing. But one of the voices gives something away: first what kind of thing it was last with, later the first letter
   L.tried[id] = 1; const fam = BY[id].fam, a = asks(S).filter(x => LOST[x]), bait = x => LOST[x][1].find(b => S.got[b]); let hit = null;
   for (const x of a) if (!hit && L.clue[x] === fam && !L.hint[x] && (L.warm[x] = (L.warm[x] || 0) + 1) >= 2) { L.hint[x] = LOST[x][1].find(b => S.got[b] && BY[b].fam === fam)[0]; hit = x; }
   if (!hit) { const n = a.filter(x => !L.clue[x]); hit = n.find(x => LOST[x][1].some(b => S.got[b] && BY[b].fam === fam)) || n[0]; if (hit) L.clue[hit] = BY[LOST[hit][1].find(b => S.got[b] && BY[b].fam === fam) || bait(hit)].fam; }
   return { type: 'none', text: pick(DOWN.none), hit };
 }
-function ending(S) { S.end = Date.now(); S.got.Sundry = 1; S.t = Date.now(); S.low.ask = []; }
+function ending(S) { S.end = Date.now(); enter(S, 'Sundry', 'l'); S.t = Date.now(); S.low.ask = []; }
 // Somebody looked after things while the player was away
 function gone(S, now = Date.now()) { const g = S.gone, ms = now - Math.max(S.t, g.at); if (!S.t || !(ms > 3e5)) return; g.n++; g.max = Math.max(g.max, ms); g.at = now; } // only counted. Nobody mentions it yet
 function away(S, now = Date.now()) { const h = (now - S.t) / 36e5; if (!S.low.open || !(h >= 5)) return null; const c = Math.min(240, 20 + Math.round(h * 6)); S.coins += c; S.t = now; return { c, text: S.end && home(S) ? ABSENT.open : ABSENT.shut }; }
 const today = (S, now = new Date()) => { const d = DAYS.find(([t]) => t(now)), k = now.toDateString(); if (!d || S.seen.day === k) return null; S.seen.day = k; return d; };
-if (typeof module !== 'undefined') module.exports = { gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };
+if (typeof module !== 'undefined') module.exports = { EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

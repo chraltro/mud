@@ -144,6 +144,8 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 
 - `localStorage`, key `mud-and-sundry`, written after every action.
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
+- **Raise `EDITION` in `engine.js` whenever a save changes shape.** A save from another edition is copied word for word before it is touched (`-copy1`, `-copy2`, the two latest). A save that cannot be opened is never written over: the page `stuck` says so and lets the player copy it, and it is kept under `-wont` if they start again.
+- `S.how` says how each thing came and after how many sales, `m12` for mixed after twelve. The letters are at `enter()` in `engine.js`. Every new way of finding things goes through `enter`.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.
 - iPhones clear what a page has saved after about a week without a visit, unless it is on the home screen. Settings says so on an iPhone, and the game asks the browser to keep the data (`persist`).
