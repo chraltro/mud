@@ -24,6 +24,24 @@ def key(im):
     d = f - m; alpha = np.clip(((a - m) * d).sum(-1) / (d * d).sum(-1), 0, 1); alpha[solid] = 1; alpha[big] = 0
     out = np.dstack([np.where(solid[..., None], a, f), alpha * 255]).round().astype(np.uint8); return Image.fromarray(out, 'RGBA')
 
+# Where a painted line leaves the upper strip and where it comes in on the lower one, at the seam, from the top down. The lower strip is bent to meet it
+MEET = {'shore_sea': ([333, 463, 506, 522], [327, 424, 467, 544])}
+def bend(im, there, here, over=560):
+    """Moves the left end of a strip up or down until its lines meet the neighbour's, and lets go of it little by little."""
+    a = np.asarray(im).astype(float); a[..., :3] *= a[..., 3:] / 255; h, w = a.shape[:2]; out = a.copy(); ys = np.arange(h)
+    for x in range(over):
+        k = 1 - x / over; k = k * k * (3 - 2 * k); src = np.interp(ys, [0, *[q + (p - q) * k for p, q in zip(there, here)], h - 1], [0, *here, h - 1])
+        lo = np.floor(src).astype(int); hi = np.minimum(lo + 1, h - 1); f = (src - lo)[:, None]; out[:, x] = a[lo, x] * (1 - f) + a[hi, x] * f
+    out[..., :3] = np.where(out[..., 3:] > 0, out[..., :3] * 255 / np.maximum(out[..., 3:], 1), 0); return Image.fromarray(out.clip(0, 255).round().astype(np.uint8), 'RGBA')
+
+def tuft(left=1697, mid=1769, top=548):
+    """The sea: a tuft of grass was cut in two at the seam. Its left half, turned round, becomes its right half."""
+    f = [f'scenes/{n}_sea.webp' for n in ('land', 'shore')]; a = np.concatenate([np.asarray(Image.open(n).convert('RGBA')) for n in f], 1).astype(int); w = mid - left
+    green = lambda p: (p[..., 1] > p[..., 0] + 8) & (p[..., 1] > p[..., 2] + 8); box = a[top:, mid:mid + w]
+    g = binary_dilation(green(box), iterations=2); g[:, 1800 - mid:] = False; i = distance_transform_edt(g, return_distances=False, return_indices=True); box = box[i[0], i[1]]
+    half = a[top:, left:mid][:, ::-1]; a[top:, mid:mid + w] = np.where(binary_dilation(green(half))[..., None], half, box)
+    for n, part in zip(f, (a[:, :1800], a[:, 1800:])): Image.fromarray(part.astype(np.uint8), 'RGBA').save(n, quality=88, method=6)
+
 kind, src = sys.argv[1:3]; short = int((sys.argv + [1200])[3]); im = Image.open(src).convert('RGB'); w, h = im.size
 if kind.startswith('land'):  # land, land_city, land_sea, land_night
     tail = kind[4:]
@@ -31,7 +49,10 @@ if kind.startswith('land'):  # land, land_city, land_sea, land_night
     cut = next(y for y in range(h // 2 - 30, h // 2 + 30) if full[y])  # the first of them under the upper strip
     for name, top, bottom in (('land', cut - h // 2, cut), ('shore', cut, h)):
         s = im.crop((0, max(0, top), w, bottom)); t = Image.new('RGB', (w, h // 2), (255, 0, 255)); t.paste(s, (0, h // 2 - s.height))
-        key(t).resize((1800, 600), Image.LANCZOS).save(f'scenes/{name}{tail}.webp', quality=88, method=6); print(name + tail, s.size)
+        t = key(t).resize((1800, 600), Image.LANCZOS)
+        if (name + tail) in MEET: t = bend(t, *MEET[name + tail])
+        t.save(f'scenes/{name}{tail}.webp', quality=88, method=6); print(name + tail, s.size)
+    if tail == '_sea': tuft()
 elif kind == 'shutter':  # the painted awning is cut off, the game has its own
     im.crop((0, round(h * .1953), w, h)).save('scenes/shutter.webp', quality=84, method=6)
 elif kind == 'ground':

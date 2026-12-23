@@ -224,6 +224,8 @@ Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art i
 
 All eight prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
+The first five of the sea are cut and fitted: the crossing (`tow`, used for every place), the two strips, the faces, the closed shop and the cellar. The two strips did not meet, so `scene.py` bends the left end of the lower one (`MEET`) and mends a tuft of grass at the seam (`tuft`). The shop stands on top of the rest of it.
+
 ## Icons
 
 Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies them. That part of Settings only shows with `?everywhere`: it names ChatGPT and shows what has not been found. ChatGPT paints them on flat magenta. `tools/icons.py` cuts them.

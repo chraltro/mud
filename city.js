@@ -1049,7 +1049,7 @@ HATCH: [
   [() => 1, ['At home this was a wooden hatch. Here it is cast iron, and the city has screwed it down.', 'It will not move. In the middle of the lid there is a small hole with six sides.', 'Somebody jumps in the tram. The lid hums for some time afterwards.']]
 ],
 DOWN: {
-  first: 'Everything this city has lost is down here. There is a counter with nobody behind it, a hole and a rope. The lost things talk. Tie on what one of them was last seen with, and it will take hold.',
+  first: 'Everything this city has lost is down here, and it talks. Tap what you think this one was with, and send that down on the rope. If you are right, it takes hold and comes up.',
   beam: 'Last seen with whom?',
   quiet: 'Nobody down here recognises anything you own. Come back when you have more.',
   none: ['It comes up again. Somebody has tied a number to it.', 'It was turned over, searched for a name and sent back.', 'There was a small tug. That was somebody in the underground, changing seats.', 'Nothing. Far down, a voice says next.', 'You hear it being passed from hand to hand. Then it is passed all the way back.', 'It has been put back on the rope very neatly, like a coat that did not fit.', 'That is a nice one, says somebody down there. It is not mine.', 'Down below somebody clears his throat. That is all.', 'It comes up with a scarf round it. Somebody thought it looked cold.', 'They let it hang. You have a feeling that there was a form for this.', 'They held it up to the light, what there is of it down there.', 'It goes quiet down there, the way it does in a lift.'],

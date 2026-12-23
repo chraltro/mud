@@ -51,13 +51,13 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.extra');
 /* ---------- the rope ---------- */
 const placeTune = (p, n = 8, beat = .34, o = {}) => { let at = .2; for (let i = 0; i < n; i++) at = bar(i, at, beat, { tune: p, vol: .1, ...o }); };
 G.on.go = to => {
-  const S = G.S, P = PLACE[to], first = !S.at[to]; lampUp(1); const sea = SCENES.tow ? { photo: 'tow' } : { pic: icon('Boat'), move: 'sail' };
+  const S = G.S, P = PLACE[to], first = !S.at[to]; lampUp(1); const sea = SCENES.tow ? { photo: 'tow', cls: 'low' } : { pic: icon('Boat'), move: 'sail' };
   const look = (x, y, z) => SCENES.tow ? { cam: [x, y, z] } : {}; // never a camera without its own picture: without one it shows the last picture of the village
   const box = first && P.BOX && S.tow.length === 2 ? P.BOX.map(dressUp) : [];
   const list = first ? [
     { ...sea, ...look(.3, .5, 1.6), text: S.tow.length === 2 ? 'The captain ties a rope round the shop. You hold on to the shelves. Two of the things on them hold on to you.' : 'The captain ties on the rope. You know where to hold by now.', hold: 900, go: () => { tone(98, 0, 1.8, 'sawtooth', .1); tone(74, .1, 1.8, 'sawtooth', .1); } }, ...box,
-    { ...sea, ...look(.6, .5, 1.6), text: P.CROSSING, hold: 1200, go: () => placeTune(to) }, { title: P.name, text: P.ARRIVE, cls: 'at-' + to, hold: 1200 }
-  ] : [{ ...sea, ...look(.5, .5, 1.3), title: P.name, text: next('back' + to, P.BACK), cls: 'at-' + to, hold: 500, go: () => placeTune(to, 4) }];
+    { ...sea, ...look(.68, .36, 1.45), text: P.CROSSING, hold: 1200, go: () => placeTune(to) }, { title: P.name, text: P.ARRIVE, cls: 'at-' + to, hold: 1200 }
+  ] : [{ ...sea, ...look(.5, .5, 1.3), title: P.name, text: next('back' + to, P.BACK), cls: SCENES.tow ? 'low' : 'at-' + to, hold: 500, go: () => placeTune(to, 4) }];
   scene(list, () => { G.reset(); $('grid').textContent = ''; travel(S, to); document.documentElement.classList.add('moved'); G.save(); G.draw(); $('shelf').scrollTop = 0; G.fetchArt(); app.classList.remove('arrive'); void app.offsetWidth; app.classList.add('arrive'); if (first) msg(P.name, P.FIRSTTIP || 'Four new things on the shelf.'); });
 };
 

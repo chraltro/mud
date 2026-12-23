@@ -2035,8 +2035,10 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     [S => S.sales > 40, ['Locked. Something knocked from below, and you knocked back. This went on all evening.', 'You put your ear to the brass ring. It is like listening to a shell, except that somebody coughs.']],
     [() => 1, ['A hatch in the floor, wet round the edges. The lock is a brass ring, as wide as a head.', 'Locked. It slaps a little when a boat goes past.']]
   ],
+  // where things stand on the land: the boardwalk is 38 to 56, on the right it climbs to 70 and ends at 1048. A creek between 300 and 405, sand from 970, water after 1050. The shop stands where the two strips meet
+  SHOPAT: [720, 42], PLOTS: [[806, 60, 54], [630, 57, 54], [858, 64, 54], [578, 57, 54], [910, 67, 54], [526, 57, 54], [962, 69, 54], [474, 57, 54], [1010, 70, 50], [428, 57, 50], [266, 57, 54], [214, 57, 54], [162, 57, 54], [110, 57, 54]],
   DOWN: {
-    first: 'You are standing on the seabed, under your own floor. There is a hole, and a rope. What people drop ends up in there, and some of it talks. Tie on what it was last seen with, and it will hold on.',
+    first: 'You are under your own floor. What people drop ends up here, and it talks. Tap what you think this one was with, and send that down on the rope. If you are right, it holds on and comes up.',
     beam: 'Who had the other end?',
     quiet: 'It is quiet down here. Even the crabs have stopped. You need more things to go looking with.',
     none: [

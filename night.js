@@ -1693,7 +1693,7 @@ HATCH: [
   [() => 1, ['There is a bed in here that you do not remember buying. Under it there is a hatch.', 'You lie on your stomach and pull. Somebody underneath says that it is not six yet.', 'Locked. It smells of wool, and of somebody who has been lying still for a very long time.']]
 ],
 DOWN: {
-  first: 'You are further in under the bed than anybody has been. There is a hole here, and a rope. What people lose at night lies down there and talks. Tie on what it was last seen with, and it will hold on.',
+  first: 'You are further in under the bed than anybody has been. What people lose at night lies here, and it talks. Tap what you think this one was with, and send that down on the rope.',
   beam: 'Have you looked underneath?',
   quiet: 'They are all pretending down there. You need more things to go looking with.',
   none: ['It comes up again with the crease from a pillow on it.', 'Somebody felt it all over, the way you feel for the matches.', 'Somebody down there says sorry, they were only resting their eyes, and it is not theirs.', 'Nothing. A moment later the nothing is a little nearer.', 'Two eyes came closer, and then a third one. They went away again.', 'It comes up tucked in. Somebody has taken trouble over it.', 'The rope swings a little, as if a hand had just let go of it.', 'Somebody breathed on it, to see what would happen. Nothing did.', 'There was some whispering. Then one of them giggled, and was told to be quiet.', 'Far down, a clock strikes once and thinks better of it.', 'It was held up against the dark, to see if the two went together.', 'One of them yawned. Then all of them did. That took a while.', 'They heard the rope and hoped for something else. They were very nice about it.'],

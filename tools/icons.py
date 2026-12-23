@@ -43,17 +43,19 @@ for c in purple: crumb[c // cols * H // rows:(c // cols + 1) * H // rows, c % co
 out[crumb] = (20, 40, 79)
 
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
-lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}
+lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}; home = np.zeros(n + 1, int) - 1
 for k, ((y, x), s) in enumerate(zip(N.find_objects(lab), size), 1):
     if s < o.specks: alpha[lab == k] = 0; continue
     c = min(rows - 1, int((y.start + y.stop) / 2 / H * rows)) * cols + min(cols - 1, int((x.start + x.stop) / 2 / W * cols))
-    b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
+    home[k] = c; b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
 missing = [c for c in range(count) if c not in box]
 if missing: raise SystemExit(f'Empty cells: {missing}. The sheet is not a clean {cols} by {rows} grid.')
 
-rgba = Image.fromarray(np.dstack([out, alpha * 255]).round().astype('uint8'), 'RGBA'); sheet = Image.new('RGBA', (cols * cell, rows * cell))
+# a neighbour that reaches in over the edge stays out: every pixel goes with the blob it lies closest to
+near = N.distance_transform_edt(home[lab] < 0, return_distances=False, return_indices=True); whose = home[lab][near[0], near[1]]
+rgba = np.dstack([out, alpha * 255]).round().astype('uint8'); sheet = Image.new('RGBA', (cols * cell, rows * cell))
 for c, b in box.items():
-    g = rgba.crop([max(0, b[0] - 2), max(0, b[1] - 2), min(W, b[2] + 2), min(H, b[3] + 2)]); s = max(g.size)
+    own = rgba.copy(); own[..., 3][whose != c] = 0; g = Image.fromarray(own, 'RGBA').crop([max(0, b[0] - 2), max(0, b[1] - 2), min(W, b[2] + 2), min(H, b[3] + 2)]); s = max(g.size)
     q = Image.new('RGBA', (s, s)); q.paste(g, ((s - g.width) // 2, (s - g.height) // 2))
     sheet.paste(q.resize((inner, inner), Image.LANCZOS), (c % cols * cell + (cell - inner) // 2, c // cols * cell + (cell - inner) // 2))
 sheet.save(out_path, quality=90, method=6)

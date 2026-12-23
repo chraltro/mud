@@ -84,10 +84,10 @@ BULK[4] = [['land-city.png', 'faces-city.png', A.f, A.l, 'finds.png', A.c], ['li
 const I = (p, a, b, ...m) => (x => x && [...x, ...m.map(one)])(sheets(p, a, b));
 BULK[5] = [[A.s, A.f, A.l, A.c, A.u, L], ['tow', 'faces sea', 'land sea', 'door sea', 'under sea'].map(one)];
 BULK[6] = [[A.s, A.f, A.c], ['chart', 'laid', 'lamps', 'fleet', 'boats'].map(one)];
-BULK[7] = [[A.s, 'faces sea, from sea-1', 'door sea, from sea-1', A.c], I('sea', 1, 4, 'kin sea')];
+BULK[7] = [[A.s, 'faces-sea.png', 'door-sea.png', A.c, L], I('sea', 1, 4, 'kin sea')];
 BULK[8] = [[A.s], I('sea', 5, 8)];
 BULK[9] = [[A.s, A.f, A.c, A.u, L], ['street', 'window', 'faces night', 'door night', 'under night'].map(one)];
-BULK[10] = [[A.s, 'faces night, from night-1', 'door night, from night-1', A.c, 'door-city.png', 'door sea, from sea-1', L], ['lying', 'above', 'kin night', 'quay'].map(one)];
+BULK[10] = [[A.s, 'faces night, from night-1', 'door night, from night-1', A.c, 'door-city.png', 'door-sea.png', L], ['lying', 'above', 'kin night', 'quay'].map(one)];
 BULK[11] = [[A.s], I('night', 1, 4)]; BULK[12] = [[A.s], I('night', 5, 8)];
 BULK.forEach(([attach, list], n) => {
   if (!list || (process.argv[2] && process.argv[2] !== (NAMED[n] || String(n + 1)))) return; const N = ['zero', 'one', 'two', 'three', 'four', 'five'][list.length];
