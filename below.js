@@ -3,39 +3,40 @@
 // of mud and the breath (Mud, the player). Then he went down for some string. Things that get lost end up below.
 if (typeof module !== 'undefined') Object.assign(globalThis, require('./data.js'));
 
-// lost thing: [what it says in the dark, what it was last seen with, owner, what the owner says, what the owner remembers]
+// lost thing: [what it says in the dark, what it was last seen with, owner, what the owner says on getting it back, what the owner remembers, how the owner asks for it]
+// The voice has to point at one thing on the shelf, and whatever a sensible person would send down is taken. The first one is what the voice talks about and what the clues lead to. Two of them may want the same thing: the one that is listened to gets it
 const LOST = {
-  'The other sock': ['We were two. Then there was a wash.', ['Sock']],
-  'The other half': ['They cut us in two. He ate the other one and fell asleep.', ['Pizza']],
-  'The other boot': ['One step, and a long wet noise. He hopped home.', ['Swamp']],
-  'Page four': ['They turn from three to five and nobody says a word.', ['Newspaper']],
-  'The receipt': ['I was eaten. I still remember the total.', ['Goat']],
-  'The roof': ['The wind asked if I wanted to see the sea.', ['Storm', 'Tornado', 'Wind']],
-  'A brilliant thought': ['He had me at breakfast. By the front door I was gone.', ['Egg', 'Bread', 'Milk', 'Jam']],
-  'Eight lives': ['There were nine of us. She will walk along that roof.', ['Cat']],
-  'The quiet': ['We had lovely evenings, this street and I. Then somebody gave a child a present.', ['Drum', 'Bagpipes']],
-  'A reflection': ['I still get dressed every evening. He never comes to the mirror.', ['Vampire', 'Mirror']],
-  'The point': ['They talked for two hours. I left after five minutes and they did not notice.', ['Lawyer', 'Opera']],
-  'Yesterday': ['Everybody asks about the other one.', ['Tomorrow', 'Time']],
-  'The way back': ['He had me when he set out. Then he asked a local.', ['Map', 'Desert']],
-  'Eyebrows': ['There was a small bang. After that he looked surprised about everything.', ['Oven'], 'anton', 'Finally. Now I can look worried again. I have been saving it up.', 'My grandfather sold Sundry two buns every morning. One for each of them, he said. One always came back whole.'],
-  'The right word': ['I was on the tip of his tongue. Then somebody said good morning.', ['Book', 'Paper'], 'viggo', 'Stay. The word was stay. It would have been useful at the time.', 'There is an old rhyme about this shop. "One of them was born, and one of them was stirred." That is all anybody has left of it.'],
-  'An oar': ['There were two of us on the water. After me she only went in circles.', ['Boat', 'Ship'], 'gudrun', 'Forty years in circles. I told everybody it was the current.', 'My mother rowed Sundry across once. Alone. She asked about the other one. Never on water, he said. Never on water.'],
-  'The extra vote': ['They counted one more of us than there were people. Then somebody got a hat.', ['Crown'], 'magnus', 'It is for me. I know every hand in this village and it is none of them. Nobody voted for me.', 'Your shop is in the town books from 1887. Same owner the whole way down the page. I have been meaning to look into that.'],
-  'Ring number one': ['He was nervous and dropped me twice. She laughed. That was the first one.', ['Ring'], 'birte', 'This is from the first one. I did not do anything to the first one.', 'He bought it here. He said he had never seen anybody wrap a thing so carefully. There was a brown thumbprint on the paper. I kept the paper.'],
-  'An unanswered prayer': ['It was Sunday and everything rang. I was sent up. I came straight back.', ['Bell', 'Candle'], 'agnes', 'It says: let there be somebody down there. Well. That is my handwriting.', 'The old priest was asked to baptise somebody in this shop. He refused. You cannot baptise what you can wash away, he said. He was sorry about it all his life.'],
-  'The third goat': ['He counted us every evening. One evening he stopped at two.', ['Farm', 'Grass'], 'old', 'He says nothing for some time. Then he moves over on the bench.', 'Mine always licked your hands. Salt and clay. She was never wrong about people.'],
-  'A diploma': ['They read out his name. He was at home in bed with a bowl of something hot.', ['Soup'], 'holm', 'It is real. I passed. I was ill the day they handed them out, and I have been pretending for thirty years.', 'There is a line in the old doctor\'s journal. "Called to the shop. No pulse. No complaints either. Sent no bill."'],
-  'The singing sword': ['She made me and I sang. She carried me to the edge of something deep and did not say goodbye.', ['Sword', 'Well'], 'solveig', 'It is in tune. All it wanted was to be missed.', 'There is a mark in the floor of the forge. Two people waited there while my great-grandfather made the key to your cellar. One pair of boots. One pair of puddles.'],
-  'A pillow': ['He told the others he turned back because of the weather.', ['Viking', 'Blanket'], 'ragnar', 'My mother sewed it. Say one word about this and I will raid you.', 'My grandfather raided this shop. Once. He said the one behind the counter just stood there and looked at him, very kindly, and dripped.'],
-  'A piano key': ['Everybody in this village hums it with a hole in the middle.', ['Tune', 'Violin'], 'lund', 'Fifty-one years. Listen. No. Listen.', 'My teacher\'s teacher wrote it down. She heard it through your wall. It was the quiet one humming, she said. The one who minds the counter.'],
-  'An hour of sleep': ['He lay there until it got light, looking for me.', ['Night', 'Lullaby'], 'jonas', 'He has fallen asleep in the middle of saying thank you.', 'When I am up at four I can see your light. It is always on. I used to think, all right, that makes two of us.'],
-  'A milk tooth': ['I was loose. Then there was something chewy.', ['Caramel'], 'ida', 'I lost that when I was six and a half. I was young then.', 'You are the only one who never says not now. You never say anything. Are you allowed to sit down?'],
-  'The last screw': ['There was one of me left over. She said that was normal.', ['Rocket', 'Robot'], 'kaja', 'Oh. That one. That one was for the landing.', 'I looked at you through the thing that shows how things work. There is nothing in there. You are the same all the way through. How do you do it?'],
-  'Five minutes': ['He said I was all he needed.', ['Clock', 'Hourglass']],
-  'Two cups': ['He poured us both every morning. Only one of us was ever empty.', ['Tea']],
-  'A wet brush': ['He climbed up with a bucket and put a name in front of his own. Then he stood in the road and looked at it.', ['Wall', 'Wood', 'House']],
-  'A small clay hand': ['He tried me first, to see if I would wave. I waved.', ['Clay', 'Pot', 'Statue'], 'stranger', 'It is mine. Look. It still does it.', 'He made a hand and it waved, and he cried and put it in a drawer. Then he sat down and made all of you in one night.'],
+  'The other sock': ['We were two. Then there was a wash.', ['Sock', 'Soap', 'Bath']],
+  'The other half': ['We were round, with cheese on top. He ate the other half of me and fell asleep.', ['Pizza']],
+  'The other boot': ['He took a short cut, past the frogs. One step, a long wet noise, and he hopped home without me.', ['Swamp', 'Frog']],
+  'Page four': ['They buy it in the morning and read the front page. Then they turn from page three to page five, and nobody says a word.', ['Newspaper', 'Printing press']],
+  'The receipt': ['I was a small piece of paper with a total at the bottom. Then something with horns and a beard ate me.', ['Goat']],
+  'The roof': ['It blew all night. The wind took hold of me, lifted me off the house, and asked if I wanted to see the sea.', ['Storm', 'Tornado', 'Wind', 'House']],
+  'A brilliant thought': ['He had me over his breakfast, and I was brilliant. By the front door I was gone.', ['Egg', 'Bread', 'Milk', 'Jam', 'Tea', 'Honey', 'Cheese']],
+  'Eight lives': ['There were nine of us. Then she fell off the roof, and washed a paw as if nothing had happened.', ['Cat']],
+  'The quiet': ['We had lovely evenings, this street and I. Then somebody gave a child two sticks and something to hit.', ['Drum', 'Bagpipes', 'Trumpet', 'Toddler']],
+  'A reflection': ['I still get dressed every evening. He never comes to the mirror, and he never comes before dark.', ['Vampire', 'Mirror']],
+  'The point': ['He is paid by the hour. He talked for two, and I had left after five minutes.', ['Lawyer', 'Opera']],
+  'Yesterday': ['Everybody is waiting for the other one. When it gets here, it is called something else.', ['Tomorrow', 'Time']],
+  'The way back': ['He had me when he set out. He held all the roads upside down, and walked until there was only sand.', ['Map', 'Desert', 'Sand']],
+  'Eyebrows': ['He opened the door to see if the buns were done. There was a small bang. He has looked surprised ever since.', ['Oven', 'Fire'], 'anton', 'Finally. Now I can look worried again. I have been saving it up.', 'My grandfather sold Sundry two buns every morning. One for each of them, he said. One always came back whole.', 'Did anybody hand in a pair of eyebrows? There was a small bang. People keep asking me what has happened.'],
+  'The right word': ['I was to be the last word on the page. He had dipped his pen. Then somebody said good morning.', ['Ink', 'Paper', 'Book'], 'viggo', 'Stay. The word was stay. It would have been useful at the time.', 'There is an old rhyme about this shop. "One of them was born, and one of them was stirred." That is all anybody has left of it.', 'I have lost a word. It has four letters, and it goes at the end of the poem. Has it come in here?'],
+  'An oar': ['There were two of us on the water. After me she only went in circles.', ['Boat', 'Ship'], 'gudrun', 'Forty years in circles. I told everybody it was the current.', 'My mother rowed Sundry across once. Alone. She asked about the other one. Never on water, he said. Never on water.', 'I am one oar short. I have been one oar short for forty years. Has it turned up?'],
+  'The extra vote': ['They counted one more of us than there are people here. Then somebody put something gold on his head.', ['Crown', 'King'], 'magnus', 'It is for me. I know every hand in this village and it is none of them. Nobody voted for me.', 'Your shop is in the town books from 1887. Same owner the whole way down the page. I have been meaning to look into that.', 'I am missing a vote. It was one too many, so strictly speaking nobody else is missing it. Have you seen it?'],
+  'Ring number one': ['He went down on one knee and dropped me twice. She laughed. That was the first one of us.', ['Ring'], 'birte', 'This is from the first one. I did not do anything to the first one.', 'He bought it here. He said he had never seen anybody wrap a thing so carefully. There was a brown thumbprint on the paper. I kept the paper.', 'I have mislaid a ring from my husband. No, the first ring. No, the first husband. Do you have it?'],
+  'An unanswered prayer': ['It was Sunday, and up in the tower everything rang. I was sent up. I came straight back.', ['Bell', 'Candle'], 'agnes', 'It says: let there be somebody down there. Well. That is my handwriting.', 'The old priest was asked to baptise somebody in this shop. He refused. You cannot baptise what you can wash away, he said. He was sorry about it all his life.', 'I sent up a prayer one Sunday and never got an answer. I wonder if it has been left with you.'],
+  'The third goat': ['There were three of us in the field, with horns and beards. One evening he counted, and got to two.', ['Goat', 'Grass', 'Farm'], 'old', 'He says nothing for some time. Then he moves over on the bench.', 'Mine always licked your hands. Salt and clay. She was never wrong about people.', 'I count my goats every evening. I get to two. I used to get to three. You have not seen her?'],
+  'A diploma': ['They read out his name at the school. He was ill in bed that day, eating something hot with a spoon.', ['Soup'], 'holm', 'It is real. I passed. I was ill the day they handed them out, and I have been pretending for thirty years.', 'There is a line in the old doctor\'s journal. "Called to the shop. No pulse. No complaints either. Sent no bill."', 'I am a real doctor. I only cannot find the paper that says so. Has anybody handed it in?'],
+  'The singing sword': ['I was made to cut, and I sang instead. She went to where the bucket goes down, and let go.', ['Well', 'Sword'], 'solveig', 'It is in tune. All it wanted was to be missed.', 'There is a mark in the floor of the forge. Two people waited there while my great-grandfather made the key to your cellar. One pair of boots. One pair of puddles.', 'I threw a sword down a hole once, because it sang. I have not slept well since. Is it here?'],
+  'A pillow': ['I was soft, and he could not sleep without me. He turned a whole ship round, axe and helmet and all, and said it was the weather.', ['Viking', 'Blanket', 'Ship'], 'ragnar', 'My mother sewed it. Say one word about this and I will raid you.', 'My grandfather raided this shop. Once. He said the one behind the counter just stood there and looked at him, very kindly, and dripped.', 'A friend of mine has lost his pillow, and he cannot sleep. There is a small ship on it. It is for a friend.'],
+  'A piano key': ['Everybody here hums it, and they all stop in the same place. One note is missing. That is me.', ['Tune', 'Violin', 'Band', 'Singer'], 'lund', 'Fifty-one years. Listen. No. Listen.', 'My teacher\'s teacher wrote it down. She heard it through your wall. It was the quiet one humming, she said. The one who minds the counter.', 'There is a key missing on my piano. It has been missing for fifty-one years. A white one. Is it here?'],
+  'An hour of sleep': ['It was dark outside. He lay in bed with his eyes open, looking for me, until it got light.', ['Night', 'Lullaby', 'Moon', 'Dream', 'Blanket'], 'jonas', 'He has fallen asleep in the middle of saying thank you.', 'When I am up at four I can see your light. It is always on. I used to think, all right, that makes two of us.', 'I have lost an hour. I had it in bed, and then I did not. Has anybody handed it in?'],
+  'A milk tooth': ['I was loose in her mouth. Then somebody gave her something brown and sweet to chew on.', ['Caramel'], 'ida', 'I lost that when I was six and a half. I was young then.', 'You are the only one who never says not now. You never say anything. Are you allowed to sit down?', 'I had a tooth and now I do not. I looked in the caramel. Do you have it? It is very small.'],
+  'The last screw': ['It was to go to the moon. When she was done there was one of me left over. She said that was normal.', ['Rocket', 'Robot', 'Astronaut'], 'kaja', 'Oh. That one. That one was for the landing.', 'I looked at you through the thing that shows how things work. There is nothing in there. You are the same all the way through. How do you do it?', 'Is there a screw here? It was left over. I have started to think that it was not.'],
+  'Five minutes': ['It hung on the wall and ticked. He looked at it, and said that I was all he needed.', ['Clock', 'Hourglass', 'Time']],
+  'Two cups': ['He boiled the water and poured us both, every morning. Only one of us was ever empty.', ['Tea']],
+  'A wet brush': ['There is a sign on the front of the house. He painted a name on it, before his own. Then he stood in the road and looked.', ['House', 'Wall', 'Wood']],
+  'A small clay hand': ['He tried me first, out of the same stuff as the pots, to see if I would wave. I waved.', ['Clay', 'Pot', 'Statue', 'Golem'], 'stranger', 'It is mine. Look. It still does it.', 'He made a hand and it waved, and he cried and put it in a drawer. Then he sat down and made all of you in one night.', 'I used to have a hand at the end of this sleeve. It was small, and made of clay, and it could wave. Is it here?'],
   'Sundry': ['I said five minutes. There was somebody up there I should not have left alone.', ['Mud']]
 };
 // These speak up only when a few things have been given back
@@ -54,7 +55,7 @@ const BODY = {
   Statue: 'He does not move for an hour. He says this is the part he looked forward to.', 'Gingerbread man': 'He runs. Of course he runs. He is back before it rains.',
   Golem: 'Clay. He looks at his hands for a long time. Then he looks at yours.', Robot: 'He beeps. It is a different beep from the other one.', Mummy: 'It is a little tight. He has been told that is the fashion.'
 };
-const MINE = { nothing: ['That is something.', 'That is also something.', 'Too much. Bring me less.', 'You are holding something. Put it down first.'] };
+const MINE = { nothing: ['That is something.', 'That is also something. Put it down.', 'Put everything down, and come over with empty hands.'], look: 'Look me up. I am all over your book.', fam: 'Not that. It is something {f}.', letter: 'Not that. It is something {f}, and it starts with {l}.' };
 
 // Said once each, when that person is handed that thing, bought or not
 const QUIP = {
@@ -131,7 +132,13 @@ const DOWN = { // what the rope says
   none: ['It comes back up the way it went down.', 'Nothing takes it.', 'You wait. Something breathes on it and lets it go.', 'It comes up a little colder.', 'Something turned it round and put it back.', 'It was touched. You are fairly sure it was touched.'],
   again: ['It has been down there. It would rather not go again.'], up: ['Something is holding on.'],
   tug: ['The rope goes tight. It stays tight. You pull, and it is far too heavy for one. After a long time somebody down there lets go. You think about who might help. Nobody comes to mind.'],
-  quiet: 'It is quiet down here. You need more things to go looking with.'
+  quiet: 'It is quiet. The ones that are left were last seen with things you do not have yet. Come back when the shelf is longer.',
+  first: 'Each of them tells you how it got lost. Tap what you think it was with, and send that down on the rope. If you are right, it holds on and comes up.', beam: 'What gets lost ends up here'
+};
+// Said when you come down, about what happens next. And by the people who have lost something and have no words of their own for it
+const ONWARD = {
+  owner: 'You have {x} upstairs. Whoever has lost it will come in and ask.', nob: 'Every time somebody up there gets something back, Nobody stands a little straighter.', others: 'Tap the other eyes to hear what they say.',
+  ask: ['I have lost something. I do not suppose it has turned up here?', 'You have not found anything that looks like mine?', 'I am looking for something. I would know it if I saw it.']
 };
 const CARVED = 'Somebody has carved into the beam: WHERE DID YOU LAST SEE IT?';
 

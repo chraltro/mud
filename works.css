@@ -27,4 +27,4 @@
 #msg .aha{font-weight:700;color:var(--rim)}
 
 /* what it says on the stone */
-#scene .pic:has(.bright){height:auto;width:auto}.bright{display:block;height:auto!important;font:600 52px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 0 34px #9cc4ff,0 0 90px #5f8fe0}
+#scene .pic:has(.bright){height:auto;width:auto}#scene .bright{display:block;height:auto!important;font:600 52px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 0 34px #9cc4ff,0 0 90px #5f8fe0}

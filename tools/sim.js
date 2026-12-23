@@ -101,8 +101,8 @@ function play(smart) {
     // the cellar: opened as soon as there is a key, visited now and then when the next crate can wait
     if (S.got[P.KEY] && !S.low.open) { S.low.open = 1; L.open = acts; }
     if (S.low.open && !(HOME && S.end) && acts % 3 === 0 && S.coins > E.ropeCost(S) * (cnt(S) < MAIN.length ? 6 : 1)) {
-      const a = E.asks(S); let q = E.shelf(S).map(i => i.id).filter(x => !S.low.tried[x] && BY[x].fam !== 'lost' && x !== 'Mud'); const c = a.find(x => S.low.clue[x]);
-      if (E.ready(S)) { E.lower(S, 'Mud'); E.ending(S); L.end = acts; } else if (a.length) { if (c) q = q.filter(x => BY[x].fam === S.low.clue[c] && (!S.low.hint[c] || x[0] === S.low.hint[c])); if (q.length) { const m = E.lower(S, p(q)); ropes++; if (m.type === 'up') { rmax = Math.max(rmax, rdry); rdry = 0; } else rdry++; } }
+      E.asks(S); const x = E.listening(S), y = x ? E.guesses(S, x) : [], q = y.length ? y : x ? E.shelf(S).map(i => i.id).filter(i => !E.wasDown(S, x, i) && BY[i].fam !== 'lost' && i !== 'Mud') : [];
+      if (E.ready(S)) { E.lower(S, 'Mud'); E.ending(S); L.end = acts; } else if (x) { if (q.length) { const m = E.lower(S, p(q)); ropes++; if (m.type === 'up') { rmax = Math.max(rmax, rdry); rdry = 0; } else rdry++; } }
     }
     for (let i = 0; i < 3; i++) { const v = S.vis[i]; if (v.want === '@nothing' && Math.random() < .3) { E.nothing(S, i); L.nob = acts; break; } const w = Object.keys(LOST).find(x => S.got[x] && !S.back[x] && LOST[x][2] === v.p); if (w) { E.offer(S, i, w); break; } }
     if (S.body && !L.body) L.body = acts;

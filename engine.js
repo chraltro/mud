@@ -16,7 +16,7 @@ function fix(S) {
   if (S.net && (!BY[S.net.id] || here(S).CHART)) S.net = null; S.was = S.was || {};
   S.folk = S.folk || {}; ['hint', 'warm', 'asked', 'deeds', 'good', 'rep'].forEach(k => S[k] = S[k] || {}); S.riddles = S.riddles || 0; S.evNext = S.evNext || S.sales + 6;
   PEOPLE.forEach(p => { const f = S.folk[p.id] = S.folk[p.id] || { bag: [], love: 0, hate: 0, next: null }; if (f.bag.length || S.vis.some(v => v && v.p === p.id)) f.met = 1; f.step = f.step || 0; f.rest = f.rest || 0; });
-  S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'warm'].forEach(k => S.low[k] = S.low[k] || {}); // the cellar
+  S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'no'].forEach(k => S.low[k] = S.low[k] || {}); for (const x in S.low.clue) if (!LOST[x] || BY[LOST[x][1][0]].fam !== S.low.clue[x] || (S.low.hint[x] && LOST[x][1][0][0] !== S.low.hint[x])) { delete S.low.clue[x]; delete S.low.hint[x]; } // the cellar
   S.back = S.back || {}; S.seen = S.seen || {}; S.nob = S.nob || 0; S.end = S.end || 0; S.goose = S.goose || 0; S.cards = S.cards || 0; // given back, seen once, how far Nobody has got, the ending
   if (S.seen.deeds === undefined) S.seen.deeds = Object.keys(S.deeds).length; // how many of them have been read in the book
   S.gone = S.gone || { n: 0, max: 0, at: 0 }; // how often the player has been away for more than five minutes, and the longest time
@@ -93,6 +93,11 @@ function visitor(S, who, tag) {
   if (!who && S.last !== 'stranger' && !inn.some(v => v.p === 'stranger')) {
     const w = wish(S); if (w && Math.random() < .3) { S.folk.stranger.met = 1; return { p: 'stranger', tag: '', back: '', left: FULL + 9, ...w }; }
   }
+  // whoever has lost something that stands on your shelf comes in and asks for it
+  if (!who && !inn.some(v => v.miss)) {
+    const l = lostHere(S).filter(x => LOST[x][2] && S.got[x] && !S.back[x]).map(x => [x, LOST[x][2]]).filter(([, p]) => p === 'stranger' ? S.last !== p && !inn.some(v => v.p === p) : free.some(q => q.id === p));
+    if (l.length && Math.random() < .6) { const [x, p] = pick(l); S.folk[p].met = 1; return { p, tag: '', any: [x], miss: 1, text: LOST[x][5] || pick(ONWARD.ask), back: '', left: FULL + 5 }; }
+  }
   // a week in December, once a year
   const d = new Date(); if (!who && home(S) && d.getMonth() === 11 && d.getDate() > 19 && d.getDate() < 28 && S.seen.nisse !== d.getFullYear() && S.sales > 2 && NISSE.any.some(x => S.got[x]) && Math.random() < .25) {
     S.seen.nisse = d.getFullYear(); S.folk.nisse.met = 1; return { p: 'nisse', tag: '', any: NISSE.any, nisse: 1, text: NISSE.text, back: '', left: FULL + 5 };
@@ -123,10 +128,7 @@ function visitor(S, who, tag) {
   if (!who) { // someone with a complaint comes first
     const b = free.filter(p => { const n = S.folk[p.id].next; return n && n.turn <= S.turn && ok(n.tag); });
     if (b.length && Math.random() < .75) { const p = pick(b), n = S.folk[p.id].next; who = p.id; tag = n.tag; text = n.text; back = n.item; S.folk[p.id].next = null; }
-    else { // whoever is missing something you have found drops by more often
-      const m = free.filter(p => Object.keys(LOST).some(x => LOST[x][2] === p.id && S.got[x] && !S.back[x]));
-      who = pick(m.length && Math.random() < .3 ? m : free).id;
-    }
+    else who = pick(free).id;
   }
   // while something is going on in the village, that is mostly what they come for
   if (!tag && S.ev) { const t = EVENTS[S.ev.i][1]; if (ok(t) && !inn.some(v => v.tag === t) && Math.random() < .6) tag = t; }
@@ -241,9 +243,9 @@ function offer(S, i, id) {
   if (LOST[id] && LOST[id][2]) { v.left--; return { type: 'no', text: pick(['That is not mine. I would remember.', 'Somebody is missing that. It is not me.', 'No. But I know the feeling.']), gone: v.left <= 0 }; }
   if (along(S, id) && !v.want) return { type: 'no', text: pick((l => l[id] || l.any)((here(S).SAY || {}).along || ALONG)), dead: 1 }; // there is only the one, and nobody minds being asked
   if (it.at === S.place && asleep(S, id) && !v.want) return { type: 'no', text: pick(SAY.dead), dead: 1 }; // nobody minds being asked
-  if (v.want === '@nothing') { v.left--; return { type: 'no', text: pick(MINE.nothing), gone: v.left <= 0 }; }
+  if (v.want === '@nothing') { v.left--; v.n = (v.n || 0) + 1; return { type: 'no', text: MINE.nothing[Math.min(v.n, MINE.nothing.length) - 1], gone: v.left <= 0 }; }
   if (v.nob) {
-    if (!v.any.includes(id)) { v.left--; return { type: 'no', text: q(pick(['That is for somebody.', 'Somebody else would like that.', 'Look me up. I am all over your book.'])), gone: v.left <= 0 }; }
+    if (!v.any.includes(id)) { v.left--; v.n = (v.n || 0) + 1; const x = v.any.find(x => S.got[x]) || v.any[0]; return { type: 'no', text: q(MINE[v.n < 2 ? 'look' : v.n < 3 ? 'fam' : 'letter'].replace('{f}', FAM[BY[x].fam][1]).replace('{l}', x[0])), gone: v.left <= 0 }; } // three wrong ones, and he has as good as said it
     const n = NOBODY[v.nob - 1]; S.nob++; if (v.nob === NOBODY.length) S.body = id; S.sales++; S.turn++; S.last = 'stranger'; S.coins += 111; f.bag.push(id); f.news = S.body ? BODY[id] : n[3];
     S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c: 111, why: 'nobody', text: S.body ? 'Oh.' : 'Yes. That is mine.', line: S.body ? BODY[id] : n[3], item: id };
   }
@@ -327,23 +329,33 @@ const shelf = S => ITEMS.filter(i => (S.got[i.id] || (S.trunk.includes(i.id) && 
   !(i.fam === 'lost' && S.back[i.id]));
 const ropeCost = S => 6 + Object.keys(LOST).filter(x => S.got[x]).length * 3;
 const ready = S => home(S) && !!S.body && !S.end, lostHere = S => Object.keys(LOST).filter(x => BY[x].at === S.place);
+// One of them is listened to at a time. What goes down on the rope is meant for that one, and that one answers
+const listening = S => S.low.ask.includes(S.low.on) ? S.low.on : (S.low.on = S.low.ask[0]), holdsOn = (x, id) => LOST[x][1].includes(id);
+const wasDown = (S, x, id) => !holdsOn(x, id) && !!((S.low.no[x] || {})[id] || S.low.tried[id]); // it has been down there for this one. tried is from before, when a thing was tried on all of them at once
+const guesses = (S, x) => !S.low.clue[x] ? [] : shelf(S).filter(i => i.at === S.place && i.fam === S.low.clue[x] && (!S.low.hint[x] || i.id[0] === S.low.hint[x]) && !wasDown(S, x, i.id)).map(i => i.id); // everything it could have been, as far as the player can know
 function asks(S) { // the three that are talking
   if (ready(S)) return S.low.ask = ['Sundry'];
-  const can = x => x !== 'Sundry' && !S.got[x] && LOST[x][1].some(b => S.got[b]) && (!(here(S).DEEP || []).includes(x) || Object.keys(S.back).length >= 3), a = S.low.ask = S.low.ask.filter(can);
+  const about = x => PEOPLE.find(p => p.id === LOST[x][2]), can = x => x !== 'Sundry' && !S.got[x] && S.got[LOST[x][1][0]] && (!LOST[x][2] || LOST[x][2] === 'stranger' || (about(x).from || 0) <= S.sales) && ( // what it talks about stands on the shelf, and whoever has lost it can come in
+    !(here(S).DEEP || []).includes(x) || Object.keys(S.back).length >= 3), a = S.low.ask = S.low.ask.filter(can);
   const all = lostHere(S).filter(x => can(x) && !a.includes(x));
   while (a.length < 3 && all.length) { const own = !a.some(x => LOST[x][2]), p = all.filter(x => !!LOST[x][2] === own), x = pick(p.length ? p : all); a.push(x); all.splice(all.indexOf(x), 1); }
   return a;
 }
 function lower(S, id) {
-  const L = S.low, c = ropeCost(S), DOWN = here(S).DOWN; S.t = Date.now(); if (L.tried[id]) return { type: 'again', text: pick(DOWN.again) }; if (S.coins < c) return { type: 'poor' };
+  const L = S.low, c = ropeCost(S), DOWN = here(S).DOWN; S.t = Date.now(); asks(S); const x = listening(S); if (x && wasDown(S, x, id)) return { type: 'again', text: pick(DOWN.again) }; if (S.coins < c) return { type: 'poor', c };
   if (id === 'Mud' && home(S)) { if (S.got.Sundry) return { type: 'again', text: 'He is up here now.' }; S.coins -= c; if (!ready(S)) { S.seen.tug = 1; return { type: 'tug', text: DOWN.tug[0] }; } return { type: 'sundry' }; }
-  S.coins -= c; const x = lostHere(S).find(x => !S.got[x] && LOST[x][1].includes(id));
-  if (x) { enter(S, x, 'l'); S.fresh[x] = 1; ['clue', 'hint', 'warm'].forEach(k => delete L[k][x]); asks(S); return { type: 'up', item: x }; }
-  // Nothing. But one of the voices gives something away: first what kind of thing it was last with, later the first letter
-  L.tried[id] = 1; const fam = BY[id].fam, a = asks(S).filter(x => LOST[x]), bait = x => LOST[x][1].find(b => S.got[b]); let hit = null;
-  for (const x of a) if (!hit && L.clue[x] === fam && !L.hint[x] && (L.warm[x] = (L.warm[x] || 0) + 1) >= 2) { L.hint[x] = LOST[x][1].find(b => S.got[b] && BY[b].fam === fam)[0]; hit = x; }
-  if (!hit) { const n = a.filter(x => !L.clue[x]); hit = n.find(x => LOST[x][1].some(b => S.got[b] && BY[b].fam === fam)) || n[0]; if (hit) L.clue[hit] = BY[LOST[hit][1].find(b => S.got[b] && BY[b].fam === fam) || bait(hit)].fam; }
-  return { type: 'none', text: pick(DOWN.none), hit };
+  S.coins -= c; if (!x) return { type: 'none', text: pick(DOWN.none) }; const up = holdsOn(x, id) ? x : L.ask.find(y => holdsOn(y, id));
+  if (up) { enter(S, up, 'l'); S.fresh[up] = 1; ['clue', 'hint', 'no'].forEach(k => delete L[k][up]); asks(S); listening(S); return { type: 'up', item: up, other: up !== x }; }
+  // Nothing. But the one that was listened to gives something away: first what kind of thing it was, then the first letter
+  for (const y of L.ask) (L.no[y] = L.no[y] || {})[id] = 1; const was = LOST[x][1][0]; let news = '';
+  if (!L.clue[x]) { L.clue[x] = BY[was].fam; news = 'fam'; }
+  else if (!L.hint[x]) { L.hint[x] = was[0]; news = 'letter'; }
+  return { type: 'none', text: pick(DOWN.none), hit: x, news, near: news === 'fam' && L.clue[x] === BY[id].fam };
+}
+// What comes next, when you stand down there: somebody upstairs, or somebody who listens
+function onward(S) {
+  const x = lostHere(S).find(x => S.got[x] && LOST[x][2] && !S.back[x]), n = home(S) && S.nob ? NOBODY[S.nob - 1] : null;
+  return x ? say(ONWARD.owner, x) : n && !S.body && Object.keys(S.back).length < n[0] ? ONWARD.nob : S.low.ask.length > 1 ? ONWARD.others : 'Tap what you think it was with.';
 }
 function ending(S) { S.end = Date.now(); enter(S, 'Sundry', 'l'); S.t = Date.now(); S.low.ask = []; }
 // Somebody looked after things while the player was away
@@ -617,4 +629,4 @@ const BOATS = (() => {
   function cans(S) { const c = T.ABOARDSHIP.cans[1]; if (!S.seen.tables || S.paper.oil || S.coins < c) return false; S.coins -= c; S.paper.oil = 1; return true; }
   return { far, sound, nearRock, askRock, whereIs, captain, cans, PAPER: C, COST, has, open, fresh, coast, deep, step, over, bank, been, lamp, out, lying, row, lift, land, give, wants, hState, trouble, letters, rockName, span, crew, man, load, fits, fit, cast, haul, coin, hear, caught, ping, targets, path, ask, number, strip, wordReady, tables, sail, unload, pass, waiting, bookOpen, quayside, wage };
 })();
-if (typeof module !== 'undefined') module.exports = { BOATS, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };
+if (typeof module !== 'undefined') module.exports = { BOATS, guesses, holdsOn, listening, onward, wasDown, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };

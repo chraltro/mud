@@ -220,7 +220,7 @@ function describe(id) {
   if (along(S, id)) return msg(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return msg(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} all the same.</p>` : '');
   if (BY[id].at !== S.place) return msg(id, `From ${PLACE[BY[id].at].from}. It does not mix with anything here, but nobody has seen one before.`);
   if (S.dim) return msg(id, 'Tap it again in the dark.');
-  if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (LOST[id][2] ? ' Somebody is missing this.' : ''));
+  if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here is missing this.' : ' Somebody is missing this. They will come in and ask.'));
   if (id === 'Crystal ball') return msg(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return msg(id, lineOf(S, id));
   const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.${itch}` : puzzle(id) || (all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.');
@@ -289,7 +289,8 @@ function ask(i) {
   if (folded && asked !== v.text) { asked = v.text; heard.add(v.p + v.text); unread(i); return msg(p.name, v.text); } asked = null; // the bubbles are folded away, so the first tap reads it out
   if (v.nisse) return msg(p.name, 'He has a bowl. He is looking at it, and then at you.');
   if (v.odd) return msg(p.name, here(S).RARE.wait);
-  if (v.nob) return msg('Nobody', 'He is waiting. He is very good at it.');
+  if (v.nob) return msg('Nobody', 'He is waiting. He is very good at it. The word nobody stands in your book, next to what he wants.');
+  if (v.miss) { fam = 'lost'; famByClue = true; drawFams(); drawShelf(); $('shelf').scrollTop = 0; return msg(p.name, `You have ${say('the {x}', v.any[0])}. It came up out of the cellar. Tap it, and then ${p.name}.`, '<button class="tip" data-all>Show the whole shelf</button>'); }
   if (v.want) return msg(p.name, 'One thing is the answer. Pick it up and give it to him.');
   if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.');
   if (v.also) return msg(p.name, `Two things at once: ${TAGNAME[v.tag]} and ${TAGNAME[v.also]}. Pays double.`);

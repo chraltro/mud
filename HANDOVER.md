@@ -68,7 +68,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
 
 **Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched.
 
-`check.js` also fails when a customer asks for something in more than 128 letters, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
+`check.js` also fails when a customer asks for something in more than 128 letters, when a voice in the cellar needs more than 130, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
 
 `play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too.
 
@@ -95,16 +95,19 @@ The bot's numbers, for comparison after a change: about 540 mixes for a full run
 The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got the breath and no body, and Mud, who is the player. Sundry went down to the cellar for string and left a note saying five minutes. The game never says who the player is until the ending. It only hints: the sign, the miss lines, the parcel, the window frame round the village, which goes away afterwards.
 
 - **Way in.** The Key opens the hatch at the bottom of the shelf (`S.low.open`).
-- **Cellar.** Three voices each say what they were last seen with. Tie a thing from the shelf to the rope. Right thing: the lost thing comes up. Wrong thing: a family, then a first letter, the same way clues work upstairs (`lower`, `asks`). Rope costs coins.
+- **Cellar.** Three of the lost things are down there at a time, as eyes. You listen to one of them (`S.low.on`, `listening`): it tells you how it got lost, and the question is what it was with. Send that down on the rope. Right: it comes up. Wrong: that same one gives a family, and at the next miss the first letter (`lower`). What it could have been stands first on the shelf with a yellow edge (`guesses`). A thing that fits one of the other two is not wasted. Rope costs coins.
+- **A voice has to be about something on the shelf.** The first thing in its list is what it talks about and what the clues lead to, and it only speaks when you have that one, and when its owner has moved in (`asks`). The rest of the list is whatever a sensible person would send down instead. The first version was impossible to follow: three riddles at once, one hole for all of them, and answers from somebody else. A reader who had never seen the game got 11 of 31 on the first guess then, and 28 now. Test new lines that way.
+- **It says I.** The voice is the lost thing, the clue is the same voice, and a miss says first of all that it was not that.
+- **The owner asks.** Whoever has lost something that stands on your shelf comes into the shop and asks for it (`miss` in `visitor`, the sixth field in `LOST`). A tap on them with empty hands shows it on the shelf.
 - **The room** is laid out on the painting: `--w` and `--t` in `stage.css` say how wide it hangs and where it starts, and the hole, the niches and the text all follow from them.
 - **Lost things.** 32, family `lost`, not mixable. Fourteen belong to a villager and are given back upstairs for a memory. The rest can be sold.
-- **Nobody** is the stranger. After eight riddles and with the hatch open he asks for nothing: tap him with empty hands. Then four wishes as things are given back, the last one a body (`BODY`).
+- **Nobody** is the stranger. After eight riddles and with the hatch open he asks for nothing: tap him with empty hands. Then four wishes as things are given back, the last one a body (`BODY`). A wrong thing is answered by a push, then a family, then a letter (`MINE`).
 - **Ending** (`last` in `stage.js`). With a body for Nobody, lower Mud. The player has to tap the word Mud on the sign. The last picture is shown through a camera: `cam: [x, y, zoom]` on a scene step says where to look, `cam: null` shows all of it, and the name on the sign is text laid over the painted one. It hangs in the book afterwards. Then `S.end` is set, Sundry sits at the hatch and passages can be bought.
 - **Tune.** Every hit in a streak plays one bar. One note stays silent until the piano key is given back.
 - **Small secrets** (words in `ODD`) answer a tap: the locked hatch knocks back every third time, the goose, the cat and the ghost do something on the Village page (`G.on.tapped` in `stage.js`), and now and then a thing on the shelf is the wrong way round after you have been in the cellar. `__game.fx('rain')` plays weather.
 - **Dates.** `DAYS` in `below.js`, once a day. A visitor of the season comes between 20 and 27 December.
 
-The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
+The bot finishes the ending in every game, at about the time the shelf is full, using about 85 ropes. The bot cannot read, so its first guess at every voice is blind.
 
 ## The village grows
 
