@@ -33,3 +33,4 @@
 .lie{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px}.lie button{width:60px;height:60px;border-radius:13px;background:#e6edf4;padding:7px;position:relative}.lie button.no{opacity:.5}.lie button.no::after{display:none}
 .row>span .face2{display:block;width:52px;height:52px}
 @media (prefers-reduced-motion:reduce){#pit.rings #tool{outline:5px solid #ffe08a;outline-offset:6px;border-radius:50%}}
+@media(max-height:620px){.cloth{aspect-ratio:2.5;flex-direction:row;gap:10px;background-size:134%}.cloth>span{width:58px;height:58px}.cloth .slots{gap:6px}.cloth .slots>button,.cloth .slots>i{width:40px;height:40px;padding:5px}}
