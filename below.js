@@ -129,7 +129,7 @@ const PARCEL = [[S => S.end, ['Only the paper is left. You are keeping it.']], [
 // The cellar speaks
 const STEPS = n => n === 4 ? 'Thirteen steps. You count again on the way up. Twelve.' : n === 9 ? 'Eleven steps. The last one was not there, and then it was.' : n > 4 && n % 7 === 0 ? 'Twelve steps. Somebody has swept them.' : 'Twelve steps.';
 const DOWN = { // what the rope says
-  none: ['It comes back up the way it went down.', 'Nothing takes it.', 'You wait. Something breathes on it and lets it go.', 'It comes up a little colder.', 'Something turned it round and put it back.', 'It was touched. You are fairly sure it was touched.'],
+  none: ['It comes back up the way it went down.', 'Nothing takes it.', 'You wait. Something breathes on it and lets it go.', 'It is a little colder than when it went down.', 'Something turned it round and put it back.'],
   again: ['It has been down there. It would rather not go again.'], up: ['Something is holding on.'],
   tug: ['The rope goes tight. It stays tight. You pull, and it is far too heavy for one. After a long time somebody down there lets go. You think about who might help. Nobody comes to mind.'],
   quiet: 'It is quiet. The ones that are left were last seen with things you do not have yet. Come back when the shelf is longer.',
@@ -184,4 +184,4 @@ DEEDS.push(
   ['Five minutes', 'They were up.', S => S.end]
 );
 const found = S => Object.keys(LOST).filter(x => S.got[x]).length, given = S => Object.keys(S.back).length;
-if (typeof module !== 'undefined') module.exports = { HATCH, PARCEL, ODD, ABSENT, LOST, DEEP, NOTHING, NOBODY, BODY, MINE, QUIP, PAIRS, PAIR, LINES, lineOf, fortune, DAYS, NISSE, DOWN, found, given, POSTCARDS, PASSAGE, STEPS, HELLO, SUNDRY };
+if (typeof module !== 'undefined') module.exports = { HATCH, PARCEL, ODD, ABSENT, LOST, DEEP, NOTHING, NOBODY, BODY, MINE, QUIP, PAIRS, PAIR, LINES, lineOf, fortune, DAYS, NISSE, DOWN, found, given, POSTCARDS, PASSAGE, STEPS, HELLO, SUNDRY, ONWARD };
