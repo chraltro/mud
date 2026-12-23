@@ -3,8 +3,8 @@
 if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.js'), require('./below.js'), require('./places.js'), require('./kin.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}.js`)) Object.assign(globalThis, require(`./${p}.js`)); }
 { const last = FAMS.pop(); FAM.old = ['Old things', 'that nobody understands', 'metal']; FAMS.push('old', last); }
 
-// Sheets of their own, not in the row of eight for each place. Put 'icons/finds.webp' here when it is painted, and all of this opens to everybody
-const SHEETOF = { finds: '' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
+// Sheets of their own, not in the row of eight for each place. An empty name keeps all of it closed to players
+const SHEETOF = { finds: 'icons/finds.webp' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
 
 // One line each, the same way as in data.js. Their icons are a sheet of their own, icons/finds.webp, in this order
 const FINDS = plant(`
@@ -17,10 +17,10 @@ Flat black stone|old|#1d2430|#5c6773|shiny,pretty||You can see yourself in it. A
 Board of teeth|old|#e9e4d6|#9b968a|scary,loud||Every tooth has a mark on it. The dentist counted them twice and went home.|a dusty old beige computer keyboard at an angle, all its keys blank, two of them missing
 Rainbow with a hole|old|#d9e2ea|#b78fe0|pretty,shiny,magic||Keeps the birds out of the cherry tree. It must have been made for that.|a shiny round silver disc with a small hole in the middle and a rainbow sheen, hanging from a loop of string
 Elk shield|old|#c9252d|#ffd23c|scary,travel||Red edge, three corners, one elk. Ragnar carried it home and met one.|a triangular yellow road sign with a thick red edge and a plain black silhouette of an elk, one bent corner
-Iron flower|old|#7d8896|#4a525a|shiny,scary||One leg, one eye, a coin stuck in its throat. It says four minutes past two.|an old grey parking meter on a short iron post with a round glass window at the top and a coin slot, a plain clock face without numbers behind the glass
+Iron flower|old|#7d8896|#4a525a|shiny,scary||One leg, one eye, a coin stuck in its throat. It ran out at four minutes past two.|an old grey parking meter on a short iron post with a round glass window at the top and a coin slot, a plain clock face without numbers behind the glass
 Snake with two teeth|old|#f7f9fb|#c3ced8|scary,pet||Two teeth, no eyes. It has not bitten anybody yet.|a coiled white electric cable ending in a round plug with two metal pins, posed like a snake raising its head
 Wall snout|old|#f7f9fb|#c9d3dc|pet||A pig's nose in a wall. The rest of the pig is further in.|a white wall socket with a round hollow and two small holes in it, set in a broken piece of plaster and brick
-Clock with two faces|old|#2f6d4d|#f7f9fb|loud,write||Rust, a bird's nest, four minutes past two on both sides. They agree, for once.|a round double-sided station clock hanging from an iron bracket, white dials without numbers, a small bird's nest with straw on top, some rust
+Clock with two faces|old|#2f6d4d|#f7f9fb|loud,write||Rust, a bird's nest, and the hands are gone from both sides. The marks they left say four minutes past two.|a round double-sided station clock hanging from an iron bracket, white dials without numbers, a small bird's nest with straw on top, some rust
 Bent key|old|#8b98a5|#5c6773|build||There was one in every house. It does not open anything.|a small L-shaped six-sided steel hex key
 Rune stone|earth|#8f979e|#c4472f|write,build||It says that Ulf raised it, and what it cost him.|a tall standing grey stone with a carved red winding band of simple angular marks and moss at its foot
 Long tooth|beast|#f0e2c0|#c79d52|sharp,scary||The dentist came back, saw it, and went home again.|one huge curved ivory mammoth tusk with a cracked root
@@ -68,18 +68,18 @@ const WONDER = {
   'Three-eyed lantern+Lightning': 'It turned red. Everybody stopped. It has not turned green.', 'Three-eyed lantern+Person': 'He is waiting. He looks both ways. There is nobody there.', 'Cloth drum+Lightning': 'It said that it was sorry, it did not quite catch that.', 'Cloth drum+Hollow stone': 'It fits. You take it out again.', 'Cloth drum+Drum': 'One of them is a drum.',
   'Cage on wheels+Goat': 'The goat has always known it would come to this.', 'Cage on wheels+Toddler': 'There is a seat for that. How did they know?', 'Cage on wheels+Coin': 'It takes the coin and lets go of something. You did not know it was holding on.', 'Bent key+Key': 'One of them opens things.', 'Bent key+Family': 'Two of them are not speaking. There are four screws left over.',
   'Elk shield+Bear': 'It cannot read.', "Giant's coin+Tax": 'He says it is legal. He has nobody to help him carry it.', "Wizard's hat+Wizard": 'He turns round once. How does he look? He looks like he should be walked around.', 'Rainbow with a hole+Tune': 'You turn it over. You turn it back. There is something on it, you just cannot hear where.',
-  'Clock with a belt+Clock': 'One of them is right. It is not saying which.', 'Clock with two faces+Clock with a belt': 'They have the same time. You did not set them.', 'Clock with a belt+Iron flower': 'They have the same time. You did not set them.', 'Clock with two faces+Iron flower': 'They have the same time. You did not set them.',
+  'Clock with a belt+Clock': 'One of them is right. It is not saying which.', 'Clock with two faces+Clock with a belt': 'The marks on one say what the hands say on the other. You did not set them.', 'Clock with a belt+Iron flower': 'One of them stopped and the other ran out. It was the same minute.', 'Clock with two faces+Iron flower': 'They lay a long way from each other. They stopped together.',
   'Smallest brick+Smallest brick': 'It clicks. You do it again. You do it for an hour.', 'Smallest brick+Person': 'A word you had not heard before.', 'Broken door+Wall': 'It does not go anywhere, and only half as far as it used to.', 'Loud vest+Night': 'You can still see it. That may be the point.', 'Print in slate+Dinosaur': 'It puts its foot in the print. It looks at the other one, and then at you.', 'Golden tear+Fire': 'It smells of a forest that nobody has walked in.', 'Rune stone+Viking': 'He says Ulf paid too much.'
 };
 for (const k in WONDER) { const [a, b] = k.split('+'); if (!BY[a] || !BY[b]) throw Error('Unknown thing in ' + k); const q = key(a, b); if (R[q]) throw Error('A wonder is a recipe: ' + k); if (q !== k) { WONDER[q] = WONDER[k]; delete WONDER[k]; } }
 
 /* ---------- the ground ---------- */
 const GROUND = [ // from, to in spades (a spade is about a hand, so a road can lie two metres down), what a spade costs, what you need, how it looks, what lies in it
-  { from: 0, to: 11, cost: 3, need: 'Spade', col: ['#6b4a2c', '#5a3d25'], name: 'Garden', in: ['Glass pear', "Giant's coin", "Wizard's hat", 'Clock with a belt'] },
-  { from: 11, to: 26, cost: 6, need: 'Spade', col: ['#54555a', '#45464b'], name: 'Something grey and flat, with a white line on it', in: ['Flat black stone', 'Board of teeth', 'Rainbow with a hole', 'Elk shield', 'Clock with two faces'] },
-  { from: 26, to: 48, cost: 10, need: 'Spade with a twist', col: ['#7a4a35', '#643b2a'], name: 'Bricks, lying down', in: ['Snake with two teeth', 'Wall snout', 'Iron flower', 'Bent key'] },
-  { from: 48, to: 80, cost: 14, need: 'Spade with a twist', col: ['#8a7a5c', '#75674c'], name: 'Clay that nobody has touched', in: ['Rune stone', 'Long tooth'] },
-  { from: 80, to: 130, cost: 22, need: 'Steam engine', col: ['#39424f', '#29303b'], name: 'Rock', in: ['Golden tear', 'Print in slate', 'Screw in a stone'] }
+  { from: 0, to: 11, cost: 3, need: 'Spade', col: '#893f1b', name: 'Garden', in: ['Glass pear', "Giant's coin", "Wizard's hat", 'Clock with a belt'] },
+  { from: 11, to: 26, cost: 6, need: 'Spade', col: '#3c3d47', name: 'Something grey and flat, with a white line on it', in: ['Flat black stone', 'Board of teeth', 'Rainbow with a hole', 'Elk shield', 'Clock with two faces'] },
+  { from: 26, to: 48, cost: 10, need: 'Spade with a twist', col: '#79311f', name: 'Bricks, lying down', in: ['Snake with two teeth', 'Wall snout', 'Iron flower', 'Bent key'] },
+  { from: 48, to: 80, cost: 14, need: 'Spade with a twist', col: '#9b8053', name: 'Clay that nobody has touched', in: ['Rune stone', 'Long tooth'] },
+  { from: 80, to: 130, cost: 22, need: 'Steam engine', col: '#2d415c', name: 'Rock', in: ['Golden tear', 'Print in slate', 'Screw in a stone'] }
 ];
 const PIT = {
   first: 'You put the spade in where the ground is soft. Hold it down to dig. Let go when it rings.',

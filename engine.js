@@ -8,7 +8,7 @@ const say = (s, x) => s.replace(/\b([Tt]he) \{x\}/g, (m, t) => OWN.test(x) || BA
   .replace(/\b([Yy]our|[Mm]y|[Hh]er|[Hh]is|[Tt]hat|[Tt]his|[Aa]n?) \{x\}/g, (m, t) => `${t} ${small(OWN.test(x) ? x.replace(OWN, '').replace(/^./, c => c.toUpperCase()) : x)}`).replace(/\{x\}/g, () => small(x)).replace(/\{X\}/g, () => x);
 const FULL = 7; // failed mixes a visitor will sit through
 
-const EDITION = 2; // raise it whenever a save changes shape: the browser then keeps a copy of the shop as it was before
+const EDITION = 3; // raise it whenever a save changes shape: the browser then keeps a copy of the shop as it was before
 // Brings an older save up to date with content added since
 function fix(S) {
   if (S.ed > EDITION) throw Error('from a later version'); S.ed = EDITION;

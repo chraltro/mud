@@ -32,9 +32,11 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
+| `icons/finds.webp` | The 32 finds, in the order of `FINDS` in `finds.js` |
+| `icons/grown.webp` | Six buildings the village puts up, in the order of `GROWN` in `view.js` |
 | `icons/figures.webp` | 32 figures and props for the scenes, in the order of `FIGS` in `art.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
-| `scenes/` | Big pictures: the closed shop, the cellar, the last picture and the two strips of land |
+| `scenes/` | Big pictures: the closed shop, the cellar, the last picture, the two strips of land, the five bands of earth, the workbench and the ruins |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
 | `BRIEF.md` | What has been ordered, line by line. Nothing is handed over before somebody who has not made it has ticked every line |
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
@@ -56,6 +58,8 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
+    python3 tools/scene.py ground art/ground.png      the five bands of earth
+    python3 tools/scene.py grown art/land-home.png    cut out what differs from art/land.png, into icons/grown.webp
 
 Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, prices or clues, and `play.py` after touching anything on screen.
 
@@ -91,11 +95,17 @@ The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got
 
 The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
 
+## The village grows
+
+`GROWN` in `view.js`: six buildings cut out of `art/land-home.png`, which lies on `art/land.png` to the pixel. Each has a rule for when it is there, a line somebody says the first time, and two places to stand: on the hills behind the customers (`hill`) and on the Village page (`land`). `S.seen['up ' + id]` remembers that it has been said.
+
 ## Out the back (what cannot be mixed)
 
 Three ways to find things that no mix makes. They are what the money is for. The words, prices and tables are in `finds.js`, the rules in `engine.js` (`dig`, `letGo`, `study`, `send`, `back`), the screens in `yard.js`. The sign beside the families opens the page once there is a Spade, a Museum or a Map.
 
-- **The gate.** Nobody meets any of it until its icon sheet is painted: `SHEETOF.finds` in `finds.js` is empty, so the recipes are taken out when the game loads. Put `'icons/finds.webp'` there and it opens to everybody, and add the picture to `sw.js`. `?everywhere` opens it with stand-in shapes.
+- **The gate.** Open to everybody since its pictures were painted. It hangs on `SHEETOF.finds` in `finds.js`: with an empty name there the recipes are taken out when the game loads, and nobody meets any of it.
+- **An old shop** carries on. Whoever already has the telescope, the newspaper, the train or the robot keeps them. A nearly full shop from the version before still finds all 32, and nobody has to start again.
+- **The first look at the ruins** plays when Ragnar comes home with something (`ruins` in `yard.js`), and hangs in the book afterwards.
 - **The pit** (Spade). Hold to dig, let go when it rings. It is counted in spades, about a hand each, so that a road can lie two metres down. Every spade costs. Within `NEAR` it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), two of them behind a better tool. The hole stays as it was when you leave.
 - **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, which pays the first time. Otherwise it says how many belong and names a family.
 - **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
@@ -147,7 +157,7 @@ The jokes are dry, short and told straight. No contrast lines of the "not X but 
 
 Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art in code. Until a picture exists the game leaves it out or uses an icon that is already painted (`pix` in `stage.js`, `fig` in `art.js`).
 
-All seven prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
+All eight prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
 ## Icons
 
@@ -156,6 +166,8 @@ Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies
 When a new sheet is added, raise `SHEETN` in `art.js`.
 
 `figures.webp` had hand repairs too: the rope is taken out because it reads as a noose (never use `fig('rope')`), and pink crumbs by the first figure were recoloured.
+
+`finds.webp` was cut with `--purple 7`, and the station clock, the trolley and the fluff had the pink in them turned brown and grey afterwards. Cutting it again loses that.
 
 Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps in the northern lights, a pink edge on Tomorrow). Running `icons.py` on those originals again loses them.
 

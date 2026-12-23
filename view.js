@@ -112,6 +112,17 @@ const VIEW = [
   ['Shark', 1318, 22, 36, 'swim', 'It swims in circles. It thinks of it as a career.', { sea: 1, wet: 1, d: 40, t: 19 }],
   ['Pirate', 1376, 18, 28, 'bob', 'They left without him. He is telling people it was his idea.', { sea: 1, wet: 1 }]
 ];
+/* What the village has built because of you, icons/grown.webp in this order. when it is there, what is said the first time, what a tap says.
+   hill: middle, foot and size on the hills behind the customers, in the painting's own 2400 by 800. land: x, bottom, size on the Village page, where there is more in the way */
+const GROWN = [
+  { id: 'workshop', when: S => S.got['Printing press'], news: 'Solveig has built a workshop on the hill. It has a chimney. She says it is for thinking.', tap: 'There is always light in there. She says she is nearly done.', hill: [501, 494, 197], land: [112, 70, 58] },
+  { id: 'mill', when: S => S.got.Flour && S.got.Wind, news: 'There is a mill on the hill. It was not there yesterday. Anton has already complained about it.', tap: 'It goes round. Nobody has told it that it can stop.', hill: [903, 493, 153], land: [226, 78, 48] },
+  { id: 'derrick', when: S => S.got['Spade with a twist'], news: 'There is a tower over the hole now. The goat has been moved.', tap: 'It goes further down than the village goes up.', hill: [1834, 497, 164], land: [528, 80, 50] },
+  { id: 'museum', when: S => S.got.Museum, news: 'The museum is open. The mayor is standing in the doorway, so people have to go round.', tap: 'Everything in it has a label. Somebody was very sure.', hill: [1500, 500, 154], land: [1000, 84, 58] },
+  { id: 'houses', when: S => S.sales >= 150, news: 'There are two new houses at the end of the road. Nobody remembers building them.', tap: 'Two houses, side by side. The paint is still wet.', land: [330, 74, 62] },
+  { id: 'rail', when: S => S.got.Train, news: 'The village has a railway. It is as long as the village could afford.', tap: 'It goes from here to just over there.', land: [420, 92, 56] }
+];
+const grownPic = n => cell('icons/grown.webp', n);
 const VLINE = Object.fromEntries(VIEW.map(v => [v[0], v[5]]));
 // Houses fill the street from the shop outwards, in the order of PEOPLE: x, bottom, size
 const VPLOTS = [[798, 62, 54], [644, 62, 54], [848, 62, 54], [620, 92, 42], [823, 92, 42], [594, 62, 54], [898, 62, 54], [873, 92, 42], [544, 62, 54], [774, 92, 42], [570, 92, 42], [948, 62, 54], [923, 92, 42], [972, 92, 42]];
@@ -165,6 +176,7 @@ function viewHTML(S, now = new Date()) {
     const f = S.folk[p.id], q = VPLOTS[i]; if (!f || !f.met || !q) return;
     L.near += vPut(house(PEOPLE.indexOf(p), f.home) + (night && f.home !== 'burnt' ? '<em></em><em></em>' : ''), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 13, cls: 'vw-house' });
   });
+  GROWN.forEach((q, n) => { if (q.when(S)) L.near += vPut(grownPic(n), { v: '#' + q.id, x: q.land[0], b: q.land[1], s: q.land[2], pad: 4, cls: 'vw-noshade' }); });
   const gr = S.folk.birte && S.folk.birte.step || 0;
   if (gr) VGRAVES.slice(0, gr > 2 ? 5 : 4).forEach(q => L.near += vPut(vFig('grave', 'Stone'), { v: '*graves', x: q[0], b: q[1], s: 20, pad: 12 }));
   L.near += vPut(vFig('shop', 'Village'), { v: '*shop', x: VSHOP, b: 46, s: 112, pad: 16, cls: 'vw-shop' });
@@ -179,7 +191,7 @@ function viewHTML(S, now = new Date()) {
 function viewTap(target, S) {
   const el = target && target.closest && target.closest('.view [data-v]'); if (!el) return null;
   const v = el.dataset.v;
-  if (v[0] === '@') return { person: v.slice(1) };
+  if (v[0] === '@') return { person: v.slice(1) }; if (v[0] === '#') return GROWN.find(q => q.id === v.slice(1)).tap;
   return {
     '*shop': S.end ? 'Your shop. Somebody has put a chair outside.' : 'Your shop. From out here it looks as if there is nobody in it.',
     '*square': 'A square with no stars in it. About the size of a crate.', '*body': 'Nobody. He waves.', '*you': 'You. In boots.',

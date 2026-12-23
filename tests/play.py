@@ -113,7 +113,7 @@ with sync_playwright() as p:
         # the pit, the bench and the road, and that nobody meets them before they are painted
         wait = lambda ms: g.wait_for_timeout(ms); ev = g.evaluate; own = "Object.keys(R).filter(k=>BY[R[k]].own||k.split('+').some(x=>BY[x].own)).length"
         ok('closed until it is painted', ev("!!SHEETOF.finds") or ev(f"{own}===0&&!yard(__game.S)&&document.querySelector('#alone').hidden"))
-        g.goto(url + '?everywhere'); wait(500)
+        g.goto(url); wait(500)
         if g.locator('#shut').is_visible(): g.tap('#shut'); wait(1300)
         ev("""(()=>{const s=newGame();s.seen.open=1;s.sales=30;s.coins=900;['Iron','Museum','Map','Paper','House','Book','Glass','Glasses','Window','Lightning','Bread','Oven','Dough','Wool','Blanket'].forEach(x=>s.got[x]=1);['ragnar','viggo'].forEach(x=>s.folk[x]={bag:['Fire'],love:0,hate:0,next:null,met:1,step:0,rest:0});__game.load(s)})()"""); wait(300)
         ev("(()=>{for(const x of ['Earth','Iron'])document.querySelector('.t[data-id=\"'+x+'\"]').click()})()"); wait(2200); ev("document.querySelector('#reveal').click()"); wait(300); ok('a spade can be made', ev("__game.S.got.Spade===1&&__game.S.how.Spade[0]==='m'"))
@@ -130,7 +130,9 @@ with sync_playwright() as p:
         def try3(*l): ev("l=>{l.forEach(x=>document.querySelector('.bk [data-put=\"'+x+'\"]').click());document.querySelector('[data-study]').click()}", list(l)); wait(300)
         try3('Bread', 'Oven', 'Dough'); ok('a wrong idea is an idea', ev("!__game.S.got.Lens&&document.querySelector('#bsay').textContent.length>10")); try3('Glass', 'Window', 'Glasses'); wait(700); ok('the bench works it out', ev("__game.S.how.Lens[0]") == 'r'); g.tap('#reveal'); wait(300)
         g.tap('#alone', force=True); wait(450); ev("document.querySelector('[data-send=ragnar]').click()"); wait(250); ev("document.querySelector('[data-bag=\"Blanket\"]').click()"); wait(400); ok('somebody has gone', ev("__game.S.trip.who") == 'ragnar')
-        ev("(()=>{__game.S.trip.left=0;__game.on.floor()})()"); wait(100); g.tap('#alone', force=True); wait(450); ev("document.querySelector('[data-back]').click()"); wait(700); ok('and come home', ev("!__game.S.trip&&(__game.S.how['Broken door']||'')[0]") == 'x'); g.tap('#reveal'); wait(300)
+        ev("(()=>{__game.S.trip.left=0;__game.on.floor()})()"); wait(100); g.tap('#alone', force=True); wait(450); ev("document.querySelector('[data-back]').click()"); wait(700); ok('and come home', ev("!__game.S.trip&&(__game.S.how['Broken door']||'')[0]") == 'x')
+        for _ in range(4): ok('he tells it, with a picture', ev("document.querySelector('#scene').classList.contains('wide')")) if _ == 0 else None; wait(1700); g.tap('#scene')
+        wait(700); g.tap('#reveal'); wait(300)
         n = ev("JSON.stringify(__game.S.vis.map(v=>v.left))"); ev("(()=>{for(const x of ['Glass pear','Lightning'])document.querySelector('.t[data-id=\"'+x+'\"]').click()})()"); wait(500); ok('some pairs only make you wonder', ev("document.querySelector('#msg').textContent.includes('earring')") and ev("JSON.stringify(__game.S.vis.map(v=>v.left))") == n)
     def shelf():
         # folding the shop away, keeping a thing in the tray, and picking up again what did nothing
