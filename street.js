@@ -13,6 +13,7 @@ const floor = G.on.floor, alone = G.on.alone, open = S => street(S) && (!!S.got[
 const ringing = S => !!S.got.Network && all8(S) && !S.works.tied, sundry = S => !!S.lampOn && !!S.works.tied && !S.works.sundry;
 const ready = S => dotted(S) || rows(S) > (S.works.read || 0);
 G.on.floor = () => { floor(); const S = G.S, a = $('alone'), on = open(S); if (street(S)) { a.classList.toggle('dot', on && ready(S)); if (on) a.setAttribute('aria-label', G.sel ? 'Lamp' : here(S).STREET.sign); } hills(); };
+const dots = G.on.dots; G.on.dots = () => { dots && dots(); if (street(G.S)) $('alone').classList.toggle('dot', open(G.S) && ready(G.S)); };
 G.on.alone = () => {
   const S = G.S, id = G.sel; if (!open(S) || S.dim) return alone();
   if (id && onBench(S).includes(id)) { G.drop(); return G.show('page', id); } if (id === 'Shift book') { G.drop(); return G.show('shift'); } if (id) return alone();
@@ -38,7 +39,7 @@ function enter2() {
   const S = G.S; G.drop(); G.hide(); T.innerHTML = `<div class="sp far"><div class="dusk">${dusk(S)}</div><svg class="threads" viewBox="0 0 100 150" aria-hidden="true"></svg><div class="put"></div><i class="sat"></i></div><div class="sp near" hidden></div><span class="scoin"></span><div class="sbox"><p id="ssay" aria-live="polite"></p><div id="sgo"></div></div>`;
   T.hidden = false; void T.offsetWidth; T.classList.add('on'); purse(); look(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frames);
 }
-function goIn() { stopAll(); cancelAnimationFrame(raf); raf = 0; T.classList.remove('on'); setTimeout(() => { T.hidden = true; T.innerHTML = ''; T.className = ''; }, calm ? 0 : 300); G.save(); G.draw(); }
+function goIn() { stopAll(); cancelAnimationFrame(raf); raf = 0; T.classList.remove('on'); setTimeout(() => { T.hidden = true; T.innerHTML = ''; T.className = ''; }, calm ? 0 : 300); G.save(); G.draw(); if (G.later) { G.msg('', G.later); G.later = ''; } }
 const speak = (t, go) => { const e = $('ssay'); e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('sgo').innerHTML = go; };
 const far = () => T.querySelector('.far'), near = () => T.querySelector('.near');
 // How the street looks now. was: how many windows were dark a moment ago, so that the sky opens while one looks at it
@@ -49,11 +50,11 @@ function paint(was) {
     const st = post(S, p.id), w = slot(S, p.id), on = all ? !!p.bad : p.bad && !['down', 'well'].includes(st), door = doors.includes(p), ask = ['open', 'lamp', 'wrong'].includes(st) || (door && wants >= owed(S, p));
     return `<button data-post="${p.id}" class="${on ? 'lit' : 'out'}${p.bad ? '' : ' dome'}${ask ? ' ask' : ''}${door ? ' door' : ''}" style="${at(p.at)}" aria-label="${person(p.who).name}${on ? '' : ', dark'}">${(on || !p.bad) && !all ? `<span>${head(p.who)}</span>` : ''}${w && w.id ? `<b>${icon(w.id)}</b>` : ''}${w && w.ok && w.ok !== w.id ? `<b class="two">${icon(w.ok)}</b>` : ''}</button>`;
   }).join('') + `<button data-own style="${at([80, 90])}" class="${S.works.tied && !S.lampOn ? 'ask last' : S.lampOn ? 'bead' : ''}" aria-label="Your own shop"></button>` + (arvidWaits(S) || S.works.street ? `<button data-arvid class="who${arvidWaits(S) ? ' ask' : ''}" style="${at([38, 86])}" aria-label="Arvid">${head('arvid')}</button>` : '')
-    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([62, 95])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
+    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([62, 86])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
   if (was !== undefined && was !== n) void T.offsetWidth; show(n); threads();
 }
 function look(was) {
-  const S = G.S, P = here(S).STREET; stopAll(); mode = 'look'; T.className = 'on'; far().hidden = false; near().hidden = true; near().innerHTML = ''; paint(was); if (ringing(S)) return tieMode();
+  const S = G.S, P = here(S).STREET; stopAll(); G.save(); mode = 'look'; T.className = 'on'; far().hidden = false; near().hidden = true; near().innerHTML = ''; paint(was); if (ringing(S)) return tieMode();
   speak(S.works.tied && !S.lampOn ? here(S).OWN[0] : S.no === 2 && low(S) === 6 ? P.missing : P.lead[low(S)], goes(S)); purse();
 }
 function goes(S) {
@@ -147,20 +148,21 @@ function frames(t) {
 let y0 = 0, keys = 0, from = null;
 T.addEventListener('pointerdown', e => {
   if (e.target.closest('.sbox')) return; const b = T.getBoundingClientRect();
-  if (mode === 'sill' && W && !W.done) { e.preventDefault(); W.held = 1; W.grip = 0; W.trail = []; if (W.stuck) { W.stuck = 0; if (++W.no > 1) speak(''); } y0 = e.clientY; if (W.own) W.since = performance.now(); return; }
+  if (mode === 'sill' && W && !W.done) { e.preventDefault(); if (W.held && W.grip >= 8) return; W.finger = e.pointerId; W.held = 1; W.grip = 0; W.trail = []; if (W.stuck) { W.stuck = 0; if (++W.no > 1) speak(''); } y0 = e.clientY; if (W.own) W.since = performance.now(); return; }
   if (pass0) { pass0.at = [e.clientX - b.left, e.clientY - b.top]; return; }
   if (mode === 'ring') { const p = e.target.closest('[data-post],[data-arvid]'); if (p) { e.preventDefault(); from = p.dataset.post || 'street'; } }
 });
 T.addEventListener('pointermove', e => {
-  const b = T.getBoundingClientRect(); if (W && W.held) { const d = e.clientY - y0; y0 = e.clientY; if (d) turn(d, performance.now()); return; }
+  const b = T.getBoundingClientRect(); if (W && W.held) { if (e.pointerId !== W.finger) return; const d = e.clientY - y0; y0 = e.clientY; if (d) turn(d, performance.now()); return; }
   if (pass0 && pass0.at) pass0.at = [e.clientX - b.left, e.clientY - b.top]; if (from) threads(where(e));
 });
 const lift = e => {
+  if (W && W.held && e.pointerId !== undefined && W.finger !== undefined && e.pointerId !== W.finger) return;
   if (W && W.held) { W.held = 0; if (W.own) W.free = 1; } if (pass0) pass0.at = null;
   if (from) { const a = from, q = e.clientX === undefined ? null : where(e); from = null; if (q) { const n = nodes().map(([id, x, y]) => [Math.hypot(x - q[0], (y - q[1]) * 1.5), id]).sort((a, b) => a[0] - b[0])[0]; if (n[0] < 13) return bind(a, n[1]); } threads(); }
 };
-for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, lift); document.addEventListener('visibilitychange', () => { if (document.hidden) lift({}); }); T.addEventListener('contextmenu', e => e.preventDefault());
-addEventListener('keydown', e => { if (T.hidden || $('reveal').className || $('scene').className || app.classList.contains('open')) return; if (e.key === 'Escape') { e.preventDefault(); mode === 'look' || mode === 'ring' ? goIn() : look(); } else if (e.key === 'ArrowDown' && W && !W.done) { e.preventDefault(); if (!keys && W.stuck) { W.stuck = 0; W.no++; } keys = 1; W.held = 1; W.grip = 9; } else if (e.key === ' ' && pass0) { e.preventDefault(); pass0.key = 1; } });
+for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, lift); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!T.hidden) purse(); return; } lift({}); if (W && W.id && !W.done) { slot(G.S, W.id).h = Math.round(W.h * 1000) / 1000; G.save(); } }); T.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => { if (T.hidden || $('reveal').className || $('scene').className || app.classList.contains('open')) return; if (e.key === 'Escape') { e.preventDefault(); mode === 'round' || mode === 'held' ? 0 : pass0 ? landed() : mode === 'look' || mode === 'ring' ? goIn() : look(); } else if (e.key === 'ArrowDown' && W && !W.done) { e.preventDefault(); if (!keys && W.stuck) { W.stuck = 0; W.no++; } keys = 1; W.held = 1; W.grip = 9; } else if (e.key === ' ' && pass0) { e.preventDefault(); pass0.key = 1; } }, true);
 addEventListener('keyup', e => { if (e.key === 'ArrowDown') { keys = 0; lift({}); } if (e.key === ' ' && pass0) pass0.key = 0; });
 
 /* ---------- what comes over the church every ninety minutes ---------- */
@@ -171,7 +173,7 @@ function sky() {
   if (S.coins < passCost(S)) return snd.no(); S.coins -= passCost(S); G.save(); purse(); snd.coin(); mode = 'pass'; T.classList.add('passing'); const m = [...E.text].map((c, i) => had[i] === '1' ? '1' : '0'); $('ssay').innerHTML = tape(E, m); $('sgo').innerHTML = ''; pass0 = { t: 0, n, E, m, sees: i => seen_(S, i, n), at: null, on: 0, off: 0, i: -1 };
 }
 function fly(dt) {
-  const P = pass0, s = T.querySelector('.sat'), f = far(), r = f.getBoundingClientRect(), b = T.getBoundingClientRect(); P.t += dt; const q = P.t / LONG14, step = calm ? Math.floor(q * 12) / 12 : q, x = 4 + step * 92, y = 31 - Math.sin(step * Math.PI) * 21; s.style.left = x + '%'; s.style.top = y + '%'; const i = Math.min(P.n - 1, Math.floor(q * P.n)), sees = P.sees(i); s.classList.toggle('faint', !sees);
+  const P = pass0, s = T.querySelector('.sat'), f = far(), r = f.getBoundingClientRect(), b = T.getBoundingClientRect(); P.t += dt; const q = P.t / LONG14, step = calm ? Math.floor(q * 12) / 12 : q, x = 4 + step * 92, top = Math.max(10, (b.top - r.top + 72) / r.height * 100), y = Math.max(31, top + 5) - Math.sin(step * Math.PI) * (Math.max(31, top + 5) - top); s.style.left = x + '%'; s.style.top = y + '%'; const i = Math.min(P.n - 1, Math.floor(q * P.n)), sees = P.sees(i); s.classList.toggle('faint', !sees);
   const px = r.left - b.left + r.width * x / 100, py = r.top - b.top + r.height * y / 100, hit = sees && (P.key || (P.at && Math.hypot(P.at[0] - px, P.at[1] - py) < REACH2)); s.classList.toggle('held', !!hit);
   if (hit) { P.on = 1; P.off = 0; if (P.m[i] !== '1') { P.m[i] = '1'; const e = $('ssay').querySelectorAll('i')[i]; e && e.classList.add('h'); } if (i !== P.i) { P.i = i; if (P.E.text[i] !== ' ') tone(420 + (P.E.text.charCodeAt(i) * 37 % 9) * 44, 0, .05, 'sine', .05); } } else P.off += dt;
   if (q >= 1 || (P.on && !P.at && !P.key && P.off > 2)) landed();
@@ -231,11 +233,11 @@ const CAP = 800;
 function asks2() { const S = G.S, L = here(S).LAMP; G.save(); scene(L.ask.map((t, n) => ({ text: t.replace('{n}', CAP), pic: n < 4 ? head('arvid') : '', hold: 700 })), () => G.show('biglamp')); }
 G.pages.biglamp = () => { const S = G.S, L = here(S).LAMP; return ['A question', `<div class="bench leafy asked"><b>${L.title}</b><div class="slots">${L.parts.map(x => `<span>${icon(x)}</span>`).join('')}</div><p class="tiny">${L.small}</p><p>${L.pays.replace('{n}', CAP)}</p></div><div class="same"><button data-big="2">${L.build}</button><button data-big="1">${L.no}</button></div>`]; };
 function answered(n) {
-  const S = G.S, L = here(S).LAMP; S.no = n; S.works.street = 0; if (n === 2) { S.coins += CAP; snd.coin(); } G.save(); G.hide(); purse(); const go = () => { if (T.hidden) enter2(); frame('', 'arvid'); T.classList.add('corner'); T.style.setProperty('--h', 1); speak('', ''); hand('', 'arvid', n === 2 ? { H: reach2() * 1.6, grips: 1, no: 0 } : {}); };
+  const S = G.S, L = here(S).LAMP; S.no = n; S.works.street = 0; if (n === 2 && !S.works.cap) { S.coins += CAP; S.works.cap = 1; snd.coin(); } G.save(); G.hide(); purse(); const go = () => { if (T.hidden) enter2(); frame('', 'arvid'); T.classList.add('corner'); T.style.setProperty('--h', 1); speak('', ''); hand('', 'arvid', n === 2 ? { H: reach2() * 1.6, grips: 1, no: 0 } : {}); };
   if (n === 1) return scene(L.kept.map(t => ({ text: t, hold: 600 })), go);
   T.classList.add('white'); far().querySelectorAll('[data-post].out:not(.dome)').forEach(b => { b.className = 'lit'; }); $('sgo').innerHTML = ''; speak(''); setTimeout(() => scene(L.built.map((t, i) => ({ text: t, cls: i && i < 7 ? 'whited' : '', hold: 700 })), go), calm ? 200 : 1500);
 }
-function arvidDone() { const S = G.S, L = here(S).LAMP; S.works.street = 1; if (S.no === 2) S.coins -= Math.min(S.coins, CAP); G.save(); scene([...S.no === 2 ? [{ text: L.oil, hold: 700 }] : [], ...L.after.map(t => ({ text: t, hold: 700 }))], () => { if (!T.hidden) { look(0); purse(); } }); }
+function arvidDone() { const S = G.S, L = here(S).LAMP; S.works.street = 1; const back = S.works.cap; if (back) { S.coins -= Math.min(S.coins, CAP); delete S.works.cap; } G.save(); scene([...back ? [{ text: L.oil, hold: 700 }] : [], ...L.after.map(t => ({ text: t, hold: 700 }))], () => { if (!T.hidden) { look(0); purse(); } }); }
 
 /* ---------- the captain and the others on the quay ---------- */
 function quay() {
@@ -256,15 +258,15 @@ const big = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 /* ---------- taps ---------- */
 T.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const S = G.S;
-  if (b.dataset.post && mode === 'look') return tap(b.dataset.post); if ('own' in b.dataset && mode === 'look') return own(); if ('quay' in b.dataset && mode === 'look') return quay(); if (mode === 'ring' && b.dataset.post) return; if (b.dataset.there && mode === 'look') { snd.pick(); if (b.dataset.there === '*gap') return speak(here(S).STREET.later); if (b.dataset.there === "Giant's bowl" && S.got.Satellite) { b.turn_ = (b.turn_ || 0) + 8; b.firstChild.style.rotate = b.turn_ + 'deg'; } return speak(lineOf(S, b.dataset.there)); }
+  if (b.dataset.post && mode === 'look') return tap(b.dataset.post); if ('own' in b.dataset && mode === 'look') return own(); if ('quay' in b.dataset && mode === 'look') return quay(); if (mode === 'ring' && (b.dataset.post || 'arvid' in b.dataset)) { if (e.detail) return; const x = b.dataset.post || 'street'; if (!from) { from = x; return snd.pick(); } const a = from; from = null; bind(a, x); return; } if (b.dataset.there && mode === 'look') { snd.pick(); if (b.dataset.there === '*gap') return speak(here(S).STREET.later); if (b.dataset.there === "Giant's bowl" && S.got.Satellite) { b.turn_ = (b.turn_ || 0) + 8; b.firstChild.style.rotate = b.turn_ + 'deg'; } return speak(lineOf(S, b.dataset.there)); }
   if ('arvid' in b.dataset && mode === 'look') return arvidWaits(S) ? asks2() : speak(here(S).STREET.arvid); if (!b.dataset.s) return; const [k, id] = b.dataset.s.split(':');
   if (k === 'out') goIn(); else if (k === 'street') look(id === undefined ? undefined : +id);
   else if (k === 'settle') { const other = asking(S).find(p => p.id !== id && p.bad), r = settle(S, id); if (!r || r.type === 'poor') { snd.no(); return speak(here(S).STREET.poor); } snd.coin(); G.save(); purse(); visit(id); if (other) speak(`${fill(here(S).STREET.left, other.who)} ${r.p.ask}`); }
-  else if (k === 'give') G.show('watch', id); else if (k === 'ask') { const x = onBench(S).find(x => knows(S, x)); G.show('page', x); } else if (k === 'sky') sky(); else if (k === 'book') G.show('shift');
+  else if (k === 'give') G.show('watch', id); else if (k === 'ask') { const x = onBench(S).find(x => knows(S, x)); if (x) G.show('page', x); } else if (k === 'sky') sky(); else if (k === 'book') G.show('shift');
   else if (k === 'round') goRound(); else if (k === 'lamp') { goIn(); alone(); } else if (k === 'fetch') { sendFor(S); G.save(); paint(); speak(here(S).FETCH.away, goes(S)); }
 });
 $('body').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !street(G.S)) return; const q = b.dataset, S = G.S; if ('street' in q) { if (open(S)) { G.hide(); return G.on.alone(); } $('viewsay').textContent = here(S).STREET.lead[0].split('. ')[0] + '.'; return; }
+  const b = e.target.closest('button'); if (!b || !street(G.S)) return; const q = b.dataset, S = G.S; if ('street' in q) { if (open(S)) { G.hide(); G.drop(); return G.on.alone(); } $('viewsay').textContent = here(S).STREET.lead[0].split('. ')[0] + '.'; return; }
   if (q.sit) {
     const [id, x] = q.sit.split('|'), r = watch(S, id, x); if (!r) return; if (r.type === 'no') { snd.no(); const w = $('wsay'), p = person(spot(S, id).who); w.textContent = fill(here(S).STREET.none.replace('{x}', small(x)), p.id); $('body').scrollTop = 0; return; }
     (S.good[r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want] ||= {})[x] = 1; G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c} "${p.rest}" ${here(S).STREET.thumb}`, btn('street', 'Back')); }

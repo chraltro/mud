@@ -9,7 +9,7 @@ const NAMES = { city: 'Take apart', sea: 'Net', night: 'Lamp' };
 let working = 0, dim = 0, dimT = 0;
 G.on.floor = () => {
   const S = G.S, a = $('alone'), x = $('across'), P = here(S), w = NAMES[S.place], net = S.net, state = net ? net.left > 0 ? 'out' : 'ready' : '';
-  a.hidden = !w; if (w && a.dataset.k !== S.place + state) { a.dataset.k = S.place + state; a.className = state; a.innerHTML = (pic2('alone-' + S.place + (state && has2('alone-' + S.place + '-' + state) ? '-' + state : '')) || `<b>${state === 'ready' ? 'Haul in' : w}</b>`); a.setAttribute('aria-label', w); }
+  a.hidden = !w || (S.place === 'sea' && !BOATS.open(S)); if (w && a.dataset.k !== S.place + state) { a.dataset.k = S.place + state; a.className = state; a.innerHTML = (pic2('alone-' + S.place + (state && has2('alone-' + S.place + '-' + state) ? '-' + state : '')) || `<b>${state === 'ready' ? 'Haul in' : w}</b>`); a.setAttribute('aria-label', w); }
   x.hidden = !P.ACROSS; if (P.ACROSS) { const n = kin(S).includes(S.place), k = S.place + n; if (x.dataset.k !== k) { x.dataset.k = k; x.className = (pic2('across-' + S.place + (n ? '-open' : '')) ? 'pic ' : 'plain ') + S.place + (n ? ' open' : ''); x.innerHTML = pic2('across-' + S.place + (n ? '-open' : '')) || `<b><s>${n ? P.ACROSS.name : ''}</s> &amp; Sundry</b><i></i>`; } }
   const T = $('shopsign'); if (S.table && !T.dataset.all) { T.dataset.all = 1; T.innerHTML = '<span id="nMud">Mud</span><em>, Soot, Salt, Dust</em>&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span>'; } // the captain had it repainted
 };
@@ -42,6 +42,7 @@ function lamp() {
 const burn = () => { clearTimeout(dimT); dimT = setTimeout(() => lampUp(), 15000); }; // it burns for a quarter of a minute after you have let go of it
 G.on.dark = async (id, el) => {
   const S = G.S, A = here(S).ALONE; if (working) return; if (el.classList.contains('extra')) { S.seen.extra = 1; tone(58, 0, 1.6, 'triangle', .3, 38); buzz([80, 40, 200]); el.classList.add('gone'); working = 1; await wait(500); working = 0; lampUp(1); G.save(); return msg('', A.extra); }
+  if (G.street.D && G.street.D.h >= .5) return msg('', next('lampturn', A.turn));
   const r = alone(S, id); if (r.type !== 'new') { tone(130, 0, .2, 'triangle', .12, 100); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); return msg('', say(r.text, id)); }
   working = 1; clearTimeout(dimT); G.save(); el.classList.add('turning'); tone(70, 0, 1.2, 'triangle', .26, 52); buzz([50, 60, 120]); setTimeout(() => { el.firstChild.innerHTML = icon(r.items[0]); }, calm ? 0 : 520); await wait(calm ? 300 : 1300); el.classList.remove('turning'); el.firstChild.innerHTML = icon(id); working = 0; lampUp(1); G.gained(id, r);
 };

@@ -24,7 +24,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM')); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(6000)
     errs = []; g.on('pageerror', lambda e: errs.append(str(e))); url = f'http://127.0.0.1:{srv.server_port}/'
     if PART in AWAY: # the other places are not in index.html yet, so they are put in on the way
-        page = open(os.path.join(ROOT, 'index.html')).read(); page = page if 'src="city.js"' in page else page.replace('<script src="finds.js">', '<script src="city.js"></script><script src="sea.js"></script><script src="night.js"></script><script src="finds.js">')
+        page = open(os.path.join(ROOT, 'index.html')).read(); page = page if 'src="city.js' in page else page.replace('<script src="finds.js', '<script src="city.js"></script><script src="sea.js"></script><script src="night.js"></script><script src="finds.js')
         c.close(); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.route(lambda u: u.split('?')[0] == url, lambda r: r.fulfill(body=page, content_type='text/html'))
     g.goto(url); g.wait_for_timeout(400)
     def ok(name, v): print('ok  ' if v else 'FAIL', name, '' if v else (errs, g.evaluate("[document.querySelector('#psay2')&&document.querySelector('#psay2').textContent,document.querySelector('#wsay')&&document.querySelector('#wsay').textContent,window.__game&&__game.S.paper&&JSON.stringify([__game.S.paper.b,__game.S.paper.h]).slice(0,600)]"))); assert v, name

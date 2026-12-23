@@ -139,7 +139,7 @@ function drawPurse() {
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
-  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); if (m.offsetHeight > room) m.classList.add('bare'); } // long clues get smaller letters, and the clue goes first
+  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); if (tip && m.offsetHeight > room) m.classList.add('bare'); } // long clues get smaller letters, and the clue goes first
   void m.offsetWidth; m.classList.add('sw');
 }
 // a thing that goes with itself says so; a first letter would send people looking for something they do not have
@@ -498,7 +498,7 @@ $('body').addEventListener('click', async e => {
 $('folk').innerHTML = '<button class="v"></button>'.repeat(3);
 $('sill').innerHTML = `<div class="pips">${'<i></i>'.repeat(FULL)}<b>Give</b></div>`.repeat(3);
 function start() {
-  S = load() || newGame(); try { draw(); } catch (e) { if (locked || !read(SAVE)) throw e; locked = read(SAVE); S = newGame(); draw(); }
+  S = load() || newGame(); try { draw(); } catch (e) { if (locked || !read(SAVE)) throw e; locked = read(SAVE); S = newGame(); try { draw(); } catch (_) {} } // whatever is wrong, the page that says that nothing is lost has to come
   if (locked) { show('stuck'); $('x').hidden = true; } connect();
   SHEETS.forEach((_, n) => store('readonly', s => s.get(n)).then(r => r && useSheet(n, r)).catch(() => {}));
 }

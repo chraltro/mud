@@ -72,11 +72,11 @@ G.on.begin = () => {
   el.innerHTML = `<span class="front" style="background-image:url(${SCENES.shutter})"><span class="note hand">Back in<br>5 minutes<br>S.</span><span class="openup">Open up</span></span>`;
   el.onclick = () => { el.onclick = null; G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? 'You have done this before. So has he.' : 'You have a feeling you have done this before.'); else morning(); }, calm ? 0 : 900); };
 };
-function morning() {
+function morning() { const street = !$('street').hidden, msg = (h, t) => street ? G.later = t : G.msg(h, t);
   gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
   if (a) { msg('', a.c ? `${a.text} ${a.c} coins in the till, counted twice.` : a.text); G.drawPurse(); }
-  if (d) { msg('', d[1]); d[2] && fx(d[2]); }
+  if (d) { msg('', a && a.c ? `${a.c} coins in the till. ${d[1]}` : d[1]); d[2] && fx(d[2]); }
 }
 
 /* ---------- the floor ---------- */

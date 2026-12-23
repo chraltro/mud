@@ -51,3 +51,5 @@
 #paper .wick0.on{opacity:1}#paper .wick0 button{position:relative;width:150px;height:150px;background:none;border:0;touch-action:none}
 #paper .wick0 button>i:last-child{position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(circle,#ffd77a,#ffd77a00 62%);opacity:calc(var(--q,0)*.6);pointer-events:none;scale:calc(.3 + var(--q,0)*.7)}
 @media (prefers-reduced-motion:reduce){#paper *{animation-duration:.01s!important;transition-duration:.01s!important}#paper .light{animation:none}}
+
+#paper .goin{position:absolute;left:8px;top:8px;z-index:5}

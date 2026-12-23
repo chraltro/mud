@@ -13,7 +13,7 @@ const EDITION = 4; // raise it whenever a save changes shape: the browser then k
 function fix(S) {
   if (S.ed > EDITION) throw Error('from a later version'); S.ed = EDITION;
   S.place = PLACE[S.place] ? S.place : 'home'; S.at = S.at || {}; S.tow = S.tow || ['home']; S.trunk = (S.trunk || []).filter(x => BY[x]); S.sib = S.sib || {}; // where the shop is, what the other places look like, where it can go, what is in the trunk, the shops across the street
-  if (S.net && !BY[S.net.id]) S.net = null; S.was = S.was || {};
+  if (S.net && (!BY[S.net.id] || here(S).CHART)) S.net = null; S.was = S.was || {};
   S.folk = S.folk || {}; ['hint', 'warm', 'asked', 'deeds', 'good', 'rep'].forEach(k => S[k] = S[k] || {}); S.riddles = S.riddles || 0; S.evNext = S.evNext || S.sales + 6;
   PEOPLE.forEach(p => { const f = S.folk[p.id] = S.folk[p.id] || { bag: [], love: 0, hate: 0, next: null }; if (f.bag.length || S.vis.some(v => v && v.p === p.id)) f.met = 1; f.step = f.step || 0; f.rest = f.rest || 0; });
   S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'warm'].forEach(k => S.low[k] = S.low[k] || {}); // the cellar
@@ -518,10 +518,10 @@ const BOATS = (() => {
   const lamp = (S, p) => !!S.got.Wireless || span(p, C.quay) <= C.reach[0] || ((S.sib.sea || 0) >= 1 && span(p, C.salt) <= C.reach[1]), out = b => !(span(pos(b), C.quay) <= 13 && b.y > 155), lying = S => has(S) ? S.paper.b.filter(out).map(b => b.w) : [], far = (S, x) => has(S) && !!C.put[x] && !lamp(S, C.put[x]); // a crate that would lie where they cannot see a lamp
   // three shells for each length nobody has rowed. As long as one of his crates is lying out there the captain pays the crew
   const wage = (S, b) => S.paper.put || S.paper.b.some(b => b.box) || !S.paper.oar ? 0 : b.id && BY[b.id].tags.includes(person(b.w).love) ? 1.5 : 3;
-  const quayside = (S, b) => { [b.x, b.y] = C.berths[S.paper.b.indexOf(b)]; b.run = 0; b.step = 1; b.at = ''; b.away = 0; b.str = 1; b.lay = null; b.waited = 0; b.net = null; b.last = []; if (b.cell !== undefined) S.paper.k[b.cell] = 1; b.cell = undefined; };
+  const quayside = (S, b) => { [b.x, b.y] = C.berths[S.paper.b.indexOf(b)]; b.run = 0; b.step = 1; b.at = ''; b.away = 0; b.str = 1; b.lay = null; b.waited = 0; b.last = []; if (b.cell !== undefined) S.paper.k[b.cell] = 1; b.cell = undefined; };
   const rockName = (S, i) => { const r = S.paper.r[i]; if (!r) return ''; const [w, n] = r.split(' '); return T.ROCKS[w] + (n > 1 ? ' ' + T.AGAIN[Math.min(n - 2, T.AGAIN.length - 1)] : ''); };
   function aground(S, b, i) {
-    const Q = S.paper, calls = b.last.slice(-3), n = Object.values(Q.r).filter(r => r.split(' ')[0] === b.w).length + 1; Q.r[i] = b.w + ' ' + n; Q.wet = i; Q.crunch++; S.coins = Math.max(0, S.coins - 40); b.id = ''; if (b.hold) { b.hold = 0; Q.c.at = pos(b); } // the end lies where they let go of it
+    const Q = S.paper, calls = b.last.slice(-3), n = Object.values(Q.r).filter(r => r.split(' ')[0] === b.w).length + 1; Q.r[i] = b.w + ' ' + n; Q.wet = i; Q.crunch++; S.coins = Math.max(0, S.coins - 40); b.id = ''; b.net = null; if (b.hold) { b.hold = 0; Q.c.at = pos(b); } // the end lies where they let go of it
     if (b.box) { Q.put = { id: b.box, at: pos(b) }; b.box = ''; } quayside(S, b); return { type: 'rock', i, calls }; // a crate floats
   }
   const found = (S, x) => S.got[x] ? {} : gain(S, x, 'p');
@@ -542,10 +542,10 @@ const BOATS = (() => {
       if (!Q.oar && !Q.lifts && !Q.drop && span(p, C.first) > 14) { Q.drop = 1; return { ...e, type: 'oar' }; } // everybody lets go once in the first minute
       if (Q.heard.forecast && !Q.shore && b.str && span(p, C.quay) > 74) once('line', 'GOODLINE'); if (wordReady(S) && Q.all > 6 && span(p, C.first) < 4) return { ...e, type: 'ring' };
       if (Q.put && !b.box && span(p, Q.put.at) < 4) { b.box = Q.put.id; Q.put = null; const first = !(Q.seen = Q.seen || {})[b.box]; Q.seen[b.box] = 1; return { ...e, type: 'crate', id: b.box, first }; }
-      if (b.hold && span(p, C.inn[0]) < 3) { b.hold = 0; Q.c.done = 1; S.seen.cable = 1; S.coins += 900; return { ...e, type: 'cable' }; }
+      if (b.hold && span(p, C.inn[0]) < 3) { b.hold = 0; Q.c.done = 1; Q.due = 'cable'; S.seen.cable = 1; S.coins += 900; return { ...e, type: 'cable' }; }
       if (b.at && span(p, b.at === 'shore' ? C.shore : harbour(b.at).at) >= 6) b.at = ''; const h = C.harbours.find(h => span(p, h.at) < 5); if (h && b.at !== h.id) { b.at = h.id; return { ...e, ...land(S, n, h.id) }; }
       if (span(p, C.shore) < 5 && b.at !== 'shore') { b.at = 'shore'; if (!Q.shore) { Q.shore = Math.max(1, Q.now); if (b.str) Q.straight = 1; b.brings = 'Word from land'; return { ...e, type: 'shore' }; } return { ...e, type: 'there' }; }
-      if (Q.c.done && !S.seen.word) { const f = C.five.findIndex((q, i) => !(Q.five || {})[i] && span(p, q) < 4); const n5 = Object.keys(Q.five || {}).length, eat = b.id && BY[b.id].tags.includes('eat'); if (f >= 0) { (Q.five = Q.five || {})[f] = 1; if (n5 === 4) Q.hungry = f; return { ...e, type: 'five', n: n5 + 1, eat: n5 === 4 && eat }; } if (n5 === 5 && eat && !Q.fed && span(p, C.five[Q.hungry]) < 4 && b.lay !== 'five') { b.lay = 'five'; return { ...e, type: 'five', n: 5, eat }; } }
+      if (Q.c.done && !S.seen.word) { const f = C.five.findIndex((q, i) => !(Q.five || {})[i] && span(p, q) < 4); const n5 = Object.keys(Q.five || {}).length, eat = b.id && BY[b.id].tags.includes('eat'); if (f >= 0) { (Q.five = Q.five || {})[f] = 1; if (n5 === 4) { Q.hungry = f; if (eat) b.lay = 'five'; } return { ...e, type: 'five', n: n5 + 1, eat: n5 === 4 && eat }; } if (n5 === 5 && eat && !Q.fed && span(p, C.five[Q.hungry]) < 4 && b.lay !== 'five') { b.lay = 'five'; return { ...e, type: 'five', n: 5, eat }; } }
       if (span(p, C.quay) < 5 && b.away) { const r = { ...e, type: 'quay' }; if (!Q.oar) { Q.oar = 1; S.coins += 40; r.fetched = 1; } if (b.box) { enter(S, b.box, 'c'); S.fresh[b.box] = 1; r.crate = b.box; b.box = ''; } if (b.brings) { r.woke = found(S, b.brings).woke; r.brings = b.brings; b.brings = ''; S.coins += 300; for (const w in T.WORDNEWS) S.folk[w].news = T.WORDNEWS[w]; } quayside(S, b); return r; }
       if (span(p, C.quay) > 14) b.away = 1;
     } return e;
@@ -554,7 +554,7 @@ const BOATS = (() => {
   // the lead: thrown from a boat that lies still, and the depth is written on the paper
   function sound(S, n, deg) { const b = S.paper.b[n], a = deg * Math.PI / 180, q = [b.x + Math.cos(a) * 10, b.y + Math.sin(a) * 10]; if (!out(b) || q[0] < 0 || q[0] > C.w || q[1] > C.h || q[1] < 0) return null; const s = step(deep(q)); S.paper.s.push([+q[0].toFixed(1), +q[1].toFixed(1), s]); return s; }
   // the finger is taken away: they put the oars in and wait, exactly there
-  function lift(S, n) { const Q = S.paper, b = Q.b[n]; Q.lifts++; if (!b.lay || b.lay === 'five' || span(b.lay, pos(b)) > 1) { b.since = Q.now; b.lay = pos(b); } if (out(b) && b.away) b.str = 0; if (Q.all > 6 && wordReady(S)) { Q.word = 1; S.seen.word = 1; Q.b.forEach(b => quayside(S, b)); return { type: 'word' }; } if (b.k === 'trawler' && !b.hold && !Q.c.done && Q.c.end && span(pos(b), Q.c.at || C.old.at(-1)) < 3) { b.hold = 1; return { type: 'lifted' }; } return { type: 'wait' }; }
+  function lift(S, n) { const Q = S.paper, b = Q.b[n]; Q.lifts++; if (!b.lay || b.lay === 'five' || span(b.lay, pos(b)) > 1) { b.since = Q.now; b.lay = pos(b); } if (out(b) && b.away) b.str = 0; if (Q.all > 6 && wordReady(S)) { Q.word = 1; Q.due = 'word'; S.seen.word = 1; Q.b.forEach(b => quayside(S, b)); return { type: 'word' }; } if (b.k === 'trawler' && !b.hold && !Q.c.done && Q.c.end && span(pos(b), Q.c.at || C.old.at(-1)) < 3) { b.hold = 1; return { type: 'lifted' }; } return { type: 'wait' }; }
   // what a harbour wants: first what it suffers from, then what it would like to have
   const harbour = id => C.harbours.find(h => h.id === id), of = (S, id) => S.paper.h[id];
   function hState(S, id) { const w = of(S, id); return !w ? 'unseen' : !w.id ? 'open' : w.ok ? (w.n === 1 && S.paper.shore && S.paper.now >= S.paper.shore + harbour(id).after ? 'again' : 'well') : S.turn >= w.turn ? 'trouble' : 'given'; }
@@ -573,7 +573,7 @@ const BOATS = (() => {
   // at the quay: who sits in front, what they take along, and a bigger boat
   const crew = S => PEOPLE.filter(p => p.at === 'sea' && S.folk[p.id].met && T.CALLED[p.id] && !S.vis.some(v => v && v.p === p.id) && !S.paper.b.some(b => b.w === p.id && out(b))).map(p => p.id);
   function man(S, n, w) { const Q = S.paper, b = Q.b[n], o = Q.b.find(c => c.w === w); if (o && o !== b) o.w = b.w; b.w = w; if (b.id && BY[b.id].tags.includes(person(w).hate)) b.id = ''; }
-  function load(S, n, id) { const b = S.paper.b[n]; if (!S.got[id] || asleep(S, id) || BY[id].fam === 'lost' || out(b)) return { type: 'no' }; if (BY[id].tags.includes(person(b.w).hate)) return { type: 'hate' }; b.id = id; return { type: 'ok' }; }
+  function load(S, n, id) { const b = S.paper.b[n]; if (!(S.got[id] || S.trunk.includes(id) || along(S, id)) || asleep(S, id) || BY[id].fam === 'lost' || out(b)) return { type: 'no' }; if (BY[id].tags.includes(person(b.w).hate)) return { type: 'hate' }; b.id = id; return { type: 'ok' }; }
   const fits = S => [['dinghy', S.got.Dinghy], ['trawler', S.got.Trawler && S.got.Sonar]].filter(([k, ok]) => ok && !S.paper.b.some(b => b.k === k)).map(k => k[0]);
   function fit(S, k) { if (!fits(S).includes(k) || S.coins < COST[k]) return false; S.coins -= COST[k]; const n = S.paper.b.length, w = crew(S).find(w => !S.paper.b.some(b => b.w === w)) || 'aslak'; S.paper.b.push(boat(k, ...C.berths[n], w)); return true; }
   // the net: one for each boat, and only when it lies out there
@@ -593,7 +593,7 @@ const BOATS = (() => {
   // the machine: a way that touches nothing, and how many bends it has
   const targets = S => [...C.harbours.filter(h => of(S, h.id)).map(h => ({ id: h.id, name: T.HARBOURS[h.id].name })), ...(S.paper.heard.forecast ? [{ id: 'shore', name: T.LAMP }] : []), ...(S.paper.put ? [{ id: 'put', name: T.RING }] : []), ...(S.paper.c.end && !S.paper.c.done ? [{ id: 'end', name: T.END }] : []), ...(S.paper.c.done && !S.seen.word ? C.five.map((q, i) => ({ id: 'five' + i, name: T.ONEBOAT })).filter((t, i) => !(S.paper.five || {})[i]) : [])], whereIs = (S, id) => id === 'shore' ? C.shore : id === 'put' ? S.paper.put.at : id === 'end' ? S.paper.c.at || C.old.at(-1) : id.startsWith('five') ? C.five[id[4]] : harbour(id).at;
   function path(a, z) { // the shortest way over a net of points two lengths apart, then pulled tight
-    const free = (p, q) => { const n = Math.ceil(span(p, q)); for (let i = 0; i <= n; i++) { const t = i / n, s = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; if (C.rocks.some(r => over(s, r) < 2.2) || s[0] < 1 || s[0] > 99 || (bank(s) < 2 && span(s, C.shore) > 6)) return false; } return true; };
+    const free = (p, q) => { const n = Math.ceil(span(p, q)); for (let i = 0; i <= n; i++) { const t = i / n, s = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; if (C.rocks.some(r => over(s, r) < Math.min(2.2, over(z, r) - 1e-6)) || s[0] < 1 || s[0] > 99 || (bank(s) < 2 && span(s, C.shore) > 6)) return false; } return true; };
     if (free(a, z)) return [a, z]; const G = 3, key = (x, y) => y * 40 + x, at = k => [k % 40 * G, Math.floor(k / 40) * G], s = key(Math.round(a[0] / G), Math.round(a[1] / G)), D = { [s]: 0 }, from = {}, Q = [[0, s]], end = k => span(at(k), z) < 5; let last = null;
     while (Q.length) { let m = 0; for (let i = 1; i < Q.length; i++) if (Q[i][0] < Q[m][0]) m = i; const [d, k] = Q.splice(m, 1)[0]; if (d > D[k]) continue; if (end(k) && free(at(k), z)) { last = k; break; } const [x, y] = [k % 40, Math.floor(k / 40)]; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const X = x + i, Y = y + j; if ((!i && !j) || X < 0 || Y < 0 || X * G > 100 || Y * G > 170) continue; const n = key(X, Y), c = d + Math.hypot(i, j); if (c < (D[n] ?? 1e9) && free(at(k), at(n))) { D[n] = c; from[n] = k; Q.push([c, n]); } } }
     if (last === null) return null; const w = [z]; for (let k = last; k !== undefined; k = from[k]) w.unshift(at(k)); w[0] = a; const o = [a]; let i = 0; while (i < w.length - 1) { let j = w.length - 1; while (j > i + 1 && !free(w[i], w[j])) j--; o.push(w[j]); i = j; } return o;
