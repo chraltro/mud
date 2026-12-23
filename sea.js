@@ -2060,120 +2060,120 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   },
   LOST: {
     'The innocent shark': ['He knocks on the wood and says it was me. I was miles away. It was striped, and it folded.', ['Deckchair', 'Wooden leg']],
-    'The best chip': ['He was saving me for the end. He turned his head to admire the view, and something screamed.', ['Seagull', 'Fish and chips']],
-    'Day twelve': ['Day eleven, water, no wind. Day thirteen, water, no wind. They all agreed to leave me out.', ['Dead calm', 'Logbook', 'Long voyage']],
-    'The plug': ['Somebody pulled me out to see what would happen. Round and round it went. It is still going.', ['Whirlpool', 'Seabed', 'Waterspout']],
+    'The best chip': ['I was the last one in the paper, with salt and vinegar. He turned his head to admire the view, and something white screamed.', ['Seagull', 'Fish and chips']],
+    'Day twelve': ['They wrote every day down. Day eleven, water, no wind. Day thirteen, water, no wind. They all agreed to leave me out.', ['Logbook', 'Dead calm', 'Long voyage', 'Captain']],
+    'The plug': ['Somebody pulled me out of the bottom of the sea, to see what would happen. The water went round and round. It still does.', ['Whirlpool', 'Seabed', 'Waterspout']],
     'The actual length': ['He holds out both arms when he tells it. I would fit between his thumb and his finger.', ['Fishing rod', 'Fisherman', 'Fish story', 'One that got away']],
     'The last long summer': ['Four towers and a moat. Then somebody called supper, and they never came out again quite as small.', ['Sandcastle', 'Holiday', 'Beach']],
-    'The line': ['They all ran to the rail to look for me, first one side, then the other. The sun was straight above.', ['Sunshine', 'Equator']],
-    'The crew': ['The soup was on the table. Come up, somebody shouted, you have to see how tall it is.', ['Rogue wave', 'Ghost ship', 'Iceberg']],
+    'The line': ['We are crossing it now, the captain said, and they all ran to the rail to look for me. The sun was straight above.', ['Equator', 'Sunshine']],
+    'The crew': ['Come up on deck, somebody shouted, here comes one as high as the mast. We left the soup on the table. It is still there.', ['Rogue wave', 'Wave', 'Ghost ship', 'Iceberg', 'Tall ship']],
     'The eighth sea': ['He drew all eight of us, with the depths in. Then he put his cup down on me, and now they say seven.', ['Ocean', 'Sea chart', 'Captain']],
-    'A heart': ['They gave us out at the start, one each. One of them took three. One drifted past and got none.', ['Jellyfish', 'Octopus']],
-    'The pillowcase': ['The three of us shared a bed. Then one was hung up in a mast, and now she has seen Africa.', ['Eiderdown', 'Sail', 'Sailing boat', 'Tall ship']],
-    'Good advice': ['Everybody gave me to him. He said it was cloudy, and lay down, and woke at four.', ['Sunburn', 'Warm rock']],
-    'The other 29 999': ['The box went down in a storm. One of us got out and caught the current. We heard him squeak all the way up.', ['Current', 'Rubber duck']],
+    'A heart': ['We beat. They gave us out at the start, one each. The one with eight arms took three. One drifted past and got none.', ['Octopus', 'Jellyfish']],
+    'The pillowcase': ['We were a set, all for the same bed. Then the sheet was hung up in a mast, and now she has seen Africa. I have not.', ['Sail', 'Eiderdown', 'Sailing boat', 'Tall ship', 'Mast']],
+    'Good advice': ['Everybody gave me to him: put something on. He said it was cloudy, and lay down, and woke at four, quite red.', ['Sunburn', 'Warm rock', 'Sunshine', 'Beach', 'Beach towel']],
+    'The other 29 999': ['A whole box of us went down in a storm, all yellow. One got out and caught the current. We heard him squeak all the way up.', ['Rubber duck', 'Current']],
     'Verse twenty-three': ['There are forty of us. When the vicar is on the quay, they hum me. I am the one about the lobster.', ['Lobster', 'Shanty', 'Concertina']],
     'The fortieth herring': [
-      'She does forty of us a minute. Once she looked up at the sea, and that minute it was thirty-nine.',
-      ['Herring', 'Shoal', 'Cod'],
+      'She guts forty of us a minute. Once she looked up at the sea, and that minute it was thirty-nine.',
+      ['Herring', 'Shoal', 'Cod', 'Fishwife'],
       'borghild',
       'I wrote down forty. It was thirty-nine, and I knew it. I have carried that for thirty years. Come here, you.',
-      'My great-grandmother once forgot a barrel of herring on the white rock overnight. In the morning it was salted, every single fish, lying in rows by size. She never left anything there again. She thought somebody was after her job.'
+      'My great-grandmother once forgot a barrel of herring on the white rock overnight. In the morning it was salted, every single fish, lying in rows by size. She never left anything there again. She thought somebody was after her job.', 'I am one herring short. The fortieth. It is thirty years ago. You have not come across it?'
     ],
     'The last match': [
-      'He struck one of us every evening for thirty years. Then they sent him home, and I was left over.',
-      ['Beach fire', 'Light on the rock', 'Storm lantern', 'Lighthouse keeper'],
+      'He struck one of us every evening for thirty years, at the top of the stairs, so that the ships could see. I was left over.',
+      ['Light on the rock', 'Lighthouse keeper', 'Storm lantern', 'Beach fire', 'Lamp oil'],
       'aslak',
       'So there was one left. I am not going to strike it. I just like knowing.',
-      'My grandfather kept the light. One night in June he wrote: flat calm on the whole coast, wind on one rock. He did not drink. The next evening there was a sixth lamp out there, and he wrote to the office to say it was not him.'
+      'My grandfather kept the light. One night in June he wrote: flat calm on the whole coast, wind on one rock. He did not drink. The next evening there was a sixth lamp out there, and he wrote to the office to say it was not him.', 'There ought to be one match left from the lighthouse. I have counted many times. Is it here?'
     ],
     'The X': [
       'The map is quite right about me. But he drew me in the sand, with a stick, and sailed off.',
       ['Bucket and spade', 'Treasure map', 'Buccaneer', 'Sea chest'],
       'petra',
       'You had it. I have dug up the whole beach. I have dug up Konrad, twice.',
-      'There is a kid in the white shop. White all over, even the hair. When we swim it stands at the window and watches, with an umbrella up. Indoors. Nobody believes me. I think it has a really strict mum.'
+      'There is a kid in the white shop. White all over, even the hair. When we swim it stands at the window and watches, with an umbrella up. Indoors. Nobody believes me. I think it has a really strict mum.', 'I have a treasure map, but the X is gone from the beach. Somebody has it. Is it you?'
     ],
     'His dignity': [
-      'He ran in laughing and came out behind a straw hat. Something in cotton floated off, and I went too.',
+      'He ran into the water laughing. The first wave took what he had on, and me with it. He came out behind a straw hat.',
       ['Swimming trunks', 'Skinny-dipper', 'Wave'],
       'konrad',
       'Ah. Thank you. I have managed with a friendly nod for so long that I may keep it up.',
-      'They have a little white statue in the window out at the lighthouse. I row past every Sunday, and it has always turned to face the boat. I suppose somebody does it by hand. I call that service.'
+      'They have a little white statue in the window out at the lighthouse. I row past every Sunday, and it has always turned to face the boat. I suppose somebody does it by hand. I call that service.', 'I lost something when I was swimming. No, the trunks as well. I mean my dignity. Is it here?'
     ],
     'What she said': [
-      'She said me three times from the quay, louder every time. He nodded. He had a lot of brass on.',
+      'She said me three times from the quay, louder every time. He nodded, in there behind the glass, with brass all round.',
       ['Diver', 'Diving helmet'],
       'sigge',
       'Dinner. She said dinner. Oh dear. That was in March.',
-      'There is a rope on the bottom by the white shop. Good rope, hardly used. One end is stiff with salt, and there are handprints in it, very small, each one a little smaller than the one before. I took it home. We hang the washing on it.'
+      'There is a rope on the bottom by the white shop. Good rope, hardly used. One end is stiff with salt, and there are handprints in it, very small, each one a little smaller than the one before. I took it home. We hang the washing on it.', 'She said something to me from the quay. I had the helmet on. What did she say? Do you have it?'
     ],
     'The key to room six': [
       'At six he went down to keep the best place. He put me on one corner, so that it would not blow away.',
       ['Beach towel', 'Passenger'],
       'dagny',
       'So he did have it. I made that man turn out his pockets in front of the whole breakfast room. I would do it again.',
-      'The old guest book, June, room six. Under name it says Nobody. One night, one sheet of paper, one nail. Bed not slept in, ink on the ceiling. I have never understood how my great-grandmother could send out a bill for that.'
+      'The old guest book, June, room six. Under name it says Nobody. One night, one sheet of paper, one nail. Bed not slept in, ink on the ceiling. I have never understood how my great-grandmother could send out a bill for that.', 'The key to room six has not come back. I know who had it, and I have said so at breakfast. Is it here?'
     ],
     'A pinch of nutmeg': [
       'He tastes it and looks at the ceiling. The fish is right. The carrots are right. I am missing.',
       ['Fish soup', "Ship's cook"],
       'isak',
       'Nutmeg. My mother told me the secret was love. I have been putting in love for thirty years.',
-      'We lay alongside the white shop once, in fog. I put a hand on the wall, and I am a cook, so I licked my finger. Salt, all the way in, the finest I ever had. I told the mate. He asked me to stop licking houses.'
+      'We lay alongside the white shop once, in fog. I put a hand on the wall, and I am a cook, so I licked my finger. Salt, all the way in, the finest I ever had. I told the mate. He asked me to stop licking houses.', 'There is something missing in my fish soup. A pinch of something. I must have lost it. Is it here?'
     ],
     'A reason to stay in': [
-      'It came from the side, and there was ice on the steps. I stood in her doorway. She went round me.',
-      ['Sideways rain', 'Icicle', 'Blizzard'],
+      'It rained from the side, and there was ice on the steps. I stood in her doorway. She went round me, to swim.',
+      ['Sideways rain', 'Icicle', 'Blizzard', 'Swimmer'],
       'edel',
       'My sister had one of these for every day of the week. She was always warm and dry, and she never saw a seal.',
-      'I swim out to the white rock at six every morning. There is a towel on the railing, folded and quite dry. It has been like that for sixty years, and I have never met them. It must be somebody who loves a swim.'
+      'I swim out to the white rock at six every morning. There is a towel on the railing, folded and quite dry. It has been like that for sixty years, and I have never met them. It must be somebody who loves a swim.', 'Everybody has a reason to stay in. I have never found mine. Has anybody handed one in?'
     ],
     'His bearings': [
       'He had me until the mist came in. Then he turned left. Eight months later there were elephants.',
       ['Sea mist', 'Compass'],
       'bull',
       'So it was right at the lighthouse, and then the smokehouse. I went left at the lighthouse, and then it was India.',
-      'My grandfather had a passenger once, in a hood, no luggage. They lay becalmed for nine days. Then the man sighed, and they did eleven knots. He was offered steady work. No, he said, somebody was waiting, he had promised five minutes.'
+      'My grandfather had a passenger once, in a hood, no luggage. They lay becalmed for nine days. Then the man sighed, and they did eleven knots. He was offered steady work. No, he said, somebody was waiting, he had promised five minutes.', 'I have lost my bearings. I had them as far as the lighthouse. After that it was mostly India. Are they here?'
     ],
     'A good omen': [
       'They were all staring at something dreadful to starboard. I came over on the widest wings there are.',
       ['Albatross', 'Bad omen'],
       'tordis',
       'A good one. I have only read about them. What happens now? Do I just stand here?',
-      'That light goes two short, one long. My grandmother said it means he will be back any minute. But it has said so every night since my grandmother was small, and no sign is wrong for that long. So I have put it down as a limp.'
+      'That light goes two short, one long. My grandmother said it means he will be back any minute. But it has said so every night since my grandmother was small, and no sign is wrong for that long. So I have put it down as a limp.', 'I only ever see bad omens. There is said to be a good one. Somebody must have it. Is it you?'
     ],
     'The name of a whale': [
       'He knows them all by name. Then somebody huge came up by his boat and breathed out, and I was gone.',
       ['Humpback', 'Whale song'],
       'ulrik',
       'Ingeborg. Of course. I called her Excuse Me for a whole summer, and she was so nice about it.',
-      'There is something on the white rock that I cannot place. It comes out when it is dry and goes in at the first drop. I have never seen it eat or drink. It sweeps. When I wave, it bows. I have written: bird, large, very polite.'
+      'There is something on the white rock that I cannot place. It comes out when it is dry and goes in at the first drop. I have never seen it eat or drink. It sweeps. When I wave, it bows. I have written: bird, large, very polite.', 'There is a whale, and I have lost her name. We have met so often that I cannot ask. Do you have it?'
     ],
     'The H in Mother': [
       'The anchor was good, and so was the heart. Then came the writing. He went from the T right to the E.',
       ['Anchor', 'Tattoo', 'Sailor'],
       'baltasar',
       'So there is one in the middle. I have sixteen sailors to ring. And sixteen mothers.',
-      'My great-grandfather painted names on boats. One day a man in a hood wanted a shop sign that said "& Sundry". And in front of that? The man thought for a long time. Leave a space, he said. It is our only sign without a spelling mistake.'
+      'My great-grandfather painted names on boats. One day a man in a hood wanted a shop sign that said "& Sundry". And in front of that? The man thought for a long time. Leave a space, he said. It is our only sign without a spelling mistake.', 'Somebody says there is an H in Mother. Then I am one short. Sixteen, in fact. Do you have one?'
     ],
     Thursday: [
-      'She ran as far as the planks went. I will be back on, he shouted, and then the horn blew over me.',
-      ['Jetty', 'Foghorn', 'Farewell'],
+      'She ran as far as the planks went. I will be back on, he shouted, and then the ship blew its horn right over me.',
+      ['Jetty', 'Foghorn', 'Farewell', 'Sweetheart'],
       'maren',
       'Thursday. He said Thursday. And I have stood here every single evening, for six years.',
-      'When I stand here at night, the light from the rock comes round and stops on me. It has a good look. Then it moves on, a little slower than it came. I know that look. I do it to ships.'
+      'When I stand here at night, the light from the rock comes round and stops on me. It has a good look. Then it moves on, a little slower than it came. I know that look. I do it to ships.', 'He said which day he would be back, and the horn blew over it. I have lost a whole day. Is it here?'
     ],
     'Lesson two': [
-      'He came to the first one and held on to the edge the whole time. I am the one where you let go.',
-      ['Swimmer', 'Lifebuoy'],
+      'He came to the first one, in the water, and held on to the edge the whole time. I am the one where you let go.',
+      ['Swimmer', 'Lifebuoy', 'Swimming trunks'],
       'odd',
       'That is what comes next? You let go? Then I was right to go home.',
-      'Our firm fitted out the white shop. A counter, thirty shelves, a lamp. The man in the hood asked what a chair was for. My great-grandfather showed him. He watched with great interest and did not order one. We put it down to religion.'
+      'Our firm fitted out the white shop. A counter, thirty shelves, a lamp. The man in the hood asked what a chair was for. My great-grandfather showed him. He watched with great interest and did not order one. We put it down to religion.', 'I had lesson one, and I held on to the edge. There is said to be a lesson two. Do you have it?'
     ],
     'A postscript': ['I go at the end, under the name. He thought of me when he could no longer see land. I am one line.', ['Postcard', 'Message in a bottle', 'A reply']],
     'The sixth minute': ['He said five. I was the next one. Somebody saw a head out in the water and ran to the door. It had whiskers.', ['Seal', 'Otter', 'Walrus']],
-    'The other end': ['Somebody small took one end of the rope. I am the other end. He looked at his hands and sighed.', ['Twine', 'Knot', 'Tugboat']],
+    'The other end': ['Somebody small picked up one end of the string and walked off with it. I am the other end. He looked at his hands and sighed.', ['Twine', 'Knot', 'Tugboat']],
     'A tear': ['It was the first evening. The sky was red, and nobody came. I got as far as the corner of an eye.', ['Sunset', 'Longing']]
   },
   DEEP: ['A postscript', 'The sixth minute', 'The other end', 'A tear'],
