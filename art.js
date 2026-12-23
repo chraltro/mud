@@ -16,7 +16,7 @@ const SH = {
 };
 const like = f => FAM[f] && FAM[f][2] || f; // families of the other places borrow a shape
 const shape = (f, a, b, off, fam = like(f)) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="--a:${a};--b:${b}"><path d="${SH[fam][0]}" fill="var(--a)"/>${off ? '' : `<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round">${SH[fam][1].replace(/(fill="[^"]+")(?=\/>)/g, '$1 stroke="none"')}</g>`}<path d="${SH[fam][0]}" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
-const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'] };
+const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'], old: ['#c3ced8', '#5c6773'] };
 SH.lost = SH.spirit;
 // Painted sheets and scenes. Set a name to its file once it exists; until then something already painted stands in.
 const SCENES = { shutter: 'scenes/shutter.webp', land: 'scenes/land.webp', shore: 'scenes/shore.webp', cellar: 'scenes/cellar.webp', finale: 'scenes/finale.webp',
@@ -32,7 +32,7 @@ const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept 
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
 const PAINTED = [1, 2, 3, 4, 5, 6, 7, 8], painted = n => PAINTED.includes(n + 1), atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
 const icon = id => {
-  const t = BY[id]; if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
+  const t = BY[id]; if (t.own) return SHEETOF[t.own] ? cell(SHEETOF[t.own], t.c) : shape(t.fam, t.a, t.b); if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
   const s = t.i >> 5, c = t.i % 32; if (!painted(s)) return shape(t.fam, t.a, t.b);
   return `<i class="ic" style="background-image:url(${atlas(s)});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 };
@@ -89,7 +89,7 @@ function house(n, state) {
 
 // Each place has its own money and its own colours. Until its money is painted it is the same coin in another metal
 const MONEY = { home: ['#ffc928', '#b97d10'], city: ['#c9d3dc', '#6d7a88'], sea: ['#f6e3cf', '#c98f6a'], night: ['#f7f9fb', '#8b98a5'] }; let dressed = '';
-const PLACE_SHEETS = p => [...new Set(ITEMS.filter(i => i.at === p).map(i => i.i >> 5))];
+const PLACE_SHEETS = p => [...new Set(ITEMS.filter(i => i.at === p && !i.own).map(i => i.i >> 5))];
 function dress(p) {
   if (dressed === p) return; dressed = p; document.getElementById('app').dataset.place = document.documentElement.dataset.place = p;
   COIN = fig2('money-' + p) ? `<span class="money">${fig2('money-' + p)}</span>` : BRASS.replace(/(fill=")#\w+(" stroke="#14284f")/, `$1${MONEY[p][0]}$2`).replace(/(fill="none" stroke=")#\w+/, `$1${MONEY[p][1]}`);

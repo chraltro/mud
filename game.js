@@ -254,6 +254,7 @@ function finish(r, a, b, res) {
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
   } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
   else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item)); }
+  else if (res.type === 'wonder') { tone(392, 0, .5, 'sine', .1); tone(523, .16, .7, 'sine', .08); msg('', res.text); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 1400); }
   else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
   else {
     snd.miss(); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
@@ -341,7 +342,7 @@ const pages = {
     const n = count(S); let top = '';
     if (id) {
       const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
-      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : PLACE[it.at].START.includes(id) ? 'It was here when you got here.' : 'Came on the boat.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
+      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'It came out of the ground.', r: 'It came off the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here when you got here.' : 'Came on the boat.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
     }
     return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><div class="hung" role="img" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></div>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`).join('') : '')];
   },
@@ -367,7 +368,7 @@ const pages = {
   },
   win() {
     const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined', excuse: 'Excuses found out', money: 'Fortunes lost', official: 'Forms filled in', luck: 'Luck used up', wake: 'People woken', quiet: 'Silences broken' };
-    const P = here(S), all = ITEMS.filter(i => i.at === S.place).length;
+    const P = here(S), all = ITEMS.filter(i => i.at === S.place && (!i.own || yardOpen())).length;
     return [P.WIN, `<div id="win"><span>${icon(P.WIN)}</span><p style="margin:auto">${home(S) ? `It turns anything into gold. The village will never need a shop again. ${S.end ? 'You did this, Mud.' : 'You did this with mud.'}` : P.WON}</p></div>` +
       [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
       `<p style="margin-top:14px">The shop stays open. ${count(S) < all ? 'There are still things nobody has written down.' : 'And the book of this place is full. That is everything there is here.'}</p>`];

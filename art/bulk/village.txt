@@ -1,0 +1,72 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (finds) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Many of these are everyday things of our own time, lying as they were found: a little dusty or scratched, but whole, clean in outline and recognisable at once. No screens or lamps are lit. The dials have no numbers.
+Row 1:
+1. A spade with a worn wooden handle and a clean iron blade with a little soil on the tip
+2. An old clear glass light bulb with a brass screw cap and one thin curled wire inside, not lit
+3. A large round cast iron manhole cover with a grid of raised squares, seen at an angle
+4. An orange traffic cone with two white bands and a square black foot
+5. A scratched old wristwatch with a worn brown strap, plain dial without numbers, the short hand pointing right and slightly up, the long hand pointing almost straight up
+6. A thin flat black glass rectangle with rounded corners and one crack across a corner, lying at an angle, a pale reflection in it
+7. A dusty old beige computer keyboard at an angle, all its keys blank, two of them missing
+8. A shiny round silver disc with a small hole in the middle and a rainbow sheen, hanging from a loop of string
+Row 2:
+1. A triangular yellow road sign with a thick red edge and a plain black silhouette of an elk, one bent corner
+2. An old grey parking meter on a short iron post with a round glass window at the top and a coin slot, a plain clock face without numbers behind the glass
+3. A coiled white electric cable ending in a round plug with two metal pins, posed like a snake raising its head
+4. A white wall socket with a round hollow and two small holes in it, set in a broken piece of plaster and brick
+5. A round double-sided station clock hanging from an iron bracket, white dials without numbers, a small bird's nest with straw on top, some rust
+6. A small L-shaped six-sided steel hex key
+7. A tall standing grey stone with a carved red winding band of simple angular marks and moss at its foot
+8. One huge curved ivory mammoth tusk with a cracked root
+Row 3:
+1. A smooth lump of honey coloured amber with a small fly inside
+2. A flat broken slab of dark slate with one big three-toed footprint pressed into it and next to it a smaller print of a shoe with a heel
+3. A rough round black stone with the flat steel head of one screw sitting deep in it, a six-sided hole in the screw
+4. A rough round black stone opened in two halves like a box, a perfectly smooth empty round space inside
+5. The splintered left half of a red wooden door with a brass handle and a few large scratched white strokes that run off the broken edge
+6. An empty steel wire shopping trolley with a red handle, one small wheel turned sideways
+7. A tall dark green traffic light with three round glass eyes, red, yellow and green, all of them unlit and dusty
+8. A round flat dark robot vacuum cleaner with one small button on top and a bumper in front, covered in fluff
+Row 4:
+1. A single small shiny red plastic toy brick with eight round studs on top
+2. A bright yellow safety vest with two silver bands, a little dirty
+3. A small round smart speaker covered in grey woven cloth, with a smooth flat top
+4. A round glass lens in a brass ring with a short wooden handle
+5. A small old wooden printing press with a big screw and a lever, a blank sheet of paper lying in it
+6. Three brass cogs of different sizes biting into each other with a small coiled spring
+7. A small green steam engine with a brass boiler, one red flywheel and a chimney with a white puff
+8. A big hand-cranked drill with a red frame, a brass cog and a long spiral steel bit
+
+=== IMAGE 2 OF 5 (ground) ===
+Portrait 2:3. Five wide bands of earth stacked on top of each other, each exactly one fifth of the height of the picture and running over its full width, as if the ground had been cut straight through with a knife. They are cut apart afterwards, so each band is a picture of its own: its upper half is full of detail, and towards its lower edge it becomes one calm, flat, even colour.
+Band 1, from the top: garden soil in warm brown under a thin edge of green grass, with roots, small stones and one worm.
+Band 2: a thick layer of dark grey asphalt with one white painted line in it, broken in two places, on a bed of gravel, and dark grey soil under it.
+Band 3: old red bricks lying in a jumble, a few pieces of broken white tile and one bent grey pipe, in red brown soil.
+Band 4: smooth yellow grey clay in soft waves, a few white shells, nothing made by people.
+Band 5: dark blue grey rock in slanting layers with fine cracks and one spiral fossil.
+The middle third of every band is a little darker and calmer than its sides. No people, no animals except the worm, no text, no letters, no frame.
+
+=== IMAGE 3 OF 5 (bench) ===
+Landscape 3:2, filling the whole picture edge to edge. An old wooden workbench in the corner of a small village shop, seen from the front and slightly from above. It is the background for one single object that the game places in the middle, so the middle of the picture, half its width and two thirds of its height, is nothing but a clean folded piece of cream coloured cloth on the bench in warm light from a brass lamp that hangs just outside the top edge.
+At the far left edge: a magnifying glass, a small pile of cardboard labels on strings, all blank, and a brush. At the far right edge: a jar with screws, a pair of tweezers and a small brass scale. Behind the bench a warm yellow plank wall. Curious, tidy and a little solemn, like a museum that somebody has made at home. No people, no text, no letters, no numbers.
+
+=== IMAGE 4 OF 5 (ruins) ===
+Portrait 2:3, filling the whole picture edge to edge. The first picture in a game that otherwise has only been cosy, and it should make the player stop. Early evening, low golden light, no wind, very quiet.
+A street that nobody has lived in for a very long time, seen from one end. Tall grass and small birches grow in the middle of it. On both sides stand ordinary small two storey houses with ivy up to their roofs, every door closed, some windows without glass. Nothing is burnt and nothing has been fought over. It looks as if everybody went inside and stayed there.
+On the wall of every single house, also on the ones far away, the same few words have been painted large in white long ago. They are so faded and overgrown that they cannot be read: only short white brush strokes are left, in the same pattern everywhere.
+Through the nearest window one sees a table laid for supper, with plates, dusty and untouched.
+In the foreground, seen from behind and not large, stands the viking from the attached sheet of faces, with a bag on his back, his helmet in his hand. No other people, no animals, no vehicles, no lamps, no skeletons. Beautiful, sad and a little frightening.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== IMAGE 5 OF 5 (land home) ===
+Landscape 3:2. Paint the attached picture with the two green strips once more: the same two strips in the same places, the same hills, the same river, the same bridge and the same path, line for line. Only these things are added, all of them small and far back, standing on the line where the meadow meets the hills, so that the meadow in front stays exactly as empty as it is.
+Top strip: a red brick workshop with a tall chimney and a thin white wisp of steam, a small windmill, and a wooden derrick over a drill hole.
+Bottom strip: a small white museum with four columns, two new houses with red roofs, and a short piece of railway embankment.
+Everything that is sky is one perfectly flat solid magenta (#FF00FF), exactly as large as in the attached picture. No people, no animals, no text, no frame.

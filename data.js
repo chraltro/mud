@@ -299,7 +299,7 @@ const CRATES = [
   ['Ore', 480, 'Took four men to carry. Two have quit.'],
   ['Tune', 750, 'The captain hums whenever he stands near it.'],
   ['Moon', 1250, 'Light comes out between the boards.'],
-  ['Trouble', 1900, 'Somebody has written DO NOT on the lid. The rest is scratched off.'],
+  ['Trouble', 1900, 'Somebody has written DO NOT on the lid. The rest is scratched off. There is a brown thumbprint beside it.'],
   ['Time', 2700, 'It arrived before the boat did.'],
   ['Ghost', 3700, 'Weighs nothing. Sighs when you leave the room.']
 ];

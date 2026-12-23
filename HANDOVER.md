@@ -20,6 +20,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `places.js` | What a place is, how one is added (`grow`), and which are open to the player (`READY`) |
 | `kin.js` | The closed shops in the other places, the evening after all three, and what is below the twelfth step |
 | `city.js`, `sea.js`, `night.js` | One place each: things, recipes, people, stories, riddles, texts, lost things, where things stand on the land |
+| `finds.js` | What cannot be mixed: things out of the ground, things people bring home, what the bench makes of them, and all the words and prices for it |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
 | `below.js` | All content of the hidden half: cellar, lost things, Nobody, odd events, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
@@ -27,6 +28,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `game.js` | Screen, touch, sound, saving, icon sheet loader. Shares what others need through `window.__game` (`G`) |
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, odd events |
 | `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
+| `yard.js`, `yard.css` | The page Out the back: the pit, the bench and the road |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
@@ -38,7 +40,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, engine, art, view, game, stage, roam. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
@@ -48,9 +50,9 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `city`, `sea` and `night`. Run them at once
+    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `city`, `sea` and `night`. Run them at once
     node tools/sim.js 4 city         the bot in another place
-    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/
+    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With `village` only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
@@ -88,6 +90,22 @@ The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got
 - **Dates.** `DAYS` in `below.js`, once a day. A visitor of the season comes between 20 and 27 December.
 
 The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
+
+## Out the back (what cannot be mixed)
+
+Three ways to find things that no mix makes. They are what the money is for. The words, prices and tables are in `finds.js`, the rules in `engine.js` (`dig`, `letGo`, `study`, `send`, `back`), the screens in `yard.js`. The sign beside the families opens the page once there is a Spade, a Museum or a Map.
+
+- **The gate.** Nobody meets any of it until its icon sheet is painted: `SHEETOF.finds` in `finds.js` is empty, so the recipes are taken out when the game loads. Put `'icons/finds.webp'` there and it opens to everybody, and add the picture to `sw.js`. `?everywhere` opens it with stand-in shapes.
+- **The pit** (Spade). Hold to dig, let go when it rings. Every metre costs. Within `NEAR` metres it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), two of them behind a better tool. The hole stays as it was when you leave.
+- **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, which pays the first time. Otherwise it says how many belong and names a family.
+- **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
+- **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience.
+- **Errands** (`ERRANDS`) lead to the three things that open it all.
+- **Said once** (`ASIDES`): somebody says something when nothing else is going on.
+- The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
+- `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
+
+The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the road, and has between 1,200 and 2,600 left at the end, where it used to have 11,000. The spade turns up after 130 to 240 mixes.
 
 ## The other places
 
@@ -162,7 +180,6 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 - The bot measures pacing. It cannot tell whether the late game is fun.
 - Offline play was tested in Chromium only.
 - The avalanche icon is cut off straight on its right side in the original painting.
-- Late coins go to rope and, after the ending, passages. Whether that is enough is unknown.
 
 ## Hosting
 
