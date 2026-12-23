@@ -11,6 +11,14 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+# text that cannot be told from what it stands on. Where a picture lies in between it is left out: that has to be looked at
+READ = """()=>{const N=c=>{const m=c.match(/[\\d.]+/g).map(Number);return[m[0],m[1],m[2],m[3]===undefined?1:m[3]]},L=c=>{const f=c.slice(0,3).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]},bad=new Set();
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);while(w.nextNode()){const n=w.currentNode,s=n.textContent.trim(),e=n.parentElement;if(!s||!e||/SCRIPT|STYLE/.test(e.tagName))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height||r.bottom<0||r.top>innerHeight)continue;
+  let o=1,seen=1;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x);if(c.visibility==='hidden'||c.display==='none')seen=0;o*=+c.opacity}if(!seen||o<.5)continue;
+  const at=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),Math.min(innerHeight-1,Math.max(0,r.top+r.height/2)));if(at&&!(e.contains(at)||at.contains(e)))continue;
+  let bg=null;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x),q=N(c.backgroundColor);if(q[3]>.85){bg=q;break}if(c.backgroundImage!=='none'||q[3]>.15)break}if(!bg)continue;
+  const f=N(getComputedStyle(e).color),a=L(f),z=L(bg),k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(k<3)bad.add(k.toFixed(1)+' '+(e.className||e.tagName)+': '+s.slice(0,40))}
+ return[...bad]}"""
 MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.random()*a.length|0],$=s=>document.querySelector(s);
  for(let n=0;n<500;n++){const S=__game.S,q=Math.random();if($('#reveal').className)$('#reveal').click();
   if(q<.6){const o=openMixes(S);if(o.length&&Math.random()<.45){for(const x of p(o).split('+')){const t=$(`.t[data-id="${x}"]`);if(t)t.click();await W(p([0,20,200]))}}else p([...document.querySelectorAll('.t')]).click()}
@@ -30,6 +38,18 @@ with sync_playwright() as p:
     g.goto(url); g.wait_for_timeout(400)
     def ok(name, v): print('ok  ' if v else 'FAIL', name, '' if v else (errs, g.evaluate("[document.querySelector('#psay2')&&document.querySelector('#psay2').textContent,document.querySelector('#wsay')&&document.querySelector('#wsay').textContent,window.__game&&__game.S.paper&&JSON.stringify([__game.S.paper.b,__game.S.paper.h]).slice(0,600)]"))); assert v, name
     ok('shutters are down', g.evaluate("!document.querySelector('#shut').hidden")); g.tap('#shut'); g.wait_for_timeout(1300); ok('shop opens', g.evaluate("document.querySelector('#shut').hidden&&!!__game.S.seen.open"))
+    def readable():
+        for dark in (0, 1):
+            g.emulate_media(color_scheme='dark' if dark else 'light'); nm = 'dark' if dark else 'light'
+            g.evaluate("""()=>{const s=newGame();s.seen.open=1;__game.load(s);const S=__game.S;ITEMS.filter(i=>i.at==='home').slice(0,200).forEach(i=>S.got[i.id]=1);Object.keys(LOST).slice(0,6).forEach(x=>{S.got[x]=1;if(LOST[x][2]&&LOST[x][2]!=='stranger')S.back[x]=LOST[x][2]});S.coins=4000;S.sales=60;S.low.open=1;S.ev={i:0,left:4};Object.values(S.folk).forEach((f,i)=>{f.met=1;f.love=i%2;f.hate=1;f.step=i%4;f.bag=['Fire','Water']});fix(S);__game.draw()}"""); g.wait_for_timeout(300)
+            see = lambda w: (lambda r: ok(f'{w} can be read, {nm}', not r) or [print('      ', x) for x in r])(g.evaluate(READ))
+            see('the shop'); g.tap('.t[data-id="Fire"]'); g.wait_for_timeout(250); see('a thing that is held'); g.tap('.t[data-id="Fire"]')
+            for n in ('boat', 'book', 'village', 'more', 'win', 'yard'):
+                g.evaluate(f"__game.show('{n}')"); g.wait_for_timeout(350); see(n)
+                for q in range(6): g.evaluate("document.querySelector('#body').scrollBy(0,600)"); g.wait_for_timeout(40); r = g.evaluate(READ); r and (ok(f'{n} further down can be read, {nm}', False), [print('      ', x) for x in r])
+            g.tap('#x'); g.wait_for_timeout(350)
+            for o in ("face:'viggo',title:'The right word',name:'Viggo',line:'Stay.',mem:'There is an old rhyme.'", "title:'New',name:'Fire',line:'It burns.',id:'Fire',face:'anton'"):
+                g.evaluate("__game.reveal({%s})" % o); g.wait_for_timeout(1200); see('the big page'); g.evaluate("document.querySelector('#reveal').click()"); g.wait_for_timeout(300)
     def upstairs():
         # a save from the first version: fewer people, no newer fields, and a failed mix that is a recipe today
         g.evaluate("""()=>{const s=JSON.parse(JSON.stringify(newGame()));['hint','warm','asked','deeds','riddles','good','rep','evNext','low','back','seen','nob','end','goose','cards'].forEach(k=>delete s[k]);['holm','solveig','ragnar','lund','jonas','kaja','stranger','nisse'].forEach(k=>delete s.folk[k]);Object.values(s.folk).forEach(f=>{delete f.met;delete f.step;delete f.rest});
@@ -404,6 +424,7 @@ with sync_playwright() as p:
     if PART in AWAY: away(AWAY[PART])
     if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs()
+    if PART in ('', 'read'): readable()
     if PART in ('', 'shelf'): shelf()
     if PART in ('', 'cellar'): cellar()
     if PART in ('', 'yard'): yard()
