@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Cut a painted sheet (8 columns by 4 rows on flat magenta) into the game's format.
+"""Cut a painted sheet (8 columns by 4 rows unless --grid says otherwise, on flat magenta) into the game's format.
 
   python3 tools/icons.py art/sheet8.png 8            writes icons/sheet8.webp
   python3 tools/icons.py art/sheet8.png 8 --purple 3,18   cells (0-31) that are meant to be purple
+  python3 tools/icons.py heads.png --grid 5x3 --cell 176 --out icons/heads.webp   another grid (columns x rows)
 
 Needs: pip install pillow numpy scipy. Always look at the result, on light and on dark:
 image models leave magenta crumbs in tight gaps and sometimes cut purple out of the drawing itself.
@@ -11,8 +12,12 @@ import argparse, numpy as np
 from PIL import Image
 from scipy import ndimage as N
 
-ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int); ap.add_argument('--purple', default='')
+ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int, nargs='?'); ap.add_argument('--purple', default='')
+ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp')
 o = ap.parse_args(); purple = [int(x) for x in o.purple.split(',') if x]
+if o.number is None and not o.out: ap.error('give a sheet number or --out')
+cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
+out_path = o.out or f'icons/sheet{o.number}.webp'
 im = np.asarray(Image.open(o.png).convert('RGB')).astype(float); H, W, _ = im.shape
 ground = np.median(np.concatenate([im[:6].reshape(-1, 3), im[-6:].reshape(-1, 3)]), 0)
 pinkness = lambda a: np.minimum(a[..., 0], a[..., 2]) - a[..., 1]
@@ -34,22 +39,22 @@ alpha = np.where(bg, 0, np.where(band, mix, 1)); out = im.copy(); out[band] = ne
 
 # crumbs of ground colour left in tight gaps become outline navy
 crumb = (pinkness(out) > 55) & (alpha > 0)
-for c in purple: crumb[c // 8 * H // 4:(c // 8 + 1) * H // 4, c % 8 * W // 8:(c % 8 + 1) * W // 8] = False
+for c in purple: crumb[c // cols * H // rows:(c // cols + 1) * H // rows, c % cols * W // cols:(c % cols + 1) * W // cols] = False
 out[crumb] = (20, 40, 79)
 
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
 lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}
 for (y, x), s in zip(N.find_objects(lab), size):
     if s < 30: continue
-    c = min(3, int((y.start + y.stop) / 2 / H * 4)) * 8 + min(7, int((x.start + x.stop) / 2 / W * 8))
+    c = min(rows - 1, int((y.start + y.stop) / 2 / H * rows)) * cols + min(cols - 1, int((x.start + x.stop) / 2 / W * cols))
     b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
-missing = [c for c in range(32) if c not in box]
-if missing: raise SystemExit(f'Empty cells: {missing}. The sheet is not a clean 8 by 4 grid.')
+missing = [c for c in range(count) if c not in box]
+if missing: raise SystemExit(f'Empty cells: {missing}. The sheet is not a clean {cols} by {rows} grid.')
 
-rgba = Image.fromarray(np.dstack([out, alpha * 255]).round().astype('uint8'), 'RGBA'); sheet = Image.new('RGBA', (1408, 704))
+rgba = Image.fromarray(np.dstack([out, alpha * 255]).round().astype('uint8'), 'RGBA'); sheet = Image.new('RGBA', (cols * cell, rows * cell))
 for c, b in box.items():
     g = rgba.crop([max(0, b[0] - 2), max(0, b[1] - 2), min(W, b[2] + 2), min(H, b[3] + 2)]); s = max(g.size)
     q = Image.new('RGBA', (s, s)); q.paste(g, ((s - g.width) // 2, (s - g.height) // 2))
-    sheet.paste(q.resize((168, 168), Image.LANCZOS), (c % 8 * 176 + 4, c // 8 * 176 + 4))
-sheet.save(f'icons/sheet{o.number}.webp', quality=90, method=6)
-print(f'icons/sheet{o.number}.webp written. Crumbs recoloured: {int(crumb.sum())} px. Holes filled: {int(hole.sum())} px.')
+    sheet.paste(q.resize((inner, inner), Image.LANCZOS), (c % cols * cell + (cell - inner) // 2, c // cols * cell + (cell - inner) // 2))
+sheet.save(out_path, quality=90, method=6)
+print(f'{out_path} written. Crumbs recoloured: {int(crumb.sum())} px. Holes filled: {int(hole.sum())} px.')

@@ -5,7 +5,15 @@
 <title>Mud and Sundry</title>
 <meta name="claude:search" content="Mud and Sundry is a single player phone game about combining things. You start with earth, water, fire and air, mix pairs to discover new things, sell them to villagers with odd problems, answer a stranger's riddles, and buy sealed crates from a boat. It looks like a striped market stall with enamel trays on a yellow wall. Similar to Little Alchemy or Doodle God, with a shop.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&family=Reenie+Beanie&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c9252d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/app-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mud">
+<link rel="stylesheet" href="view.css">
+<link rel="stylesheet" href="stage.css">
 <style>
 /* Source: a village grocer's stall. Enamel signs and trays (white, cobalt rim), a yellow painted wall, a red striped awning. */
 :root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#7fbf8a}
@@ -70,10 +78,10 @@ header h1{font-size:16px}
 .pips b{position:absolute;inset:1px 14px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;transform:translateY(24px);transition:transform .2s cubic-bezier(.2,.8,.3,1)}
 #app.held .pips b{transform:none}
 </style>
-<header><h1>Mud &amp; Sundry</h1><div id="purse" aria-live="polite"></div></header>
+<header><h1 id="shopsign"><span id="nMud">Mud</span>&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span></h1><div id="purse" aria-live="polite"></div></header>
 <section id="stall" aria-label="Customers">
 <svg id="hills" viewBox="0 0 390 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C50 8 110 14 160 30s120 4 230-14v58H0z" fill="#fff" opacity=".28"/><path d="M0 52c70-26 140-12 200-6s120-14 190-10v38H0z" fill="#14284f" opacity=".1"/><g fill="#14284f" opacity=".2"><path d="M18 44l12-10 12 10v14H18zM150 38l11-9 11 9v14h-22zM232 40l13-11 13 11v14h-26zM345 34l12-10 12 10v14h-24z"/></g></svg>
-<div id="sign"></div><div id="folk"></div><div id="sill"></div>
+<div id="fx" aria-hidden="true"></div><div id="sign"></div><div id="folk"></div><div id="sill"></div>
 </section>
 
 <style>
@@ -133,7 +141,7 @@ nav svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.2;stroke-lin
 nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:11px;height:11px;border-radius:50%;background:#ffc928}
 </style>
 <div id="fams" role="group" aria-label="Show one family"></div>
-<main id="shelf"><div id="grid"></div></main>
+<main id="shelf"><div id="grid"></div><div id="floor"><button id="hatch" aria-label="A hatch in the floor"></button><button id="parcel" aria-label="A parcel"></button></div></main>
 <div id="toast" role="status"></div>
 <nav>
 <button id="nBoat" data-open="boat"><svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 15V3l7 9h-7M9 12h3"/></svg>Boat</button>
@@ -190,13 +198,19 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 @keyframes crate{12%{transform:rotate(-7deg)}25%{transform:rotate(7deg)}38%{transform:rotate(-8deg)}52%{transform:rotate(8deg)}68%{transform:scale(1.15);opacity:1}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){#reveal .crate{display:none}}
 </style>
+<section id="cellar" aria-label="The cellar" hidden></section>
+<div id="scene" role="dialog" aria-live="polite"></div>
+<button id="shut" hidden aria-label="Open the shop"></button>
 <div id="reveal" role="dialog" aria-label="Discovery"></div>
 <div id="veil"></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><div><h2 id="st"></h2><button id="x">Close</button></div><div id="body"></div></div>
 </div>
 <script src="data.js"></script>
+<script src="below.js"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
+<script src="view.js"></script>
 <script src="game.js"></script>
+<script src="stage.js"></script>
 </body>
 </html>

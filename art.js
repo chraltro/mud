@@ -15,7 +15,15 @@ const SH = {
   spirit: ['M11 56V29a21 21 0 0 1 42 0v27l-7-6-7 6-7-6-7 6-7-6z', '<path d="M53 29v27l-7-6-7 6c6-12 9-26 5-43 5 4 9 9 9 16z" fill="var(--b)"/><path d="M18 29c0-5 3-9 7-11"/>' + eye(25, 31, 3.8) + eye(39, 31, 3.8)]
 };
 const shape = (fam, a, b, off) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="--a:${a};--b:${b}"><path d="${SH[fam][0]}" fill="var(--a)"/>${off ? '' : `<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round">${SH[fam][1].replace(/(fill="[^"]+")(?=\/>)/g, '$1 stroke="none"')}</g>`}<path d="${SH[fam][0]}" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
-const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'] };
+const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'] };
+SH.lost = SH.spirit;
+// Painted sheets and scenes. Set a name to its file once it exists; until then something already painted stands in.
+const SCENES = { shutter: null, land: null, shore: null, cellar: null, finale: null }, FIGSHEET = null, FACESHEET = 'icons/faces.webp';
+const FIGS = ['mud', 'mudwave', 'mudwalk', 'mudback', 'sundry', 'sundrylamp', 'sundrysit', 'nisse', 'hood0', 'hood', 'hoodhappy', 'cloak', 'hatch', 'hatchopen', 'parcel', 'parceltied', 'boots', 'rope', 'lamp', 'lampout', 'eyes0', 'eyes1', 'eyes2', 'eyes3', 'shop', 'grave', 'bunting', 'chair', 'postcard', 'note', 'string', 'hole'];
+const FACES = ['gudrun', 'anton', 'ida', 'magnus', 'birte', 'agnes', 'viggo', 'old', 'holm', 'solveig', 'ragnar', 'lund', 'jonas', 'kaja', 'captain', 'stranger'];
+const cell = (url, c) => `<i class="ic" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
+const fig = (name, instead) => FIGSHEET ? cell(FIGSHEET, FIGS.indexOf(name)) : instead ? icon(instead) : '';
+const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept up to date by the screen
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
 const SHEETN = 7, atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
 const icon = id => {
@@ -28,7 +36,12 @@ let repOf = () => null;
 const famIcon = f => { const r = repOf(f); return r ? icon(r) : shape(f, ...FCOL[f]); };
 
 function head(pid, mood = 0) { // mood: 1 pleased, 0 waiting, -1 cross
-  const p = PEOPLE.find(q => q.id === pid), h = p.hair, O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  if (pid === 'nisse') return fig('nisse', 'Snowman');
+  if (pid === 'stranger' && LOOK.body) return icon(LOOK.body);
+  if (pid === 'stranger' && LOOK.nob && FIGSHEET) return fig(mood > 0 ? 'hoodhappy' : 'hood');
+  if (FACESHEET && pid === 'stranger' && LOOK.nob) return `<span class="void">${cell(FACESHEET, 15)}</span>`; // nobody in there
+  if (FACESHEET) return cell(FACESHEET, FACES.indexOf(pid) + (mood < 0 ? 16 : 0));
+  const q = PEOPLE.find(q => q.id === pid), p = pid === 'stranger' && LOOK.nob ? { ...q, skin: '#0c1430' } : q, h = p.hair, O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const back = {
     bun: `<circle cx="50" cy="12" r="10" fill="${h}" ${O}/>`, plaits: `<path d="M22 46c-10 6-8 20-4 28M78 46c10 6 8 20 4 28" fill="none" stroke="#14284f" stroke-width="13" stroke-linecap="round"/><path d="M22 46c-10 6-8 20-4 28M78 46c10 6 8 20 4 28" fill="none" stroke="${h}" stroke-width="8" stroke-linecap="round"/>`,
     doctor: '', smith: `<path d="M24 40c-4 14-4 22-1 30h54c3-8 3-16-1-30z" fill="${h}" ${O}/>`, viking: '', fringe: '', hood: `<path d="M14 104c-2-24 0-44 6-62C25 22 36 8 50 6c14 2 25 16 30 36 6 18 8 38 6 62z" fill="${h}" ${O}/>`,

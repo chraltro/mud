@@ -1,0 +1,63 @@
+/* The view on the Village page. Only transform and opacity move. */
+.view{position:relative;height:240px;width:100%;border-radius:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-timeline:--vw inline;isolation:isolate;transform:translateZ(0);
+ --sky1:#6fbfe6;--sky2:#cfeaf3;--g1:#7fbf8a;--g2:#a3cfc0;--sand:#ecd59a;--sea:#4a9fd6;--tone:none}
+.view::-webkit-scrollbar{display:none}
+.vw-dawn{--sky1:#7d9bd6;--sky2:#ffd2a6;--g1:#86b98c;--g2:#b4c9b4;--sand:#ecca98;--sea:#5b98cc;--tone:brightness(.94) saturate(.94);--veil:.08}
+.vw-dusk{--sky1:#4a4f9c;--sky2:#ffab6e;--g1:#64987f;--g2:#8f97a0;--sand:#d9a982;--sea:#4675b4;--tone:brightness(.86) saturate(.95);--veil:.2}
+.vw-night{--sky1:#0d1740;--sky2:#2c4684;--g1:#2c5661;--g2:#345072;--sand:#7c7a80;--sea:#24508e;--tone:brightness(.6) saturate(.9);--veil:.55}
+.vw-land{position:relative;height:240px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 62%);isolation:isolate}
+.vw-l{position:absolute;inset:0;pointer-events:none}
+.vw-strip{position:absolute;bottom:0;left:0;height:240px;pointer-events:none;background:linear-gradient(transparent 46%,var(--g2) 46% 55%,var(--g1) 55%)}
+.vw-is-shore.vw-strip{left:720px;background:linear-gradient(var(--sea),var(--sea)) 480px 100%/240px 108px no-repeat,linear-gradient(105deg,var(--g1) 264px,var(--sand) 265px) 0 100%/480px 108px no-repeat,linear-gradient(var(--g2),var(--g2)) 0 100%/480px 130px no-repeat}
+.vw-pic.vw-strip{background:var(--pic) 0 0/720px 240px no-repeat}
+.vw-pic::after{content:"";position:absolute;inset:0;background:#101c4a;opacity:var(--veil,0);-webkit-mask:var(--pic) 0 0/720px 240px no-repeat;mask:var(--pic) 0 0/720px 240px no-repeat}
+.vw-cold .vw-strip{filter:saturate(.3) brightness(1.25)}.vw-dry .vw-strip{filter:sepia(.5) saturate(1.2)}
+
+.vw-s{position:absolute;display:block}
+.vw-s>span{display:block;position:relative;width:100%;height:100%;pointer-events:auto;cursor:pointer}
+.vw-s u{display:block;width:100%;height:100%;text-decoration:none;position:relative;transform-origin:50% 95%}
+.vw-s .ic,.vw-s svg,.vw-s img{width:100%;height:100%;filter:var(--tone)}
+.vw-l:not(.vw-sky):not(.vw-far)>.vw-s:not(.vw-noshade):not(.vw-wet)>span::before{content:"";position:absolute;left:18%;right:18%;height:9%;bottom:calc(var(--p) - 4%);border-radius:50%;background:#14284f;opacity:.2}
+.vw-sky [data-v="Moon"] .ic,.vw-sky [data-v="Star"] .ic,.vw-sky [data-v="Comet"] .ic,.vw-sky [data-v="Sun"] .ic,.vw-sky [data-v="Phoenix"] .ic,.vw-sky [data-v="Northern lights"] .ic{filter:none}
+.vw-s[data-v="Desert"] u{-webkit-mask:linear-gradient(transparent 36%,#000 36%);mask:linear-gradient(transparent 36%,#000 36%)}
+.vw-wet u>*{-webkit-mask:linear-gradient(#000 calc(88% - var(--p)),transparent calc(98% - var(--p)));mask:linear-gradient(#000 calc(88% - var(--p)),transparent calc(98% - var(--p)))}
+.vw-flat u{transform:scaleY(.42)}.vw-tilt u{transform:rotate(68deg)}
+.vw-bite u{-webkit-mask:radial-gradient(circle at 88% 30%,transparent 26%,#000 27%);mask:radial-gradient(circle at 88% 30%,transparent 26%,#000 27%)}
+.vw-s[data-v="Northern lights"] u{-webkit-mask:radial-gradient(50% 46% at 50% 38%,#000 40%,transparent);mask:radial-gradient(50% 46% at 50% 38%,#000 40%,transparent)}
+.vw-s[data-v="Fog"] u{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);opacity:.65}
+.vw-s[data-v="Fog"]>span{pointer-events:none}
+.vw-s[data-v="Ghost"] u{opacity:.85}.vw-night [data-v="Ghost"] .ic,.vw-night [data-v="Volcano"] .ic,.vw-night [data-v="Lighthouse"] .ic{filter:brightness(.88)}
+.vw-house em{position:absolute;left:24%;top:61%;width:10%;height:10%;background:#ffd35c;box-shadow:0 0 7px 2px rgba(255,205,90,.75)}.vw-house em+em{left:68%}
+.vw-dots{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%}
+.vw-out .vw-shop .ic{filter:none}
+
+.vw-walk>span{animation:vw-walk var(--t,24s) var(--w) linear infinite}.vw-swim>span{animation:vw-walk var(--t,24s) var(--w) linear infinite}
+.vw-walk u{animation:vw-step .42s ease-in-out infinite alternate}
+.vw-fly>span{animation:vw-walk var(--t,24s) var(--w) linear infinite}.vw-fly u,.vw-float u{animation:vw-float 2.6s var(--w) ease-in-out infinite alternate}
+.vw-bob u,.vw-swim u{animation:vw-bob 2.4s var(--w) ease-in-out infinite alternate}
+.vw-sway u{animation:vw-sway 2.8s var(--w) ease-in-out infinite alternate}
+.vw-wave u{animation:vw-wave .7s ease-in-out infinite alternate}
+.vw-hop u{animation:vw-hop 4.5s var(--w) infinite}
+.vw-drift>span{animation:vw-drift 26s var(--w) ease-in-out infinite alternate}.vw-mist>span{animation:vw-drift 17s var(--w) ease-in-out infinite alternate}
+.vw-glow>span,.vw-tw{animation:vw-glow 3.6s ease-in-out infinite alternate}
+.vw-off *{animation-play-state:paused!important}
+@keyframes vw-walk{0%{transform:scaleX(var(--f))}45%,47.9%{transform:translateX(var(--d)) scaleX(var(--f))}48%,50%{transform:translateX(var(--d)) scaleX(calc(var(--f)*-1))}95%,97.9%{transform:scaleX(calc(var(--f)*-1))}98%,100%{transform:scaleX(var(--f))}}
+@keyframes vw-step{from{transform:rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+@keyframes vw-float{from{transform:translateY(4px)}to{transform:translateY(-5px)}}
+@keyframes vw-bob{from{transform:translateY(1px) rotate(-3deg)}to{transform:translateY(-2px) rotate(3deg)}}
+@keyframes vw-sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes vw-wave{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+@keyframes vw-hop{0%,86%,100%{transform:none}91%{transform:translateY(-13px) rotate(-6deg)}}
+@keyframes vw-drift{from{transform:translateX(-16px)}to{transform:translateX(22px)}}
+@keyframes vw-glow{from{opacity:.6}to{opacity:1}}
+/* far things and the sky pass a little slower than the ground, where the browser can do it by itself */
+@supports (animation-timeline:--vw){.vw-far,.vw-sky{animation:vw-par linear both;animation-timeline:--vw}.vw-far{--k:26px}.vw-sky{--k:70px}}
+@keyframes vw-par{from{transform:translateX(calc(var(--k)*-1))}to{transform:translateX(var(--k))}}
+
+/* the window it is seen through: the scroller's own border is the enamel, so the land never reaches the outer edge */
+.view:not(.vw-out){box-sizing:border-box;border:solid transparent;border-width:9px 9px 13px;background:linear-gradient(#f7f9fb calc(100% - 6px),#dbe4ee 0) border-box}
+.view:not(.vw-out) .vw-land{height:218px}
+.view:not(.vw-out) .vw-l{inset:-9px 0 -13px}.view:not(.vw-out) .vw-strip{bottom:-13px}
+.vw-frame{position:sticky;left:0;width:100%;height:0;z-index:5;pointer-events:none}
+.vw-frame i{position:absolute;left:0;right:0;top:0;height:218px;border-radius:7px;border:3px solid #1e4aa8;box-shadow:0 0 0 8px #f7f9fb,inset 0 6px 0 rgba(20,40,79,.16)}
+.vw-frame i+i{left:33.3%;right:33.3%;top:3px;height:212px;border:solid #f7f9fb;border-width:0 5px;border-radius:0;box-shadow:-1px 0 0 rgba(20,40,79,.3),1px 0 0 rgba(20,40,79,.3)}

@@ -226,11 +226,43 @@ Unicorn|beast|#f7f9fb|#b78fe0|magic,pretty,travel|Horse+Rainbow,Horse+Wizard,Hor
 Mermaid|folk|#3fb58a|#e87a2a|music,magic,pretty|Fish+Singer,Whale+Person,Fish+Wizard,Fish+Queen,Singer+Sea|Half of her disagrees.|a mermaid with orange hair and a green tail
 Vampire|folk|#2b2f55|#c9252d|scary,magic|Bat+Person,Bat+Ghost,Bat+King,Bat+Castle,Bat+Wizard|May he come in? Think carefully.|a pale vampire in a black cape with a red lining
 Ragnarok|spirit|#e8431f|#2b2f55|scary,loud,hot|Wolf+Tomorrow,Viking+Dragon,Viking+Tomorrow,Dragon+Kraken,Viking+Time|The wolf eats the sun. Shop open until six.|a dark wolf head biting a burning orange sun
+The other sock|lost|#e0503c|#f7f9fb|warm||It was here all along. It has made friends.|one red and white striped wool sock with a hole in the toe, standing up by itself
+The other half|lost|#f2b84b|#c9252d|eat||Cold. Still the better half.|the other half of a round pizza, a clean straight cut down one side
+The other boot|lost|#ffc928|#d99a10|||Yellow. Rubber. The swamp says sorry.|one single yellow rubber boot with mud on the sole
+Page four|lost|#efe6cf|#55637f|write||GOAT FOUND. Continued on page five.|one loose yellowed newspaper page with a torn edge and a small drawing of a goat
+The receipt|lost|#f7f3e6|#8fb9d1|write||One shop. One helper, handmade. No returns.|a long curling paper receipt with bite marks out of the side
+The roof|lost|#c9252d|#8c2c1c|shelter||It left in the night and saw the sea. It is not sorry.|a small red tiled house roof with no house under it, with two little wings of dust
+A brilliant thought|lost|#ffe08a|#8fb9d1|magic||Brilliant. It is already edging towards the door.|a light bulb with small legs, tiptoeing away
+Eight lives|lost|#8fb9d1|#5d7fb5|pet||All of them want feeding. One is cross with you personally.|three pale blue see-through ghost cats sitting on top of each other
+The quiet|lost|#cfe6f2|#1e4aa8|sleep||Open the lid a little. There. Did you hear that? No.|a glass jar with a cork lid, empty except for a soft pale blue glow
+A reflection|lost|#bfe6ea|#2b2f55|pretty||Very well dressed. Nobody ever told him.|an oval hand mirror with an elegant caped figure in it, waving
+The point|lost|#c3ced8|#c9252d|sharp||Everyone missed it.|one big steel arrowhead with a small red target behind it
+Yesterday|lost|#e9d9b0|#8a5a34|sleep||Slightly used. You would do it all again, but slower.|a torn off calendar page, a little burnt at the corner, with a small orange sunset on it
+The way back|lost|#8a5a34|#62b34a|travel||Shorter than the way there. It always is.|a wooden signpost with one arrow that bends round and points back
+Eyebrows|lost|#6b4226|#3a2418|||Singed at the ends. Still surprised.|two thick brown bushy eyebrows floating in the air, raised, a little smoke at the tips
+The right word|lost|#f7f9fb|#5a4fb0|||It was on the tip of his tongue. It left a mark.|a white speech bubble with one small glowing golden heart shape inside it
+An oar|lost|#c98a4a|#1f6fb5|||One. Which explains the circles.|one wooden oar with a blue painted blade
+The extra vote|lost|#f7f9fb|#1e4aa8|||Very neat handwriting. Not from anyone who lives here.|a folded white ballot paper with one neat blue cross on it, sticking out of a small box
+Ring number one|lost|#ffc928|#b97d10|||There were five. This is the only one she looked for.|a thin plain gold wedding ring, a little scratched, on a scrap of brown paper
+An unanswered prayer|lost|#f7f9fb|#b78fe0|||Returned to sender. The sender had moved.|a small white envelope with two tired little wings and a red stamp
+The third goat|lost|#c3ced8|#79838f|||Technically the second. It is a sore point.|a small grey goat with one crooked horn, looking offended
+A diploma|lost|#f7f3e6|#c9252d|||Signed, stamped and never collected.|a rolled paper diploma with a red ribbon and a cobweb on it
+The singing sword|lost|#c3ced8|#3f9fe0|||It has had a long time to practise.|a sword standing on its point with a small open singing mouth on the blade, dripping water
+A pillow|lost|#f7f9fb|#c9252d|||Embroidered. There is a small ship on it.|a small white pillow with a red viking ship embroidered on it
+A piano key|lost|#f7f9fb|#cfd8e0|||White. The tune has had a hole in it ever since.|one single long white piano key
+An hour of sleep|lost|#2b2f55|#ffe08a|||Between four and five. The good one.|a dark blue night cap with a yellow star on the tip, curled round a small clock face
+A milk tooth|lost|#ffffff|#cfe6f2|||Very small. It has opinions about caramel.|one small shiny white tooth
+The last screw|lost|#c3ced8|#8b98a5|||There is always one left over. This is that one.|one single shiny steel screw
+Five minutes|lost|#f3e6c0|#1e4aa8|||Somebody said he would only be this long. It is dated 1887.|a yellowed paper note on a nail with a small round clock face drawn on it
+Two cups|lost|#1e4aa8|#f7f9fb|||One is worn thin. The other has never been used. Both are washed.|two blue and white enamel cups side by side, one chipped and one like new
+A wet brush|lost|#1e4aa8|#c98a4a|||Blue paint. Somebody once put a name in front of his own.|a paint brush dripping fresh cobalt blue paint
+A small clay hand|lost|#c8744a|#8a4a2a|||The thumb is on the wrong side. He got better at it.|a small child-sized hand made of reddish clay, standing up on its wrist, with visible fingerprints
+Sundry|lost|#8a5a34|#1e4aa8|||He went down for some string.|a kind old man with a white moustache, round glasses, a flat cap with a cobweb on it, a blue apron and a ball of string in his hand
 `;
 const FAM = {
   earth:['Earth','earthy'], water:['Water','watery'], fire:['Fire','fiery'], air:['Air','airy'], sky:['Sky','from the sky'],
   plant:['Plants','that grows'], beast:['Beasts','with a pulse'], folk:['Folk','with two legs'],
-  food:['Food','edible'], craft:['Handmade','made by hand'], metal:['Metal','metal'], spirit:['Spirits','that should not exist']
+  food:['Food','edible'], craft:['Handmade','made by hand'], metal:['Metal','metal'], spirit:['Spirits','that should not exist'], lost:['Lost','that somebody lost']
 };
 const FAMS = Object.keys(FAM);
 const ITEMS = [], BY = {}, R = {};
@@ -264,6 +296,7 @@ const CRATES = [
 ];
 START.forEach(x => BY[x].depth = 0);
 CRATES.forEach(([x], n) => BY[x].depth = n + 1);
+ITEMS.forEach(i => { if (i.fam === 'lost') i.depth = 10; }); // these are never mixed, see below.js
 for (let ch = 1; ch;) { ch = 0; for (const k in R) { const [a, b] = k.split('+'), d = 1 + Math.max(BY[a].depth, BY[b].depth); if (d < BY[R[k]].depth) { BY[R[k]].depth = d; ch = 1; } } }
 
 // What people ask for, in their own words.
@@ -467,6 +500,8 @@ DEEDS.push(
 );
 SAY.story = ['{X}. Yes. That is exactly it.', '{X}! I will tell you how it goes.', 'That will do it. Come and see.'];
 SAY.notit = ['It is a good {x}. It is not what I need.', 'Did you listen to any of that?', '{X} will not get me out of this.'];
+// The second half of a picky request
+const ALSO = { build: 'It has to hold up a roof.', warm: 'It should be warm, too.', drink: 'And I want to be able to drink it.', light: 'It must shine.', clean: 'And I need to be cleaner afterwards.', scary: 'And it should frighten my brother.', loud: 'And make it loud.', pretty: 'And it has to look nice.', travel: 'And it has to get me out of here.', shelter: 'And I want to live in it.', eat: 'And I want to be able to eat it.', pet: 'And it has to like me.', sleep: 'And I should fall asleep from it.', sharp: 'And it must be sharp.', write: 'And it should leave something in writing.', heal: 'And it should be good for me.', shiny: 'And it has to glitter.', magic: 'And it must be impossible.', sweet: 'And sweet, please.', music: 'And I want to be able to dance to it.', trouble: 'And it should annoy somebody.' };
 function newDeeds(S) { S.deeds = S.deeds || {}; const o = DEEDS.filter(d => !S.deeds[d[0]] && d[2](S)); o.forEach(d => { S.deeds[d[0]] = 1; S.coins += 25; }); return o; }
 const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => s).map(s => `Create one image: a sprite sheet of 32 separate game icons in a strict grid, 8 columns by 4 rows, landscape 3:2, at the largest size you can make.
 
@@ -480,4 +515,4 @@ The icons, left to right, top row first:
 ${ITEMS.slice(s * 32, s * 32 + 32).map((it, n) => (n % 8 ? '' : `Row ${n / 8 + 1}:\n`) + `${n % 8 + 1}. ${it.name}: ${it.look}`).join('\n')}
 
 Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`);
-if (typeof module !== 'undefined') module.exports = { ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS };
+if (typeof module !== 'undefined') module.exports = { ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
