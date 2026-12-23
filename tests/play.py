@@ -4,7 +4,7 @@ Covers: the shutters, an old save, tapping, dragging, selling, opening a crate, 
 Set CHROMIUM to a browser binary if Playwright has none of its own."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
-PART = (sys.argv + [''])[1] # shop, cellar, both, or one of the other places: city, sea, night
+PART = (sys.argv + [''])[1] # shop, shelf, cellar, all three, or one of the other places: city, sea, night
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -109,7 +109,24 @@ with sync_playwright() as p:
         wait(900); scenes(); wait(500); ok('somebody has come out', g.evaluate("kin(__game.S).length===1&&document.querySelector('#across').classList.contains('open')"))
         for q in ('boat', 'book', 'village', 'more', 'win'): g.evaluate(f"__game.show('{q}')"); wait(80)
         g.evaluate("__game.hide()"); g.evaluate("__game.show('boat')"); wait(200); g.evaluate("document.querySelector('[data-pack=\"home\"]').click()"); wait(200); g.evaluate("document.querySelector('[data-go]').click()"); wait(400); scenes(); wait(900); ok('back home', g.evaluate("__game.S.place==='home'&&!!__game.S.got.Earth"))
+    def shelf():
+        # folding the shop away, keeping a thing in the tray, and picking up again what did nothing
+        wait = g.wait_for_timeout; ev = g.evaluate; click = lambda x: ev("x=>document.querySelector('.t[data-id=\"'+x+'\"]').click()", x); shut = lambda: (ev("(()=>{const r=document.querySelector('#reveal');if(r.className)r.click()})()"), wait(300))
+        view = "(()=>{const s=document.querySelector('#shelf').getBoundingClientRect();return [...document.querySelectorAll('.t')].filter(t=>{const b=t.getBoundingClientRect();return b.top>=s.top-2&&b.bottom<=s.bottom+2}).length})()"
+        ev("""()=>{const s=newGame();s.seen.open=1;__game.load(s);const S=__game.S;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').slice(0,70).forEach(i=>S.got[i.id]=1);fix(S);S.sales=20;S.coins=300;document.querySelector('#grid').textContent='';document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}"""); wait(300)
+        n = ev(view); g.tap('#fold'); wait(500); ok('folding shows more', ev(view) >= n * 1.5)
+        g.locator('.t').nth(0).tap(); wait(300); a = ev('__game.sel'); dud = "a=>shelf(__game.S).find(i=>i.id!==a&&!R[key(a,i.id)]&&left(__game.S,i.id)[1]&&!__game.S.tried[key(a,i.id)]).id"
+        x = ev(dud, a); click(x); wait(1100); ok('both stay in sight', ev("document.querySelector('#wells').classList.contains('ghost')&&!__game.sel")); g.tap('#w0'); wait(300); ok('picked up from the tray', ev('__game.sel') == a)
+        g.tap('#keep'); wait(250); ok('what was tried waits below', ev("""x=>!!(document.querySelector('.rule').compareDocumentPosition(document.querySelector('.t[data-id="'+x+'"]'))&4)""", x))
+        for _ in range(2): click(ev(dud, a)); wait(950)
+        ok('kept after a miss', ev('__game.sel') == a); y = ev("a=>shelf(__game.S).find(i=>R[key(a,i.id)]&&!__game.S.got[R[key(a,i.id)]]).id", a); n = ev('count(__game.S)'); click(y); wait(2100); shut()
+        ok('a hit while kept', ev('count(__game.S)') == n + 1 and ev("a=>__game.sel===a||!left(__game.S,a)[1]", a))
+        ev("()=>{const S=__game.S,o=openMixes(S).slice(0,2);window.__o=o.map(k=>R[k]);for(const k of o){const [p,q]=k.split('+');if(__game.sel)document.querySelector('#w0').click();for(const x of [p,q])document.querySelector('.t[data-id=\"'+x+'\"]').click()}}"); wait(900); ok('quick taps lose nothing', ev("__o.every(x=>__game.S.got[x]&&document.querySelector('.t[data-id=\"'+x+'\"]'))")); shut()
+        ev("()=>{const S=__game.S;Object.assign(S.vis[1],{left:5,text:'Somebody new said this.',tag:'warm',want:null,any:null,also:null,back:null});__game.reset();__game.showOut(null);__game.wells();__game.draw()}"); wait(150); ok('a new request shows', ev("document.querySelectorAll('.v')[1].classList.contains('unread')"))
+        g.locator('.v').nth(1).tap(); wait(200); ok('the first tap reads it out', ev("document.querySelector('#msg').textContent.includes('Somebody new said this.')")); click(ev("shelf(__game.S).find(i=>i.tags.includes('warm')).id")); wait(250); n = ev('__game.S.sales'); g.locator('.v').nth(1).tap(); wait(2300); ok('sold while folded', ev('__game.S.sales') == n + 1)
+        ev("""()=>{const s=document.querySelector('#stall'),T=y=>new Touch({identifier:1,target:s,clientX:200,clientY:y});s.dispatchEvent(new TouchEvent('touchstart',{touches:[T(20)],changedTouches:[T(20)],bubbles:true}));s.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T(80)],bubbles:true}))}"""); wait(450); ok('pulled down again', not ev("__game.app.classList.contains('fold')"))
     if PART in ('city', 'sea', 'night'): away(PART)
     if PART in ('', 'shop'): upstairs()
+    if PART in ('', 'shelf'): shelf()
     if PART in ('', 'cellar'): cellar()
     n = g.evaluate("count(__game.S)"); g.reload(); g.wait_for_timeout(500); ok('save survives reload', g.evaluate("count(__game.S)") == n); ok('no script errors', not errs)

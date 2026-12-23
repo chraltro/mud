@@ -25,7 +25,7 @@ body{transition:background .6s}
 #app.dim .t>span:first-child{filter:brightness(0) drop-shadow(0 0 1.5px #8f9be0) drop-shadow(0 0 7px #5b66b8)}#app.dim .t .clue,#app.dim .t::before,#app.dim .t::after,#app.dim .rule,#app.dim #fams,#app.dim #floor{visibility:hidden}
 #app.dim .t.itch>span:first-child{animation:wrong 3.6s infinite}#app.dim .t.itch:nth-child(3n)>span:first-child{animation-delay:-1.3s}#app.dim .t.itch:nth-child(3n+1)>span:first-child{animation-delay:-2.4s}
 @keyframes wrong{0%,62%,100%{transform:none}68%{transform:scaleX(-1)}72%{transform:scaleX(-1) skewX(6deg)}78%{transform:none}84%{transform:translateY(-3px) scaleY(1.09)}90%{transform:none}}
-#app.dim #tray{filter:brightness(.42)}#app.dim #stall{filter:brightness(.22) saturate(.6)}#app.dim #alone{background:#ffc928;color:#14284f;box-shadow:0 0 26px #ffc92899}#tray,#stall{transition:filter .4s}
+#app.dim #tray{filter:brightness(.42)}#app.dim #stall{filter:brightness(.22) saturate(.6)}#app.dim #alone{background:#ffc928;color:#14284f;box-shadow:0 0 26px #ffc92899}#tray{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}#stall{transition:filter .4s,height .35s cubic-bezier(.2,.8,.25,1)}
 #app.dim .t.turning>span:first-child{animation:turning 1.3s forwards}@keyframes turning{40%{transform:scale(1.2,.1)}60%{transform:scale(1.35,1.35)}100%{transform:scale(1.25)}}#app.dim .t.no>span:first-child{animation:shake .34s}
 #app.dim .t.extra>span:first-child{filter:none;animation:peek .8s}.t.extra.gone{opacity:0;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){#app.dim .t.itch>span:first-child{transform:scaleX(-1)}}
@@ -53,3 +53,20 @@ body{transition:background .6s}
 #scene.at-city{background:#39424c}#scene.at-sea{background:#14596b}#scene.at-night{background:#1c1640}.photo>.other .onsign{display:none}
 .choose{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:0 20px calc(36px + env(safe-area-inset-bottom,0px))}.choose>div{display:flex;gap:14px}
 #cellar[data-place=city] .bg{filter:saturate(.35) brightness(.9)}#cellar[data-place=sea] .bg{filter:hue-rotate(-24deg) brightness(.95)}#cellar[data-place=night] .bg{filter:hue-rotate(38deg) saturate(.8)}
+/* a thing that stays in the tray, and the two that did nothing */
+#keep{position:absolute;left:-3px;bottom:12px;width:64px;height:25px;border-radius:8px;background:#dfe8f1;color:var(--ink);font-weight:700;font-size:13px;z-index:1}#keep::after{content:"";position:absolute;inset:-4px -6px -8px}#keep[hidden],#wells:has(#out:not([hidden])) #keep{display:none}
+#keep[aria-pressed=true]{background:var(--rim);color:#fff}#wells:has(#keep:not([hidden])) .well,#wells:has(#keep:not([hidden])) #plus{transform:translateY(-15px)}.well,#plus{transition:transform .18s,background .2s}
+#wells.kept:has(#out[hidden]) #w0{box-shadow:0 0 0 4px var(--rim)}#wells.ghost .well>span{opacity:.4}
+/* the shop folded away */
+#fold{flex:none;width:44px;height:44px;margin:9px 10px 4px 4px;border-radius:12px;background:var(--wall2);display:grid;place-items:center}#fold[hidden]{display:none}#fold svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}#fold[aria-pressed=true]{background:var(--enamel);color:var(--ink)}#fold[aria-pressed=true] svg{transform:rotate(180deg)}
+header{transition:margin .35s cubic-bezier(.2,.8,.25,1)}#shopsign{transition:opacity .2s}
+#app.fold header{margin-bottom:calc(-43px - env(safe-area-inset-top,0px));pointer-events:none}#app.fold header::before{transform:translateY(-102%)}#app.fold #shopsign{opacity:0;visibility:hidden}
+#app.fold #stall{height:calc(68px + env(safe-area-inset-top,0px))}#app.fold #sign{visibility:hidden}
+#app.fold #folk{inset:calc(4px + env(safe-area-inset-top,0px)) 112px 18px 6px}#app.fold #sill{height:18px;padding-right:112px}#app.fold .v .say{display:none}#app.fold .v .face{width:50px;height:46px}#app.fold .v .face svg{height:50px}#app.fold .pips{gap:2px}#app.fold .pips i{width:6px;height:6px}#app.fold .pips b{inset:1px 6px;font-size:12px}
+#app.fold .v.unread::after{content:"";position:absolute;left:calc(50% + 15px);top:5px;width:17px;height:13px;border-radius:6px 6px 6px 1px;background:radial-gradient(circle at 5px 6.5px,#14284f 1.4px,#0000 1.8px),radial-gradient(circle at 8.5px 6.5px,#14284f 1.4px,#0000 1.8px),radial-gradient(circle at 12px 6.5px,#14284f 1.4px,#0000 1.8px),#fff}
+#app.fold #tray{height:112px;margin-top:8px}#app.fold .well{width:52px;height:52px}#app.fold .well>span{width:40px;height:40px}#app.fold #keep{height:22px;bottom:9px;width:58px}
+#app.fold .t{height:72px;padding-top:4px}#app.fold .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app.fold #grid{gap:6px}
+/* a phone with the browser's bars showing has room for one row less, so everything is a little tighter there */
+@media(max-height:740px){#app #tray{height:112px;margin-top:8px}#app .well{width:52px;height:52px}#app .well>span{width:40px;height:40px}#app #keep{height:22px;bottom:9px;width:58px}#app .t{height:72px;padding-top:4px}#app .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app #grid{gap:6px}#app #out span{width:74px;height:74px}}
+#app.fold #out span{width:74px;height:74px}
+@media(prefers-reduced-motion:reduce){header,header::before,#stall,#tray,#fold svg,.well,#plus{transition:none!important}}

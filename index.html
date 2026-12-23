@@ -38,7 +38,8 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Bowlby One","Arial Black",sans-serif;f
 <div id="app">
 
 <style>
-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(7px + env(safe-area-inset-top,0px)) 14px 15px;position:relative;z-index:3;
+header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(7px + env(safe-area-inset-top,0px)) 14px 15px;position:relative;z-index:3}
+header::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .35s cubic-bezier(.2,.8,.25,1);
  background:repeating-linear-gradient(90deg,var(--red) 0 27px,#fff 27px 54px);
  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,radial-gradient(circle at 13.5px 0,#000 13px,transparent 13.5px) 0 100%/27px 14px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 13px) no-repeat,radial-gradient(circle at 13.5px 0,#000 13px,transparent 13.5px) 0 100%/27px 14px repeat-x}
 header h1,#purse{background:var(--enamel);border:3px solid var(--rim);color:var(--rim);border-radius:7px;height:36px;display:flex;align-items:center;padding:0 11px}
@@ -114,7 +115,7 @@ header h1{font-size:16px}
 .fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0}
 </style>
 <section id="tray" aria-label="Mixing tray">
-<div id="wells"><button class="well" id="w0" aria-label="First thing, tap to put back"></button><div id="plus">+</div><div class="well" id="w1"></div><button id="out" hidden aria-label="Pick up the result"></button></div>
+<div id="wells"><button class="well" id="w0" aria-label="First thing, tap to put back"></button><div id="plus">+</div><button class="well" id="w1" aria-label="Second thing"></button><button id="keep" hidden aria-pressed="false">Keep</button><button id="out" hidden aria-label="Pick up the result"></button></div>
 <div id="msg" aria-live="polite"></div>
 </section>
 
@@ -147,7 +148,7 @@ nav button{height:58px;display:flex;flex-direction:column;align-items:center;jus
 nav svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:11px;height:11px;border-radius:50%;background:#ffc928}
 </style>
-<div id="row"><button id="alone" hidden></button><div id="fams" role="group" aria-label="Show one family"></div></div>
+<div id="row"><button id="alone" hidden></button><div id="fams" role="group" aria-label="Show one family"></div><button id="fold" hidden aria-label="More shelf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 11.5l7-7 7 7M5 19l7-7 7 7"/></svg></button></div>
 <main id="shelf"><div id="grid"></div><div id="floor"><button id="hatch" aria-label="A hatch in the floor"></button><button id="across" hidden aria-label="The closed shop across the street"></button><button id="parcel" aria-label="A parcel"></button></div></main>
 <div id="toast" role="status"></div>
 <nav>

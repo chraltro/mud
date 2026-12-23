@@ -73,7 +73,8 @@ function tile(id) {
 function drawShelf(fresh) {
   const g = $('grid'), own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
-  const on = [], off = []; own.forEach(i => (left(S, i.id)[1] || i.at !== S.place ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
+  const on = [], off = []; own.forEach(i => ((left(S, i.id)[1] && !(seen && seen.has(i.id))) || i.at !== S.place ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
+  rule.textContent = kept ? `Already tried with ${kept}, or nothing new left.` : 'Nothing new left in these. Still good to sell.';
   all.forEach((it, n) => {
     if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
     const b = tile(it.id), c = S.clue[it.id], no = c && S.hint[it.id] !== it.id && wrong(S, it.id), mark = c ? c + (no || '') : '';
@@ -88,7 +89,7 @@ function drawShelf(fresh) {
     if (fresh === it.id) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   });
   while (g.children.length > all.length) g.lastChild.remove();
-  $('floor').hidden = !!fam;
+  $('floor').hidden = !!fam; foldKnob();
 }
 let famKey;
 repOf = f => S && (S.rep[f] || S.trunk.find(x => BY[x].fam === f));
@@ -102,7 +103,7 @@ function drawVisitor(i, come) {
   const v = S.vis[i], el = $('folk').children[i], mood = v.left <= 2 ? -1 : 0;
   el.className = 'v' + (come ? ' come' : '') + (v.any || v.want ? ' special' : ''); el.dataset.p = v.p + v.tag;
   el.innerHTML = `<div class="say">${v.back ? `<span class="back">${icon(v.back)}</span>` : ''}${v.text}</div><div class="face">${head(v.p, mood)}</div>`;
-  el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); drawPips(i);
+  el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); drawPips(i); unread(i);
 }
 function drawEvent() {
   const e = S.ev && here(S).EVENTS[S.ev.i]; $('stall').classList.toggle('ev', !!e);
@@ -132,7 +133,31 @@ const tipFor = ([x, f, y], short) => {
   if (h === x) return `<button class="tip" data-clue="${x}"><span>${icon(x)}</span>${w} another one just like it</button>`;
   return `<button class="tip" data-clue="${x}"><span class="${no ? 'no' : ''}">${famIcon(f)}</span><em>${w} something ${FAM[f][1]}${h ? `, starting with ${h[0]}` : ''}.${out.length ? ` ${out.join(' and ')} will not do.` : ''}</em></button>`;
 };
-function wells(a, b) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x); }); }
+function wells(a, b, g) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x && !g); }); ghost = g ? [a, b] : null; $('wells').classList.toggle('ghost', !!g); hand(); }
+/* ---------- less scrolling ----------
+   Keep: the thing in the tray stays there, and every tap on the shelf tries another one with it.
+   ghost: what was just mixed for nothing stays visible for as long as the tray is empty, and can be picked up again there.
+   Fold: the shop goes away and the shelf gets the screen. The customers look in at the top and can still be served. */
+let kept = null, seen = null, ghost = null, folded = 0; const FOLD = SAVE + '-fold'; try { folded = +localStorage.getItem(FOLD) || 0; } catch (e) {}
+function hand() { // the small button under what you are holding
+  if (kept && kept !== sel) { kept = seen = null; drawShelf(); } const k = $('keep'), can = sel && !S.dim && BY[sel].at === S.place && BY[sel].fam !== 'lost' && left(S, sel)[1];
+  k.hidden = !can; k.textContent = kept ? 'Kept' : 'Keep'; k.setAttribute('aria-pressed', !!kept); $('wells').classList.toggle('kept', !!kept);
+}
+function keep() {
+  if (!sel) return; snd.pick(BY[sel].fam);
+  if (kept) { kept = seen = null; msg(sel, 'Only for the next mix.'); }
+  else { kept = sel; seen = new Set(shelf(S).filter(i => S.tried[key(sel, i.id)] || S.mixes[key(sel, i.id)]).map(i => i.id)); msg(sel, 'Stays in the tray. Whatever you tap is tried with it.'); $('shelf').scrollTop = 0; }
+  hand(); drawShelf();
+}
+const heard = new Set(); // requests that have been read, so that the folded shop can show who has a new one
+function fold(on) {
+  folded = on ? 1 : 0; try { localStorage.setItem(FOLD, folded); } catch (e) {} app.classList.toggle('fold', !!folded); foldKnob(); if (!folded) [0, 1, 2].forEach(unread);
+}
+const unread = i => { const v = S.vis[i], el = $('folk').children[i]; if (!v || !el) return; if (!folded) heard.add(v.p + v.text); el.classList.toggle('unread', !!folded && !heard.has(v.p + v.text)); };
+function foldKnob() {
+  const n = shelf(S).length, k = $('fold'); k.hidden = n < 16 && !folded; k.setAttribute('aria-pressed', !!folded); k.setAttribute('aria-label', folded ? 'Show the whole shop' : 'More shelf'); if (n < 24 || folded) return;
+  try { if (localStorage.getItem(FOLD) !== null || $('reveal').className || open) return; localStorage.setItem(FOLD, 0); } catch (e) { return; } setTimeout(() => folded || G.toast('The shelf is getting long', 'The arrow beside it folds the shop away.'), 1500);
+}
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 function idle() {
   if (S.sales === 0 && count(S) > 4) return msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.');
@@ -143,7 +168,7 @@ function idle() {
 }
 function draw() {
   LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; dress(S.place); G.on.draw?.();
-  app.classList.toggle('held', !!sel); drawFams(); drawShelf(); [0, 1, 2].forEach(i => drawVisitor(i)); drawPurse(); drawEvent();
+  app.classList.toggle('held', !!sel); app.classList.toggle('fold', !!folded); hand(); drawFams(); drawShelf(); [0, 1, 2].forEach(i => drawVisitor(i)); drawPurse(); drawEvent();
   wells(sel); showOut(result); if (!sel && !result) idle();
 }
 
@@ -197,7 +222,8 @@ function grab(id, el) {
 function drop() { run++; sel = null; app.classList.remove('held'); wells(); drawShelf(); }
 function tap(id, el) {
   if (!sel) return grab(id, el);
-  const a = sel, res = mix(S, a, id), r = ++run; sel = null; app.classList.remove('held'); save(); snd.pick(BY[id].fam);
+  flush(); if (result) { result = null; showOut(null); }
+  const a = sel, res = mix(S, a, id), r = ++run; if (kept !== a || !left(S, a)[1]) { sel = null; app.classList.remove('held'); } save(); snd.pick(BY[id].fam);
   if (res.type === 'new') { pending = [res.item]; if (res.won) setTimeout(() => show('win'), 2100); }
   wells(a); fly(el, $('w1'), icon(id), 44, 120, () => { if (r === run) { wells(a, id); setTimeout(() => finish(r, a, id, res), calm ? 0 : 90); } });
   // patience always counts, even if the next tap comes before the animation is over
@@ -216,12 +242,13 @@ function finish(r, a, b, res) {
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
   } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
   else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item)); }
-  else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) wells(); }, 700); }
+  else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
   else {
     snd.miss(); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
     msg('', res.type === 'again' ? 'You tried that. It has not changed its mind.' : res.text, res.clue ? tipFor(res.clue) : `<p class="dim">Neither of them has anything new with this shelf.</p>`);
-    drawShelf(); setTimeout(() => { if (r === run) wells(); }, 700);
+    drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700);
   }
+  if (result && sel) setTimeout(() => { if (r === run) { result = null; showOut(null); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
 }
 const firstOf = (id, r) => setTimeout(() => { if (r === run) reveal({ id, title: 'The first of its kind', name: id, line: `${FAM[BY[id].fam][0]} have their own button above the shelf from now on.` }); }, 900);
 // What came out of one thing alone. from: the thing that went in
@@ -238,9 +265,11 @@ function swap(i) {
   setTimeout(() => { busy[i] = 0; drawVisitor(i, true); }, calm ? 0 : 280);
 }
 function walkOff(i) { const el = $('folk').children[i]; el._p = S.vis[i].p; leave(S, i); save(); busy[i] = 1; bubble(i, pick(here(S).SAY.bye), -1); snd.bye(); setTimeout(() => swap(i), 1500); }
+let asked = null;
 function ask(i) {
   const v = S.vis[i], p = PEOPLE.find(q => q.id === v.p); if (v.want === '@nothing') return G.on.nothing(i);
   const fits = x => !v.also || BY[x].tags.includes(v.also), known = Object.keys(S.good[v.tag] || {}).filter(fits).length; snd.pick();
+  if (folded && asked !== v.text) { asked = v.text; heard.add(v.p + v.text); unread(i); return msg(p.name, v.text); } asked = null; // the bubbles are folded away, so the first tap reads it out
   if (v.nisse) return msg(p.name, 'He has a bowl. He is looking at it, and then at you.');
   if (v.odd) return msg(p.name, here(S).RARE.wait);
   if (v.nob) return msg('Nobody', 'He is waiting. He is very good at it.');
@@ -254,14 +283,14 @@ function ask(i) {
 function give(i) {
   if (busy[i]) return;
   flush();
-  const id = sel || result, el = $('folk').children[i];
+  const id = result || sel, el = $('folk').children[i];
   if (!id) return ask(i);
-  const from = sel ? $('w0') : $('out'), who = S.vis[i].p; el._p = who;
+  const from = result ? $('out') : $('w0'), who = S.vis[i].p; el._p = who;
   const res = offer(S, i, id); save(); run++;
   if (res.type === 'no') {
     snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); drawPips(i);
     if (res.gone) return walkOff(i);
-    busy[i] = 1; bubble(i, res.text, -1); setTimeout(() => { busy[i] = 0; drawVisitor(i); }, 1500); return;
+    busy[i] = 1; bubble(i, res.text, -1); if (folded) msg(PEOPLE.find(p => p.id === who).name, res.text); setTimeout(() => { busy[i] = 0; drawVisitor(i); }, 1500); return;
   }
   busy[i] = 1; result = null; showOut(null); if (famByClue) { fam = null; famByClue = false; drawFams(); } drop(); drawEvent();
   fly(from, el.querySelector('.face'), icon(id), 44, 230, () => {
@@ -271,7 +300,7 @@ function give(i) {
   });
   if (res.why === 'back') { msg('Given back', S.folk[who].news); setTimeout(() => reveal({ face: who, title: res.item, name: PEOPLE.find(p => p.id === who).name, line: res.text, mem: res.mem }), 1500); }
   else if (res.why === 'nobody') { msg('Nobody', res.line); setTimeout(() => G.on.nobody(res), 1300); }
-  else msg('Sold for ' + res.c, S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
+  else msg('Sold for ' + res.c, folded && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news);
   if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name: PEOPLE.find(p => p.id === who).name, line: STORIES[who].end }), 1500); }
   setTimeout(() => swap(i), 1700);
 }
@@ -323,7 +352,7 @@ const pages = {
       `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>`];
   },
   win() {
-    const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined' };
+    const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined', excuse: 'Excuses found out', money: 'Fortunes lost', official: 'Forms filled in', luck: 'Luck used up', wake: 'People woken', quiet: 'Silences broken' };
     const P = here(S), all = ITEMS.filter(i => i.at === S.place).length;
     return [P.WIN, `<div id="win"><span>${icon(P.WIN)}</span><p style="margin:auto">${home(S) ? `It turns anything into gold. The village will never need a shop again. ${S.end ? 'You did this, Mud.' : 'You did this with mud.'}` : P.WON}</p></div>` +
       [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
@@ -405,7 +434,10 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if 
   });
   $('grid').addEventListener('contextmenu', e => e.preventDefault());
 }
-$('w0').addEventListener('click', () => { if (sel) { drop(); idle(); } });
+$('w0').addEventListener('click', () => { if (sel) { drop(); idle(); } else if (ghost) grab(ghost[0], $('w0')); });
+$('w1').addEventListener('click', () => { if (ghost && !sel) grab(ghost[1], $('w1')); });
+$('keep').addEventListener('click', keep); $('fold').addEventListener('click', () => { snd.pick(); fold(!folded); });
+{ let y = null; $('stall').addEventListener('touchstart', e => { y = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true }); $('stall').addEventListener('touchend', e => { const d = y === null ? 0 : e.changedTouches[0].clientY - y; y = null; if (Math.abs(d) > 34 && !$('fold').hidden && (d < 0) !== !!folded) fold(d < 0); }, { passive: true }); }
 $('out').addEventListener('click', () => { if (result) grab(result, $('out')); });
 $('folk').addEventListener('click', e => { const v = e.target.closest('.v'); if (v) give([...$('folk').children].indexOf(v)); });
 $('fams').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fam = b.dataset.f || null; famByClue = false; drawFams(); drawShelf(); $('shelf').scrollTop = 0; } });

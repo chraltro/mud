@@ -17,12 +17,16 @@ The player must never see how much there is: no totals, no empty slots, no names
 | File | Holds |
 | --- | --- |
 | `data.js` | All content: things, recipes, requests, aftermaths, people, stories, riddles, events, deeds, icon prompts |
+| `places.js` | What a place is, how one is added (`grow`), and which are open to the player (`READY`) |
+| `kin.js` | The closed shops in the other places, the evening after all three, and what is below the twelfth step |
+| `city.js`, `sea.js`, `night.js` | One place each: things, recipes, people, stories, riddles, texts, lost things, where things stand on the land |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
 | `below.js` | All content of the hidden half: cellar, lost things, Nobody, odd events, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
 | `view.js`, `view.css` | The land on the village page: where each thing stands and what it says when tapped |
 | `game.js` | Screen, touch, sound, saving, icon sheet loader. Shares what others need through `window.__game` (`G`) |
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, odd events |
+| `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
@@ -32,7 +36,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, engine, art, view, game, stage. The first three also load in Node.
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, engine, art, view, game, stage, roam. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
@@ -42,7 +46,9 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one half of it, the other is `cellar`. Run both at once
+    python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `city`, `sea` and `night`. Run them at once
+    node tools/sim.js 4 city         the bot in another place
+    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
@@ -53,6 +59,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 
 - **Mixing.** Tap two things, or hold one for 210 ms and drag it. A hit gives coins that grow with the streak. A miss costs each customer one point of patience and gives a clue.
 - **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). When the answer is the thing itself the clue says "another one just like it" instead of a letter. A clue shows the family's picture, which is the first thing found in it, and players take the picture for the answer. So when that thing is wrong (`wrong`) the picture is struck out and the clue says "Air will not do". While a thing is held, everything its clue could mean is yellow on the shelf (`could`), and a mix that follows a clue is answered about that clue. This is what keeps 224 things playable.
+- **Less scrolling.** The arrow beside the families folds the shop away (`fold` in `game.js`, class `fold`): the shelf gets the screen, the customers look in at the top, a white bubble means a request nobody has read, and the first tap on them reads it out in the tray. Keep, under the thing you hold, leaves it in the tray so that every tap tries another thing with it, and what was tried with it already sinks below the line. After a miss both things stay faintly in the tray and can be picked up there. Nothing on the shelf moves between two taps, only when Keep is pressed.
 - **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
 - **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
@@ -80,13 +87,28 @@ The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got
 
 The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
 
+## The other places
+
+The rules and the screen for them are in, the three place files are still being written and are not in the repository yet.
+
+There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely.
+
+- **Every place is a game of its own.** 256 things (224 to make, 32 lost), 14 people with stories, its own requests, riddles, deeds, hatch and tune. Things do not mix across places. `S` always holds the place you are in, and `S.at` keeps the others (`travel` in `engine.js`). `BY[x].at` says where a thing belongs, `here(S)` is the place you are in.
+- **The trunk** carries four things. The first sale of a thing from another place pays four times as much. Some doorsteps need something from elsewhere.
+- **One-thing ways** (`ONE` in each place file, `ALONE` for the words, `#alone` on the screen): the city takes things apart, the sea has a net that needs time, and in the night you turn the lamp down and tap the shadow that is wrong. It only nudges while it would work on what you hold.
+- **Closed shops** (`ACROSS` in `kin.js`): one in each place, opened in four or five steps, some of them things to leave on the doorstep (`LEAVE`), some of them to be done by hand (`wipe`, `signal`, `still` in `roam.js`). `S.sib[place]` is how far one is, `kin(S)` who has come out.
+- **After the ending and all three:** the captain offers one more thing (`TABLE`), then a step that was not there before (`STEP13`).
+- **The gate.** A place is only offered to the player when it is in `READY` in `places.js`, and it goes in there when its pictures are painted. `?everywhere` in the address opens all of them, for testing. Stand-in shapes are for testing only, the player never sees them.
+
+What a place needs before it goes into `READY`: eight icon sheets (add the numbers to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file.
+
 ## Adding content
 
 A thing is one line in `RAW`:
 
     name | family | colour | second colour | tags | recipes | line | what the icon shows
 
-- **Only add at the end.** The last 32 are the lost things, so new ones come after them. Saves and icons depend on the order. Recipe keys are ordered by position too.
+- **Only add at the end**, and now that means the end of the last place file. The last 32 of each place are its lost things. Saves and icons depend on the order. Recipe keys are ordered by position too.
 - Add in blocks of 32, one icon sheet. Until a sheet exists its things show the stand-in shape for their family.
 - A recipe is `A+B`. A thing can be mixed with itself. A pair may only be used once, and `data.js` throws if it is not.
 - **A recipe has to make sense.** Anyone who sees the two things and the result should say "of course". No mammals out of eggs, no recipes that only fill a quota. A joke is fine when it is understood at once. A recipe can be taken out or changed: `fix` cleans old saves, and nobody loses a thing they have. Fewer good recipes beat more bad ones. What works for checking: give the list to somebody who has not seen it and ask which lines make them say "what?".
