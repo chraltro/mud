@@ -1,0 +1,174 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (icons city 5) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Kebab: a vertical spit of brown meat with a flatbread wrap leaning on it
+2. Banker: a slim man in a pinstriped suit with a green tie and a tiny safe under his arm
+3. Moving box: an open brown cardboard box with a lamp and a teddy bear sticking up
+4. Bank robbery: a cloth sack bursting with green banknotes beside a black eye mask
+5. Telephone: an old black table telephone with a round dial, the receiver lying on top and a curly cord
+6. Office: a row of small grey desks with partition walls and one lit lamp
+7. Deadline: a red alarm clock with a lit fuse coming out of the top
+8. Lift music: a small beige wall speaker with a yawning music note floating out
+Row 2:
+1. Barbecue: a round black kettle barbecue with glowing coals and three sausages
+2. Dance: a couple mid-swing, her red skirt flying and his foot on hers
+3. Ambulance: a white ambulance with a red stripe and a blue lamp on the roof
+4. Post office: a red letter box with a yellow horn emblem in front of a small counter window
+5. Rat: a grey-brown rat sitting up with a slice of cheese in its paws
+6. Radio: a small red table radio with a round cream dial and one antenna
+7. Skyscraper: a tall slim blue glass tower with a spire and a small cloud at the top
+8. Television: a small old wooden television with a rounded blue screen and two antennas
+Row 3:
+1. Takeaway: a white folded food carton with a wire handle and two chopsticks
+2. Lost property: a wooden shelf crammed with umbrellas, a trombone, a hat and a set of false teeth
+3. Forgotten statue: a green bronze statue of a man in a long coat pointing, a pigeon on his head
+4. Colleague: a smiling man in a yellow tie holding two mugs at a desk partition
+5. Blues: a blue harmonica with a single tear and a bent hat on top
+6. Modern art: a banana skin on a white pedestal with a small gold frame around it
+7. Stairwell: a spiral of beige stairs with a brown handrail seen from above
+8. Invoice: a long curling white bill with a little hammer lying on it
+Row 4:
+1. Consultant: a man in a light grey suit pointing at a board with one arrow, two watches on his wrist
+2. Engine: a compact car engine with silver cylinders, a red fan belt and two small puffs of smoke
+3. Burglary: an open drawer turned upside down with one sock and a broken lock
+4. Burst pipe: a copper pipe with a crack and water spraying out in three jets
+5. Beer: a tall glass of golden beer with thick white foam
+6. Sandwich: a triangle sandwich with lettuce and cheese in a clear wedge packet
+7. Cinema: a red theatre front with a curved canopy of yellow light bulbs
+8. Printer: a grey office printer with a sheet sticking out like a tongue and a red blinking lamp
+
+=== IMAGE 2 OF 5 (icons city 6) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Graffiti: a brick wall with a bold green and orange swirl and a dripping spray can
+2. Meeting: an oval brown table seen from above with six chairs and one tired biscuit plate
+3. Restaurant: a silver dome lifted over a tiny pea on a very large plate
+4. Petrol: a red metal jerrycan with a yellow stripe and one drop at the spout
+5. Paper jam: a sheet of paper crumpled like an accordion sticking out of grey rollers
+6. Crumbs: a small scatter of golden crumbs with one ant carrying the largest
+7. Potted plant: a slightly drooping green rubber plant in a brown pot
+8. Burglar alarm: a red alarm bell box on a wall with a flashing blue lamp
+Row 2:
+1. Tunnel: a stone tunnel mouth with a black hole and two small headlights inside
+2. Getaway car: a black car speeding, one door open, a banknote flying out
+3. Sick day: a thermometer beside a telephone receiver and a crumpled handkerchief
+4. Loophole: a stiff legal document with a round hole in it and a tiny man climbing through
+5. Rubbish truck: a green rubbish truck with an open back and an orange lamp
+6. Remote control: a black remote control with colourful buttons and tape over the battery lid
+7. Sofa: a plump rust red three-seat sofa with a dent in one cushion
+8. Hospital: a white building with a red cross on the front and many windows
+Row 3:
+1. Prison: a square grey building with one barred window and two hands holding the bars
+2. Laundered money: three green banknotes hanging from a washing line with wooden pegs, dripping
+3. Doorbell: a round brass doorbell with a white button and two small brass bells above it
+4. Electrician: a man in blue overalls and thick yellow rubber gloves whose hair stands straight up
+5. Another meeting: two identical small oval tables stacked on top of each other, chairs and all
+6. Switchboard: a brown wooden telephone switchboard full of small round holes with a few red cords plugged in
+7. Gallery: a white empty wall with a gold frame around a fire extinguisher
+8. Committee: five round bald heads in a row behind a long table, all with their arms crossed
+Row 4:
+1. Bench: a green wooden park bench with cast iron legs
+2. Old magazine: a worn curled magazine with a faded lady in a sun hat on the cover
+3. Waiting room: a row of three pale green chairs with a small table and a fish tank
+4. Door: a green flat door with a brass letter slot and a peephole
+5. Weekend: a sun and a coffee cup side by side on a folded checked blanket
+6. Engaged: two black telephone receivers knotted together by their own curly cords
+7. Refund: a hand coming out of a counter window holding a banknote, reluctantly, with two fingers
+8. Underground: the round front of a grey train with two yellow lights coming out of a dark hole
+
+=== IMAGE 3 OF 5 (icons city 7) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Boss: a large man in a grey suit leaning back with his shoes on a desk
+2. Answering machine: a small grey box with a cassette window, one red lamp and a black telephone receiver leaning against it
+3. Minutes: a tall narrow notebook with a brown coffee ring on the cover and a pencil on a string
+4. Suitcase: a brown leather suitcase with brass corners and a sleeve sticking out
+5. Balcony: a small iron balcony with a folding chair and a flower box
+6. Fountain: a round grey stone fountain with one blue jet of water
+7. Plumber: a man in blue overalls with a big red wrench, sucking air through his teeth
+8. Laundrette: a row of three round washing machine doors in a pale blue wall with a bench
+Row 2:
+1. Numbered account: a steel safe door with a dial, standing on a small snowy mountain top
+2. Hotel: a brass reception bell in front of a board with rows of hanging keys
+3. Pensioner: an old lady in a mauve hat with a wheeled shopping bag and a paper bag of crumbs
+4. Landlord: a stout man in a brown waistcoat with a huge ring of keys and an open palm
+5. Doctor: a woman in a white coat with a stethoscope and a round mirror on her forehead
+6. Flat-pack shelf: a crooked pale wooden bookshelf with one plank upside down
+7. Basement: a short flight of stone steps going down to a heavy grey door with a small dark window
+8. Allen key: a small bent steel six-sided key shaped like a corner
+Row 3:
+1. Free lunch: a golden tray with a sandwich, an apple and a slip of paper torn in half
+2. Moped: a small teal moped with a round headlamp and a cloud of blue smoke behind it
+3. Lawnmower: a green lawnmower with a red motor and a spray of cut grass
+4. Timetable: a tall white board on a blue pole covered in neat rows of small dots, a clock without numbers on top
+5. Escalator: a short grey escalator with black handrails and yellow step edges
+6. Miracle: a small red car with a golden glow round it and four tiny people cheering out of its windows
+7. Kebab pizza: a round pizza with melted cheese and slices of sausage, one slice pulled a little way out
+8. Rent: a tiny house with an open mouth for a door, swallowing a banknote
+Row 4:
+1. Clue: one black footprint on a grey paving stone, with a brass magnifying glass lying beside it
+2. Washing machine: a white washing machine with a round window full of blue foam
+3. Old record: a black record with an orange centre half out of a worn square sleeve
+4. Start-up: a cardboard box used as a desk with a potted plant, a paper flag and a very small swivel chair
+5. Lap dog: a tiny fluffy cream dog with a red bow, held on a tasselled cushion
+6. Duet: a golden saxophone with its bell pressed to a black telephone receiver, small round notes floating between them
+7. Detective: a man in a crumpled trench coat and hat bending over with a magnifying glass
+8. Free parking: an empty white-lined parking space glowing with golden light, a small choir of pigeons above
+
+=== IMAGE 4 OF 5 (icons city 8) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. The plot: a silver film reel with the black film strip pulled out and tangled into a big knot
+2. Somebody's patience: a yellow rubber band stretched very long and thin between two wooden pegs, about to snap
+3. The thirteenth floor: one single storey of a grey tower block, cut out like a slice of cake, all its small windows lit yellow
+4. The right exit: a round blue road sign on a post with one white arrow bending off to the side
+5. The third thing: a brown paper shopping bag with two small copper and black batteries sticking out at the top
+6. A whole afternoon: a big golden sun trapped behind a lowered pale blue window blind, shining out between the slats
+7. The deposit: a thick bundle of green banknotes with one small round hole drilled straight through the middle
+8. The last digit: an open hand, palm up, with a row of small blue ink smudges across it, the last one smeared out
+Row 2:
+1. The empty seat: one empty blue tram seat with a shiny steel handle on its corner and a small sag in the cushion
+2. One percent: a glass battery that is almost empty, with one thin glowing red stripe at the very bottom
+3. The stream: clear blue water running out of a round grey pipe, with a small silver fish and two green reeds
+4. A clean conscience: a spotless white shirt on a wooden hanger, freshly ironed, with one bright sparkle on the chest
+5. The good intentions: a pair of brand new white running shoes in an open green shoebox
+6. That man's name: a white name badge with a red top edge and a steel clip, completely blank
+7. A sense of humour: a round red clown nose sitting on the front of a flat navy uniform cap
+8. The short cut: a narrow dark gap between two tall brick walls with warm yellow light at the far end and one round dustbin
+Row 3:
+1. The meaning of life: a folded white paper napkin with faint blue scribbles and one big brown ring from a cup across the middle
+2. An honest day's work: a spade with a muddy blade standing upright, a pair of worn yellow work gloves hanging over its handle
+3. The second shoe: one big heavy brown leather shoe falling heel first, with two short lines in the air above it
+4. The urgent message: a tiny rolled up paper tied with red string to an orange pigeon leg with a little grey feather at the top
+5. The punchline: the head of a laughing brown horse with big teeth and a white napkin tied round its neck
+6. The school bag: a small red school bag with brown straps and a spotted old banana sticking out of the pocket
+7. The true story: a thick bundle of yellowed pages tied with string, almost hidden under a very large black hat
+8. The boiler room key: one old dark iron key with a round head, its teeth glowing orange as if it were hot
+Row 4:
+1. The blue note: one shiny cobalt blue music note with its stem bent over like a tired flower
+2. The whole truth: a pair of brass scales with one tiny white pebble in the left pan, and that pan all the way down
+3. The 8.14: a small yellow old tram with its front lamp lit and cobwebs hanging from its roof
+4. The masterpiece: a wobbly tower of a dented tin can, a bent fork and an old light bulb tied with blue string, on a white pedestal
+5. The opening day: a round brass shop bell with a big red ribbon bow on top and one black fingerprint on its side
+6. The first handshake: a small white lady's glove lying flat, with four black finger marks across the back of it
+7. A goodnight: a lit candle in a small brass holder standing on a grey stone doorstep
+8. The goodbye: a white handkerchief waving in the air all by itself, with no hand holding it
+
+=== IMAGE 5 OF 5 (kin city) ===
+Portrait 2:3, filling the whole picture edge to edge. An important, warm and funny picture in a game. A city street on a bright winter morning, seen from inside a shop across the street: along the very top edge of the picture one can just see the scallops of our own red and white awning.
+In the middle, on the other side of the street: the small black shop from the door picture, now open. Its awning is black and charcoal, the window is clean and lit warm yellow, the blank white sign is clean. Everything for sale in it is black: black umbrellas, black shoes, black hats, black liquorice, a black cake.
+In the open door stands Soot, exactly as in the attached picture of Soot: small, round, made of nothing but black soot, very white eyes, dark apron, not a child, with a huge proud smile, shaking hands with a stern traffic warden in a navy uniform, whose white glove has turned black. A long queue of city people from the attached sheet of faces stands along the pavement: an old man with a pigeon on his hat, a taxi driver with a grey moustache, a boy in a much too large suit, a smooth consultant in light blue, a woman with a big cloud of curls and a saxophone. Several of them have a small black hand print on their clothes and look very pleased with it.
+One single piece of white soap lies on a cushion in the window like a jewel.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.

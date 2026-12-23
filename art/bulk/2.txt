@@ -2,14 +2,12 @@ Make five separate images, one after the other, in the order below. Every one is
 
 Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
 
-=== IMAGE 1 OF 5 (soot) ===
-Square, 1:1. Four pictures of the same small creature, Soot, in a grid of 2 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 80 percent of it and never touching another cell. No text, no lines.
-Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
-Soot is a creature made of nothing but soot, clearly not a human being and not a child: a round, fuzzy, pitch black ball with a rough edge for a head, a small pitch black body, short stubby pitch black arms and legs. It has no skin, no hair, no ears and no nose. Two very big, round, pure white eyes with small black pupils, and a small simple mouth. It wears a small dark grey apron with a few smudges. A few loose flakes of soot float around it. Everything that is not eyes, mouth or apron is the same deep black, with one soft blue grey highlight at the upper left so that the shape can be seen on a dark ground.
-Top left: the whole figure standing, serious and a little sulky.
-Top right: the whole figure standing with a big surprised happy smile, one black hand held out to be shaken.
-Bottom left: only head and shoulders, seen from the front, cut off straight at the chest like the attached faces, calm, with a small proud smile.
-Bottom right: the same head and shoulders, cross: lowered eyebrows over the white eyes and a turned down mouth.
+=== IMAGE 1 OF 5 (tow) ===
+Portrait 2:3, filling the whole picture edge to edge. A funny and adventurous picture in a game. Open sea just after sunset, long dark blue waves, a strip of orange light at the horizon and the first stars.
+In the upper middle: our little shop from the attached picture of the closed shop, the whole small wooden building with its red and white striped awning and a blank white sign, floating on barrels and tilting a little, water splashing at its corners. Its window is lit, and through it one sees shelves with small coloured objects, all leaning to the same side.
+A long thick line goes from the shop to the lower left, to a small sturdy red boat with a smoking funnel. In it stands the captain from the attached sheet of faces, white beard, navy cap, pipe, looking straight ahead as if this were completely normal.
+A white goose is sitting on the roof of the shop.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
 
 === IMAGE 2 OF 5 (faces sea) ===
 Landscape 3:2. A sprite sheet of 32 separate character busts, like the attached sheet of faces. Head and shoulders, seen from the front, cut off straight at the chest, all heads the same size.

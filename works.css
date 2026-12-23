@@ -25,3 +25,6 @@
 .leaf .h{font-family:"Reenie Beanie",cursive;font-size:25px;line-height:.85;margin:0 0 3px}.leaf .h1{transform:rotate(-1.4deg);font-size:21px;color:#1e4aa8}.leaf .h2{font-size:30px;margin-left:22px}.leaf .h3{font:400 17px/1.1 Georgia,serif;color:#5b3a6a}.leaf .h4{transform:rotate(1.8deg);font-size:23px;margin-left:50px}.leaf .h5{font:700 26px/1 "Familjen Grotesk",sans-serif;color:#c9252d;transform:rotate(-3deg);margin-left:8px}.leaf .h6{font-size:22px;color:#1e4aa8;margin-left:34px}
 @media (prefers-reduced-motion:reduce){.wstrip b,#app,#hills{transition:none}.t.wake,.t.wake>span:first-child{animation:none}}
 #msg .aha{font-weight:700;color:var(--rim)}
+
+/* what it says on the stone */
+#scene .pic:has(.bright){height:auto;width:auto}.bright{display:block;height:auto!important;font:600 52px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 0 34px #9cc4ff,0 0 90px #5f8fe0}

@@ -1288,8 +1288,8 @@ LINES: {
   },
   // The first evening
   LIGHT: [
-    { photo: 'lit', cam: [.5, .85, 2.4], text: 'You wind until it is dark. You shut the lid and let the steam in.', hold: 1100, low: 1 },
-    { photo: 'lit', cam: [.28, .4, 2.4], text: 'Your window goes white. Somebody shouts in the house next door. Then in the next.', hold: 1500 },
+    { cls: 'black', text: 'You wind until it is dark. You shut the lid and let the steam in.', hold: 1100, low: 1 },
+    { photo: 'lit', cam: [.2, .37, 2], text: 'Your window goes white. Somebody shouts in the house next door. Then in the next.', hold: 1500 },
     { photo: 'lit', cam: null, text: 'They have come out on the balconies, all of them. Nobody says anything. They look at each other. They are a good deal older than they had thought.', hold: 2400 }
   ],
 
@@ -1302,28 +1302,28 @@ LINES: {
   ],
   HANDED: 'He takes a sheet of paper out of his hat and gives it to you. It is a copy, he says. The original is still going on.',
   MEETING: [
-    { photo: 'meeting', cam: [.5, .3, 2], text: 'You open the door at the bottom of the town hall. There is a lamp over the table now. Nobody looks up at it.', hold: 1500 },
-    { photo: 'meeting', cam: [.25, .55, 2.2], text: 'They sit in the chairs of the ones who began. One of them is eight. Her feet do not reach the floor.', hold: 1600 },
-    { photo: 'meeting', cam: [.75, .55, 2.2], text: '"Under discussion," says the one with the pencil, and writes it down. "Is there anybody who can remember two of what?" Nobody can. That is written down too.', hold: 1800 },
-    { photo: 'meeting', cam: [.5, .5, 2.8], text: 'There are twelve chairs and eleven people. In front of the empty one there is a cup of coffee, and a card with a name on it. It says Sundry.', hold: 2000, low: 1 },
+    { photo: 'meeting', cam: [.5, .16, 1.9], text: 'You open the door at the bottom of the town hall. There is a lamp over the table now. Nobody looks up at it.', hold: 1500 },
+    { photo: 'meeting', cam: [.17, .38, 2.2], text: 'They sit in the chairs of the ones who began. One of them is eight. Her feet do not reach the floor.', hold: 1600 },
+    { photo: 'meeting', cam: [.86, .4, 2.2], text: '"Under discussion," says the one with the pencil, and writes it down. "Is there anybody who can remember two of what?" Nobody can. That is written down too.', hold: 1800 },
+    { photo: 'meeting', cam: [.5, .29, 2.4], text: 'There are twelve chairs and eleven people. In front of the empty one there is a cup of coffee, and a card with a name on it. It says Sundry.', hold: 2000, low: 1 },
     { photo: 'meeting', cam: null, text: 'They look at you. They wait for somebody to say something. You say nothing. "No objections," says the one with the pencil.', hold: 2200 }
   ],
   // the box, the earrings, the stone that rang and the poster
   BOX: [
-    { photo: 'box', cam: [.5, .5, 1.5], text: 'When the shop lifts, there is a square on the quay where it stood. It is quite dry. There is a crate in the middle of it that has been under your floor the whole time.', hold: 1500 },
-    { photo: 'box', cam: [.5, .6, 2.6], text: 'It is full of flat black stones, laid in rows. There are ninety of them, all alike. Somebody has collected them very carefully, and put a number on each.', hold: 1700 },
+    { photo: 'box', cam: [.5, .47, 1.25], text: 'When the shop lifts, there is a square on the quay where it stood. It is quite dry. There is a crate in the middle of it that has been under your floor the whole time.', hold: 1500 },
+    { photo: 'box', cam: [.46, .53, 1.9], text: 'It is full of flat black stones, standing in rows. There are ninety of them, all alike. Somebody has wiped every one of them.', hold: 1700 },
     { photo: 'box', cam: null, text: 'It looks like the one you have had on the bench. You take the crate along. It would have been odd to leave it.', hold: 1300 }
   ],
   EARRINGS: [
-    { photo: 'earrings', cam: [.3, .6, 2.2], text: 'It comes up out of the water in the evening and goes in under the first door in the village. The baker has just sat down.', hold: 1500 },
-    { photo: 'earrings', cam: [.55, .45, 2.4], text: 'It begins with one ear, at the bottom of the square. Then the other one. Then it goes from door to door, up the whole hill.', hold: 1700 },
+    { photo: 'earrings', cam: [.2, .66, 1.9], text: 'It comes up out of the water in the evening and goes in under the first door in the village. The baker has just sat down.', hold: 1500 },
+    { photo: 'earrings', cam: [.62, .3, 1.9], text: 'It begins with one ear, at the bottom of the square. Then the other one. Then it goes from door to door, up the whole hill.', hold: 1700 },
     { photo: 'earrings', cam: null, text: 'So it was not earrings, then. Nobody has taken them off.', hold: 2400 }
   ],
   STONE: [
-    { photo: 'box', cam: [.6, .55, 2.8], cls: 'black', text: 'That night there is a light behind the counter. It comes out of the crate. One of the ninety stones is shining, and it shakes against the others.', hold: 1700, low: 1 },
+    { photo: 'box', cam: [.33, .6, 2.6], cls: 'black', text: 'That night there is a light behind the counter. It comes out of the crate. One of the ninety stones is shining, and it shakes against the others.', hold: 1700, low: 1 },
     { cls: 'black', big: 'Mum', text: 'It says something on it, in small square letters. Fourteen missed.', hold: 1900 },
     { cls: 'black', text: 'You hold your thumb on it, the way they do. It gets darker. Then it is a stone again.', hold: 1500 },
-    { photo: 'poster', cam: [.5, .35, 2], text: 'It had been lying on a sheet of paper. It covers the bottom of the crate. There is a knight on it, with a hot dog.', hold: 1600 },
+    { photo: 'poster', cam: [.56, .2, 3], text: 'It had been lying on a sheet of paper. It covers the bottom of the crate. There is a knight on it, with a hot dog.', hold: 1600 },
     { photo: 'poster', cam: null, text: 'You spell your way through it. You can read all the words, and you go on standing there.', hold: 2600 }
   ]
 },

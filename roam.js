@@ -89,7 +89,7 @@ function out(before) {
 }
 const note = t => `<span class="note2 hand">${t}</span>`;
 function dressUp(s) {
-  const o = { ...s }; if (s.photo && !SCENES[s.photo]) { delete o.cam; delete o.photo; o.cls = s.cam === null ? 'warm' : ''; } if (s.fig) o.pic = pic2(s.fig) || (FIGS.includes(s.fig) ? fig(s.fig) : G.kinface(s.fig)); if (s.nobody) o.pic = G.S.body ? icon(G.S.body) : fig('hood'); if (s.note) o.pic = note(s.note);
+  const o = { ...s }; if (s.photo && !SCENES[s.photo]) { delete o.cam; delete o.photo; o.cls = s.cam === null ? 'warm' : ''; } else if (s.photo && !/end|low/.test(s.cls || '')) o.cls = (s.cls || '') + ' low'; if (s.big) o.pic = `<b class="bright">${s.big}</b>`; if (s.fig) o.pic = pic2(s.fig) || (FIGS.includes(s.fig) ? fig(s.fig) : G.kinface(s.fig)); if (s.nobody) o.pic = G.S.body ? icon(G.S.body) : fig('hood'); if (s.note) o.pic = note(s.note);
   o.go = () => { if (s.low) { tone(58, 0, 1.8, 'triangle', .24, 40); buzz([40, 60, 90]); } if (s.tune) placeTune(G.S.place, 4, .34, { chords: 1 }); if (s.quartet) quartet(s.quartet); if (s.steps) for (let i = 0; i < 12; i++) tone(70 + i * 5, i * .16, .09, 'triangle', .2); s.go && s.go(); };
   return o;
 }
