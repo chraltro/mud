@@ -134,7 +134,7 @@ function drawPurse() {
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
   const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
-  $('nBook').classList.toggle('dot', Object.keys(S.deeds).length > S.seen.deeds); $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(here(S).CRATES.find(([x]) => !S.got[x])) || (t => !!t && S.coins >= t[1])(nextTow(S)));
+  $('nBook').classList.toggle('dot', Object.keys(S.deeds).length > S.seen.deeds); $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1] && !crateWaits(S, c))(nextCrate(S)) || (t => !!t && S.coins >= t[1])(nextTow(S)));
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
@@ -324,9 +324,9 @@ function give(i) {
 const passage = () => S.cards >= POSTCARDS.length ? '<p>He has been everywhere with you. He asks if you would like to steer.</p>' : `<div class="row"><span>${icon('Ship')}</span><div><b>One passage, anywhere</b><small>${S.end ? 'He looks at your boots. Any time, he says.' : 'He says he cannot take you. He looks at your hands when he says it.'}</small></div><button class="btn" data-passage ${!S.end || S.coins < PASSAGE ? 'disabled' : ''}>${COIN}${PASSAGE}</button></div>`;
 const pages = {
   boat() {
-    const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = CR.find(([x]) => !S.got[x]), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place);
+    const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = nextCrate(S), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place);
     return ['The boat', `<div class="cap"><span>${FACESHEET ? cell(FACESHEET, 14) : icon('Boat')}</span><p>The captain sells sealed crates. You find out what you bought when it is yours.</p></div>` +
-      (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>' + (home(S) ? passage() : '')) +
+      (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${crateWaits(S, next) || next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] || crateWaits(S, next) ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>' + (home(S) ? passage() : '')) +
       (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
       (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop. You stay inside and keep dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn" data-pack="${x}">Go there</button></div>`).join('') +
       (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +

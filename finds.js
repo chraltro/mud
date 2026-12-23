@@ -71,6 +71,7 @@ const WONDER = {
   'Clock with a belt+Clock': 'One of them is right. It is not saying which.', 'Clock with two faces+Clock with a belt': 'The marks on one say what the hands say on the other. You did not set them.', 'Clock with a belt+Iron flower': 'One of them stopped and the other ran out. It was the same minute.', 'Clock with two faces+Iron flower': 'They lay a long way from each other. They stopped together.',
   'Smallest brick+Smallest brick': 'It clicks. You do it again. You do it for an hour.', 'Smallest brick+Person': 'A word you had not heard before.', 'Broken door+Wall': 'It does not go anywhere, and only half as far as it used to.', 'Loud vest+Night': 'You can still see it. That may be the point.', 'Print in slate+Dinosaur': 'It puts its foot in the print. It looks at the other one, and then at you.', 'Golden tear+Fire': 'It smells of a forest that nobody has walked in.', 'Rune stone+Viking': 'He says Ulf paid too much.'
 };
+for (const p in PLACE) Object.assign(WONDER, PLACE[p].WONDER);
 for (const k in WONDER) { const [a, b] = k.split('+'); if (!BY[a] || !BY[b]) throw Error('Unknown thing in ' + k); const q = key(a, b); if (R[q]) throw Error('A wonder is a recipe: ' + k); if (q !== k) { WONDER[q] = WONDER[k]; delete WONDER[k]; } }
 
 /* ---------- the ground ---------- */
@@ -129,6 +130,7 @@ const ERRANDS = [
   { p: 'ragnar', want: 'Map', when: S => S.got.Paper && S.sales > 24, pays: 60, text: 'There are houses out there with nobody in them. I could go and look. I would need something to find home by.', yes: 'I am retired. I am only going for a walk.', news: 'Is retired. Has packed.' },
   { p: 'magnus', want: 'Museum', when: S => Object.keys(S.got).filter(x => BY[x].own).length > 3, pays: 90, text: 'There are old things all over the village and nobody knows what they are. We need a house to not know it in.', yes: 'I shall open it myself. I have written a speech. You may go home.', news: 'Is still opening it.' }
 ];
+for (const p in PLACE) ERRANDS.push(...PLACE[p].ERRANDS || []); // the ones in the other places. Saves count them, so a new one goes last in its place, and a new place after the others
 
 /* ---------- said once, along the way ---------- */
 const ASIDES = [ // name in S.seen, when, whose face, title, what is said
