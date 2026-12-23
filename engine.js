@@ -339,8 +339,9 @@ function lower(S, id) {
 }
 function ending(S) { S.end = Date.now(); enter(S, 'Sundry', 'l'); S.t = Date.now(); S.low.ask = []; }
 // Somebody looked after things while the player was away
-function gone(S, now = Date.now()) { const g = S.gone, ms = now - Math.max(S.t, g.at); if (!S.t || !(ms > 3e5)) return; g.n++; g.max = Math.max(g.max, ms); g.at = now; } // only counted. Nobody mentions it yet
-function away(S, now = Date.now()) { const h = (now - S.t) / 36e5; if (!S.low.open || !(h >= 5)) return null; const c = Math.min(240, 20 + Math.round(h * 6)); S.coins += c; S.t = now; return { c, text: S.end && home(S) ? ABSENT.open : ABSENT.shut }; }
+// Only counted. Nobody mentions it yet. log: the last forty times it was five hours or more, [from, to, what lay in the till]
+function gone(S, now = Date.now()) { const g = S.gone, from = Math.max(S.t, g.at), ms = now - from; if (!S.t || !(ms > 3e5)) return; g.n++; g.max = Math.max(g.max, ms); g.at = now; if (ms >= 18e6) g.log = [...g.log || [], [from, now, 0]].slice(-40); }
+function away(S, now = Date.now()) { const h = (now - S.t) / 36e5; if (!S.low.open || !(h >= 5)) return null; const c = Math.min(240, 20 + Math.round(h * 6)), l = (S.gone.log || []).at(-1); S.coins += c; S.t = now; if (l && now - l[1] < 6e4) l[2] = c; return { c, text: S.end && home(S) ? ABSENT.open : ABSENT.shut }; }
 const today = (S, now = new Date()) => { const d = DAYS.find(([t]) => t(now)), k = now.toDateString(); if (!d || S.seen.day === k) return null; S.seen.day = k; return d; };
 
 /* ---------- the pit, the bench and the road: what cannot be mixed. Words and tables are in finds.js ---------- */
@@ -418,7 +419,7 @@ const exchange = S => !!here(S).CALLS && !!S.got.Switchboard;
 function calling(S) { // the lamp that is lit now, or nothing
   const W = S.works; if (!exchange(S)) return null; if (W.call) return W.call; if (S.turn < W.next) return null;
   if (W.home && !W.first && S.got.Telephone) return W.call = '@first'; if (W.min >= here(S).MINUTES.length && W.met && !W.last) return W.call = '@last';
-  const l = lamps(S), c = here(S).CALLS.find(c => !W.done[c.id] && l.includes(c.from) && Object.keys(c.ok).some(p => p === 'any' || p === 'nobody' || l.includes(p))); if (!c) return null; W.wrong = 0; return W.call = c.id;
+  const l = lamps(S), C = here(S).CALLS.filter(c => !W.done[c.id] && l.includes(c.from) && Object.keys(c.ok).some(p => p === 'any' || p === 'nobody' || l.includes(p))), c = C.find(c => c.make && !S.got[c.make]) || C[0]; if (!c) return null; W.wrong = 0; return W.call = c.id; // first whoever leaves something behind
 }
 function hangUp(S) { const W = S.works; W.call = null; W.wrong = 0; W.next = S.turn + 3; S.t = Date.now(); }
 function putThrough(S, who) {
