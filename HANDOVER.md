@@ -34,6 +34,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
 | `scenes/` | Big pictures: the closed shop, the cellar, the last picture and the two strips of land |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
+| `BRIEF.md` | What has been ordered, line by line. Nothing is handed over before somebody who has not made it has ticked every line |
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
