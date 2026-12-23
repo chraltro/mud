@@ -40,6 +40,8 @@ with sync_playwright() as p:
         drag('.t[data-id="Fire"]', '.t[data-id="Air"]'); ok('drag mix', g.evaluate("!!__game.S.got.Smoke"))
         g.evaluate("Object.assign(__game.S.vis[1],{tag:'warm',any:null,want:null})"); drag('.t[data-id="Fire"]', '.v >> nth=1'); ok('drag sale', g.evaluate("__game.S.sales===1")); g.wait_for_timeout(1700)
         g.evaluate("__game.S.coins=500"); g.tap('#nBoat'); g.wait_for_timeout(400); g.tap('[data-buy]'); g.wait_for_timeout(1300); g.tap('#reveal'); g.wait_for_timeout(500); ok('crate', g.evaluate("!!__game.S.got.Seed"))
+        g.evaluate("(()=>{const s=newGame();s.seen.open=1;s.got.Brick=1;s.clue.Brick='craft';s.hint.Brick='Brick';__game.load(s)})()"); g.wait_for_timeout(200)
+        g.tap('.t[data-id="Brick"]'); g.wait_for_timeout(300); ok('clue for itself', 'just like it' in g.evaluate("document.querySelector('.tip').textContent")); g.screenshot(path=os.environ['SHOT']) if os.environ.get('SHOT') else None; g.tap('.t[data-id="Brick"]'); g.wait_for_timeout(1500); ok('mixed with itself', g.evaluate("!!__game.S.got.Wall")); g.evaluate("(()=>{const r=document.querySelector('#reveal');if(r.className)r.click()})()"); g.wait_for_timeout(400)
         for n in ('boat', 'book', 'village', 'more', 'win'): g.evaluate(f"__game.show('{n}')"); g.wait_for_timeout(80)
         g.tap('#x'); g.wait_for_timeout(400); r = g.evaluate(MONKEY); print('    ', r)
         ok('random taps', r['things'] == r['tiles'] and r['coins'] == r['shown'] and not r['left'] and not r['scrolled'] and r['people'])

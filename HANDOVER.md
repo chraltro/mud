@@ -52,7 +52,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 ## How it plays
 
 - **Mixing.** Tap two things, or hold one for 210 ms and drag it. A hit gives coins that grow with the streak. A miss costs each customer one point of patience and gives a clue.
-- **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). This is what keeps 224 things playable.
+- **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). When the answer is the thing itself the clue says "another one just like it" instead of a letter. This is what keeps 224 things playable.
 - **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
 - **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.

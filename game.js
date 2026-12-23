@@ -120,7 +120,8 @@ function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
   m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');
 }
-const tipFor = ([x, f], short) => `<button class="tip" data-clue="${x}"><span>${famIcon(f)}</span>${short ? 'Wants' : x + ' wants'} something ${FAM[f][1]}${S.hint[x] ? `, starting with ${S.hint[x][0]}` : ''}</button>`;
+// a thing that goes with itself says so; a first letter would send people looking for something they do not have
+const tipFor = ([x, f], short) => S.hint[x] === x ? `<button class="tip" data-clue="${x}"><span>${icon(x)}</span>${short ? 'Wants' : x + ' wants'} another one just like it</button>` : `<button class="tip" data-clue="${x}"><span>${famIcon(f)}</span>${short ? 'Wants' : x + ' wants'} something ${FAM[f][1]}${S.hint[x] ? `, starting with ${S.hint[x][0]}` : ''}</button>`;
 function wells(a, b) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x); }); }
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 function idle() {
@@ -284,7 +285,7 @@ const pages = {
   },
   more() {
     return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
-      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
+      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
       <h3>Move your shop</h3><p>Your shop lives in this browser. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
