@@ -29,6 +29,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, small secrets |
 | `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
 | `yard.js`, `yard.css` | The page Out the back: the pit, the bench and the road |
+| `works.js`, `works.css` | The page The works in the city: the manual, the wire, the exchange and the minutes |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
@@ -42,7 +43,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, engine, art, view, game, stage, roam, yard, works. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
@@ -54,7 +55,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
     python3 tests/play.py shop       one part of it. The others are `shelf`, `cellar`, `yard`, `calm`, `city`, `sea` and `night`. Run them at once
     node tools/sim.js 4 city         the bot in another place
-    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With `village` only that one
+    node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With `village` or `city` only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
@@ -120,7 +121,7 @@ The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the
 
 ## The other places
 
-The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `engine.js` in `index.html`, and open the game with `?everywhere`. The browser tests `city`, `sea` and `night` need those lines too. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
+The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and open the game with `?everywhere`. The browser tests `city`, `sea` and `night` put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
 
 There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely.
 
@@ -130,6 +131,23 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 - **Closed shops** (`ACROSS` in `kin.js`): one in each place, opened in four or five steps, some of them things to leave on the doorstep (`LEAVE`), some of them to be done by hand (`wipe`, `signal`, `still` in `roam.js`). `S.sib[place]` is how far one is, `kin(S)` who has come out.
 - **After the ending and all three:** the captain offers one more thing (`TABLE`), then a step that was not there before (`STEP13`).
 - **The gate.** A place is only offered to the player when it is in `READY` in `places.js`, and it goes in there when its pictures are painted. `?everywhere` in the address opens all of them, for testing. Stand-in shapes are for testing only, the player never sees them.
+
+### The city
+
+Rebuilt after `STORY.md`. The sea and the night are still the old versions and will be rebuilt the same way.
+
+- **It is dark when you arrive.** The machines are there and nobody knows what they were for. `BY[x].wakes` names the invention that wakes a thing; until then `asleep(S, x)` is true, it is grey on the shelf, nobody buys it (`offer` answers `dead`, and it costs no patience), and mixing it only makes you wonder. `INVENT` in `places.js` holds the four inventions. They go along to every place without taking up room in the trunk (`along`).
+- **The manual** (`BENCH` in `city.js`, `page` in `engine.js`). A page with three holes. Three things from three different groups, one from each. What is right stays in its hole, a near miss says something of its own (`else`), and otherwise you get a family. Electricity, then the Telephone and the Engine.
+- **The wire** (`QUARTERS`, `layWire`, `supply`). Six parts of the city, one after the other. Each wants one thing for everybody, and complains afterwards about what you gave (the third rule). The fourth is too much for the wheel: one part has to be dark, or you pay for a bigger wheel (`darken`). When the first four are lit you can run a wire home.
+- **The exchange** (`CALLS`, `connect`). Somebody rings and says what is missing, you decide who they shall talk to. Three wrong ones and they hang up and try again later. A right one leaves something behind.
+- **The minutes** (`MINUTES`). The inspector leaves a page for every form he gets. After the last quarter the door under the town hall is open.
+- **Crates that wait.** A fourth and fifth field in `CRATES`: the thing you need first, and what the captain says until then.
+- `S.works` holds all of it. The yellow dot on the sign means that something waits there (`waiting`).
+- **Text and data** are all in `city.js`. `node tools/check.js` knows the rules for them.
+
+The bot's numbers in the city: Electricity after 150 to 210 mixes, the Telephone and the Engine between 200 and 310, everything after about 550, a hit rate from 55 percent down to 37, and between 8,000 and 14,000 coins left, which the rope to the sea is meant to take.
+
+### Opening a place
 
 What a place needs before it goes into `READY`: eight icon sheets (add the numbers to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file.
 

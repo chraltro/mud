@@ -188,7 +188,7 @@ Read against `BRIEF.md` in December, with the village's first hours built. What 
 
 1. A safe copy of every save before a new version touches it, and a record of what is found where and when.
 2. The village, hours 0 to 6: digging, the bench, the first sixteen relics, the doctor, the law, the clocks.
-3. The city with the telephone, the box and the poster.
+3. The city with the telephone, the box and the poster. Built, waiting for its pictures. How it works stands under The city in `HANDOVER.md`.
 4. The sea with the cable, the expeditions and the dead city.
 5. The night, the button that says No, the listening.
 6. AGI and what it does for you, the table, the deep drill, the last mix, both endings.
