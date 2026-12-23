@@ -11,6 +11,9 @@ function fix(S) {
   S.low = S.low || { open: 0, trips: 0, ask: [] }; ['tried', 'clue', 'hint', 'warm'].forEach(k => S.low[k] = S.low[k] || {}); // the cellar
   S.back = S.back || {}; S.seen = S.seen || {}; S.nob = S.nob || 0; S.end = S.end || 0; S.goose = S.goose || 0; S.cards = S.cards || 0; // given back, seen once, how far Nobody has got, the ending
   for (const k in S.tried) if (R[k]) delete S.tried[k]; // a mix that failed then may work now
+  for (const k in S.mixes) if (!R[k] || !S.got[R[k]]) delete S.mixes[k]; // a recipe that has been taken out or makes something else now
+  if (S.clue) Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x] || (S.hint[x] && !fits(S, x, S.hint[x]))) ['clue', 'hint', 'warm'].forEach(k => delete S[k][x]); });
+  reps(S);
   return S;
 }
 function newGame() {
@@ -102,6 +105,16 @@ function price(S, id, pid) {
   if (S.ev && it.tags.includes(EVENTS[S.ev.i][1])) c *= 2;
   return { c: Math.max(1, Math.round(c)), why };
 }
+// The first thing found of a family is its picture
+function reps(S) { ITEMS.forEach(i => { if (S.got[i.id] && !S.rep[i.fam]) S.rep[i.fam] = i.id; }); return S.rep; }
+const fits = (S, a, b) => { const r = R[key(a, b)]; return !!r && !S.got[r]; }; // these two still make something new
+// A clue shows a family by its picture, and people take the picture for the answer. When it is not, the clue has to say so
+const wrong = (S, x) => { const r = S.clue[x] && S.rep[S.clue[x]]; return r && !fits(S, x, r) ? r : ''; };
+// Everything on the shelf that the clue could mean, as far as the player can know
+function could(S, x, y) {
+  const h = S.hint[x], k = key(x, y); if (!S.clue[x] || BY[y].fam !== S.clue[x] || S.tried[k] || S.mixes[k] || wrong(S, x) === y || !left(S, y)[1]) return false;
+  return !h || (h === x ? y === x : y !== x && y[0] === h[0]);
+}
 function clueFor(S, id) {
   const o = BY[id].uses.filter(([x, r]) => S.got[x] && !S.got[r]);
   if (!o.length) return null;
@@ -111,7 +124,8 @@ function clueFor(S, id) {
 function mix(S, a, b) {
   const k = key(a, b), r = R[k]; S.t = Date.now(); delete S.fresh[a]; delete S.fresh[b];
   if (S.mixes[k]) return { type: 'known', item: r };
-  if (S.tried[k]) return { type: 'again', clue: S.clue[a] ? [a, S.clue[a]] : S.clue[b] ? [b, S.clue[b]] : null };
+  const told = [[a, b], [b, a]].find(([x, y]) => S.clue[x] === BY[y].fam); // this mix followed a clue
+  if (S.tried[k]) return { type: 'again', clue: told ? [told[0], S.clue[told[0]], told[1]] : S.clue[a] ? [a, S.clue[a]] : S.clue[b] ? [b, S.clue[b]] : null };
   if (r) {
     S.mixes[k] = 1;
     if (S.got[r]) { S.coins += 1; return { type: 'other', item: r }; }
@@ -132,9 +146,10 @@ function mix(S, a, b) {
   // the thing without a clue speaks first, so every miss adds something
   const order = S.clue[a] && !S.clue[b] ? [b, a] : [a, b]; let clue = null;
   if (sharper) clue = sharper; else for (const x of order) { const c = clueFor(S, x); if (c) { S.clue[x] = c; clue = [x, c]; break; } }
+  if (told && !sharper) clue = [told[0], S.clue[told[0]], told[1]]; // the answer is about the clue that was followed
   const gone = [];
   S.vis.forEach((v, i) => { if (--v.left <= 0) gone.push(i); });
-  return { type: 'miss', text: PAIRS[k] || pick(SAY.miss), clue, gone };
+  return { type: 'miss', text: PAIRS[k] || pick(told ? SAY.near : SAY.miss), clue, gone };
 }
 function leave(S, i) { S.lost++; if (S.vis[i].any) S.folk[S.vis[i].p].rest = S.turn + 5; S.last = S.vis[i].p; S.vis[i] = null; S.vis[i] = visitor(S); S.t = Date.now(); }
 function offer(S, i, id) {
@@ -226,4 +241,4 @@ function ending(S) { S.end = Date.now(); S.got.Sundry = 1; S.t = Date.now(); S.l
 // Somebody looked after things while the player was away
 function away(S, now = Date.now()) { const h = (now - S.t) / 36e5; if (!S.low.open || !(h >= 5)) return null; const c = Math.min(240, 20 + Math.round(h * 6)); S.coins += c; S.t = now; return { c, text: S.end ? ABSENT.open : ABSENT.shut }; }
 const today = (S, now = new Date()) => { const d = DAYS.find(([t]) => t(now)), k = now.toDateString(); if (!d || S.seen.day === k) return null; S.seen.day = k; return d; };
-if (typeof module !== 'undefined') module.exports = { nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };
+if (typeof module !== 'undefined') module.exports = { reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish,  fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price };

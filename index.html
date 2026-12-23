@@ -105,7 +105,10 @@ header h1{font-size:16px}
 #msg.sw{animation:sw .22s}
 @keyframes sw{from{opacity:0;transform:translateY(5px)}}
 #msg .tip{display:inline-flex;align-items:center;gap:6px;text-align:left;min-height:32px;margin-top:5px;background:#ffe08a;border-radius:9px;padding:3px 10px 3px 6px;font-weight:700;font-size:14px;line-height:1.15}
-#msg .tip span{width:22px;height:22px;flex:none}
+#msg .tip span{width:22px;height:22px;flex:none;position:relative}
+#msg .tip em{font-style:normal}
+#msg.tight h2{font-size:16px;margin-bottom:1px}#msg.tight p{font-size:13px;line-height:1.2}#msg.tight .tip{font-size:12.5px;margin-top:3px;line-height:1.1}#msg.bare>:not(.tip){display:none}
+.no::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);box-shadow:0 0 0 1.5px #ffe08a;transform:rotate(-45deg)}
 .spark{position:absolute;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:6}
 .fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0}
 </style>
@@ -128,6 +131,7 @@ header h1{font-size:16px}
 .t:active{transform:scale(.93)}
 .t.on{box-shadow:0 0 0 4px var(--rim);transform:translateY(-3px)}
 .t.was{opacity:.36}
+.t.may{background:#ffe08a;color:#14284f}
 .t.over{box-shadow:0 0 0 4px var(--red);transform:scale(1.05)}.t.lifted{opacity:.35}
 .lift{width:76px;height:76px;filter:drop-shadow(0 9px 5px rgba(12,26,54,.35))}
 .rule{grid-column:1/-1;font-weight:700;font-size:14px;padding:10px 2px 2px}

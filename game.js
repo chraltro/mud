@@ -73,13 +73,14 @@ function drawShelf(fresh) {
   const on = [], off = []; own.forEach(i => (left(S, i.id)[1] ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
   all.forEach((it, n) => {
     if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
-    const b = tile(it.id), c = S.clue[it.id];
+    const b = tile(it.id), c = S.clue[it.id], no = c && S.hint[it.id] !== it.id && wrong(S, it.id), mark = c ? c + (no || '') : '';
     if (g.children[n] !== b) g.insertBefore(b, g.children[n] || null);
     b.classList.toggle('on', sel === it.id);
     b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
     b.classList.toggle('done', it.fam !== 'lost' && !left(S, it.id)[1]);
     b.classList.toggle('fresh', !!S.fresh[it.id]);
-    if ((b._c || '') !== (c || '')) { b._c = c; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue">${famIcon(c)}</span>`); }
+    b.classList.toggle('may', !!sel && could(S, sel, it.id));
+    if ((b._c || '') !== mark) { b._c = mark; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue${no ? ' no' : ''}">${famIcon(c)}</span>`); }
     if (fresh === it.id) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   });
   while (g.children.length > all.length) g.lastChild.remove();
@@ -88,7 +89,7 @@ function drawShelf(fresh) {
 let famKey;
 repOf = f => S && S.rep[f];
 function drawFams() {
-  FAMS.forEach(f => { if (!S.rep[f]) { const i = ITEMS.find(i => i.fam === f && S.got[i.id]); if (i) S.rep[f] = i.id; } });
+  reps(S);
   const have = FAMS.filter(f => shelf(S).some(i => i.fam === f)), k = have.join();
   if (k !== famKey) { famKey = k; $('fams').innerHTML = `<button data-f="">All</button>` + have.map(f => `<button data-f="${f}" aria-label="${FAM[f][0]}"><span>${famIcon(f)}</span></button>`).join(''); }
   for (const b of $('fams').children) b.classList.toggle('on', (b.dataset.f || null) === fam);
@@ -118,10 +119,15 @@ function drawPurse() {
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
-  m.classList.remove('sw'); void m.offsetWidth; m.classList.add('sw');
+  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); if (m.offsetHeight > room) m.classList.add('bare'); } // long clues get smaller letters, and the clue goes first
+  void m.offsetWidth; m.classList.add('sw');
 }
 // a thing that goes with itself says so; a first letter would send people looking for something they do not have
-const tipFor = ([x, f], short) => S.hint[x] === x ? `<button class="tip" data-clue="${x}"><span>${icon(x)}</span>${short ? 'Wants' : x + ' wants'} another one just like it</button>` : `<button class="tip" data-clue="${x}"><span>${famIcon(f)}</span>${short ? 'Wants' : x + ' wants'} something ${FAM[f][1]}${S.hint[x] ? `, starting with ${S.hint[x][0]}` : ''}</button>`;
+const tipFor = ([x, f, y], short) => {
+  const h = S.hint[x], w = short ? 'Wants' : x + ' wants', no = wrong(S, x), out = [...new Set([no, y])].filter(o => o && !fits(S, x, o) && (!h || o[0] === h[0]));
+  if (h === x) return `<button class="tip" data-clue="${x}"><span>${icon(x)}</span>${w} another one just like it</button>`;
+  return `<button class="tip" data-clue="${x}"><span class="${no ? 'no' : ''}">${famIcon(f)}</span><em>${w} something ${FAM[f][1]}${h ? `, starting with ${h[0]}` : ''}.${out.length ? ` ${out.join(' and ')} will not do.` : ''}</em></button>`;
+};
 function wells(a, b) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x); }); }
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 function idle() {
@@ -170,7 +176,7 @@ function describe(id) {
   if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (LOST[id][2] ? ' Somebody is missing this.' : ''));
   if (id === 'Crystal ball') return msg(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return msg(id, lineOf(S, id));
-  const n = now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} possible right now.` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
+  const n = now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
   msg(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery

@@ -52,7 +52,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 ## How it plays
 
 - **Mixing.** Tap two things, or hold one for 210 ms and drag it. A hit gives coins that grow with the streak. A miss costs each customer one point of patience and gives a clue.
-- **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). When the answer is the thing itself the clue says "another one just like it" instead of a letter. This is what keeps 224 things playable.
+- **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). When the answer is the thing itself the clue says "another one just like it" instead of a letter. A clue shows the family's picture, which is the first thing found in it, and players take the picture for the answer. So when that thing is wrong (`wrong`) the picture is struck out and the clue says "Air will not do". While a thing is held, everything its clue could mean is yellow on the shelf (`could`), and a mix that follows a clue is answered about that clue. This is what keeps 224 things playable.
 - **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
 - **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
@@ -62,7 +62,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 - **Crates.** Nine, always in the order of `CRATES`. Rumours give one working pair for coins, so nobody can get stuck.
 - **Ending.** The Philosopher's stone. The shop stays open afterwards.
 
-The bot's numbers, for comparison after a change: about 650 mixes for a full run, a hit rate that falls from about 53 percent at the start to 26 at the end, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
+The bot's numbers, for comparison after a change: about 540 mixes for a full run, a hit rate that falls from about 53 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
 
 ## The hidden half (the biggest spoiler here)
 
@@ -89,6 +89,7 @@ A thing is one line in `RAW`:
 - **Only add at the end.** The last 32 are the lost things, so new ones come after them. Saves and icons depend on the order. Recipe keys are ordered by position too.
 - Add in blocks of 32, one icon sheet. Until a sheet exists its things show the stand-in shape for their family.
 - A recipe is `A+B`. A thing can be mixed with itself. A pair may only be used once, and `data.js` throws if it is not.
+- **A recipe has to make sense.** Anyone who sees the two things and the result should say "of course". No mammals out of eggs, no recipes that only fill a quota. A joke is fine when it is understood at once. A recipe can be taken out or changed: `fix` cleans old saves, and nobody loses a thing they have.
 - Give each thing three to five recipes. Fewer makes the late game a guessing game.
 - `hot` and `booze` are hidden tags that only decide the aftermath.
 - A new tag needs entries in `WANTS`, `AFTER`, `AFTER2`, `TAGNAME` and `ALSO`.

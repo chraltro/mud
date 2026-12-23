@@ -76,6 +76,7 @@ const QUIP = {
 };
 // What a pair says when it makes nothing. Kept only if it is not a recipe
 const PAIR = {
+  'Water+Paper': 'Paper soup. The words come off first.', 'Fire+Egg': 'Breakfast. Nobody ordered breakfast.', 'Seed+Seed': 'They are waiting for you to do something.',
   'Fire+Ice': 'They are both shouting.', 'Fire+Snow': 'You have made a puddle and some bad blood.', 'Cat+Water': 'Look at its face. No.', 'Cat+Bath': 'You need a doctor and the bath needs a new wall.', 'Dog+Cat': 'You will sleep on the floor. They have the bed.',
   'Knife+Toddler': 'Absolutely not.', 'Egg+Egg': 'Two eggs. They nod.', 'Fish+Bird': 'They meet at the surface. It could never work.', 'Witch+Fire': 'Not again, she says.', 'Vampire+Sun': 'Where did he go? Who left this ash here?', 'Snowman+Sun': 'You monster.', 'Snowman+Fire': 'You monster.',
   'Genie+Bottle': 'He says he only just got out.', 'Apple+Snake': 'This has been tried. It did not end well.', 'Grandmother+Wolf': 'What big teeth. You separate them in time.', 'Wolf+Pig': 'He huffs. She has read the book.', 'Goat+Troll': 'The goat wins. The goat always wins.', 'Goat+Bridge': 'Trip, trap.',

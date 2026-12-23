@@ -17,8 +17,8 @@ function play(smart){const S=E.newGame();const log={};let acts=0,stuck=0,hit=0,m
   const c=CRATES.find(c=>!S.got[c[0]]);if(c&&S.coins>=c[1]){E.buy(S,c[0]);log[c[0]]=[acts,cnt(S)]}
   const open=E.openMixes(S);if(!open.length){stuck++;if(!did){}continue}
   if(dry>=8&&S.coins>E.rumourCost(S)+0){const r=E.rumour(S);if(r){rum++;E.mix(S,r[0],r[1]);dry=0;continue}}
-  const own=Object.keys(S.got).filter(x=>E.left(S,x)[1]);let a,b,n=0;
-  do{ if(smart&&Object.keys(S.clue).length&&Math.random()<.85){a=p(Object.keys(S.clue));const c=Object.keys(S.got).filter(x=>BY[x].fam===S.clue[a]&&(!S.hint[a]||x[0]===S.hint[a][0])&&!S.tried[key(a,x)]&&!S.mixes[key(a,x)]);b=c.length?p(c):p(own)}else{a=p(own);b=p(own)}n++}while((S.tried[key(a,b)]||S.mixes[key(a,b)])&&n<200);
+  E.reps(S);const own=Object.keys(S.got).filter(x=>E.left(S,x)[1]);let a,b,n=0;
+  do{ if(smart&&Object.keys(S.clue).length&&Math.random()<.85){a=p(Object.keys(S.clue));const c=Object.keys(S.got).filter(x=>E.could(S,a,x));b=c.length?p(c):p(own)}else{a=p(own);b=p(own)}n++}while((S.tried[key(a,b)]||S.mixes[key(a,b)])&&n<200);
   const m=E.mix(S,a,b);const q=Math.floor(cnt(S)/32);bucket[q]=bucket[q]||[0,0];
   if(m.type==='new'){hit++;maxdry=Math.max(maxdry,dry);dry=0;bucket[q][0]++}else if(m.type==='miss'){miss++;dry++;bucket[q][1]++;m.gone.forEach(i=>E.leave(S,i))}
  }return{n:cnt(S),acts:full||acts,below:{...L,ropes,rmax,found:B.found(S),given:B.given(S),total:acts},stuck,hit,miss,rum,maxdry,coins:S.coins,sales:S.sales,lost:S.lost,rid:S.riddles,sto:Object.values(S.folk).filter(f=>f.step>=3).length,burnt:Object.values(S.folk).filter(f=>f.home).length,deeds:(require('../data.js').newDeeds(S),Object.keys(S.deeds).length),log,bucket}}
