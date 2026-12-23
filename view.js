@@ -1,6 +1,6 @@
 // The view: a wide strip of land on the Village page. Whatever has been discovered stands in it.
 // viewHTML(S, now) draws it, viewStart(el) after it is in the page, viewTap(target, S) on a click.
-const VW = 1440, VSHOP = 720, VDRY = 1186; // width in px, middle of the shop, where the land stops as long as there is no Sea
+const VW = 1440, VSHOP = 720, VDRY = 992; // width in px, middle of the shop, where the land stops as long as there is no Sea
 // Empty space under the painting inside an icon's 176 px cell, where it is more than a sliver
 const VPAD = { Desert: 18, Mountain: 20, Volcano: 25, Rainbow: 33, Stone: 14, Bridge: 44, Swamp: 7, Farm: 12, Forest: 15, Sheep: 11, Pig: 22, Cow: 7, Snail: 26, Hedgehog: 19, Crab: 14, Whale: 9, Shark: 25, Fish: 29, Treasure: 5, Harbour: 8, Island: 8, City: 6, Garden: 14, Butterfly: 23, Beehive: 13, Band: 22, Family: 20, Troll: 13, Golem: 10, Frog: 10, Mud: 18, Train: 19, Fog: 36, Kraken: 12, Grass: 18, Dinosaur: 8 };
 const VLEFT = 'Cow Horse Pig Sheep Chicken Duck Wolf Fox Snail Hedgehog Dinosaur Shark Whale Fish Unicorn Train Goat Comet'.split(' '); // painted looking left
@@ -141,7 +141,7 @@ function viewHTML(S, now = new Date()) {
     L.sky += vPut(icon('Sun'), { v: 'Sun', x: Math.round(150 + t * 1140), b: Math.round(96 + Math.sin(t * Math.PI) * 86), s: 46, z: 2, cls: g.Ragnarok ? 'vw-bite' : '' });
   }
   VIEW.forEach(([id, x, b, s, m, , e = {}], n) => {
-    if (!g[id] || id === S.body || e.sea && !sea || e.at && (e.at === 'night') !== night) return;
+    if (!g[id] || id === S.body || (e.sea || x > VDRY - 20) && !sea || e.at && (e.at === 'night') !== night) return;
     [[x, b, s], ...e.more || []].forEach((p, k) => {
       L[e.g || 'near'] += vPut(icon(id), { v: id, x: p[0], b: Math.max(p[1], 21), s: p[2], m, n: n + k * 2, pad: VPAD[id], d: e.d, t: e.t, z: e.z, f: VLEFT.includes(id) ? -1 : 1, cls: (e.wet ? 'vw-wet' : '') + (e.g || /fly|float|hop|flat|mist|tilt/.test(m) || /Bridge|Swamp|Owl|Monkey|Kite|Farm/.test(id) ? ' vw-noshade' : '') });
     });

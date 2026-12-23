@@ -18,23 +18,33 @@ The player must never see how much there is: no totals, no empty slots, no names
 | --- | --- |
 | `data.js` | All content: things, recipes, requests, aftermaths, people, stories, riddles, events, deeds, icon prompts |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
-| `art.js` | Icon lookup, villager heads, houses, stand-in shapes |
-| `game.js` | Screen, touch, sound, saving, icon sheet loader |
-| `index.html` | Markup and CSS |
+| `below.js` | All content of the hidden half: cellar, lost things, Nobody, odd events, dates, special miss lines, greetings after the ending |
+| `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
+| `view.js`, `view.css` | The land on the village page: where each thing stands and what it says when tapped |
+| `game.js` | Screen, touch, sound, saving, icon sheet loader. Shares what others need through `window.__game` (`G`) |
+| `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, odd events |
+| `index.html` | Markup and the shop's CSS |
+| `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new file must be added to the list in `sw.js` |
 | `icons/sheet1-7.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
-| `art/sheet1-7.png` | The painted originals |
+| `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
+| `scenes/` | Big pictures: the two strips of land |
+| `art/` | The painted originals, and `PROMPTS.md` with the prompts for the pictures that are missing |
 | `tools/`, `tests/` | See Commands |
 
-The four scripts are plain scripts that share globals and load in the order data, engine, art, game. `data.js` and `engine.js` also load in Node.
+The scripts are plain scripts that share globals and load in the order data, below, engine, art, view, game, stage. The first three also load in Node.
 
 ## Commands
 
     python3 -m http.server 8000      run it
     node tools/check.js              content check, instant
-    node tools/sim.js                a bot plays 12 full games, about a minute
+    node tools/sim.js                a bot plays 12 full games, cellar and ending too, about a minute
+    node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
-    python3 tests/play.py            browser test with touch, needs Playwright
+    python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
+    python3 tests/play.py shop       one half of it, the other is `cellar`. Run both at once
     python3 tools/icons.py art/sheet8.png 8     cut a new sheet
+    python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
+    python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
 
 Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, prices or clues, and `play.py` after touching anything on screen.
 
@@ -42,6 +52,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 
 - **Mixing.** Tap two things, or hold one for 210 ms and drag it. A hit gives coins that grow with the streak. A miss costs each customer one point of patience and gives a clue.
 - **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). This is what keeps 224 things playable.
+- **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
 - **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
 - **Stories.** Fourteen villagers, three requests each (`STORIES`). A request only comes up when the shelf can answer it within two mixes.
@@ -52,21 +63,43 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 
 The bot's numbers, for comparison after a change: about 650 mixes for a full run, a hit rate that falls from about 53 percent at the start to 26 at the end, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
 
+## The hidden half (the biggest spoiler here)
+
+The shop belongs to two people. Sundry made two helpers in 1887: Nobody, who got the breath and no body, and Mud, who is the player. Sundry went down to the cellar for string and left a note saying five minutes. The game never says who the player is until the ending. It only hints: the sign, the miss lines, the parcel, the window frame round the village, which goes away afterwards.
+
+- **Way in.** The Key opens the hatch at the bottom of the shelf (`S.low.open`).
+- **Cellar.** Three voices each say what they were last seen with. Tie a thing from the shelf to the rope. Right thing: the lost thing comes up. Wrong thing: a family, then a first letter, the same way clues work upstairs (`lower`, `asks`). Rope costs coins.
+- **Lost things.** 32, family `lost`, not mixable. Fourteen belong to a villager and are given back upstairs for a memory. The rest can be sold.
+- **Nobody** is the stranger. After eight riddles and with the hatch open he asks for nothing: tap him with empty hands. Then four wishes as things are given back, the last one a body (`BODY`).
+- **Ending** (`last` in `stage.js`). With a body for Nobody, lower Mud. The player has to tap the word Mud on the sign. Afterwards `S.end` is set, Sundry sits at the hatch and passages can be bought.
+- **Tune.** Every hit in a streak plays one bar. One note stays silent until the piano key is given back.
+- **Odd events** (`ODDS` in `stage.js`, words in `ODD`): one now and then, only when nothing else is going on. `__game.odd('goose')` plays one, `__game.fx('rain')` plays weather.
+- **Dates.** `DAYS` in `below.js`, once a day. A visitor of the season comes between 20 and 27 December.
+
+The bot finishes the ending in every game, at about the time the shelf is full, using about 70 ropes.
+
 ## Adding content
 
 A thing is one line in `RAW`:
 
     name | family | colour | second colour | tags | recipes | line | what the icon shows
 
-- **Only add at the end.** Saves and icons depend on the order. Recipe keys are ordered by position too.
+- **Only add at the end.** The last 32 are the lost things, so new ones come after them. Saves and icons depend on the order. Recipe keys are ordered by position too.
 - Add in blocks of 32, one icon sheet. Until a sheet exists its things show the stand-in shape for their family.
 - A recipe is `A+B`. A thing can be mixed with itself. A pair may only be used once, and `data.js` throws if it is not.
 - Give each thing three to five recipes. Fewer makes the late game a guessing game.
 - `hot` and `booze` are hidden tags that only decide the aftermath.
-- A new tag needs entries in `WANTS`, `AFTER`, `AFTER2` and `TAGNAME`.
-- A new person needs a `style` in `head()` in `art.js` and a story.
+- A new tag needs entries in `WANTS`, `AFTER`, `AFTER2`, `TAGNAME` and `ALSO`.
+- A new person needs a painted face (or a `style` in `head()` in `art.js`) and a story.
+- A new thing can get a place on the land: one line in `VIEW` in `view.js`.
 
 The jokes are dry, short and told straight. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
+
+## Pictures
+
+Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art in code. Until a picture exists the game leaves it out or uses an icon that is already painted (`pix` in `stage.js`, `fig` in `art.js`).
+
+Still missing, prompts 3 to 7 in `art/PROMPTS.md`: the closed shop (`SCENES.shutter`), icon sheet 8, the figures (`FIGSHEET`), the cellar (`SCENES.cellar`), the last picture (`SCENES.finale`). To add one: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
 ## Icons
 
@@ -82,6 +115,8 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.
+- Settings, Move your shop, copies a save as text and pastes it on another device.
+- `S.low`, `S.back`, `S.seen`, `S.nob`, `S.body`, `S.end`, `S.goose`, `S.cards` belong to the hidden half. `mud-and-sundry-before` remembers that a shop was emptied.
 
 ## Look
 
@@ -91,10 +126,14 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 
 - Tested in Chromium at phone size with simulated touch. Never run on a real iPhone or Android phone, so hold-to-drag and sound need a check there.
 - The bot measures pacing. It cannot tell whether the late game is fun.
-- No offline support or home screen install yet. No service worker, no manifest.
+- Offline play was tested in Chromium only.
 - The avalanche icon is cut off straight on its right side in the original painting.
-- Coins pile up late in the game, with nothing left to buy after the last crate except rumours.
+- Late coins go to rope and, after the ending, passages. Whether that is enough is unknown.
+
+## Hosting
+
+https://mud.demant.app, a Coolify app that builds the `Dockerfile` and deploys on every push to the branch `claude/admiring-knuth-6vcqr2`. If that branch is merged or deleted, point the app at `main` in Coolify. Only the game is served: no `art/`, tools, tests or notes. nginx sends `no-cache`, so a reload always gets the newest version.
 
 ## The other copy
 
-The game also runs as a private claude.ai artifact, "Mud and Sundry", made from the same files (without `art/`, `tools/` and `tests/`). The two are not linked: a change here does not reach the artifact, and saves do not move between them.
+The game also runs as a private claude.ai artifact, "Mud and Sundry", made from an older version of the same files. The two are not linked: a change here does not reach the artifact, and saves do not move between them.
