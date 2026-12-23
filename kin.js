@@ -26,7 +26,7 @@ const ACROSS = {
       { text: 'Soot looks at it for a long time. Then it takes it.', hold: 1800, tune: 1 }, { fig: 'sootsmile', text: '"It does not show," says Soot. It turns your hand over. "It does not show on you at all."' },
       { fig: 'soot', text: '"I opened for one day," it says. "By noon everything in there was black. They were so angry. So I closed, and waited for him to come back. He said five minutes."' },
       { text: 'The glass is clean now, and the light falls on the note. The signature has run all the way down the door and out over the step. Soot has looked at it every day. "I think it was a short name," it says.' },
-      { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'All of them are black. That is the point.', hold: 2600 }
+      { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'They are all black. Soot names a price.', hold: 2600 }
     ],
     open: ['Soot sells umbrellas, liquorice and shoes. Everything is black. There is a queue.', 'Soot has put up a sign. TOUCH EVERYTHING.', 'Soot has shaken hands with eleven people today. It has written them down.', 'There is a cake of soap in Soot\'s window. It is not for sale. It is there to be looked at.', 'Soot waves. There is a mark on the glass at the exact height.']
   },
@@ -77,7 +77,7 @@ const ACROSS = {
 };
 
 // The stranger, once somebody has come out. He says this before he asks his riddle
-const KINLINES = ['You have been across the street. No. Do not tell me.', 'Was it angry? I would have been.', 'I only went to get help. I am still on my way back.', 'I know what five minutes is now. I did not know it then.', 'Is it warm in there, at least?'];
+const KINLINES = ['You have been across the street. No. Do not tell me.', 'Was it angry? I would have been.', 'I keep meaning to go over. What does one bring?', 'How long is five minutes, would you say? I ask them all.', 'Is it warm in there, at least?'];
 
 // All four on one quay
 const TOWALL = 'He has measured his rope. He says there is one thing he has always wanted to try.';
