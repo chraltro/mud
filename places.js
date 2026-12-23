@@ -1,0 +1,29 @@
+// How the four places hang together: what belongs to a place, travel, the trunk and the ways to make things out of one thing.
+// The village itself is in data.js and below.js. Each other place is one file that calls grow().
+if (typeof module !== 'undefined') Object.assign(globalThis, require('./below.js'));
+
+// Everything that has its own version in every place. here(S) gives the one the shop is in
+const PLACE = {}, ONE = {}; // ONE: thing -> what one thing alone can turn into
+const here = S => PLACE[S.place] || PLACE.home, home = S => here(S) === PLACE.home;
+PEOPLE.forEach(p => p.at = p.id === 'stranger' ? '*' : 'home');
+PLACE.home = { id: 'home', name: 'The village', short: 'Village', to: 'the village', from: 'the village', road: 'Where you came from.', BACK: ['The captain ties you up where you were. There is a square on the quay that has stayed dry.', 'Everybody has been standing outside, looking at the place where the shop was. They act as if they were just passing.', 'You are back. Somebody has left a pear on the step.', 'It smells of rain and bread. It is a little longer than you remember.'], START, CRATES, WANTS, AFTER, AFTER2, ALSO, EVENTS, SAY, DEEP, DOWN, HATCH, KEY: 'Key', FIRST: ['anton', 'build'], WIN: "Philosopher's stone" };
+
+function grow(id, d) {
+  const last = FAMS.pop(); Object.assign(FAM, d.FAM); FAMS.push(...Object.keys(d.FAM), last); // the lost ones stay last
+  d.THINGS = plant(d.RAW, id); delete d.RAW; d.THINGS.forEach(i => { if (i.fam === 'lost') i.depth = 10; }); Object.assign(ONE, d.ONE); deepen(d.START, d.CRATES, d.ONE);
+  d.PEOPLE.forEach(p => { p.at = id; }); PEOPLE.push(...d.PEOPLE); Object.assign(STORIES, d.STORIES); Object.assign(RIDDLES, d.RIDDLES); Object.assign(LOST, d.LOST); Object.assign(LINES, d.LINES); Object.assign(TAGNAME, d.TAGNAME);
+  for (const p in d.QUIP) QUIP[p] = Object.assign(QUIP[p] || {}, d.QUIP[p]);
+  for (const k in d.PAIR) { PAIR[k] = d.PAIR[k]; const [a, b] = k.split('+'), q = key(a, b); if (!R[q]) PAIRS[q] = d.PAIR[k]; }
+  DEEDS.push(...d.DEEDS.map(q => [q[0], q[1], q[2], q[3] || id]));
+  d.ACROSS = ACROSS[id]; (d.LEAVE || []).forEach((a, n) => { if (a) d.ACROSS.steps[n].any = a; }); // what will do on the doorstep of the closed shop
+  d.SAY = Object.assign({}, SAY, d.SAY); d.DOWN = Object.assign({}, DOWN, d.DOWN); d.id = id; PLACE[id] = d;
+  while (SHEETS.length < ITEMS.length / 32) SHEETS.push(sheetPrompt(SHEETS.length));
+}
+
+// What stays behind when the shop is towed away, and is there again when it comes back
+// A place is only for sale when its pictures are painted. ?everywhere in the address opens them all, for trying things out
+const READY = ['home'], openTo = p => READY.includes(p) || READY.all;
+if (typeof location !== 'undefined' ? /everywhere/.test(location.search) : true) READY.all = 1; // and so does Node, for the bot
+const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare'];
+const TRUNK = 4;
+if (typeof module !== 'undefined') module.exports = { READY, openTo, PLACE, ONE, here, home, grow, LOCAL, TRUNK };

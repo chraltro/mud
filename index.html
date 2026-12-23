@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Mud">
 <link rel="stylesheet" href="view.css">
 <link rel="stylesheet" href="stage.css">
+<link rel="stylesheet" href="places.css">
 <style>
 /* Source: a village grocer's stall. Enamel signs and trays (white, cobalt rim), a yellow painted wall, a red striped awning. */
 :root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#69c410;--veil2:0;--tint:#0000}
@@ -146,13 +147,13 @@ nav button{height:58px;display:flex;flex-direction:column;align-items:center;jus
 nav svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:11px;height:11px;border-radius:50%;background:#ffc928}
 </style>
-<div id="fams" role="group" aria-label="Show one family"></div>
-<main id="shelf"><div id="grid"></div><div id="floor"><button id="hatch" aria-label="A hatch in the floor"></button><button id="parcel" aria-label="A parcel"></button></div></main>
+<div id="row"><button id="alone" hidden></button><div id="fams" role="group" aria-label="Show one family"></div></div>
+<main id="shelf"><div id="grid"></div><div id="floor"><button id="hatch" aria-label="A hatch in the floor"></button><button id="across" hidden aria-label="The closed shop across the street"></button><button id="parcel" aria-label="A parcel"></button></div></main>
 <div id="toast" role="status"></div>
 <nav>
 <button id="nBoat" data-open="boat"><svg viewBox="0 0 24 24"><path d="M3 15h18l-3 5H6zM12 15V3l7 9h-7M9 12h3"/></svg>Boat</button>
 <button data-open="book"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg>Book</button>
-<button data-open="village"><svg viewBox="0 0 24 24"><path d="M2 20V11l5-4 5 4v9M12 20v-6l5-4 5 4v6zM2 20h20M6 20v-4h2v4"/></svg>Village</button>
+<button data-open="village" id="nPlace"><svg viewBox="0 0 24 24"><path d="M2 20V11l5-4 5 4v9M12 20v-6l5-4 5 4v6zM2 20h20M6 20v-4h2v4"/></svg><span>Village</span></button>
 <button data-open="more"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/></svg>Settings</button>
 </nav>
 
@@ -204,6 +205,7 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 @keyframes crate{12%{transform:rotate(-7deg)}25%{transform:rotate(7deg)}38%{transform:rotate(-8deg)}52%{transform:rotate(8deg)}68%{transform:scale(1.15);opacity:1}100%{transform:scale(1.7);opacity:0}}
 @media (prefers-reduced-motion:reduce){#reveal .crate{display:none}}
 </style>
+<section id="door" aria-label="The closed shop" hidden></section>
 <section id="cellar" aria-label="The cellar" hidden></section>
 <div id="scene" role="dialog" aria-live="polite"></div>
 <button id="shut" hidden aria-label="Open the shop"></button>
@@ -213,10 +215,13 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 </div>
 <script src="data.js"></script>
 <script src="below.js"></script>
+<script src="places.js"></script>
+<script src="kin.js"></script>
 <script src="engine.js"></script>
 <script src="art.js"></script>
 <script src="view.js"></script>
 <script src="game.js"></script>
 <script src="stage.js"></script>
+<script src="roam.js"></script>
 </body>
 </html>

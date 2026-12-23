@@ -2,15 +2,19 @@
 {
 const G = window.__game, { $, app, calm, msg, box, tone, snd } = G, rnd = (a, b) => a + Math.random() * (b - a), wait = ms => new Promise(r => setTimeout(r, ms));
 // pictures that are not painted yet are left out, the words carry the scene alone
-const pix = (n, alt) => FIGSHEET ? fig(n) : alt && (BY[alt].fam !== 'lost' || SHEETN > 7) ? icon(alt) : '';
+const pix = (n, alt) => FIGSHEET ? fig(n) : alt && (BY[alt].fam !== 'lost' || painted(7)) ? icon(alt) : '';
 const buzz = p => { try { navigator.vibrate?.(p); } catch (e) {} };
 
-/* ---------- the tune: eight bars in three four. One note is missing until somebody gets a piano key back ---------- */
-const BARS = [[[0, 1], [4, 1], [7, 1]], [[9, 1.5], [7, .5], [4, 1]], [[5, 1], [4, 1], [2, 1]], [[0, 3]], [[7, 1], [12, 1], [11, 1]], [[9, 1.5], [7, .5], [5, 1]], [[4, 1], [7, 1], [2, 1]], [[0, 3]]];
+/* ---------- the tunes: eight bars in three four, all over the same chords, so that they can be played on top of each other.
+   In the village one note is missing until somebody gets a piano key back ---------- */
+const TUNES = { home: [[[0, 1], [4, 1], [7, 1]], [[9, 1.5], [7, .5], [4, 1]], [[5, 1], [4, 1], [2, 1]], [[0, 3]], [[7, 1], [12, 1], [11, 1]], [[9, 1.5], [7, .5], [5, 1]], [[4, 1], [7, 1], [2, 1]], [[0, 3]]],
+  city: [[[-12, .5], [-5, .5], [0, .5], [-5, .5], [4, .5], [0, .5]], [[-7, .5], [0, .5], [5, .5], [0, .5], [9, 1]], [[-5, .5], [2, .5], [7, .5], [2, .5], [11, 1]], [[-12, .5], [-5, .5], [0, 2]], [[-8, .5], [-1, .5], [4, .5], [-1, .5], [7, 1]], [[-7, .5], [0, .5], [5, .5], [9, .5], [5, 1]], [[-5, .5], [2, .5], [5, .5], [11, .5], [7, 1]], [[-12, .5], [-5, .5], [0, 2]]],
+  sea: [[[12, 2], [7, 1]], [[9, 2], [12, 1]], [[14, 1.5], [12, .5], [11, 1]], [[7, 3]], [[16, 2], [14, 1]], [[12, 2], [9, 1]], [[11, 1], [9, 1], [7, 1]], [[12, 3]]],
+  night: [[[24, .5], [23, .5], [19, 2]], [[21, 1], [17, 2]], [[19, .5], [21, .5], [23, 2]], [[24, 3]], [[23, .5], [19, .5], [16, 2]], [[21, 1], [24, 2]], [[23, 1], [26, 1], [19, 1]], [[24, 1], [16, 2]]] };
 const CHORDS = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7], [4, 7, 12], [5, 9, 12], [7, 11, 14], [0, 7, 12]], HOLE = 12, hz = n => 587.33 * 2 ** (n / 12), dark = n => ({ 4: 3, 9: 8, 11: 10 }[n] ?? n);
 function bar(i, at = 0, beat = .13, o = {}) {
-  let t = at; i %= 8;
-  for (const [n, d] of BARS[i]) { if (n !== HOLE || G.S.back['A piano key'] || o.whole) box(hz((o.dark ? dark(n) : n) + (o.shift || 0)), t, o.len || Math.max(.7, d * beat * 1.6), o.vol || .13); t += d * beat; }
+  let t = at; i %= 8; const at0 = o.tune || G.S.place, BARS = TUNES[at0]; if (at0 === 'city' && !o.len) o = { ...o, len: .28 };
+  for (const [n, d] of BARS[i]) { if (n !== HOLE || at0 !== 'home' || G.S.back['A piano key'] || o.whole) box(hz((o.dark ? dark(n) : n) + (o.shift || 0)), t, o.len || Math.max(.7, d * beat * 1.6), o.vol || .13); t += d * beat; }
   if (o.chords || BARS[i].length === 1) CHORDS[i].forEach((n, k) => box(hz((o.dark ? dark(n) : n) - 12 + (o.shift || 0)), at + (o.chords ? k * beat : k * .05), o.chords ? beat * 3 : .8, (o.vol || .13) * .55));
   return t;
 }
@@ -33,13 +37,13 @@ function fx(kinds) {
     $('fx').append(d); setTimeout(() => d.classList.add('off'), 6500); setTimeout(() => d.remove(), 7600);
   }
 }
-G.fx = fx; G.on.made = id => MADE[id] && fx(MADE[id]);
+G.fx = fx; G.on.made = id => { const m = MADE[id] || (here(G.S).MADE || {})[id]; if (m) fx(m); };
 
 /* ---------- scenes: one thing at a time, tap to go on ---------- */
 // the last picture, and a camera over it. at: where to look, in parts of the picture, and how close. Without at, all of it
-function camera(at) {
+function camera(at, pic = 'finale') {
   const p = $('scene').firstChild.firstChild, W = $('scene').clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
-  if (!p.style.backgroundImage) p.style.backgroundImage = `url(${SCENES.finale})`;
+  if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); }
   const [x, y, z] = at || [.5, 0, all], w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
   p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
 }
@@ -49,7 +53,7 @@ function scene(list, done) {
   step = force => {
     if (!force && performance.now() < ready) return; const s = list[++i];
     if (!s) { step = null; el.className = ''; done && done(); return; }
-    if (s.cam !== undefined) camera(s.cam);
+    if (s.cam !== undefined && SCENES[s.photo || 'finale']) camera(s.cam, s.photo);
     el.lastChild.innerHTML = (s.pic ? `<div class="pic${s.move ? ' ' + s.move : ''}">${s.pic}</div>` : '') + (s.title ? `<h2>${s.title}</h2>` : '') + `<p class="${s.hand ? 'hand' : ''}">${s.text || ''}</p>`;
     el.className = 'on' + (s.cam !== undefined ? ' wide' : '') + (s.cls ? ' ' + s.cls : ''); ready = performance.now() + (s.hold || 450); s.go && s.go();
   };
@@ -78,23 +82,24 @@ function morning() {
 let said = {};
 const next = (k, list) => list[(said[k] = (said[k] ?? -1) + 1) % list.length], lineFor = (k, table) => next(k + table.findIndex(([t]) => t(G.S)), table.find(([t]) => t(G.S))[1]);
 G.on.draw = () => {
-  const S = G.S, h = $('hatch'), p = $('parcel'), k = [S.end ? 'he' : S.low.open ? 'open' : 'shut', !!FIGSHEET].join(); if (h.dataset.k === k) return; h.dataset.k = k;
-  h.className = S.end ? 'he' : FIGSHEET ? 'pic' : 'plain' + (S.low.open ? ' ajar' : ''); h.innerHTML = S.end ? pix('sundrysit', 'Sundry') || '<span class="hand">S.</span>' : FIGSHEET ? fig(S.low.open ? 'hatchopen' : 'hatch') : '';
-  p.className = FIGSHEET ? 'pic' : 'plain'; p.innerHTML = FIGSHEET ? fig('parcel') : '<span class="hand">for</span>'; p.hidden = !!S.end; app.classList.toggle('over', !!S.end);
+  const S = G.S, up = S.end && home(S), h = $('hatch'), p = $('parcel'), k = [up ? 'he' : S.low.open ? 'open' : 'shut', S.place, !!S.end].join(); G.on.floor?.(); if (h.dataset.k === k) return; h.dataset.k = k;
+  h.className = up ? 'he' : FIGSHEET ? 'pic' : 'plain' + (S.low.open ? ' ajar' : ''); h.innerHTML = up ? pix('sundrysit', 'Sundry') || '<span class="hand">S.</span>' : FIGSHEET ? fig2((S.low.open ? 'hatchopen-' : 'hatch-') + S.place) || fig(S.low.open ? 'hatchopen' : 'hatch') : '';
+  p.className = FIGSHEET ? 'pic' : 'plain'; p.innerHTML = FIGSHEET ? fig('parcel') : '<span class="hand">for</span>'; p.hidden = !!S.end || !home(S); app.classList.toggle('over', !!S.end);
 };
 const knock = (n = 3, gap = .34) => { for (let i = 0; i < n; i++) { tone(92, i * gap, .1, 'triangle', .34, 60); setTimeout(() => { const h = $('hatch'); h.classList.remove('knock'); void h.offsetWidth; h.classList.add('knock'); buzz(18); }, i * gap * 1000); } };
 G.on.hatch = () => {
   const S = G.S, s = G.sel;
-  if (S.end) { snd.pick(); return msg('Sundry', next('he', SUNDRY), '<button class="tip" data-down>Go down to the cellar</button>'); }
+  if (S.end && home(S)) { snd.pick(); return msg('Sundry', next('he', SUNDRY), '<button class="tip" data-down>Go down to the cellar</button>'); }
   if (S.low.open) { if (s) G.drop(); return down(); }
-  if (s === 'Key') { G.drop(); return unlock(); }
+  if (s === here(S).KEY) { G.drop(); return unlock(); }
   tone(110, 0, .08, 'triangle', .3, 70); $('hatch').classList.remove('knock'); void $('hatch').offsetWidth; $('hatch').classList.add('knock');
-  msg('', s ? 'It does not fit the lock.' : lineFor('hatch', HATCH));
+  msg('', s ? 'It does not fit the lock.' : lineFor('hatch' + S.place, here(S).HATCH));
 };
 $('hatch').addEventListener('click', G.on.hatch); $('parcel').addEventListener('click', () => { snd.pick(); msg('', lineFor('parcel', PARCEL)); });
 $('msg').addEventListener('click', e => { if (e.target.closest('[data-down]')) down(); });
 function unlock() {
   const S = G.S; S.low.open = 1;
+  if (!home(S)) return scene(here(S).UNLOCK.map(([x, t, o = {}]) => ({ pic: x ? icon(x) : '', text: t, ...o, go: () => tone(o.low || 420, 0, o.low ? 1.6 : .08, 'triangle', .2, o.low ? 40 : 300) })), () => { G.save(); G.draw(); down(); });
   scene([
     { pic: icon('Key'), text: 'It fits.', go: () => { tone(900, 0, .05, 'square', .06); tone(620, .16, .07, 'square', .07); } },
     { text: 'It was locked from the other side.', go: () => tone(60, 0, 1.6, 'triangle', .22, 40) },
@@ -118,11 +123,11 @@ const light = (x, y) => { const l = $('lamp'); if (l) l.style.transform = `trans
 const rest = () => { const h = $('hole')?.getBoundingClientRect(), b = C.getBoundingClientRect(); if (h) light(h.left - b.left + h.width / 2, h.top - b.top + h.height / 2); };
 function down() {
   const S = G.S; if (!C.hidden) return; S.low.trips++; asks(S); G.save(); bait = lfam = null; busy = 0; dimmed = 0;
-  C.innerHTML = `<div id="cave"><div class="bg" style="background-image:url(${SCENES.cellar})"></div><div id="eyes"><span class="stray">${fig('eyes2')}</span></div></div><div id="lamp"></div><div id="ltop"><button id="up">Up</button><p id="beam" class="hand">Where did you last see it?</p><b id="lcoin"></b></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="voices"></div><div id="lsay" aria-live="polite"></div><div id="lfams"></div><div id="lgrid"></div>`;
+  C.innerHTML = `<div id="cave"><div class="bg" style="background-image:url(${SCENES['cellar_' + S.place] || SCENES.cellar})"></div><div id="eyes"><span class="stray">${fig('eyes2')}</span></div></div><div id="lamp"></div><div id="ltop"><button id="up">Up</button><p id="beam" class="hand">${here(S).DOWN.beam || "Where did you last see it?"}</p><b id="lcoin"></b></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="voices"></div><div id="lsay" aria-live="polite"></div><div id="lfams"></div><div id="lgrid"></div>`;
   C.hidden = false; void C.offsetWidth; C.classList.add('on'); breath(1); voices(); shelfBelow(); rest();
-  lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 ? 'There is a hole in the floor, and a rope. Lost things are down there, and they talk. Tie on what one of them was last seen with, and it will hold on.' : STEPS(S.low.trips) + ' Tie something to the rope.' : DOWN.quiet);
+  lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 ? here(S).DOWN.first || 'There is a hole in the floor, and a rope. Lost things are down there, and they talk. Tie on what one of them was last seen with, and it will hold on.' : STEPS(S.low.trips) + ' Tie something to the rope.' : here(S).DOWN.quiet); C.dataset.place = S.place; if (S.table && home(S) && !S.step13) lsay(STEP13.ask, `<button class="btn" data-deeper>${STEP13.button}</button>`);
 }
-function up() { breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && G.S.low.trips === 4) msg('', 'Twelve steps up.'); }
+function up() { breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', 'Twelve steps up.'); }
 const lsay = (t, b = '') => { $('lsay').innerHTML = `<p>${t}</p>${b}`; $('lcoin').innerHTML = COIN + G.S.coins; };
 const look = {}, gaze = x => { if (look[x] === undefined) { const used = G.S.low.ask.filter(y => y !== x).map(y => look[y]); look[x] = [0, 1, 2, 3].map(n => (BY[x].i + n) % 4).find(n => !used.includes(n)); } return fig('eyes' + look[x]); }; // no two of them look alike
 function voices(hit) { // what they say stands under the hole, and they sit in the niches
@@ -147,14 +152,14 @@ async function go() {
   if (busy || !bait) return; const S = G.S, id = bait, r = lower(S, id), h = $('hole').firstChild; if (r.type === 'poor') return lsay('Rope costs money, and you have none.'); if (r.type === 'again') { snd.no(); return lsay(r.text); }
   busy = 1; bait = null; if (r.type === 'sundry') { breath(0); return last(); } G.save(); lsay('Down.'); h.className = 'bait gone'; for (let i = 0; i < 6; i++) tone(210 - i * 22, i * .13, .06, 'triangle', .13); await wait(calm ? 500 : 1500); if (C.hidden) return;
   if (r.type === 'none') { h.className = 'bait back'; tone(120, 0, .2, 'triangle', .16, 90); voices(r.hit); lsay(r.text + (r.hit ? ' One of them stopped to listen.' : '')); await wait(500); h.className = 'bait'; h.innerHTML = ''; shelfBelow(); busy = 0; maybeDark(); return; }
-  $('hole').classList.add('tight'); buzz([60, 40, 120]); tone(64, 0, 1.1, 'triangle', .3, 50); lsay(r.type === 'tug' ? 'The rope goes tight.' : DOWN.up[0]); await wait(r.type === 'tug' ? 2600 : 1100); $('hole').classList.remove('tight'); h.className = 'bait'; h.innerHTML = ''; busy = 0; if (C.hidden) return;
+  $('hole').classList.add('tight'); buzz([60, 40, 120]); tone(64, 0, 1.1, 'triangle', .3, 50); lsay(r.type === 'tug' ? 'The rope goes tight.' : here(G.S).DOWN.up[0]); await wait(r.type === 'tug' ? 2600 : 1100); $('hole').classList.remove('tight'); h.className = 'bait'; h.innerHTML = ''; busy = 0; if (C.hidden) return;
   if (r.type === 'tug') { lsay(r.text); return shelfBelow(); }
-  const own = LOST[r.item][2]; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? ' Somebody up there is missing this.' : ''), then: () => { voices(); shelfBelow(); lsay(S.low.ask.length ? 'The rope is a little longer now.' : DOWN.quiet); } }); melodyBit();
+  const own = LOST[r.item][2]; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? ' Somebody up there is missing this.' : ''), then: () => { voices(); shelfBelow(); lsay(S.low.ask.length ? 'The rope is a little longer now.' : here(S).DOWN.quiet); } }); melodyBit();
 }
 const melodyBit = () => { bar(found(G.S) % 8, .5, .2, { dark: 1, vol: .1 }); };
 // once in a while the light goes, and something has changed places
 function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay('The light went.'); setTimeout(() => { if (!C.hidden) { L.ask.push(L.ask.shift()); voices(); } }, 700); setTimeout(() => { if (C.hidden) return; C.classList.remove('out'); breath(1); lsay('There. Everything is where it was. Nearly.'); busy = 0; }, 2600); }, 700); }
-C.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lgrid').scrollTop = 0; } });
+C.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return; if ('deeper' in t.dataset) return G.on.deeper(); if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lgrid').scrollTop = 0; } });
 for (const ev of ['pointermove', 'pointerdown', 'touchmove']) C.addEventListener(ev, e => { const p = e.touches ? e.touches[0] : e, b = C.getBoundingClientRect(); light(p.clientX - b.left, p.clientY - b.top); }, { passive: true });
 
 /* ---------- Nobody ---------- */
@@ -229,8 +234,7 @@ document.addEventListener('visibilitychange', () => { document.title = document.
 /* ---------- postcards ---------- */
 G.on.passage = () => { const S = G.S, t = POSTCARDS[Math.min(S.cards, POSTCARDS.length - 1)]; S.cards = Math.min(POSTCARDS.length, S.cards + 1); G.save(); scene([{ pic: icon('Ship'), move: 'sail', text: 'You go on board. The captain gives you a dry seat. You take the wet one.', go: () => bar(4, 0, .3, { chords: 1 }) }, { pic: pix('postcard', 'Island'), hand: 1, text: t }, { pic: pix('sundry', 'Sundry'), text: 'You are back. He has kept the shop open. He has also given most of it away.' }], () => G.draw()); };
 
-G.scene = scene; G.finale = last; G.down = down; G.odds = ODDS;
-G.draw(); G.on.begin();
+Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, visitorBit, camera, hz, TUNES }); G.scene = scene; G.up = up; G.finale = last; G.down = down; G.odds = ODDS;
 console.log('%cBack in 5 minutes. S.', 'font:28px cursive;color:#1e4aa8'); console.log('You are looking behind the shelf. Nobody comes here.');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

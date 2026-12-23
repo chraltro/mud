@@ -266,22 +266,31 @@ const FAM = {
 };
 const FAMS = Object.keys(FAM);
 const ITEMS = [], BY = {}, R = {};
-RAW.trim().split('\n').forEach((l, i) => {
-  const [name, fam, a, b, tags, rec, line, look] = l.split('|');
-  const it = { i, id: name, name, fam, a, b, tags: tags ? tags.split(',') : [], line, look, rec: [], uses: [], depth: 99 };
-  ITEMS.push(it); BY[name] = it; it._r = rec;
-});
 const key = (a, b) => BY[a].i <= BY[b].i ? a + '+' + b : b + '+' + a;
-ITEMS.forEach(it => { // "+x" marks a recipe switched off
-  if (it._r) it._r.split(',').filter(r => !r.endsWith('+x')).forEach(r => {
-    const [a, b] = r.split('+');
-    if (!BY[a] || !BY[b]) throw Error('Unknown thing in ' + r);
-    const k = key(a, b);
-    if (R[k]) throw Error('Double recipe ' + k + ' for ' + R[k] + ' and ' + it.id);
-    R[k] = it.id; it.rec.push(k);
-    BY[a].uses.push([b, it.id]); if (a !== b) BY[b].uses.push([a, it.id]);
+function plant(raw, at) { // reads the lines of one place
+  const own = raw.trim().split('\n').map(l => {
+    const [name, fam, a, b, tags, rec, line, look] = l.split('|'); if (BY[name]) throw Error(name + ' is there twice');
+    const it = { i: ITEMS.length, id: name, name, fam, a, b, at, tags: tags ? tags.split(',') : [], line, look, rec: [], uses: [], depth: 99 };
+    ITEMS.push(it); BY[name] = it; it._r = rec; return it;
   });
-});
+  own.forEach(it => { // "+x" marks a recipe switched off
+    if (it._r) it._r.split(',').filter(r => !r.endsWith('+x')).forEach(r => {
+      const [a, b] = r.split('+');
+      if (!BY[a] || !BY[b]) throw Error('Unknown thing in ' + r);
+      const k = key(a, b);
+      if (R[k]) throw Error('Double recipe ' + k + ' for ' + R[k] + ' and ' + it.id);
+      R[k] = it.id; it.rec.push(k);
+      BY[a].uses.push([b, it.id]); if (a !== b) BY[b].uses.push([a, it.id]);
+    });
+  });
+  return own;
+}
+// How deep something lies decides what it costs. one: the ways to make things out of a single thing
+function deepen(start, crates, one = {}) {
+  start.forEach(x => BY[x].depth = 0); crates.forEach(([x], n) => BY[x].depth = n + 1); let ch = 1; const put = (x, d) => { if (d < BY[x].depth) { BY[x].depth = d; ch = 1; } };
+  while (ch) { ch = 0; for (const k in R) { const [a, b] = k.split('+'); put(R[k], 1 + Math.max(BY[a].depth, BY[b].depth)); } for (const a in one) one[a].forEach(x => put(x, 1 + BY[a].depth)); }
+}
+plant(RAW, 'home');
 const START = ['Earth', 'Water', 'Fire', 'Air'];
 const CRATES = [
   ['Seed', 40, 'Very light. Whatever it is, it is asleep.'],
@@ -294,10 +303,8 @@ const CRATES = [
   ['Time', 2700, 'It arrived before the boat did.'],
   ['Ghost', 3700, 'Weighs nothing. Sighs when you leave the room.']
 ];
-START.forEach(x => BY[x].depth = 0);
-CRATES.forEach(([x], n) => BY[x].depth = n + 1);
 ITEMS.forEach(i => { if (i.fam === 'lost') i.depth = 10; }); // these are never mixed, see below.js
-for (let ch = 1; ch;) { ch = 0; for (const k in R) { const [a, b] = k.split('+'), d = 1 + Math.max(BY[a].depth, BY[b].depth); if (d < BY[R[k]].depth) { BY[R[k]].depth = d; ch = 1; } } }
+deepen(START, CRATES);
 
 // What people ask for, in their own words.
 const WANTS = {
@@ -503,8 +510,8 @@ SAY.story = ['{X}. Yes. That is exactly it.', '{X}! I will tell you how it goes.
 SAY.notit = ['It is a good {x}. It is not what I need.', 'Did you listen to any of that?', '{X} will not get me out of this.'];
 // The second half of a picky request
 const ALSO = { build: 'It has to hold up a roof.', warm: 'It should be warm, too.', drink: 'And I want to be able to drink it.', light: 'It must shine.', clean: 'And I need to be cleaner afterwards.', scary: 'And it should frighten my brother.', loud: 'And make it loud.', pretty: 'And it has to look nice.', travel: 'And it has to get me out of here.', shelter: 'And I want to live in it.', eat: 'And I want to be able to eat it.', pet: 'And it has to like me.', sleep: 'And I should fall asleep from it.', sharp: 'And it must be sharp.', write: 'And it should leave something in writing.', heal: 'And it should be good for me.', shiny: 'And it has to glitter.', magic: 'And it must be impossible.', sweet: 'And sweet, please.', music: 'And I want to be able to dance to it.', trouble: 'And it should annoy somebody.' };
-function newDeeds(S) { S.deeds = S.deeds || {}; const o = DEEDS.filter(d => !S.deeds[d[0]] && d[2](S)); o.forEach(d => { S.deeds[d[0]] = 1; S.coins += 25; }); return o; }
-const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => s).map(s => `Create one image: a sprite sheet of 32 separate game icons in a strict grid, 8 columns by 4 rows, landscape 3:2, at the largest size you can make.
+function newDeeds(S) { S.deeds = S.deeds || {}; const o = DEEDS.filter(d => !S.deeds[d[0]] && (d[3] === '*' || (d[3] || 'home') === (S.place || 'home')) && d[2](S)); o.forEach(d => { S.deeds[d[0]] = 1; S.coins += 25; }); return o; }
+const sheetPrompt = s => `Create one image: a sprite sheet of 32 separate game icons in a strict grid, 8 columns by 4 rows, landscape 3:2, at the largest size you can make.
 
 Style: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, a thin dark navy outline (#14284f) around each object. Every icon must be readable at 60 pixels. All 32 must look like they came from the same toy box, with the same line weight, the same light and the same viewing angle.
 
@@ -515,5 +522,6 @@ Layout: each icon is centred in its own cell, fills about 70 percent of it, and 
 The icons, left to right, top row first:
 ${ITEMS.slice(s * 32, s * 32 + 32).map((it, n) => (n % 8 ? '' : `Row ${n / 8 + 1}:\n`) + `${n % 8 + 1}. ${it.name}: ${it.look}`).join('\n')}
 
-Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`);
-if (typeof module !== 'undefined') module.exports = { ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
+Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`;
+const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => sheetPrompt(s));
+if (typeof module !== 'undefined') module.exports = { plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };

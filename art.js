@@ -14,34 +14,38 @@ const SH = {
   metal: ['M17 17h30l9 27-6 8H14l-6-8z', '<path d="M8 44h48l-6 8H14z" fill="var(--b)"/><path d="M8 44h48" stroke="#14284f" stroke-width="2.5"/><path d="M22 23l-4 13"/>'],
   spirit: ['M11 56V29a21 21 0 0 1 42 0v27l-7-6-7 6-7-6-7 6-7-6z', '<path d="M53 29v27l-7-6-7 6c6-12 9-26 5-43 5 4 9 9 9 16z" fill="var(--b)"/><path d="M18 29c0-5 3-9 7-11"/>' + eye(25, 31, 3.8) + eye(39, 31, 3.8)]
 };
-const shape = (fam, a, b, off) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="--a:${a};--b:${b}"><path d="${SH[fam][0]}" fill="var(--a)"/>${off ? '' : `<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round">${SH[fam][1].replace(/(fill="[^"]+")(?=\/>)/g, '$1 stroke="none"')}</g>`}<path d="${SH[fam][0]}" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+const like = f => FAM[f] && FAM[f][2] || f; // families of the other places borrow a shape
+const shape = (f, a, b, off, fam = like(f)) => `<svg viewBox="0 0 64 64" aria-hidden="true" style="--a:${a};--b:${b}"><path d="${SH[fam][0]}" fill="var(--a)"/>${off ? '' : `<g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round">${SH[fam][1].replace(/(fill="[^"]+")(?=\/>)/g, '$1 stroke="none"')}</g>`}<path d="${SH[fam][0]}" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
 const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'] };
 SH.lost = SH.spirit;
 // Painted sheets and scenes. Set a name to its file once it exists; until then something already painted stands in.
 const SCENES = { shutter: 'scenes/shutter.webp', land: 'scenes/land.webp', shore: 'scenes/shore.webp', cellar: 'scenes/cellar.webp', finale: 'scenes/finale.webp' }, FIGSHEET = 'icons/figures.webp', FACESHEET = 'icons/faces.webp';
 const FIGS = ['mud', 'mudwave', 'mudwalk', 'mudback', 'sundry', 'sundrylamp', 'sundrysit', 'nisse', 'hood0', 'hood', 'hoodhappy', 'cloak', 'hatch', 'hatchopen', 'parcel', 'parceltied', 'boots', 'rope', 'lamp', 'lampout', 'eyes0', 'eyes1', 'eyes2', 'eyes3', 'shop', 'grave', 'bunting', 'chair', 'postcard', 'note', 'string', 'hole'];
+const FACESOF = { home: FACESHEET }; // one sheet of faces for each place, 16 calm and the same 16 cross, in the order of its PEOPLE
+const FIGSHEET2 = '', FIGS2 = ['money-city', 'money-sea', 'money-night', 'soot', 'sootsmile', 'salt', 'saltsmile', 'dust', 'dustsmile', 'across-city', 'across-city-open', 'across-sea', 'across-sea-open', 'across-night', 'across-night-open', 'blackhand', 'alone-city', 'alone-sea', 'alone-sea-out', 'alone-sea-ready', 'alone-night', 'trunk', 'hatch-city', 'hatchopen-city', 'hatch-sea', 'hatchopen-sea', 'hatch-night', 'hatchopen-night', 'house-city', 'house-sea', 'house-night', 'towrope'];
+const fig2 = n => FIGSHEET2 && FIGS2.includes(n) ? cell(FIGSHEET2, FIGS2.indexOf(n)) : '';
 const FACES = ['gudrun', 'anton', 'ida', 'magnus', 'birte', 'agnes', 'viggo', 'old', 'holm', 'solveig', 'ragnar', 'lund', 'jonas', 'kaja', 'captain', 'stranger'];
 const cell = (url, c) => `<i class="ic" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 const fig = (name, instead) => FIGSHEET ? cell(FIGSHEET, FIGS.indexOf(name)) : instead ? icon(instead) : '';
 const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept up to date by the screen
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
-const SHEETN = 8, atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
+const PAINTED = [1, 2, 3, 4, 5, 6, 7, 8], painted = n => PAINTED.includes(n + 1), atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
 const icon = id => {
   const t = BY[id]; if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
-  const s = t.i >> 5, c = t.i % 32; if (s >= SHEETN) return shape(t.fam, t.a, t.b);
+  const s = t.i >> 5, c = t.i % 32; if (!painted(s)) return shape(t.fam, t.a, t.b);
   return `<i class="ic" style="background-image:url(${atlas(s)});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 };
 // A family is shown by the first thing you found in it, so its button never gives anything away.
 let repOf = () => null;
-const famIcon = f => { const r = repOf(f); return r ? icon(r) : shape(f, ...FCOL[f]); };
+const famIcon = f => { const r = repOf(f); return r ? icon(r) : shape(f, ...FCOL[like(f)]); };
 
 function head(pid, mood = 0) { // mood: 1 pleased, 0 waiting, -1 cross
   if (pid === 'nisse') return fig('nisse', 'Snowman');
   if (pid === 'stranger' && LOOK.body) return icon(LOOK.body);
   if (pid === 'stranger' && LOOK.nob && FIGSHEET) return fig(mood > 0 ? 'hoodhappy' : 'hood');
   if (FACESHEET && pid === 'stranger' && LOOK.nob) return `<span class="void">${cell(FACESHEET, 15)}</span>`; // nobody in there
-  if (FACESHEET) return cell(FACESHEET, FACES.indexOf(pid) + (mood < 0 ? 16 : 0));
-  const q = PEOPLE.find(q => q.id === pid), p = pid === 'stranger' && LOOK.nob ? { ...q, skin: '#0c1430' } : q, h = p.hair, O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+  const q = PEOPLE.find(q => q.id === pid), at = q.at === '*' ? 'home' : q.at; if (FACESOF[at]) return cell(FACESOF[at], (at === 'home' ? FACES : PLACE[at].PEOPLE.map(x => x.id)).indexOf(pid) + (mood < 0 ? 16 : 0));
+  const p = pid === 'stranger' && LOOK.nob ? { ...q, skin: '#0c1430' } : q, h = p.hair, O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const back = {
     bun: `<circle cx="50" cy="12" r="10" fill="${h}" ${O}/>`, plaits: `<path d="M22 46c-10 6-8 20-4 28M78 46c10 6 8 20 4 28" fill="none" stroke="#14284f" stroke-width="13" stroke-linecap="round"/><path d="M22 46c-10 6-8 20-4 28M78 46c10 6 8 20 4 28" fill="none" stroke="${h}" stroke-width="8" stroke-linecap="round"/>`,
     doctor: '', smith: `<path d="M24 40c-4 14-4 22-1 30h54c3-8 3-16-1-30z" fill="${h}" ${O}/>`, viking: '', fringe: '', hood: `<path d="M14 104c-2-24 0-44 6-62C25 22 36 8 50 6c14 2 25 16 30 36 6 18 8 38 6 62z" fill="${h}" ${O}/>`,
@@ -70,11 +74,23 @@ function head(pid, mood = 0) { // mood: 1 pleased, 0 waiting, -1 cross
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<path d="M12 104c0-18 14-26 38-26s38 8 38 26z" fill="${p.top}" ${O}/><path d="M25 46c0-19 10-27 25-27s25 8 25 27c0 21-10 36-25 36S25 67 25 46z" fill="${p.skin}" ${O}/><path d="M75 46c0 21-10 36-25 36-4 0-8-1-11-3 18-1 28-16 30-46 4 3 6 7 6 13z" fill="#14284f" opacity=".12"/>${front}<path d="${br}" fill="none" ${O}/><g class="blink">${eye(39, 51, 3.4)}${eye(61, 51, 3.4)}</g><path d="${m}" fill="none" ${O}/></svg>`;
 }
 const CRATE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h48v42H8z" fill="#c98a4a"/><path d="M46 14h10v42H8v-7h38z" fill="#9a6331"/><path d="M8 28h48M8 42h48" stroke="#14284f" stroke-width="2.5"/><path d="M14 14v42M50 14v42" stroke="#14284f" stroke-width="2.5"/><path d="M8 14h48v42H8z" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="35" r="11" fill="#f7f9fb" stroke="#14284f" stroke-width="3"/><path d="M28.500 32c0-5 7-5 7-.5 0 3-3.500 2.500-3.500 5.500M32 40.500v.2" fill="none" stroke="#14284f" stroke-width="3" stroke-linecap="round"/></svg>';
-const COIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#14284f" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#b97d10" stroke-width="2"/></svg>';
+const BRASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#14284f" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#b97d10" stroke-width="2"/></svg>';
+
+let COIN = BRASS;
 
 // A villager's house. state: '' as it was, 'burnt', 'new'
 function house(n, state) {
+  const at = PEOPLE[n] && PEOPLE[n].at; if (at && at !== 'home' && state !== 'burnt' && fig2('house-' + at)) return fig2('house-' + at);
   const O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"', w = ['#d8463a', '#f7f9fb', '#ffc93c', '#5d9fd0', '#e9b48f', '#c3ced8', '#b78fe0'][n % 7], r = ['#55637f', '#c9252d', '#8c2c1c', '#2b2f55'][n % 4];
   if (state === 'burnt') return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="smoke" fill="#79838f" opacity=".6"><circle cx="40" cy="38" r="8"/><circle cx="50" cy="24" r="10"/><circle cx="63" cy="10" r="8"/></g><path d="M16 92V62l10 8 6-22 9 16 12-24 7 26 10-9 6 14 8-8v29z" fill="#3a3f48" ${O}/><path d="M28 92l14-34M70 92L54 52M20 78h60" stroke="#1b1f27" stroke-width="5" fill="none"/><path d="M24 92c2-7 6-8 8-13 4 5 6 7 6 13zM60 92c1-6 5-7 6-11 4 4 6 6 6 11z" fill="#f4772a"/></svg>`;
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20h11v22H66z" fill="#8c5a44" ${O}/><path d="M16 48h68v44H16z" fill="${state ? '#fff' : w}" ${O}/><path d="M70 48h14v44H70z" fill="#14284f" opacity=".13"/><path d="M8 50L50 14l42 36z" fill="${state ? '#1e4aa8' : r}" ${O}/><path d="M43 92V66h16v26z" fill="${w === '#f7f9fb' || state ? '#c9252d' : '#f7f9fb'}" ${O}/><path d="M23 60h12v12H23zM67 60h11v12H67z" fill="#ffe08a" ${O}/>${state ? '<path d="M50 14V2l14 4-14 5" fill="#ffc928" stroke="#14284f" stroke-width="2.5" stroke-linejoin="round"/>' : ''}</svg>`;
+}
+
+// Each place has its own money and its own colours. Until its money is painted it is the same coin in another metal
+const MONEY = { home: ['#ffc928', '#b97d10'], city: ['#c9d3dc', '#6d7a88'], sea: ['#f6e3cf', '#c98f6a'], night: ['#f7f9fb', '#8b98a5'] }; let dressed = '';
+const PLACE_SHEETS = p => [...new Set(ITEMS.filter(i => i.at === p).map(i => i.i >> 5))];
+function dress(p) {
+  if (dressed === p) return; dressed = p; document.getElementById('app').dataset.place = document.documentElement.dataset.place = p;
+  COIN = fig2('money-' + p) ? `<span class="money">${fig2('money-' + p)}</span>` : BRASS.replace(/(fill=")#\w+(" stroke="#14284f")/, `$1${MONEY[p][0]}$2`).replace(/(fill="none" stroke=")#\w+/, `$1${MONEY[p][1]}`);
+  const n = document.querySelector('#nPlace span'); if (n) n.textContent = PLACE[p].short || 'Village'; const u = document.getElementById('purse'); if (u) u.textContent = '';
 }

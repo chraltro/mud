@@ -1,0 +1,117 @@
+// The biggest spoiler of all. The closed shops across the street, who is in them, and what comes after that. Words only: roam.js shows them.
+// When Sundry did not come up in 1887, Nobody went out to find somebody who could pull the rope. He breathed on soot, on salt and on
+// dust, told each of them he would be back in five minutes, and left. The notes on their doors are signed N.
+if (typeof module !== 'undefined') Object.assign(globalThis, require('./places.js'));
+const since = (y, m, d) => Math.floor((Date.now() - new Date(y, m, d)) / 6e4), big = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+const kin = S => ['city', 'sea', 'night'].filter(p => PLACE[p] && (S.sib[p] || 0) >= PLACE[p].ACROSS.steps.length); // the ones who have come out
+const given3 = n => S => given(S) >= n, shelf3 = n => S => Object.keys(S.got).length >= n;
+
+const ACROSS = {
+  city: {
+    who: 'soot', name: 'Soot', sign: 'the black shop', nobody: 'There is no answer. There is a smudge on the inside of the glass that was not there before.',
+    first: ['Right across the street there is another shop. It is closed. It has the same awning as yours, only black. It has the same sign as yours. The first word has gone.', 'There is a note on the door. Back in 5 minutes. The signature has run in the rain. It could be anybody.'],
+    idle: ['The windows are black. They have been blackened from the inside.', 'You knock. Somebody in there stops doing something.', 'There was a light on at the back. When you looked at it, it went out.', 'Somebody has written on the glass from the inside: CLOSED. The finger slipped on the D.', 'A man walks past and crosses the street. He says he always does.'],
+    steps: [
+      { when: shelf3(45), say: 'A corner of the glass has been wiped. In the black somebody has written: WHAT DO YOU WANT. And under it, smaller: LEAVE SOMETHING. NOTHING WHITE.', any: [], no: 'It is still on the step in the morning. Somebody has drawn a circle round it. It is too white for this shop.',
+        yes: 'In the morning it is gone. On the step there are four black fingerprints and a coin. The coin is black too.', pays: 30 },
+      { when: given3(2), say: 'New letters on the glass: I TOUCHED IT AND NOTHING HAPPENED. NOW BRING SOMETHING I CAN RUIN.', any: [], no: 'It is back on the step with a note. THAT IS RUINED ALREADY. BRING SOMETHING WHITE.',
+        yes: 'It has been put back on the step. It is black all over now, except for one small white spot in the middle, where somebody stopped in time.', pays: 60 },
+      { when: given3(5), say: 'The letters are smaller today. WHERE DO YOU COME FROM. LEAVE SOME OF IT.', any: ['Mud'], no: 'It is still there in the morning. Under the letters it now says: NO. WHERE YOU COME FROM. WHAT IS ON THE FLOOR THERE.',
+        yes: 'You leave a lump of mud on the step. In the morning somebody has patted it. The print is still there. You put your own hand in it. It is the same size.', pays: 90 },
+      { when: given3(8), touch: 'wipe', say: 'The whole window is black tonight. Somebody is tapping on it from the inside, quite low down. You could wipe the glass.', under: 'HERE', hold: 'Somebody has put a hand on the glass, on the other side. Put yours there.' }
+    ],
+    scene: S => [
+      { text: 'It is warm on the other side. Neither of you moves.', hold: 1500, low: 1 }, { cls: 'black', text: 'A key turns. It has not been turned since 1888.', hold: 1200, low: 1 },
+      { fig: 'soot', text: 'It is small and black and it has very white eyes. "Do not touch me," says Soot. "I come off."' }, { fig: 'soot', text: 'You have never said anything in your life, so you hold out your hand.', hold: 1200 },
+      { text: 'Soot looks at it for a long time. Then it takes it.', hold: 1800, tune: 1 }, { fig: 'sootsmile', text: '"It does not show," says Soot. It turns your hand over. "It does not show on you at all."' },
+      { fig: 'soot', text: '"I opened for one day," it says. "By noon everything in there was black. They were so angry. So I closed, and waited for him to come back. He said five minutes."' },
+      { note: 'N.', text: 'The glass is clean now, and the light falls on the note. You can read the signature. It is an N.' },
+      { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'All of them are black. That is the point.', hold: 2600 }
+    ],
+    open: ['Soot sells umbrellas, liquorice and shoes. Everything is black. There is a queue.', 'Soot has put up a sign. TOUCH EVERYTHING.', 'Soot has shaken hands with eleven people today. It has written them down.', 'There is a cake of soap in Soot\'s window. It is not for sale. It is there to be looked at.', 'Soot waves. There is a mark on the glass at the exact height.']
+  },
+  sea: {
+    who: 'salt', name: 'Salt', sign: 'the white shop', nobody: 'The light goes round. That is all.',
+    first: ['On the next rock there is a lighthouse with a shop at the bottom. The shutters are white with salt. It has the same sign as yours. The weather has eaten the first word.', 'There is a note on the door. You have to borrow the captain\'s glasses to read it. Back in 5 minutes. The rest is under a barnacle.'],
+    idle: ['The light goes round. Every time it gets to your shop it stops a little longer than it should.', 'There are no footprints over there, and no boat.', 'Somebody has hung out the washing. It is as stiff as a board. It has been hung very straight.', 'The people here say the lamp lights itself. They say it in a low voice, and then they talk about herring.', 'You wave. The light blinks. It might have been a bird.'],
+    steps: [
+      { when: shelf3(45), touch: 'signal', rounds: [[0, 0, 1], [1, 0, 0, 1]], say: 'Tonight the light does something else. Then it stops and waits. You have a lamp too.', after: 'The light goes completely still. Then it does all of it again, very fast, four times. Somebody over there is running up and down a staircase.' },
+      { when: given3(2), say: 'You have learned to read some of it by now. It says: SEND SOMETHING. BY THE BASKET. NOTHING WET.', any: [], no: 'The basket comes back with it. There is a note in very neat handwriting: Thank you. I am not allowed. It is damp.',
+        yes: 'The basket goes over on its line. It comes back with a note in very neat handwriting: Thank you. I have put it next to the others. There are no others yet.', pays: 60 },
+      { when: given3(5), say: 'It says: I HAVE READ ABOUT STREETS. IS THERE ONE YOU DO NOT NEED?', any: ['Street'], no: 'The basket comes back with it. There is a note: Thank you. That is not how it was described.',
+        yes: 'You send a street over in the basket. For a week somebody walks up and down it at night. You can follow the lamp.', pays: 90 },
+      { when: given3(8), touch: 'signal', rounds: [[1, 1, 0], [0, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0]], say: 'It says something long tonight. It wants to be sure that you have understood.', after: 'It said: I CANNOT COME DOWN. I MUST NOT GET WET. It said: NEITHER CAN YOU, I THINK.' },
+      { when: S => given(S) >= 9, say: 'It says: ONCE A YEAR THE WATER GOES AWAY. COULD YOU ASK IT?', any: [], no: 'You try with that. The water does not see what it has to do with the matter.', yes: 'You put it in the water, and the water thinks about it.', pays: 0 }
+    ],
+    scene: S => [
+      { text: 'The water goes out. It goes on going out. Between the two rocks there is sand that nobody has seen since 1889.', hold: 1500, low: 1 }, { text: 'Somebody comes walking across it, very straight, under an umbrella. It is not raining.', hold: 1200 },
+      { fig: 'salt', text: 'It wipes its feet for a long time. "Salt," it says, and bows. A little of it falls on the floor.' }, { fig: 'salt', text: '"I have kept the light on. He asked me to. He said five minutes."' },
+      { fig: 'salt', text: `"I have counted them," says Salt. "It has been ${big(since(1889, 5, 12))}."`, hold: 1500 }, { fig: 'salt', text: 'It looks round your shop. Its chin shakes. "I am not allowed to cry," it says. "It takes my face off."' },
+      { text: 'You pull out a chair. Nobody has ever offered it one. He should have.', hold: 1200, tune: 1 }, { fig: 'saltsmile', text: 'It sits down. It looks at its own knees. "So that is what they do," says Salt.' },
+      { note: 'N.', text: 'It has the note in its pocket. It has kept perfectly, like everything it keeps. You can read the signature. It is an N.' },
+      { photo: 'kin_sea', cam: [.5, .35, 1.6], text: 'When the water comes back, Salt is up there again.', hold: 1800 }, { photo: 'kin_sea', cam: null, cls: 'end', text: 'The light still stops at your window every time. Now it is on purpose.', hold: 2600 }
+    ],
+    open: ['Salt has opened. People row over with fish and row back with fish that will keep.', 'The light stops at your window. You blink back. This takes up most of the evening.', 'Salt has written down everything that has been said to it. It is a short book. It is very fond of it.', 'It has asked for another street. It has worn out the first.', 'It has sent over a chair, by the basket. It says you should have one too.']
+  },
+  night: {
+    who: 'dust', name: 'Dust', sign: 'the open shop', nobody: 'A word has been started on the counter. It stops after the first letter.',
+    first: ['At the end of the quay there is a shop. It is open. That is what is odd about it. The door stands open, the lamp is out, and nobody is in there.', 'It has the same sign as yours. The first word has been dusted off. There is a note on the door frame, so faded that you have to feel it with your fingers. Back in 5 minutes.'],
+    idle: ['Everything in there is covered in dust. It lies very evenly, as if somebody had taken care with it.', 'You breathe out. Something in the corner flinches.', 'Somebody has written on the counter with a finger. Shh.', 'You come in, and a draught comes in with you. The door moves a little. It does not dare to close.', 'You had the feeling that somebody was just about to say something.'],
+    steps: [
+      { when: shelf3(45), touch: 'still', ms: 9000, say: 'Somebody has written in the dust on the counter: STAND STILL.', after: 'The dust comes down. A line draws itself on the counter, and then another. HELL. It stops. It thinks. O.' },
+      { when: given3(2), say: 'On the counter it says: SOMEWHERE SOFT TO', any: [], no: 'It is still clean the next night. The letters have been drawn once more, a little deeper: SOFT', yes: 'The next night it is grey all over. It looks as if somebody has slept on it, very lightly, and turned over once.', pays: 60 },
+      { when: given3(5), say: 'It says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine'], no: 'You wait. The letters are blown away and written again, the same ones.',
+        yes: 'You put the sunshine on the counter. The dust gets up and turns round in it, slowly, like somebody dancing who thinks that nobody is watching. He is.', pays: 90 },
+      { when: given3(8), touch: 'still', ms: 21000, say: 'It says: SIT DOWN. DO NOT SNEEZE. THIS TAKES A WHILE.' }
+    ],
+    scene: S => [
+      { text: 'You sit as still as something on a shelf. You are good at that.', hold: 1500 }, { text: 'It begins at the floor. Two small feet. It loses them again, and starts over.', hold: 1500, low: 1 },
+      { fig: 'dust', text: 'Then somebody is standing there, grey and soft at the edges. You can see the wall through it.', hold: 1200 }, { fig: 'dust', text: '"Dust," it says. "I think. It was written down somewhere."' },
+      { fig: 'dust', text: '"He did not mean to make me. He only sighed. I heard him say so."' }, { fig: 'dust', text: '"He closed the door so carefully when he went. So there would be no draught. I have thought about that a lot."', hold: 1200 },
+      { fig: 'dust', text: '"What was I going to say?" says Dust.' }, { text: 'You do not say anything. You never do. You go on sitting there.', hold: 1600, tune: 1 }, { fig: 'dustsmile', text: '"Yes," says Dust. "That was it. Thank you."' },
+      { note: 'N.', text: 'It has drawn the signature on the counter, so as not to forget it. It is an N.' },
+      { photo: 'kin_night', cam: [.5, .55, 1.6], text: 'It stays until somebody opens a window.', hold: 1800 }, { photo: 'kin_night', cam: null, cls: 'end', text: 'Then it comes back.', hold: 2600 }
+    ],
+    open: ['There is somebody in the open shop now. If you look straight at it, there is not.', 'It has written GOOD EVENING on the counter. It took all evening.', 'Dust knows where everything is. It has been lying on it.', 'Somebody sneezed on the quay. You waited together until it was all there again.', 'It asks how long you have been here. It asks every night. It is a good question.']
+  }
+};
+
+// The stranger, once somebody has come out. He says this before he asks his riddle
+const KINLINES = ['You have been across the street. No. Do not tell me.', 'Was it angry? I would have been.', 'I only went to get help. I am still on my way back.', 'I know what five minutes is now. I did not know it then.', 'Is it warm in there, at least?'];
+
+// All four on one quay
+const TOWALL = 'He has measured his rope. He says there is one thing he has always wanted to try.';
+const TABLE = S => [
+  { text: 'The captain borrows rope from everybody he knows. It takes one evening. He knows a lot of people who own too much rope.' }, { text: 'He tows the black shop, and the white one, and the one that is hardly there. He tows them very slowly, because of the dust.', low: 1 },
+  { photo: 'quay', cam: [.2, .42, 2.2], text: 'Four shops on one quay.', hold: 1800 }, { photo: 'quay', cam: [.75, .42, 2.2], text: 'It says the same thing over all the doors.', hold: 1500 },
+  { fig: 'sundry', text: 'Sundry walks from one to the next and reads the signs. "I only painted one," he says.' }, { nobody: 1, text: 'Nobody stands at the back.', hold: 1200 },
+  { nobody: 1, text: '"That was me," says Nobody.' }, { nobody: 1, text: '"I could not hold the rope. So I went to find somebody who could. I breathed on everything I came across. And then they stood there and looked at me, and I did not know what you say."' },
+  { nobody: 1, text: '"So I said what you said."', hold: 1500 }, { fig: 'sundry', text: 'Sundry takes off his cap. It takes him a while to find somewhere to put it.', hold: 1200 },
+  { fig: 'soot', text: 'Soot says that five minutes is five minutes.' }, { fig: 'salt', text: `Salt says the exact number. It is ${big(since(1889, 5, 12))}.` }, { fig: 'dust', text: 'Dust has forgotten that it was angry. Then it remembers. Then it goes over and sits down next to him.', hold: 1200 },
+  { nobody: 1, text: '"You came back," says Dust. "I was fetched," says Nobody. He looks at you.', hold: 1500 },
+  { photo: 'table', cam: [.5, .62, 1.9], text: 'Somebody puts out cups. Sundry pours. There are six of them, and he counts twice.', hold: 1500, quartet: 1 }, { photo: 'table', cam: [.24, .58, 2.2], text: 'Soot does not touch the tablecloth. Then it does. Nobody says a word about it.', hold: 3500, quartet: 2 },
+  { photo: 'table', cam: [.76, .58, 2.2], text: 'Salt laughs so much that it has to be swept up a little.', hold: 3500, quartet: 3 }, { photo: 'table', cam: [.5, .3, 2], text: 'It turns out that each of them has been humming its own part. For a hundred and thirty years they have all been a little annoyed that it did not sound like more.', hold: 5000, quartet: 4 },
+  { photo: 'table', cam: null, cls: 'end', text: 'It sounds like more.', hold: 6000 }
+];
+
+// The thirteenth step. In the night, after the table
+const STEP13 = {
+  ask: 'Thirteen steps. You have counted it before and turned round. The last one is wider than the others.', button: 'Stand on it',
+  scene: [
+    { cls: 'black', text: 'It holds.', hold: 1200, low: 1 }, { cls: 'black', text: 'It is as wide as a doorstep. Somebody has put a mat on it.', hold: 1200 }, { photo: 'thirteenth', cam: [.5, .3, 1.8], text: 'There is a shop down here. The awning has your stripes. Over the door there are two nails and no sign.', hold: 1800, low: 1 },
+    { photo: 'thirteenth', cam: [.5, .55, 2], text: 'The shutters are down. There is a light under them, and somebody walks through it, and stops.', hold: 1800 }, { note: 'Back in<br>5 minutes<br>M.', text: 'There is a note.', hold: 2200 },
+    { note: 'Back in<br>5 minutes<br>M.', text: 'You know the handwriting. You have a whole book of it.', hold: 2200, low: 1 }, { note: 'Back in<br>5 minutes<br>M.', text: 'The ink is wet.', hold: 2400 }
+  ],
+  leave: 'Leave it', take: 'Take it down',
+  left: [{ cls: 'black', text: 'You leave it where it is and go up. You count the steps, and you do not say the number.', hold: 1500 }],
+  taken: [{ cls: 'black', text: 'You take it down. You fold it twice and put it in the book.', hold: 1200 }, { cls: 'black', text: 'Nobody will have to read it.', hold: 1500 }, { cls: 'black', text: 'You go up. Twelve.', hold: 1500, steps: 1 }]
+};
+Object.assign(LINES, { 'Two cups': [[S => S.table, 'There are six now.'], ...(LINES['Two cups'] || [])] });
+SUNDRY.push('He has been down to the quay. He says the black one has a better till than you.', 'He says he asked for one helper and somehow there are five. He counts them at night.');
+DEEDS.push(
+  ['Somewhere else', 'You let somebody tow your house away with you in it.', S => S.tow.length > 1, '*'],
+  ['Imported', 'You sold somebody a thing they had no word for.', S => S.seen.far, '*'],
+  ['Handshake', 'It does not show.', S => kin(S).includes('city'), '*'], ['Dry feet', 'You offered somebody a chair.', S => kin(S).includes('sea'), '*'], ['Bless you', 'You did not sneeze.', S => kin(S).includes('night'), '*'],
+  ['One too many', 'There was one more shape on the shelf than there should be. You touched it.', S => S.seen.extra, '*'], ['Six cups', 'He counted twice.', S => S.table, '*'], ['Two nails', 'You went down and came back up.', S => S.step13 === 1, '*'], ['Twelve', 'You took it down.', S => S.step13 === 2, '*']
+);
+if (typeof module !== 'undefined') module.exports = { ACROSS, KINLINES, TOWALL, TABLE, STEP13, kin };

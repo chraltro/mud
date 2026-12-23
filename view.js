@@ -130,7 +130,22 @@ function vStars(moon, mx, my) { // plain dots. Where the moon should hang there 
   return o.map((l, i) => `<i class="vw-dots${i ? '' : ' vw-tw'}" style="box-shadow:${l.map(p => `${p[0]}px ${p[1]}px 0 ${i > 1 ? .5 : 0}px rgba(255,255,255,${[.95, .55, .8][i]})`).join()}"></i>`).join('');
 }
 
+// The land of the other places: always the whole of it, two strips, in its own weather. Same rows as in VIEW
+function awayHTML(S) {
+  const P = here(S), g = S.got, sc = SCENES, a = sc['land_' + S.place], b = sc['shore_' + S.place]; let near = '', sky = '';
+  if (!a) return '';
+  (P.VIEW || []).forEach(([id, x, y, s, m, , e = {}], n) => {
+    if (!g[id]) return; [[x, y, s], ...e.more || []].forEach((p, k) => { const h = vPut(icon(id), { v: id, x: p[0], b: p[1], s: p[2], m, n: n + k * 2, d: e.d, t: e.t, z: e.z, f: e.left ? -1 : 1, cls: (e.wet ? 'vw-wet' : '') + (e.sky || e.flat || /fly|float|hop|flat|mist|tilt/.test(m) ? ' vw-noshade' : '') }); if (e.sky) sky += h; else near += h; });
+  });
+  P.PEOPLE.filter(p => STORIES[p.id]).forEach((p, i) => { const f = S.folk[p.id], q = (P.PLOTS || [])[i]; if (f && f.met && q) near += vPut(house(PEOPLE.indexOf(p), f.home), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 8, cls: 'vw-house' }); });
+  near += vPut(fig('shop'), { v: '*shop', x: P.SHOPAT ? P.SHOPAT[0] : VSHOP, b: P.SHOPAT ? P.SHOPAT[1] : 46, s: 112, pad: 16, cls: 'vw-shop' });
+  if (S.end) near += vPut(fig('mudwalk'), { v: '*you', x: 60, b: 18, s: 46, m: 'walk', d: VW - 120, t: 150, z: 299, pad: 12, cls: 'vw-you' });
+  const strip = (k, u) => `<div class="vw-strip vw-is-${k} vw-pic" style="width:720px;--pic:url(${u})"></div>`;
+  return `<div class="view vw-at-${S.place}${S.end ? ' vw-out' : ''}">${S.end ? '' : '<div class="vw-frame"><i></i><i></i></div>'}<div class="vw-land" style="width:${VW}px"><div class="vw-l vw-sky">${sky}</div>${strip('land', a)}${strip('shore', b)}<div class="vw-l">${near}</div></div></div>`;
+}
+
 function viewHTML(S, now = new Date()) {
+  if (!home(S)) return awayHTML(S);
   const g = S.got, sea = !!g.Sea, ph = vPhase(S, now), night = ph === 'night', h = now.getHours() + now.getMinutes() / 60, ev = S.ev ? S.ev.i : -1;
   const L = { sky: '', far: '', near: '' }, W = sea ? VW : VDRY;
   if (night) {
@@ -146,7 +161,7 @@ function viewHTML(S, now = new Date()) {
       L[e.g || 'near'] += vPut(icon(id), { v: id, x: p[0], b: Math.max(p[1], 21), s: p[2], m, n: n + k * 2, pad: VPAD[id], d: e.d, t: e.t, z: e.z, f: VLEFT.includes(id) ? -1 : 1, cls: (e.wet ? 'vw-wet' : '') + (e.g || /fly|float|hop|flat|mist|tilt/.test(m) || /Bridge|Swamp|Owl|Monkey|Kite|Farm/.test(id) ? ' vw-noshade' : '') });
     });
   });
-  PEOPLE.filter(p => STORIES[p.id] && p.id !== 'stranger').forEach((p, i) => {
+  PEOPLE.filter(p => STORIES[p.id] && p.at === 'home').forEach((p, i) => {
     const f = S.folk[p.id], q = VPLOTS[i]; if (!f || !f.met || !q) return;
     L.near += vPut(house(PEOPLE.indexOf(p), f.home) + (night && f.home !== 'burnt' ? '<em></em><em></em>' : ''), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 13, cls: 'vw-house' });
   });
@@ -170,7 +185,7 @@ function viewTap(target, S) {
     '*square': 'A square with no stars in it. About the size of a crate.', '*body': 'Nobody. He waves.', '*you': 'You. In boots.',
     '*graves': S.folk.birte && S.folk.birte.step > 2 ? 'Five. There is room for one more. She had it measured.' : 'Four. They all liked her cooking.',
     Sun: S.got.Ragnarok ? 'Somebody has taken a bite out of it.' : 'It goes down over there every evening. Nobody has gone to look.', Moon: 'You put that up there. It is a little crooked.'
-  }[v] || VLINE[v] || null;
+  }[v] || VLINE[v] || (here(S).VIEW || []).filter(q => q[0] === v).map(q => q[5])[0] || null;
 }
 
 function viewStart(el) {

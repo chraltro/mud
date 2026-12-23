@@ -53,7 +53,7 @@ with sync_playwright() as p:
     def cellar():
         # the cellar: the key, the rope, somebody getting something back, and all the way to the end
         skip = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),s=document.querySelector('#scene');for(let i=0;i<90&&s.className;i++){if(document.querySelector('#app').classList.contains('naming'))document.querySelector('#nMud').click();else s.click();await W(150)}await W(500)}"""
-        g.evaluate("(()=>{const s=JSON.parse(JSON.stringify(__game.S));ITEMS.forEach(i=>{if(i.fam!=='lost')s.got[i.id]=1});s.coins=9000;s.ev=null;__game.load(s)})()"); g.wait_for_timeout(300)
+        g.evaluate("(()=>{const s=JSON.parse(JSON.stringify(__game.S));ITEMS.forEach(i=>{if(i.at==='home'&&i.fam!=='lost')s.got[i.id]=1});s.coins=9000;s.ev=null;__game.load(s)})()"); g.wait_for_timeout(300)
         g.evaluate("document.querySelector('.t[data-id=\"Key\"]').click();document.querySelector('#hatch').click()"); g.wait_for_timeout(300); g.evaluate(skip); ok('the key fits', g.evaluate("__game.S.low.open&&!document.querySelector('#cellar').hidden"))
         g.evaluate("document.querySelector('.lt[data-id=\"Viking\"]').click()"); g.wait_for_timeout(200); g.tap('[data-go]'); g.wait_for_timeout(3300); ok('something comes up', g.evaluate("!!__game.S.got['A pillow']")); g.tap('#reveal'); g.wait_for_timeout(300)
         g.evaluate("document.querySelector('.lt[data-id=\"Mountain\"]').click()"); g.wait_for_timeout(200); g.tap('[data-go]'); g.wait_for_timeout(2400); ok('a miss leaves a clue', g.evaluate("Object.keys(__game.S.low.clue).length===1")); g.tap('#up'); g.wait_for_timeout(600)

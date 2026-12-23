@@ -9,7 +9,7 @@ let mute = false; try { mute = localStorage.getItem(SAVE + '-mute') === '1'; } c
 /* ---------- saving: this browser at once, the account a little later ---------- */
 let cloud = null, cloudT = 0;
 // iPhones throw away what a page has saved when it has not been used for a week, unless it is on the home screen
-const home = matchMedia('(display-mode: standalone)').matches || navigator.standalone, iphone = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const onHome = matchMedia('(display-mode: standalone)').matches || navigator.standalone, iphone = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 addEventListener('click', () => { try { navigator.storage?.persist?.().catch(() => {}); } catch (e) {} }, { once: true });
 const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s && s.v === 1 ? fix(s) : null; } catch (e) { return null; } };
 let toasts = [], toasting = 0;
@@ -71,16 +71,17 @@ function tile(id) {
   b.innerHTML = span(id) + `<span>${id}</span>`; return tiles[id] = b;
 }
 function drawShelf(fresh) {
-  const g = $('grid'), own = shelf(S).filter(i => i.id !== pending && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
+  const g = $('grid'), own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
-  const on = [], off = []; own.forEach(i => (left(S, i.id)[1] ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
+  const on = [], off = []; own.forEach(i => (left(S, i.id)[1] || i.at !== S.place ? on : i.fam === 'lost' && LOST[i.id][2] ? on : off).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own;
   all.forEach((it, n) => {
     if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
     const b = tile(it.id), c = S.clue[it.id], no = c && S.hint[it.id] !== it.id && wrong(S, it.id), mark = c ? c + (no || '') : '';
     if (g.children[n] !== b) g.insertBefore(b, g.children[n] || null);
     b.classList.toggle('on', sel === it.id);
     b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
-    b.classList.toggle('done', it.fam !== 'lost' && !left(S, it.id)[1]);
+    b.classList.toggle('done', it.fam !== 'lost' && it.at === S.place && !left(S, it.id)[1]);
+    b.classList.toggle('far', it.at !== S.place); b.classList.toggle('itch', S.place === 'night' && itches(S, it.id));
     b.classList.toggle('fresh', !!S.fresh[it.id]);
     b.classList.toggle('may', !!sel && could(S, sel, it.id));
     if ((b._c || '') !== mark) { b._c = mark; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue${no ? ' no' : ''}">${famIcon(c)}</span>`); }
@@ -90,7 +91,7 @@ function drawShelf(fresh) {
   $('floor').hidden = !!fam;
 }
 let famKey;
-repOf = f => S && S.rep[f];
+repOf = f => S && (S.rep[f] || S.trunk.find(x => BY[x].fam === f));
 function drawFams() {
   reps(S);
   const have = FAMS.filter(f => shelf(S).some(i => i.fam === f)), k = have.join();
@@ -104,7 +105,7 @@ function drawVisitor(i, come) {
   el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); drawPips(i);
 }
 function drawEvent() {
-  const e = S.ev && EVENTS[S.ev.i]; $('stall').classList.toggle('ev', !!e);
+  const e = S.ev && here(S).EVENTS[S.ev.i]; $('stall').classList.toggle('ev', !!e);
   if (e) $('sign').innerHTML = `<b>${e[0]}</b> Double for ${TAGNAME[e[1]]}`;
 }
 function drawPips(i) {
@@ -118,7 +119,7 @@ function drawPurse() {
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
   const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, (t - t0) / 420); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
-  $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(CRATES.find(([x]) => !S.got[x])));
+  $('nBoat').classList.toggle('dot', (c => !!c && S.coins >= c[1])(here(S).CRATES.find(([x]) => !S.got[x])) || (t => !!t && S.coins >= t[1])(nextTow(S)));
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
@@ -135,13 +136,13 @@ function wells(a, b) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerH
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 function idle() {
   if (S.sales === 0 && count(S) > 4) return msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.');
-  if (count(S) === 4) return msg('Your shop', 'Four things on the shelf. Tap two of them to mix.');
-  if (!openMixes(S).length && CRATES.every(([x]) => S.got[x])) return msg('', 'There is nothing left to mix. There are still people with problems.');
-  if (!openMixes(S).length) return msg('', 'You have mixed everything you can from this shelf. The boat has crates.');
+  if (count(S) === 4) return msg(home(S) ? 'Your shop' : here(S).name, home(S) ? 'Four things on the shelf. Tap two of them to mix.' : here(S).HELLO);
+  if (!openMixes(S).length && !openOnes(S).length && here(S).CRATES.every(([x]) => S.got[x])) return msg('', 'There is nothing left to mix. There are still people with problems.');
+  if (!openMixes(S).length) return msg('', openOnes(S).length ? here(S).ALONE.nudge : 'You have mixed everything you can from this shelf. The boat has crates.');
   msg('', 'Tap two things to mix them. Or one thing, then a customer.');
 }
 function draw() {
-  LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; G.on.draw?.();
+  LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; dress(S.place); G.on.draw?.();
   app.classList.toggle('held', !!sel); drawFams(); drawShelf(); [0, 1, 2].forEach(i => drawVisitor(i)); drawPurse(); drawEvent();
   wells(sel); showOut(result); if (!sel && !result) idle();
 }
@@ -175,18 +176,21 @@ $('reveal').addEventListener('click', () => { $('reveal').className = ''; const 
 
 /* ---------- playing ---------- */
 function describe(id) {
-  const [now, all] = left(S, id), c = S.clue[id];
+  const [now, all] = left(S, id), c = S.clue[id], P = here(S);
+  if (BY[id].at !== S.place) return msg(id, `From ${PLACE[BY[id].at].from}. It does not mix with anything here, but nobody has seen one before.`);
+  if (S.dim) return msg(id, 'Tap it again in the dark.');
   if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (LOST[id][2] ? ' Somebody is missing this.' : ''));
   if (id === 'Crystal ball') return msg(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return msg(id, lineOf(S, id));
-  const n = now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
+  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.${itch}` : all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.';
   msg(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery
-function flush() { drawPurse(); if (!pending) return; const p = pending; pending = null; snd.hit(S.streak); drawFams(); drawShelf(p); drawPurse(); }
+function flush() { drawPurse(); if (!pending) return; const p = pending; pending = null; snd.hit(S.streak); drawFams(); drawShelf(p[0]); drawPurse(); }
+const itchy = id => app.classList.toggle('itchy', S.place !== 'night' && BY[id].at === S.place && itches(S, id));
 function grab(id, el) {
   flush();
-  run++; result = null; showOut(null); sel = id; snd.pick(BY[id].fam); app.classList.add('held');
+  run++; result = null; showOut(null); sel = id; snd.pick(BY[id].fam); app.classList.add('held'); itchy(id);
   wells(null); const r = run; fly(el, $('w0'), icon(id), 44, 130, () => { if (r === run) wells(id); });
   describe(id); drawShelf();
 }
@@ -194,7 +198,7 @@ function drop() { run++; sel = null; app.classList.remove('held'); wells(); draw
 function tap(id, el) {
   if (!sel) return grab(id, el);
   const a = sel, res = mix(S, a, id), r = ++run; sel = null; app.classList.remove('held'); save(); snd.pick(BY[id].fam);
-  if (res.type === 'new') { pending = res.item; if (res.won) setTimeout(() => show('win'), 2100); }
+  if (res.type === 'new') { pending = [res.item]; if (res.won) setTimeout(() => show('win'), 2100); }
   wells(a); fly(el, $('w1'), icon(id), 44, 120, () => { if (r === run) { wells(a, id); setTimeout(() => finish(r, a, id, res), calm ? 0 : 90); } });
   // patience always counts, even if the next tap comes before the animation is over
   if (res.type === 'miss') { [0, 1, 2].forEach(i => { if (S.vis[i].left > 0) { drawPips(i); if (S.vis[i].left === 2 && !busy[i]) drawVisitor(i); } }); res.gone.forEach(i => busy[i] ? (leave(S, i), save()) : walkOff(i)); }
@@ -208,16 +212,23 @@ function finish(r, a, b, res) {
     result = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 14);
     G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}</p>`);
     drawFams(); drawShelf(res.item); drawPurse();
-    if (res.first && !res.won) setTimeout(() => { if (r === run) reveal({ id: res.item, title: 'The first of its kind', name: res.item, line: `${FAM[BY[res.item].fam][0]} have their own button above the shelf from now on.` }); }, 900);
+    if (res.first && !res.won) firstOf(res.item, r);
     if (S.sales === 0 && count(S) === 6) setTimeout(() => r === run && msg('', 'Your customers have problems. Pick up a thing, then tap whoever should get it.'), 2600);
   } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); msg(res.item, `${res.text || 'Another way to make it.'} +1`); drawPurse(); drawShelf(); }
   else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item)); }
-  else if (res.type === 'lost') { snd.no(); msg('', 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) wells(); }, 700); }
+  else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.'); setTimeout(() => { if (r === run) wells(); }, 700); }
   else {
     snd.miss(); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
     msg('', res.type === 'again' ? 'You tried that. It has not changed its mind.' : res.text, res.clue ? tipFor(res.clue) : `<p class="dim">Neither of them has anything new with this shelf.</p>`);
     drawShelf(); setTimeout(() => { if (r === run) wells(); }, 700);
   }
+}
+const firstOf = (id, r) => setTimeout(() => { if (r === run) reveal({ id, title: 'The first of its kind', name: id, line: `${FAM[BY[id].fam][0]} have their own button above the shelf from now on.` }); }, 900);
+// What came out of one thing alone. from: the thing that went in
+function gained(from, res) {
+  flush(); const r = ++run, [a, b] = res.items; sel = null; app.classList.remove('held'); result = a; wells(); showOut(a); snd[res.won ? 'big' : 'hit'](res.streak); sparks(a, res.won ? 40 : 14); G.on.made?.(a);
+  msg(b ? `${a} and ${b.toLowerCase()}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}</p>`); drawFams(); drawShelf(a); drawPurse(); save();
+  if (res.won) setTimeout(() => show('win'), 2100); else if (res.first) firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a, r);
 }
 function bubble(i, text, mood) {
   const el = $('folk').children[i]; el.classList.add('talk'); el.querySelector('.say').textContent = text; el.querySelector('.face').innerHTML = head(el._p, mood);
@@ -226,11 +237,12 @@ function swap(i) {
   const el = $('folk').children[i]; el.classList.remove('talk', 'come'); el.classList.add('go');
   setTimeout(() => { busy[i] = 0; drawVisitor(i, true); }, calm ? 0 : 280);
 }
-function walkOff(i) { const el = $('folk').children[i]; el._p = S.vis[i].p; leave(S, i); save(); busy[i] = 1; bubble(i, pick(SAY.bye), -1); snd.bye(); setTimeout(() => swap(i), 1500); }
+function walkOff(i) { const el = $('folk').children[i]; el._p = S.vis[i].p; leave(S, i); save(); busy[i] = 1; bubble(i, pick(here(S).SAY.bye), -1); snd.bye(); setTimeout(() => swap(i), 1500); }
 function ask(i) {
   const v = S.vis[i], p = PEOPLE.find(q => q.id === v.p); if (v.want === '@nothing') return G.on.nothing(i);
   const fits = x => !v.also || BY[x].tags.includes(v.also), known = Object.keys(S.good[v.tag] || {}).filter(fits).length; snd.pick();
   if (v.nisse) return msg(p.name, 'He has a bowl. He is looking at it, and then at you.');
+  if (v.odd) return msg(p.name, here(S).RARE.wait);
   if (v.nob) return msg('Nobody', 'He is waiting. He is very good at it.');
   if (v.want) return msg(p.name, 'One thing is the answer. Pick it up and give it to him.');
   if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.');
@@ -268,24 +280,33 @@ function give(i) {
 const passage = () => S.cards >= POSTCARDS.length ? '<p>He has been everywhere with you. He asks if you would like to steer.</p>' : `<div class="row"><span>${icon('Ship')}</span><div><b>One passage, anywhere</b><small>${S.end ? 'He looks at your boots. Any time, he says.' : 'He says he cannot take you. He looks at your hands when he says it.'}</small></div><button class="btn" data-passage ${!S.end || S.coins < PASSAGE ? 'disabled' : ''}>${COIN}${PASSAGE}</button></div>`;
 const pages = {
   boat() {
-    const o = openMixes(S).length, rc = rumourCost(S), next = CRATES.find(([x]) => !S.got[x]), had = CRATES.filter(([x]) => S.got[x]);
+    const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = CR.find(([x]) => !S.got[x]), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place);
     return ['The boat', `<div class="cap"><span>${FACESHEET ? cell(FACESHEET, 14) : icon('Boat')}</span><p>The captain sells sealed crates. You find out what you bought when it is yours.</p></div>` +
-      (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>' + passage()) +
+      (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${next[2]}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < next[1] ? 'disabled' : ''}>${COIN}${next[1]}</button></div>` : '<p class="sheetrow">The hold is empty. He is only here for the company now.</p>' + (home(S) ? passage() : '')) +
+      (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
+      (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop. You stay inside and keep dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn" data-pack="${x}">Go there</button></div>`).join('') +
+      (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +
       (had.length ? `<h3>Already yours</h3><div class="bk">${had.map(([x]) => `<button data-book="${x}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '') +
-      `<h3>Rumours</h3><p>The captain has seen a mix work in another harbour. Both halves are already on your shelf.</p><p class="sheetrow">` +
-      (o ? `<button class="btn red" data-rumour ${S.coins < rc ? 'disabled' : ''}>${COIN}${rc} for a rumour</button>` : 'He has nothing new to tell you until you buy a crate.') + '</p>'];
+      `<h3>Rumours</h3><p>The captain has seen a mix work in another harbour. Everything it takes is already on your shelf.</p><p class="sheetrow">` +
+      (o || ones ? `<button class="btn red" data-rumour ${S.coins < rc ? 'disabled' : ''}>${COIN}${rc} for a rumour</button>` : 'He has nothing new to tell you until you buy a crate.') + '</p>'];
+  },
+  // what comes along when the shop is towed away
+  pack(to) {
+    const all = shelf(S).filter(i => i.fam !== 'lost'), t = S.trunk;
+    return [`To ${PLACE[to].to}`, `<p>The trunk takes four things. The rest stays here on the shelf until you are back. Over there nobody has seen them, and people pay well for that.</p><div id="trunk">${Array.from({ length: TRUNK }, (_, n) => t[n] ? `<button data-take="${t[n]}" aria-label="Leave ${t[n]} here">${icon(t[n])}</button>` : '<i></i>').join('')}</div>
+      <p class="sheetrow"><button class="btn red" data-go="${to}">Cast off</button></p><div class="bk">${all.map(i => `<button data-take="${i.id}" class="${t.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`];
   },
   book(id) {
     const n = count(S); let top = '';
     if (id) {
       const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
-      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : START.includes(id) ? 'It was here when you got here.' : 'Came on the boat.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
+      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : PLACE[it.at].START.includes(id) ? 'It was here when you got here.' : 'Came on the boat.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p></div></div>`;
     }
-    return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && SCENES.finale ? `<h3>Outside</h3><div class="hung" role="img" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></div>` : '') + (S.cards ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`).join('') : '')];
+    return ['The book', top + `<p style="margin-top:8px">${n} things written down so far.</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><div class="hung" role="img" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></div>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`).join('') : '')];
   },
   village() {
-    const met = PEOPLE.filter(p => S.folk[p.id].met), done = met.filter(p => S.folk[p.id].step >= 3).length;
-    return ['The village', viewHTML(S) + `<p id="viewsay" class="dim" aria-live="polite"></p><p>Everyone who has come by, and what your things did to them.${done ? ` ${done} ${done === 1 ? 'story' : 'stories'} told to the end.` : ''}</p>` + met.map((p, n) => {
+    const met = PEOPLE.filter(p => S.folk[p.id].met && (p.at === S.place || p.at === '*')), done = met.filter(p => S.folk[p.id].step >= 3).length;
+    return [here(S).name, viewHTML(S) + `<p id="viewsay" class="dim" aria-live="polite"></p><p>Everyone who has come by, and what your things did to them.${done ? ` ${done} ${done === 1 ? 'story' : 'stories'} told to the end.` : ''}</p>` + met.map((p, n) => {
       const f = S.folk[p.id], st = STORIES[p.id];
       const mine = Object.keys(S.back).find(x => S.back[x] === p.id), nm = p.id === 'stranger' && S.nob ? (S.body ? 'Somebody' : 'Nobody') : p.name;
       return `<div class="home" id="home-${p.id}"><div class="plot">${!st ? '' : `<div class="hs">${house(PEOPLE.indexOf(p), f.home)}</div>`}<div class="who">${head(p.id, f.home === 'burnt' ? -1 : f.bag.length ? 1 : 0)}</div>${f.bag.map((x, k) => `<span style="left:${42 + k % 6 * 9.4}%;bottom:${k < 6 ? 6 : 40}px;z-index:${k < 6 ? 2 : 1}">${icon(x)}</span>`).join('')}</div>
@@ -295,19 +316,22 @@ const pages = {
   more() {
     return ['Settings', `<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>
       <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p>
-      ${iphone && !home && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${home ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
+      ${iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share, then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button></div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       <details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
-      SHEETS.map((_, n) => n === 7 && !S.low.open ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`).join('') +
+      SHEETS.map((_, n) => { const at = ITEMS[n * 32].at; return !S.tow.includes(at) || (ITEMS[n * 32].fam === 'lost' && !(at === S.place ? S.low : (S.at[at] || {}).low || {}).open) ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`; }).join('') +
       `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>`];
   },
   win() {
     const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined' };
-    return ["Philosopher's stone", `<div id="win"><span>${icon("Philosopher's stone")}</span><p style="margin:auto">It turns anything into gold. The village will never need a shop again. ${S.end ? 'You did this, Mud.' : 'You did this with mud.'}</p></div>` +
+    const P = here(S), all = ITEMS.filter(i => i.at === S.place).length;
+    return [P.WIN, `<div id="win"><span>${icon(P.WIN)}</span><p style="margin:auto">${home(S) ? `It turns anything into gold. The village will never need a shop again. ${S.end ? 'You did this, Mud.' : 'You did this with mud.'}` : P.WON}</p></div>` +
       [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
-      `<p style="margin-top:14px">The shop stays open. ${count(S) < ITEMS.length ? 'There are still things nobody has written down.' : 'And the book is full. That is everything there is.'}</p>`];
+      `<p style="margin-top:14px">The shop stays open. ${count(S) < all ? 'There are still things nobody has written down.' : 'And the book of this place is full. That is everything there is here.'}</p>`];
   }
 };
+const placeIcon = x => icon(PLACE[x].START[0]), CRATE_ROPE = () => icon('Boat');
+const ONE_FROM = id => { const a = Object.keys(here(S).ONE || {}).find(a => S.was[a] && ONE[a].includes(id)); return a && `${a} ${here(S).ALONE.did}.`; };
 let backTo;
 function show(p, arg) { if (!open) backTo = document.activeElement; const same = open === p, y = $('body').scrollTop; open = p; const [h, b] = pages[p](arg); $('st').textContent = h; $('body').innerHTML = b; $('body').scrollTop = same ? y : 0; app.classList.add('open'); if (p === 'village') viewStart($('body').querySelector('.view')); if (!same) $('x').focus({ preventScroll: true }); }
 function hide() { open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); }
@@ -355,17 +379,17 @@ function readSheet(file) {
 }
 
 /* ---------- touch ---------- */
-$('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if (t) tap(t.dataset.id, t.firstChild); });
+$('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if (t) S.dim ? G.on.dark(t.dataset.id, t) : tap(t.dataset.id, t.firstChild); });
 // Hold a thing to lift it, then drop it on another thing or on a customer. A plain swipe still scrolls.
 {
   let id, el, t0, x0, y0, up = null, over = null, timer, raf;
   const mark = o => { if (o !== over) { over && over.classList.remove('over'); over = o; over && over.classList.add('over'); } };
-  const place = (x, y) => { up.style.transform = `translate(${x - 38}px,${y - 88}px)`; const h = document.elementFromPoint(x, y); mark(h && (h.closest('.t') || h.closest('.v') || h.closest('#tray') || h.closest('#hatch'))); };
+  const place = (x, y) => { up.style.transform = `translate(${x - 38}px,${y - 88}px)`; const h = document.elementFromPoint(x, y); mark(h && (h.closest('.t') || h.closest('.v') || h.closest('#tray') || h.closest('#hatch') || h.closest('#alone') || h.closest('#across'))); };
   const end = () => { clearTimeout(timer); cancelAnimationFrame(raf); if (up) { up.remove(); up = null; el.classList.remove('lifted'); app.classList.toggle('held', !!sel); } mark(null); };
   let lx, ly; const edge = () => { if (!up) return; const s = $('shelf'), b = s.getBoundingClientRect(); if (ly > b.bottom - 40) s.scrollTop += 7; else if (ly > b.top - 10 && ly < b.top + 34) s.scrollTop -= 7; place(lx, ly); raf = requestAnimationFrame(edge); };
   $('grid').addEventListener('touchstart', e => {
-    end(); const t = e.target.closest('.t'); if (!t || e.touches.length > 1) return; id = t.dataset.id; el = t; [x0, y0] = [lx, ly] = [e.touches[0].clientX, e.touches[0].clientY];
-    timer = setTimeout(() => { flush(); up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held'); snd.pick(BY[id].fam); try { navigator.vibrate?.(12); } catch (_) {} place(lx, ly); edge(); }, 210);
+    end(); const t = e.target.closest('.t'); if (!t || S.dim || e.touches.length > 1) return; id = t.dataset.id; el = t; [x0, y0] = [lx, ly] = [e.touches[0].clientX, e.touches[0].clientY];
+    timer = setTimeout(() => { flush(); up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held'); itchy(id); snd.pick(BY[id].fam); try { navigator.vibrate?.(12); } catch (_) {} place(lx, ly); edge(); }, 210);
   }, { passive: true });
   $('grid').addEventListener('touchmove', e => { const c = e.touches[0]; lx = c.clientX; ly = c.clientY; if (up) { e.preventDefault(); return; } if (Math.hypot(lx - x0, ly - y0) > 9) clearTimeout(timer); }, { passive: false });
   $('grid').addEventListener('touchcancel', end);
@@ -373,6 +397,8 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if 
     if (!up) return clearTimeout(timer); e.preventDefault(); const o = over, a = id; end();
     if (!o || (o === el)) return o ? grab(a, el) : undefined;
     if (o.id === 'hatch') { grab(a, el); return G.on.hatch(); }
+    if (o.id === 'alone') { grab(a, el); return G.on.alone(); }
+    if (o.id === 'across') { grab(a, el); return G.on.across(); }
     if (o.id === 'tray') return sel ? tap(a, el) : grab(a, el);
     run++; result = null; showOut(null); sel = a; app.classList.add('held'); wells(a);
     if (o.classList.contains('t')) tap(o.dataset.id, o.firstChild); else { drawShelf(); describe(a); give([...$('folk').children].indexOf(o)); }
@@ -393,7 +419,12 @@ $('body').addEventListener('click', async e => {
   if (open === 'village') { const v = viewTap(e.target, S); if (v) { if (v.person) { $('home-' + v.person)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); } else { $('viewsay').textContent = v; snd.pick(); } return; } }
   const b = e.target.closest('button'); if (!b) return; const q = b.dataset;
   if (q.buy) { if (buy(S, q.buy)) { save(); snd.coin(); const x = q.buy; hide(); result = null; sel = null; draw(); result = x; showOut(x); msg(x, BY[x].line); reveal({ id: x, crate: 1, title: 'In the crate', name: x, line: BY[x].line, then: () => { drawShelf(x); sparks(x, 16); } }); } }
-  else if ('rumour' in q) { const r = rumour(S); if (r) { save(); snd.coin(); drawPurse(); hide(); fam = null; sel = result = null; showOut(null); run++; wells(...r); drawFams(); drawShelf(); msg('The captain says', `${r[0]} and ${r[1] === r[0] ? 'more ' + r[1].toLowerCase() : r[1].toLowerCase()}. He would not say what comes out.`); } }
+  else if ('tow' in q) { const n = nextTow(S); if (n && payTow(S)) { save(); snd.coin(); drawPurse(); show('pack', n[0]); } }
+  else if (q.pack) show('pack', q.pack);
+  else if (q.take) { const y = $('body').scrollTop, x = q.take, n = S.trunk.indexOf(x); if (n >= 0) S.trunk.splice(n, 1); else if (S.trunk.length < TRUNK) S.trunk.push(x); else return snd.no(); snd.pick(BY[x].fam); save(); const to = $('body').querySelector('[data-go]').dataset.go; $('body').innerHTML = pages.pack(to)[1]; $('body').scrollTop = y; }
+  else if (q.go) { hide(); G.on.go(q.go); }
+  else if ('table' in q) { hide(); G.on.table(); }
+  else if ('rumour' in q) { const r = rumour(S); if (r) { save(); snd.coin(); drawPurse(); hide(); fam = null; sel = result = null; showOut(null); run++; wells(...r); drawFams(); drawShelf(); msg('The captain says', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'more ' + r[1].toLowerCase() : r[1].toLowerCase()}. He would not say what comes out.`); } }
   else if (q.book) show('book', q.book), $('body').scrollTop = 0;
   else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here. Select the text below.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
   else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
@@ -413,9 +444,9 @@ function start() {
   S = load() || newGame(); draw(); connect();
   SHEETS.forEach((_, n) => store('readonly', s => s.get(n)).then(r => r && useSheet(n, r)).catch(() => {}));
 }
-for (let n = 1; n < SHEETN; n++) setTimeout(() => { new Image().src = atlas(n); }, n * 150); // so a discovery never pops in empty
+const fetched = {}; function fetchArt() { PLACE_SHEETS(S.place).forEach((n, k) => { if (!fetched[n] && painted(n)) { fetched[n] = 1; setTimeout(() => { new Image().src = atlas(n); }, k * 150); } }); } // so a discovery never pops in empty
 Object.defineProperty(G, 'S', { get: () => S });
 Object.defineProperties(G, Object.getOwnPropertyDescriptors({ reveal, cut, load(s) { S = fix(s); sel = result = fam = pending = null; draw(); }, show, hide, $, app, calm, save, draw, msg, tone, box, snd, fly, drawPurse, drawShelf, drawFams, tiles, drop, flush, span,
-  get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
+  gained, fetchArt, pages, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = fam = pending = null; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
 start();
 }

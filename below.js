@@ -177,4 +177,4 @@ DEEDS.push(
   ['Five minutes', 'They were up.', S => S.end]
 );
 const found = S => Object.keys(LOST).filter(x => S.got[x]).length, given = S => Object.keys(S.back).length;
-if (typeof module !== 'undefined') module.exports = { ABSENT, LOST, DEEP, NOTHING, NOBODY, BODY, MINE, QUIP, PAIRS, PAIR, LINES, lineOf, fortune, DAYS, NISSE, DOWN, found, given, POSTCARDS, PASSAGE, STEPS, HELLO, SUNDRY };
+if (typeof module !== 'undefined') module.exports = { HATCH, PARCEL, ODD, ABSENT, LOST, DEEP, NOTHING, NOBODY, BODY, MINE, QUIP, PAIRS, PAIR, LINES, lineOf, fortune, DAYS, NISSE, DOWN, found, given, POSTCARDS, PASSAGE, STEPS, HELLO, SUNDRY };
