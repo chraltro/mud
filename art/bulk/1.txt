@@ -1,0 +1,93 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (faces city) ===
+Landscape 3:2. A sprite sheet of 32 separate character busts, like the attached sheet of faces. Head and shoulders, seen from the front, cut off straight at the chest, all heads the same size.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+There are 16 people. Rows 1 and 2 show each of them calm with a small friendly smile. Rows 3 and 4 show the same 16 again in the same order, same clothes, same pose, but cross: lowered eyebrows and a turned down mouth.
+Row 1 (and again in row 3):
+1. a stern woman of fifty with short iron grey hair under a flat navy cap with a yellow band, a navy uniform coat, a silver whistle on a cord, reading glasses low on her nose
+2. a kind man of fifty five with a grey moustache, tired eyes, a brown leather jacket over a knitted green jumper, a flat grey cap
+3. a young woman with a messy dark bun with a pencil stuck through it, big round black glasses, a mustard yellow jumper and a dark green apron
+4. a smooth man of thirty five with slicked back blond hair, very white teeth, a sharp light blue suit without a tie, a small earpiece in one ear
+5. a small old woman with tight white curls, a lilac dressing gown, a drinking glass held to one ear, narrow suspicious eyes
+6. a round old man with rosy cheeks, a wild white beard, a big moss green coat, and a grey pigeon sitting on his brown hat
+7. a cheerful man of forty with a black beard, a white paper hat, a red and white striped apron, a gold chain, one eyebrow up
+8. a boy of eleven with brown skin and short curly black hair, a much too large grey suit jacket, a red clip-on tie, a missing tooth and a very confident look
+Row 2 (and again in row 4):
+1. a sharp woman of forty with a straight red bob, a beige trench coat with the collar up, a green scarf, a pen behind one ear
+2. a heavy bald man of sixty with a big ginger moustache, blue overalls, a huge ring of keys on his chest and a toothpick in the corner of his mouth
+3. a woman of thirty with brown skin and a big cloud of black curls, large gold hoop earrings, a purple velvet jacket, eyes half closed
+4. a tall elegant woman of seventy five with a silver page cut, a black coat with a stiff white collar, a string of pearls, one eyebrow raised as if you had just said something
+5. a thin man of seventy with a long face and a long grey beard, a faded yellow raincoat with the hood down, moss on one shoulder and a tiny snail on the other, patient eyes
+6. a pale young woman with a blunt black fringe and one long blue strand, a paint-stained white shirt, dark red lipstick, looking slightly past you
+7. a small creature made of nothing but soot, clearly not a human being: one round fuzzy pitch black ball, no skin, no hair, no ears, no nose, two very big round white eyes with small black pupils, a small dark grey apron, a few loose flakes of soot around it
+8. an extremely thin grey man in a grey hat and a grey coat with a clipboard held to his chest, a face as smooth as a stone, tiny eyes very close together
+
+=== IMAGE 2 OF 5 (land city) ===
+Landscape 3:2. Two separate wide strips of scenery for a side-scrolling game, one in the top half and one in the bottom half, exactly like the attached picture with the two green strips, but of a city. They will be cut out and placed side by side: the right end of the top strip continues into the left end of the bottom strip.
+Everything that is sky is one perfectly flat solid magenta (#FF00FF), no gradient, no clouds, no sun, no moon. No magenta or hot pink inside the land. Calm and empty, because many small objects will be placed on top.
+Top strip, left to right: a grey street with a pale stone pavement running along the whole strip, a zebra crossing on the left, a line of far away flat house fronts and roofs in pale blue grey behind it, tram rails coming in from the middle.
+Bottom strip, left to right: the same street and pavement go on for the first third, then a small park with a lawn and a gravel path in the middle, and on the right third a stone quay with a calm grey green canal.
+In both strips the ground fills the lowest 45 percent of the strip at its left edge and at its right edge, at exactly the same height, so that the ends meet. What stands behind reaches at most 65 percent of the height. Leave a clean band of magenta between the two strips.
+No cars, no trees, no lamps, no people, no animals, no signs, no text, no frame.
+
+=== IMAGE 3 OF 5 (door city) ===
+Portrait 2:3, filling the whole picture edge to edge. A small closed shop in a city street at night in the winter of long ago, all black, seen straight from the front. It has exactly the same shape as the attached closed shop with the blue shutters, as if it were its lost twin.
+Across the very top, over the full width: a striped awning with round scallops, stripes in black and charcoal grey, sooty.
+Just under the awning, centred, about 70 percent of the picture wide and one tenth of its height: a blank white enamel sign with a cobalt blue rim. Its left half is smeared with black soot, as if somebody had wiped it with a dirty sleeve.
+Exactly in the middle of the picture, its top edge at 40 percent of the height and its bottom edge at 76 percent, 56 percent of the picture wide: one large, nearly square shop window in a black wooden frame. The glass has been painted black from the inside, one can see the brush strokes. Nothing else in it.
+To the upper right of it, beside its corner, one small old yellowed paper note on a single nail, completely blank.
+The wall around it is dark grey brick, blackened, with a few small black hand prints on it. Along the bottom one broad stone doorstep, swept very clean, and under it wet dark asphalt with a little yellow light from a street lamp outside the picture. Gloomy, a little funny, not horrible.
+No people, no animals, no text, no letters.
+
+=== IMAGE 4 OF 5 (under city) ===
+Portrait 2:3, filling the whole picture edge to edge. An old brick tunnel under a city street, seen straight on, where everything that people lose in the city ends up. It is the background of a phone game screen, and everything has to sit in exactly the same places as in the attached cellar picture. Mysterious and a little scary, never bloody or ugly.
+Top fifth: a thick old iron beam with rivets across the whole width with a plain empty front. In the upper right corner the lowest steps of a staircase with a little warm light falling on them from above.
+Upper middle: a rough wall of dark bricks with thick pipes along it and a few deep dark square pigeonholes, empty, darker towards the sides.
+Exactly in the middle of the picture: a round manhole in the floor with a low iron rim, about one third of the picture wide, seen slightly from above, completely black inside.
+Lower half: a plain dark floor of worn stone slabs without any objects, very calm, getting darker towards the bottom edge.
+One faint warm light from the stairs, everything else cold, grey and blue. No people, no eyes, no animals, no rope, no text.
+
+=== IMAGE 5 OF 5 (figures2) ===
+Landscape 3:2. A sprite sheet of 32 separate figures and objects in a strict grid.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. a round silver grey metal token with a small round hole in the middle
+2. a round cream coloured scallop shell seen flat from the front
+3. one small white milk tooth, polished
+4. Soot, full figure, standing: a small figure made entirely of black soot, like a child built from chimney dust, rough black round head, soft smudgy outline with a few loose flakes, large very white eyes with black pupils, an old dark grey apron, serious and a little sulky
+5. the same Soot, full figure, with a big surprised smile, one hand held out to be shaken
+6. Salt, full figure, standing very straight: a small stiff figure made entirely of white salt crystals, square white head with sparkling edges, pale blue eyes, a perfectly buttoned pale grey apron, holding a small closed umbrella
+7. the same Salt sitting on a simple wooden chair, hands on its knees, amazed and happy
+8. Dust, full figure, standing: a small soft figure made of grey lilac dust and fluff, blurry woolly edges, two faint pale round eyes, no clear mouth, an apron only a slightly darker shade, shy
+Row 2:
+1. the same Dust with a small happy smile and both arms a little out, some fluff drifting off
+2. a tiny closed shop front, black awning, black windows, a blank white sign with a smudge on its left half
+3. the same tiny shop front, open, warm yellow light in the windows, clean blank sign
+4. a tiny closed white shop at the foot of a small white lighthouse on a grey rock, lamp off, blank white sign
+5. the same, open, warm light in the window and in the lamp
+6. a tiny grey lilac shop front with the door standing open and only darkness inside, blank white sign
+7. the same tiny shop front with a small warm lamp lit inside the open door
+8. a black hand print of a small hand, five fingers spread, like soot on paper but as one solid black shape
+Row 3:
+1. a funny red enamel machine with a brass funnel on top, a crank on its side and two small spouts at the bottom
+2. a green fishing net hung over a wooden hook, folded
+3. a wooden ship rail with a taut line going down over the side and a red and white cork float
+4. a full dripping green fishing net pulled tight into a bag, something round and mysterious inside
+5. a brass oil lamp with a glass chimney and a small brass wheel at its side, burning
+6. an old brown travelling trunk with leather straps, closed
+7. a round iron manhole cover lying closed in a square of dark grey asphalt, seen slightly from above
+8. the same manhole with the iron cover pushed aside, iron steps going down into the dark
+Row 4:
+1. a round wooden ship hatch with a brass ring, closed, in a square of wet planks, seen slightly from above
+2. the same hatch open, black sea water just below the edge with one ring spreading on it
+3. the foot end of an old iron bed with a blanket hanging down all the way to the floor
+4. the same bed with the corner of the blanket lifted, and wooden steps going down into the dark under it
+5. a narrow tall city house with three floors, grey and brick red, one window lit
+6. a small dark red boathouse on short poles
+7. a small crooked house in violet and dark blue with one warm lit window
+8. an iron harbour bollard with a thick mooring line wound round it

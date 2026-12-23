@@ -34,6 +34,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
 | `scenes/` | Big pictures: the closed shop, the cellar, the last picture and the two strips of land |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
+| `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
 The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, engine, art, view, game, stage, roam. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
@@ -89,7 +90,7 @@ The bot finishes the ending in every game, at about the time the shelf is full, 
 
 ## The other places
 
-The rules and the screen for them are in, the three place files are still being written and are not in the repository yet.
+The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `engine.js` in `index.html`, and open the game with `?everywhere`. The browser tests `city`, `sea` and `night` need those lines too. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
 
 There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely.
 

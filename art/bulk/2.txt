@@ -1,0 +1,61 @@
+Make five separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 5 (soot) ===
+Square, 1:1. Four pictures of the same small creature, Soot, in a grid of 2 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 80 percent of it and never touching another cell. No text, no lines.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Soot is a creature made of nothing but soot, clearly not a human being and not a child: a round, fuzzy, pitch black ball with a rough edge for a head, a small pitch black body, short stubby pitch black arms and legs. It has no skin, no hair, no ears and no nose. Two very big, round, pure white eyes with small black pupils, and a small simple mouth. It wears a small dark grey apron with a few smudges. A few loose flakes of soot float around it. Everything that is not eyes, mouth or apron is the same deep black, with one soft blue grey highlight at the upper left so that the shape can be seen on a dark ground.
+Top left: the whole figure standing, serious and a little sulky.
+Top right: the whole figure standing with a big surprised happy smile, one black hand held out to be shaken.
+Bottom left: only head and shoulders, seen from the front, cut off straight at the chest like the attached faces, calm, with a small proud smile.
+Bottom right: the same head and shoulders, cross: lowered eyebrows over the white eyes and a turned down mouth.
+
+=== IMAGE 2 OF 5 (faces sea) ===
+Landscape 3:2. A sprite sheet of 32 separate character busts, like the attached sheet of faces. Head and shoulders, seen from the front, cut off straight at the chest, all heads the same size.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+There are 16 people. Rows 1 and 2 show each of them calm with a small friendly smile. Rows 3 and 4 show the same 16 again in the same order, same clothes, same pose, but cross: lowered eyebrows and a turned down mouth.
+Row 1 (and again in row 3):
+1. a broad strong woman of fifty with a red face, a blue and white checked headscarf, a yellow oilskin apron with a few fish scales on it, very clean hands folded
+2. a quiet man of seventy with a neat white chin beard and no moustache, a dark blue cap with a small brass lighthouse on it, a thick grey roll-neck jumper, pale eyes that look far away
+3. a girl of ten with tangled blond hair, a black eye patch pushed up on her forehead, a red striped jersey, a plaster on her chin and a huge grin
+4. a sunburnt man of fifty with a pink nose and white marks from sunglasses, a straw hat, a light blue short-sleeved shirt with small white sailing boats, a camera strap round his neck
+5. a thickset man with a brown weathered face and grey stubble, a heavy brass diving collar with rivets round his neck, one hand behind his ear, a drop of water on his nose
+6. a strict woman of sixty with a tight grey bun, a white blouse with a brooch shaped like an anchor, a bunch of room keys, lips pressed together
+7. a huge man with dark brown skin, a white cook hat that has collapsed to one side, a green neckerchief, a ladle over his shoulder, and a content smile
+8. a wiry woman of eighty with a bright orange bathing cap with rubber flowers, blue lips, a white towel round her shoulders with a little ice on it, glowing eyes
+Row 2 (and again in row 4):
+1. an old sea captain with an enormous bushy brown beard in two halves, a white captain cap a size too small, a green parrot feather stuck in it, a red nose, a navy coat with one brass button missing
+2. an old woman with long loose white hair blowing to one side, a dark green shawl, a necklace of shells and small bones, one grey eye and one brown
+3. a thin young man with a sandy beard and very big round glasses, an orange waterproof jacket, a small red crab sitting on his shoulder
+4. a big bald man with a black handlebar moustache, a white vest, both shoulders covered in blue tattoos of anchors, hearts and swallows, a gold ring in one ear
+5. a woman of thirty with a long dark braid over one shoulder, a deep red woollen coat, a letter tucked into the collar, looking out to the side with a small calm smile
+6. a man of forty five with brown skin, wood shavings in his black hair, an orange life jacket over a blue work shirt, a carpenter pencil in his mouth
+7. exactly the figure with the square ice-clear head from the attached figure sheet: a cube of pale blue white salt crystal for a head, big pale blue eyes, a perfectly buttoned pale grey apron, very upright, polite and a little sad
+8. a drowned fisherman: a dark dripping oilskin coat and sou-wester hat, seaweed hanging from the brim like hair, a grey green face half in shadow with two small dull glowing eyes, a barnacle on his cheek, polite
+
+=== IMAGE 3 OF 5 (land sea) ===
+Landscape 3:2. Two separate wide strips of scenery for a side-scrolling game, one in the top half and one in the bottom half, exactly like the attached picture with the two green strips, but of a bare northern coast. They will be cut out and placed side by side: the right end of the top strip continues into the left end of the bottom strip.
+Everything that is sky is one perfectly flat solid magenta (#FF00FF), no gradient, no clouds, no sun, no moon. No magenta or hot pink inside the land. Calm and empty, because many small objects will be placed on top.
+Top strip, left to right: smooth grey skerries with patches of short green grass and orange lichen, a narrow boardwalk of weathered planks running along the whole strip, low far away islands in pale blue behind it, a small inlet with clear green water in the middle.
+Bottom strip, left to right: the same rocks and boardwalk go on for the first third, slope down to a pale sandy beach in the middle, and end in open deep blue sea with small painted waves on the right third.
+In both strips the ground fills the lowest 45 percent of the strip at its left edge and at its right edge, at exactly the same height, so that the ends meet. What stands behind reaches at most 65 percent of the height. Leave a clean band of magenta between the two strips.
+No houses, no lighthouse, no boats, no birds, no people, no text, no frame.
+
+=== IMAGE 4 OF 5 (door sea) ===
+Portrait 2:3, filling the whole picture edge to edge. A small closed white shop built into the foot of a lighthouse on a bare rock, at dusk, seen straight from the front. It has exactly the same shape as the attached closed shop with the blue shutters, as if it were its lost twin.
+Across the very top, over the full width: a striped awning with round scallops, stripes in white and very pale grey, stiff with salt, with small salt icicles hanging from it.
+Just under the awning, centred, about 70 percent of the picture wide and one tenth of its height: a blank white enamel sign with a cobalt blue rim. The left half of the sign is eaten away by rust and salt crystals.
+Exactly in the middle of the picture, its top edge at 40 percent of the height and its bottom edge at 76 percent, 56 percent of the picture wide: one large, nearly square window in a white frame with salt crystals growing in its corners, dark glass, and behind the glass, only just visible, a big old lamp that is not lit.
+To the upper right of it, beside its corner, one small old yellowed paper note on a single nail, completely blank.
+The wall around it is white painted stone with fine cracks. Everything is very tidy: a straight row of white pebbles, a white broom hanging on a nail. Along the bottom one broad pale doorstep, and under it bare grey rock with dark sea water at the very bottom. Lonely, clean, quiet.
+No people, no animals, no text, no letters.
+
+=== IMAGE 5 OF 5 (under sea) ===
+Portrait 2:3, filling the whole picture edge to edge. The hold of an old wooden ship that lies under a shop on the water, seen straight on, where everything that people drop into the sea ends up. It is the background of a phone game screen, and everything has to sit in exactly the same places as in the attached cellar picture. Mysterious and a little scary, never bloody or ugly.
+Top fifth: a thick old ship timber with a few barnacles across the whole width with a plain empty front. In the upper right corner the lowest steps of a staircase with a little warm light falling on them from above.
+Upper middle: a curved wall of dark wet planks with a few deep dark holes in it, a little seaweed at the edges, empty, darker towards the sides.
+Exactly in the middle of the picture: a round opening in the floor with a low rim of old wood and brass, about one third of the picture wide, seen slightly from above, filled with completely black still water.
+Lower half: a plain dark floor of wet planks without any objects, very calm, getting darker towards the bottom edge.
+One faint warm light from the stairs, everything else cold, deep green and blue, with a few faint light ripples on the wall. No people, no eyes, no animals, no rope, no text.
