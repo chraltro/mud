@@ -7,6 +7,7 @@
 .vw-night{--sky1:#0d1740;--sky2:#2c4684;--g1:#2c5661;--g2:#345072;--sand:#7c7a80;--sea:#24508e;--tone:brightness(.6) saturate(.9);--veil:.55}
 .vw-land{position:relative;height:240px;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 62%);isolation:isolate}
 .vw-l{position:absolute;inset:0;pointer-events:none}
+.vw-sky,.vw-far{isolation:isolate} /* what is far away stays behind the land, also where nothing glides past */
 .vw-strip{position:absolute;bottom:0;left:0;height:240px;pointer-events:none;background:linear-gradient(transparent 46%,var(--g2) 46% 55%,var(--g1) 55%)}
 .vw-is-shore.vw-strip{left:720px;background:linear-gradient(var(--sea),var(--sea)) 480px 100%/240px 108px no-repeat,linear-gradient(105deg,var(--g1) 264px,var(--sand) 265px) 0 100%/480px 108px no-repeat,linear-gradient(var(--g2),var(--g2)) 0 100%/480px 130px no-repeat}
 .vw-pic.vw-strip{background:var(--pic) 0 0/720px 240px no-repeat}
@@ -29,7 +30,6 @@
 .vw-s[data-v="Fog"] u{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);opacity:.65}
 .vw-s[data-v="Fog"]>span{pointer-events:none}
 .vw-s[data-v="Ghost"] u{opacity:.85}.vw-night [data-v="Ghost"] .ic,.vw-night [data-v="Volcano"] .ic,.vw-night [data-v="Lighthouse"] .ic{filter:brightness(.88)}
-.vw-house em{position:absolute;left:24%;top:61%;width:10%;height:10%;background:#ffd35c;box-shadow:0 0 7px 2px rgba(255,205,90,.75)}.vw-house em+em{left:68%}
 .vw-dots{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%}
 .vw-out .vw-shop .ic{filter:none}
 

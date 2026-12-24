@@ -28,7 +28,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
 | `below.js` | All content of the hidden half: cellar, lost things, Nobody, small secrets, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
-| `view.js`, `view.css` | The land on the village page: where each thing stands and what it says when tapped |
+| `view.js`, `view.css` | The land on the village page: where each thing stands and what it says when tapped. The city, the sea and the night have a `VIEW` of their own in the place file |
 | `game.js` | Screen, touch, sound, saving, icon sheet loader. Shares what others need through `window.__game` (`G`) |
 | `stage.js`, `stage.css` | What happens on top of the shop: shutters, tune, weather, cellar, scenes, ending, small secrets |
 | `roam.js`, `places.css` | Everything that only happens in other places: the rope, the trunk, the one-thing ways, the doorstep and its three touch games |
@@ -69,25 +69,31 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
+    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `way`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
     python3 tests/play.py last       the last hours. The other parts of them are `tow`, `stones`, `chairs`, `push`, `taps`, `five`, `room` and `eyes`. Without a name none of them run
     node tools/sim.js 4 city         the bot in another place
     node tools/voice.js              measures the habits in VOICE.md: how many lines end on a short punch, and so on
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     node tools/bulk.js left          everything that is not painted yet, in one order, `art/bulk/left.txt`, and which pictures to attach. A picture counts as painted when its original lies in `art/`
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
-    python3 tools/icons.py art/sheet9.png 9 --plain 0,8,24,31          the four of the city, as they were cut
+    python3 tools/icons.py art/sheet9.png 9 --plain 0,8,24,31 --swap 22:3          the city, as it was cut
     python3 tools/icons.py art/sheet10.png 10 --plain 2,14,24,25,31
     python3 tools/icons.py art/sheet11.png 11 --purple 22 --keep 22
     python3 tools/icons.py art/sheet12.png 12 --purple 24 --plain 0,15,20,25
-    python3 tools/icons.py art/sheet13.png 13 --plain 29 --glow 2
-    python3 tools/icons.py art/sheet14.png 14 --plain 9,28
+    python3 tools/icons.py art/sheet13.png 13 --plain 29 --glow 2 --swap 25:0,14:2
+    python3 tools/icons.py art/sheet14.png 14 --plain 9,28 --swap 9:1
     python3 tools/icons.py art/sheet15.png 15 --purple 10
-    python3 tools/icons.py art/sheet16.png 16 --plain 26
+    python3 tools/icons.py art/sheet16.png 16 --plain 26 --swap 2:4
     python3 tools/icons.py art/sheet17.png 17 --purple 19 --plain 22,31       and the sea
     python3 tools/icons.py art/sheet18.png 18 --purple 11
     python3 tools/icons.py art/sheet19.png 19 --purple 1,26 --plain 6,25
     python3 tools/icons.py art/sheet20.png 20
+    python3 tools/icons.py art/sheet21.png 21 --glow 1 --plain 4,6,11,15,16,17,18,22,25 --mist 18
+    python3 tools/icons.py art/sheet22.png 22 --plain 7,9,14,24,27,31
+    python3 tools/icons.py art/sheet23.png 23        and the same for 24
+    python3 tools/icons.py art/sheet25.png 25 --glow 2,15,29        the first of the night
+    python3 tools/icons.py art/again.png 0 --out icons/again.webp --purple 12,14,28,29 --plain 8,26 --without 1030,280,1078,311
+    python3 tools/icons.py art/lying-night.png --grid 4x2 --cell 352 --out scenes/lying_night.webp
     python3 tools/icons.py art/boats.png --grid 4x2 --row --out icons/boats.webp
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
@@ -177,7 +183,11 @@ The bot spends about 5,600 coins on the pit, 4,500 on the bench and 1,800 on the
 
 ## The other places
 
-The city is open. The sea and the night are not: their rules, screens and texts are in, but `index.html` does not load their files yet, because most of their pictures are missing. To try them, put `<script src="sea.js"></script>` and the same for `night.js` right before `finds.js` in `index.html`, and `sea-asks.js` and `night-asks.js` right before `engine.js`, and open the game with `?everywhere`. The browser tests put in whatever is missing by themselves (`places` in `play.py`). Leave them out of what is pushed until the place goes into `READY`.
+The city and the sea are open. The night is not: its rules, screens and texts are in, but `index.html` does not load its files yet, because seven of its icon sheets are missing. To try it, put `<script src="night.js"></script>` right before `finds.js` in `index.html`, and `night-asks.js` right before `engine.js`, and open the game with `?everywhere`. The browser tests put in whatever is missing by themselves (`places` in `play.py`). Leave them out of what is pushed until the place goes into `READY`.
+
+**Nobody may get stuck between two places.** What the captain needs before he tows is said by him, one step at a time, always the first thing that can be done now. In the village that is `ropeway` and `WAY`. Everywhere else it is `pageway` in `engine.js` and `way` in the row `TOW` of the place he wants to go to: for each page in the manual three lines, you have not got the thing it is about, something is missing for it, you could do it now. It begins at `hint` things. Every new step puts a dot on Boat until it has been read, and as long as there is one, every rumour leads there. A shop that had mixed everything and had two pages left used to be sent back and forth between a crate that could not be bought and a captain who would not say why. `afar` in the same row is what he says to somebody who has gone home and is not standing where the rope starts. The night has no `way` yet: write one before it opens.
+
+When there is nothing left to mix and a page can be read, the tray and the captain say so by name (`bookIn` in `game.js`). A shop across the way with something new to read or to do has a dot (`doorNews`), and the tray mentions it. `play.py way` walks through all of it.
 
 **The edge of the open world.** In the last place in `READY` the captain says that they are still painting the next one (`later` in `game.js`), once there are 80 things on the shelf there. It moves along by itself when a place is opened. No line in an open place may promise something that lies in a shut one.
 
@@ -201,9 +211,9 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 - `S.works` holds all of it. The yellow dot on the sign means that something waits there (`waiting`): a call, a letter, a page that can be read and has not been opened (`readable`, `S.seen['page ' + x]`), or a wire that can be paid for.
 - **Text and data** are all in `city.js`. `node tools/check.js` knows the rules for them.
 
-The bot's numbers in the city: Electricity after 150 to 210 mixes, the Telephone and the Engine between 200 and 310, everything after about 550, a hit rate from 55 percent down to 37, and 7,500 coins in the till after 600 mixes, which the rope to the sea is meant to take.
+The bot's numbers in the city: Electricity after about 125 mixes, the Telephone after 160 and the Engine after 210 in the middle game, everything after about 550, a hit rate from 55 percent down to 37, and 7,500 coins in the till after 600 mixes, which the rope to the sea is meant to take.
 
-**A sack for the village** (`SACK` in `finds.js`, `sack` and `sendSack` in `engine.js`). After the last crate and the last part of the city there is nothing left to pay for there, and the till at home is short. So the captain takes up to half of what is in the till along to the village, on the page The boat, at three for one like the bucket in the night. He stops when there are 3,000 at home (`most`), otherwise the pit and the bench cost nothing any more. The bot sends 3,000 home from about mix 415. A bot that got 2,500 at home as soon as it had the engine ended with 8,200 there instead of 4,700, and took as long.
+**A sack for the village** (`SACK` in `finds.js`, `sack` and `sendSack` in `engine.js`). From the city, and from the sea once the cable is laid. After the last crate and the last part of the city there is nothing left to pay for there, and the till at home is short. So the captain takes up to half of what is in the till along to the village, on the page The boat, at three for one like the bucket in the night. He stops when there are 3,000 at home (`most`), otherwise the pit and the bench cost nothing any more. The bot sends 3,000 home from about mix 415. A bot that got 2,500 at home as soon as it had the engine ended with 8,200 there instead of 4,700, and took as long.
 
 ### The sea
 
@@ -219,7 +229,7 @@ Everybody out there has lost their way, and nobody knows where anything is. You 
 - **What is found** is told in pictures: `laid`, `lamps`, `fleet`. The captain has a hill of his own.
 - `S.paper` holds all of it: the line, the boats, what has been sounded, the harbours.
 
-The bot's numbers at sea: about 550 mixes, the Wireless after 150 to 160, the cable after 340 to 375, the machine after about 480, 36 trips, 13 to 14 minutes with the finger down, and 1,400 to 1,700 coins left.
+The bot's numbers at sea: about 550 mixes, the Wireless after 150 to 160, the cable after 340 to 375, the machine after about 480, 36 trips, 13 to 14 minutes with the finger down, and 1,400 to 1,700 coins left just before the end. After the last crate the till fills up fast, and that is what the sack is for.
 
 ### The night
 
@@ -250,14 +260,14 @@ What comes when the ring in the night is closed. `STORY.md` has the story, `HELP
 - **Money that is lent** for the hole comes out of the other tills, and each of them is named the first time only (`S.pit.lent`, by place).
 - **What they say as they pay** (`SIDE`): `after` is the third field of the line in `TELL` that has to have been read first, `crossed` is said instead when the shift book has been struck out.
 - **Two shops.** `S.other` is the one you are not standing in, and `HELPER.swap` changes them. Emptying in Settings empties the one you stand in.
-- **Pictures.** `stone`, `seat`, `lid`, `crate`, `quay`, `table` and `thirteenth` are not painted. Until they are in `SCENES`, `BARE` and `INSTEAD` in `cord.js` say what is shown: a plain colour, and people and things that are painted. The bulbs are one sheet, `icons/last.webp`, in the order of `HELP.CELL`. Until its name is in `SHEETOF.last` at the end of `helper.js`, `STANDIN` in `art.js` borrows from the finds.
+- **Pictures.** `stone`, `seat`, `lid`, `crate` and `thirteenth` are not painted. `quay` and `table` are, and the names on their four signs are text (`.four` in `places.css`). Until they are in `SCENES`, `BARE` and `INSTEAD` in `cord.js` say what is shown: a plain colour, and people and things that are painted. The bulbs are one sheet, `icons/last.webp`, in the order of `HELP.CELL`. Until its name is in `SHEETOF.last` at the end of `helper.js`, `STANDIN` in `art.js` borrows from the finds.
 - None of the presses has been tried on a real phone.
 
 ### Opening a place
 
 What a place needs before it goes into `READY`: eight icon sheets (add their names to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
 
-The orders are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what is still drawn in code (the village's houses, the houses that have burnt, the crate, the coin): when it is painted, `house`, `CRATE` and `COIN` in `art.js` and the cells of sheet 9, 13, 14 and 16 take their pictures from it.
+The orders are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what used to be drawn in code: five icons of the city, which `--swap` puts into their sheets before the cut, and the village's houses, the houses that have burnt or been built up again, the crate, the coin and the mooring rope (`AGAIN` in `art.js`). Two of the fourteen houses came as a table and a curtain, so they stand in front of the ordinary house (`infront`).
 
 ## Adding content
 
@@ -295,7 +305,7 @@ Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art i
 
 All eight prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
-Ten of the sea are cut and fitted, and the first four of its icon sheets: the crossing (`tow`, used for every place), the two strips, the faces, the closed shop, the cellar, the open white shop, the paper (`chart`), the boats from above (`BOATSHEET`), `laid`, `lamps` and `fleet`. Only the last four sheets (`sea-4`) are missing. None of it is in `sw.js` yet, it goes in there when the sea opens. Of the night the first order is in: the street, the window, the faces, the open door and the place under the bed (`python3 tools/icons.py art/faces-night.png 0 --out icons/faces-night.webp --purple 14,30`). `at` in `POSTS` says where each window is on the painting, in per cent. The two strips did not meet, so `scene.py` bends the left end of the lower one (`MEET`) and mends a tuft of grass at the seam (`tuft`). The shop stands on top of the rest of it.
+All of the sea is cut and fitted. Of the night the first order is in (the street, the window, the faces, the open door and the place under the bed, `python3 tools/icons.py art/faces-night.png 0 --out icons/faces-night.webp --purple 14,30`), and the people in their beds, the view from above, the open shop and the first icon sheet. Seven icon sheets are missing. None of the night is in `sw.js` yet, it goes in there when the night opens. `at` in `POSTS` says where each window is on the painting, in per cent. The two strips of the sea did not meet, so `scene.py` bends the left end of the lower one (`MEET`) and mends a tuft of grass at the seam (`tuft`). The shop stands on top of the rest of it.
 
 ## Icons
 

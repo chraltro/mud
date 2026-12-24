@@ -1,6 +1,14 @@
 // The sea: everything that belongs to it. SPOILERS. Content only, the rules are in engine.js, and places.js says how the places hang together.
 // What each line of RAW holds is explained in data.js. Only ever add things at the very end: saves and icons depend on the order.
 if (typeof module !== 'undefined') Object.assign(globalThis, require('./kin.js'));
+// what is too wet for the white shop. Everything else will do in the basket
+const WET = [
+  'Tide', 'Skerry', 'Wave', 'Ocean', 'Tide pool', 'Archipelago', 'Ebb', 'Sunset', 'Spray', 'Reef', 'Current', 'Sea glitter', 'Foam', 'Seaweed', 'Plankton', 'Sea mist', 'Herring', 'Whirlpool', 'Rogue wave', 'Shrimp', 'Sideways rain', 'Dead calm', 'Seabed', 'The deep', 'Cliff', 'Waterspout', 'Eel', 'Shoal', 'Sandbank', 'Mussel', 'Flying fish', 'Swimmer', 'Hurricane', 'Jellyfish', 'Ginger beer', 'Lobster', 'Sea cave', 'Seal', 'Flounder', 'Oyster', 'Fjord', 'Octopus', 'Skinny-dipper', 'Sea anemone', 'Pickled herring', 'Cod', 'Raft', 'Jetty', 'Oil slick', 'Dolphin', 'Humpback', 'Desert island', 'Pufferfish', 'Salmon', 'Icicle', "Davy Jones' locker", 'Sea turtle', 'Lutefisk', 'Umbrella drink', 'Message in a bottle', 'A reply', 'Fish soup', 'Trawler', 'Anglerfish', 'Ice floe', 'Motorboat', 'Otter', 'Iceberg', 'Rescue', 'Old boot', 'Blizzard', 'Buoy', 'One that got away', 'Bait', 'Eider', 'Walrus', 'Sailing boat', 'Narwhal', 'Rower', 'Draugen', 'Sea serpent', 'Cod liver oil', 'Ferry', 'Tall ship', 'Whale song', 'Icebreaker', 'Tugboat', 'North Pole', 'Grog', 'Swordfish', 'Aquavit', 'Edge of the world', 'The horizon',
+  // and what comes in the trunk
+  'Water', 'Mud', 'Steam', 'Cloud', 'Rain', 'Sea', 'Ice', 'Snow', 'Cider', 'Tea', 'Milk', 'Ink', 'Potion', 'Quicksilver', 'Swamp', 'Fog', 'Geyser', 'Snowman', 'Bath', 'Well', 'Avalanche', 'Storm', 'Soup', 'Frog', 'Fish', 'Whale', 'Shark', 'Ship', 'Harbour', 'Island', 'Rum', 'Ice cream', 'Kraken', 'Mermaid',
+  'Coffee', 'Cold coffee', 'Espresso', 'Drizzle', 'Pothole', 'Burst pipe', 'Beer', 'Fountain', 'Petrol', 'Washing machine', 'Laundered money',
+  'Glass of water', 'Warm milk', 'Cocoa', 'Ninth coffee', 'Mist', 'Wet bed'
+];
 grow('sea', {
   name: 'The sea',
   short: 'Sea',
@@ -35,17 +43,17 @@ grow('sea', {
   ],
   RAW: `
 Tide|s_water|#2f86b8|#9fd3e6|clean,travel||Goes out twice a day and always comes back.|a blue sheet of water sliding up over yellow sand with a thin white edge
-Skerry|s_ground|#7f8a92|#4f5a63|build||Bare rock, dry at high water. Room for one small house if it's bolted down.|a low rounded grey rock sticking out of flat blue water
+Skerry|s_ground|#7f8a92|#4f5a63|build||Grey rock with some moss on it, dry at high water. Room for one small house if it's bolted down.|a low rounded grey rock sticking out of flat blue water
 Breeze|s_weather|#cfe8ec|#7fb6c4|clean,travel||When the door closes behind you and nobody is there, this is what it was.|a pale blue curl of wind lifting one small white feather
 Sunshine|s_weather|#ffd23f|#f39a1e|warm,light,pretty||Good for drying fish, on the days when there's enough of it to go round.|a yellow sun peeking over a cloud with three broad beams
 Wave|s_water|#2b78b5|#e6f5fa|clean,travel,loud|Tide+Breeze,Breeze+Ocean,Dead calm+Motorboat|Blue with a white top, about knee high.|one curling blue wave with a white crest, about to fall over
-Ocean|s_water|#164f86|#3d93c9|clean,travel,scary|Tide+Tide,Tide+Sea salt,Sunshine+Iceberg,Sunshine+Ice floe,Iceberg+Equator|By the cask. Not for drinking, however long you've been out.|a square block of deep blue water cut out like a slice of cake, tiny waves on top
+Ocean|s_water|#164f86|#3d93c9|clean,travel,scary|Tide+Tide,Tide+Sea salt,Sunshine+Iceberg,Sunshine+Ice floe,Iceberg+Equator|Cut by the block. Not for drinking, however long you've been out.|a square block of deep blue water cut out like a slice of cake, tiny waves on top
 Tide pool|s_water|#3f9fb5|#7f8a92|clean,pretty|Tide+Skerry,Skerry+Ebb,Ebb+Reef,Tide+Warm rock|Water changed twice a day when the tide comes in.|a small round pool of turquoise water in a grey rock, one orange starfish at the bottom
 Sea salt|s_food|#f4f7f9|#b9c7d1|eat,heal,clean|Tide+Sunshine,Tide pool+Fine weather,Sunshine+Spray,Tide pool+Warm rock,Warm rock+Ebb,Tide pool+Beach fire,Ocean+Ship's cook|What stays behind on the rock when the sea has gone out and the sun has dried it.|a small wooden scoop with a heap of coarse white salt crystals
-Archipelago|s_ground|#7f9a6a|#2f86b8|travel,pretty|Skerry+Skerry,Skerry+Ocean,Skerry+Desert island,Desert island+Desert island|Small islands, sold together on account of the boat they share.|five small grey-green islands in blue water, one tiny red cabin
-Warm rock|s_ground|#c08a62|#8a5c40|warm,sleep,heal|Skerry+Sunshine,Skerry+Fine weather,Sunshine+Cliff,Pebble+Beach fire,Sunshine+Pebble|Smooth red granite, out of the wind, warm until late in the evening.|a smooth sloping red-brown rock with a folded towel and a small sun above
-Gale|s_weather|#6f8796|#c3d3da|loud,scary,travel|Breeze+Breeze,Breeze+Headwind,Headwind+Headwind|Keep the lid nailed down. To be opened out of doors only.|three hard grey swirls of wind blowing a brown hat away
-Fine weather|s_weather|#7cc4ea|#ffd23f|warm,pretty|Breeze+Sunshine,Sunshine+Sea mist,Breeze+Sea mist,Sunshine+Sideways rain,Sunshine+Gale|If the needle is still on the sun after breakfast, the nets can be hung out to dry.|a barometer with a brass rim, its needle pointing at a small sun
+Archipelago|s_ground|#7f9a6a|#2f86b8|travel,pretty|Skerry+Skerry,Skerry+Ocean,Skerry+Desert island,Desert island+Desert island|Five small islands with one house between them, so they're sold together.|five small grey-green islands in blue water, one tiny red cabin
+Warm rock|s_ground|#c08a62|#8a5c40|warm,sleep,heal|Skerry+Sunshine,Skerry+Fine weather,Sunshine+Cliff,Pebble+Beach fire,Sunshine+Pebble|Smooth granite, out of the wind and warm until late in the evening. The towel shows which one.|a smooth sloping red-brown rock with a folded towel and a small sun above
+Gale|s_weather|#6f8796|#c3d3da|loud,scary,travel|Breeze+Breeze,Breeze+Headwind,Headwind+Headwind|Open it out of doors only, and hold on to your hat while you do.|three hard grey swirls of wind blowing a brown hat away
+Fine weather|s_weather|#7cc4ea|#ffd23f|warm,pretty|Breeze+Sunshine,Sunshine+Sea mist,Breeze+Sea mist,Sunshine+Sideways rain,Sunshine+Gale|If the needle's anywhere near the sun after breakfast, the nets can be hung out to dry.|a barometer with a brass rim, its needle pointing at a small sun
 Sunburn|s_beach|#e2553d|#f6d9b8|trouble|Sunshine+Sunshine,Sunshine+Warm rock,Sunshine+Passenger,Sunshine+Swimmer,Sunshine+Deckchair,Sunshine+Skinny-dipper,Sunshine+Rower,Sunshine+Castaway,Passenger+Equator|Red, on one side only, from a cloudy day.|a round red man's back with the white outline of a vest on it
 Ebb|s_water|#8fb7c4|#c9ad7a|clean,trouble||Lowest when the moon is full.|wet rippled sand with a small wooden boat lying on its side, water far behind
 Sunset|s_weather|#f0803c|#5a4a8a|pretty,light||Every evening from the end of the jetty, weather allowing.|half an orange sun sinking into dark blue water with a golden stripe
@@ -63,12 +71,12 @@ Rogue wave|s_water|#123f6b|#bfe0ea|scary,loud,trouble|Wave+Wave,Wave+Ocean,Wave+
 Shrimp|s_life|#f08a5a|#f9d3b4|eat|Tide pool+Plankton,Plankton+Seaweed,Tide pool+Seaweed,Seabed+Plankton,Tide pool+Net|Boiled on board and sold by the pint. Peeling them takes longer than eating them.|one curled orange shrimp with long feelers
 Starfish|s_life|#ee7f35|#b9501f|pretty,pet,luck|Tide pool+Ebb,Tide pool+Sea glitter,Sea glitter+Seabed|Said to bring luck when it hangs over the door. Smells for the first month.|one plump orange starfish with small white dots
 Holiday|s_beach|#4fb7cf|#ffcf4a|sleep,travel,heal|Sunshine+Beach,Fine weather+Beach,Sunshine+Fine weather,Warm rock+Fine weather,Archipelago+Fine weather,Sunshine+Archipelago,Fine weather+Passenger,Beach+Passenger,Warm rock+Beach towel,Beach+Umbrella drink,Sunshine+Umbrella drink,Sunshine+Palm,Sunshine+Hammock,Palm+Hammock,Umbrella drink+Hammock,Deckchair+Umbrella drink,Beach+Deckchair,Deckchair+Parasol,Parasol+Beach towel,Beach+Palm,Fine weather+Longing,Sunshine+Longing,Passenger+Palm,Palm+Desert island,Fine weather+Sailing boat,Fine weather+Beach towel|Two weeks at sea, all meals included up to the ninth day.|an overfull turquoise suitcase with a yellow sleeve and a flipper sticking out
-Grit|s_drift|#d9bd86|#a98a55|build,trouble|Wave+Pebble,Current+Pebble,Gale+Cliff,Skerry+Gale|By the sack, for icy steps and dirty pans. Keep it well away from the sandwiches.|a small spilled heap of coarse yellow and brown grains beside a tipped over shoe
+Grit|s_drift|#d9bd86|#a98a55|build,trouble|Wave+Pebble,Current+Pebble,Gale+Cliff,Skerry+Gale|By the shoeful, for icy steps and dirty pans. Keep it well away from the sandwiches.|a small spilled heap of coarse yellow and brown grains beside a tipped over shoe
 Coral|s_life|#e8663f|#f6b58a|pretty,sharp|Reef+Plankton,Sunshine+Reef,Reef+Sea anemone|Grows about a finger's width in a year.|a branching orange-red coral on a small grey stone
 Sideways rain|s_weather|#9db4c0|#5f7a8a|drink,clean|Gale+Sea mist,Gale+Spray,Sea mist+Headwind,Spray+Headwind,Sea mist+Sea mist|An umbrella is no help when it comes from underneath as well.|a grey cloud blowing long slanted blue drops sideways into a small open umbrella
-Barnacle|s_life|#cfcbbd|#8d8a7c|sharp,trouble|Skerry+Seashell,Skerry+Tide pool,Mussel+Raft,Seashell+Tall ship,Seashell+Sailing boat,Seashell+Humpback|Sold together with the plank.|three small white volcano-shaped barnacles on a piece of brown wood
+Barnacle|s_life|#cfcbbd|#8d8a7c|sharp,trouble|Skerry+Seashell,Skerry+Tide pool,Mussel+Raft,Seashell+Tall ship,Seashell+Sailing boat,Seashell+Humpback|Sold together with the bit of wood they're sitting on.|three small white volcano-shaped barnacles on a piece of brown wood
 Dead calm|s_weather|#a9cbd6|#e7f1f3|sleep,trouble|Ocean+Fine weather,Tide+Fine weather,Fjord+Fine weather|Not a breath from any side. Sails no use, oars extra.|a white sailing boat with a limp sail on water as flat as a mirror
-Seabed|s_ground|#b59a6a|#2f5f7f|sleep,scary|Ocean+Ebb,Grit+The deep,Sandbank+The deep,Pebble+The deep,Ebb+The deep,Ocean+Anchor,The deep+Anchor,Sonar+Ocean,Sonar+The deep|Sand and mud, with a good deal of crockery in it, all the way out under the big ship.|a strip of rippled sand under dark blue water with a plate, a spoon and a shell on it
+Seabed|s_ground|#b59a6a|#2f5f7f|sleep,scary|Ocean+Ebb,Grit+The deep,Sandbank+The deep,Pebble+The deep,Ebb+The deep,Ocean+Anchor,The deep+Anchor,Sonar+Ocean,Sonar+The deep|Sand and mud, with a good deal of cutlery in it, all the way out under the big ship.|a strip of rippled sand under dark blue water with a plate, a spoon and a shell on it
 The deep|s_water|#0e2a4a|#2f5f86|scary,travel|Ocean+Ocean,Ocean+Whirlpool,Ocean+Anglerfish,Ocean+Submarine|When the whole line has run out and the lead hasn't touched, this is what you've got.|a dark blue well of water seen from above with two faint yellow eyes far down
 Pebble|s_drift|#a3adb3|#6d777e|build,pretty|Wave+Cliff,Beach+Cliff,Current+Cliff|Grey with a white stripe.|one smooth oval grey stone with a white stripe around it
 Cliff|s_ground|#8a8f88|#5d6b4f|scary,build|Skerry+Warm rock,Skerry+Beach|Steep, grey, no railing.|a steep grey cliff with a tuft of green grass on top and white foam below
@@ -78,7 +86,7 @@ Pearl|s_drift|#f7f4ee|#c5cbd6|shiny,pretty,luck|Grit+Oyster,Pebble+Oyster,Oyster
 Seagull|s_fur|#f7f9fb|#8d9aa5|loud,trouble|Beach+Herring,Skerry+Herring,Jetty+Herring,Beach+Cod,Beach+Fish and chips,Jetty+Fish and chips,Passenger+Fish and chips,Beach+Packed lunch,Beach+Shrimp sandwich,Jetty+Packed lunch|Free with any order of fish.|a white and grey seagull standing on a post with a chip in its yellow beak
 Waterspout|s_weather|#5f86a0|#dce9ef|scary,travel,loud|Gale+Whirlpool,Breeze+Whirlpool,Ocean+Hurricane,Hurricane+Whirlpool|Twisted column of sea water, as high as the clouds, with some fish in it.|a tall thin twisting column of blue water between a grey cloud and the sea
 Light on the rock|s_yarn|#ffe28a|#33475f|light,scary,magic|Skerry+Sunset,Skerry+Beach fire,Cliff+Beach fire,Skerry+Storm lantern,Skerry+Lighthouse keeper,Cliff+Storm lantern|Two short, one long, every night from dusk. No record in the books of who ordered it.|a dark rock at dusk with one small house and a single bright yellow window
-Postcard|s_beach|#6fbfe0|#f0a03c|write,pretty|Sunset+Passenger,Sunset+Holiday,Fjord+Passenger,Archipelago+Passenger,Sunset+Fjord,Fjord+Holiday,Cliff+Holiday,Fjord+Midnight sun,Holiday+Longing,Longing+Sweetheart,Sunset+Palm,Sunset+Desert island,Sunset+Sailing boat,Holiday+Sweetheart,Cliff+Passenger|Sunset on the front, greeting and stamp on the back. Goes as soon as there's a post.|a small card with a painted orange sunset and a blue stamp in the corner
+Postcard|s_beach|#6fbfe0|#f0a03c|write,pretty|Sunset+Passenger,Sunset+Holiday,Fjord+Passenger,Archipelago+Passenger,Sunset+Fjord,Fjord+Holiday,Cliff+Holiday,Fjord+Midnight sun,Holiday+Longing,Longing+Sweetheart,Sunset+Palm,Sunset+Desert island,Sunset+Sailing boat,Holiday+Sweetheart,Cliff+Passenger|Sunset on the front, and the stamp as well, because the back's full. Goes as soon as there's a post.|a small card with a painted orange sunset and a blue stamp in the corner
 Beach|s_ground|#f0d391|#3f9fc4|travel,sleep,pretty|Grit+Grit,Tide+Grit,Wave+Grit,Grit+Pebble,Pebble+Pebble,Grit+Sandbank,Ebb+Sandbank,Tide+Sandcastle,Wave+Sandcastle|By the yard, raked. The outer half is taken back at high water.|a curved strip of yellow sand between green grass and blue water
 Eel|s_life|#4a5240|#8a9070|eat,scary|Current+Seaweed,Old boot+Bait,Old boot+Seaweed|Hold it just behind the head if you can find it.|one long dark green eel curled in an S shape
 Shoal|s_life|#8fb4c9|#2f5f86|eat,pretty|Herring+Herring,Ocean+Herring,Current+Herring,Cod+Cod,Salmon+Salmon,Ocean+Net,Net+Fisherman,Shrimp+Shrimp,Sonar+Fisherman,Sonar+Trawler|Small silver fish, all facing the same way, sold by the hundred.|a round cloud of about twelve small silver fish all facing the same way
@@ -91,11 +99,11 @@ Weather forecast|s_yarn|#a9d3ef|#ffd23c|write,luck||Saturday: fine, light breeze
 Swimmer|s_folk|#f2c09a|#c9362c|loud,pet|Tide+Passenger,Ocean+Passenger,Wave+Passenger,Tide pool+Passenger,Passenger+Jetty,Passenger+Swimming trunks,Rogue wave+Rower,Passenger+Lifebuoy|Red cap and blue lips. Says it's lovely once you're in.|a man with a red bathing cap up to his chest in water, blue lips and a stiff smile
 Doubloon|s_drift|#ffc930|#b98312|shiny,luck||Real gold, heavy for its size, with a king on one side and a ship on the other.|one thick uneven gold coin with a worn ship stamped on it
 Seashell|s_life|#f2dcc0|#c98a5a|pretty,luck,music|Ebb+Beach,Tide pool+Beach,Beach+Mussel,Mussel+Seagull,Beach+Oyster|If you hold it to your ear you'll hear the sea, even with the sea right beside you.|one cream fan-shaped seashell with brown stripes
-Hurricane|s_weather|#55657a|#aebccb|scary,loud,trouble|Gale+Gale,Breeze+Gale,Gale+Headwind,Gale+Storm warning,Gale+Waterspout|Large, grey, round, with a hole in the middle where it's quite calm.|a grey spiral of cloud seen from above with a small round eye in the middle
+Hurricane|s_weather|#55657a|#aebccb|scary,loud,trouble|Gale+Gale,Breeze+Gale,Gale+Headwind,Gale+Storm warning,Gale+Waterspout|Large, blue and white, round, with a hole in the middle where it's quite calm.|a grey spiral of cloud seen from above with a small round eye in the middle
 Amber|s_drift|#e39a26|#a9621a|shiny,pretty,luck|Sunset+Pebble,Sunset+Sea glass,Pebble+Midnight sun|Clear gold, the size of a plum, with a mosquito inside.|a clear golden lump of amber with a tiny black mosquito inside
 Jellyfish|s_life|#7fc0d8|#c9e6ee|scary,sharp,trouble|The deep+Plankton,Ocean+Parasol,The deep+Parasol,Current+Sea anemone|Clear blue, without brain or heart, to be lifted with tongs.|a see-through blue jellyfish with long thin threads
 Ginger beer|s_food|#d9a44a|#4f8f5f|drink,heal|Foam+Lime,Cabin boy+Grog,Foam+Grog|If it's been shaken on the way, let it stand for a while and point it out to sea.|a green glass bottle with white foam pouring out of the neck
-Lobster|s_life|#2f4f7f|#c9402c|eat,sharp|Seabed+Shrimp,The deep+Shrimp,Ocean+Lobster pot,The deep+Lobster pot,Seabed+Lobster pot,Sunburn+Passenger,Bait+Lobster pot|Leave the string on the claws until the water is boiling.|a dark blue lobster with two big claws raised, one of them turning red
+Lobster|s_life|#2f4f7f|#c9402c|eat,sharp|Seabed+Shrimp,The deep+Shrimp,Ocean+Lobster pot,The deep+Lobster pot,Seabed+Lobster pot,Sunburn+Passenger,Bait+Lobster pot|Blue, apart from the claw that's red already. Carry it by the back.|a dark blue lobster with two big claws raised, one of them turning red
 Storm warning|s_weather|#c9362c|#3a4654|scary,loud|Gale+Fine weather,Gale+Lighthouse keeper,Breeze+Bad omen,Gale+Bad omen,Fine weather+Bad omen,Gale+Foghorn,Gale+Wireless,Hurricane+Wireless|Comes over the wireless the day before. Hoist the black ball and tie up the boat.|a mast with a black ball and a black cone hoisted, a red lamp on top
 Sea cave|s_ground|#5f6670|#2b323c|shelter,scary|Tide+Cliff,Rogue wave+Cliff,Ebb+Cliff,Cliff+Smuggler|Can only be rowed into when it's low water.|a dark arched opening in a grey cliff with blue water running in
 Seal|s_fur|#8f9aa3|#5a646e|pet,float|Swimmer+Herring,Skerry+Shoal,Warm rock+Shoal|Grey, fat and healthy. Can't be got off the rock before the tide takes it.|a chubby grey seal lying on a rock with its tail up and big black eyes
@@ -111,7 +119,7 @@ Palm|s_beach|#4fa04a|#a9784a|shelter,pretty|Beach+Coconut,Grit+Coconut,Sunshine+
 Octopus|s_life|#c8552f|#e99a6a|scary,trouble,pet|Eel+Eel,Eel+Jellyfish,Eel+Knot|Orange, clever, all arms present. Found on the outside of its jar.|an orange-red octopus with a clever look holding a jar in one arm
 Skinny-dipper|s_folk|#f2c09a|#8fae5a|scary,trouble,pet|Sunset+Swimmer,Swimmer+Midnight sun,Swimmer+Grog,Swimmer+Aquavit,Swimming trunks+Seagull,Swimmer+Umbrella drink,Passenger+Grog|Grown man without his clothes. Please bring a towel when you collect him.|an embarrassed man on a beach holding a big bunch of green seaweed in front of himself
 Hermit crab|s_life|#d9713a|#efd6ae|pet|Shrimp+Seashell,Tide pool+Seashell,Seashell+Lobster,Tide pool+Old boot|Put a bigger shell beside it when it looks cramped.|a small orange crab peeping out of a cream spiral shell
-Sandcastle|s_beach|#e9c67c|#c9362c|pretty,build|Grit+Passenger,Grit+Holiday,Sandbank+Holiday,Grit+Bucket and spade,Beach+Bucket and spade,Sandbank+Bucket and spade|Four towers, a moat and a flag, good until high water.|a yellow sandcastle with four towers and a small red paper flag
+Sandcastle|s_beach|#e9c67c|#c9362c|pretty,build|Grit+Passenger,Grit+Holiday,Sandbank+Holiday,Grit+Bucket and spade,Beach+Bucket and spade,Sandbank+Bucket and spade|A few towers and a flag, good until high water.|a yellow sandcastle with four towers and a small red paper flag
 Sea anemone|s_life|#e0692f|#f4b06a|pretty,pet|Skerry+Jellyfish,Tide pool+Jellyfish,Coral+Jellyfish,Seabed+Jellyfish,Tide pool+Deck mop|Opens when there's shrimp in the water.|an orange sea anemone with many wavy fingers on a grey stone
 Cormorant|s_fur|#2b3338|#5f6f5a|scary,pet|The deep+Seagull,Seabed+Seagull,Diver+Seagull,Seagull+Oil slick|Stands with its wings out until they're dry.|a black bird on a rock with both wings spread wide open
 Pickled herring|s_food|#9fb7c4|#e8ecea|eat|Sea salt+Herring,Herring+Barrel,Herring+Aquavit,Herring+Packed lunch|With onion, by the jar.|a glass jar with silver herring pieces, onion rings and red berries
@@ -121,7 +129,7 @@ Shrimp sandwich|s_food|#f3a77c|#f6e7b8|eat,pretty|Shrimp+Passenger,Shrimp+Holida
 Net|s_gear|#5f8a7a|#c9a56a|build,trouble|Knot+Knot,Twine+Knot,Shoal+Twine,Twine+Fisherman,Ocean+Twine,Herring+Twine|Green, tarred, by the fathom, with cork floats and one hole about the size of a seal.|a green fishing net hanging in a bunch with three brown cork floats
 Raft|s_boat|#a88352|#6f8fa0|float,travel|Driftwood+Driftwood,Ocean+Driftwood,Tide+Driftwood,Driftwood+Knot,Driftwood+Barrel,Driftwood+Castaway|A few logs and some rope, for one person in calm weather.|five logs tied together with rope floating on blue water
 Diver|s_folk|#c98a3a|#3f5f7f|travel,scary|The deep+Swimmer,Seabed+Swimmer,Oyster+Swimmer,Pearl+Swimmer,Swimmer+Wreck,Swimmer+Diving helmet,Sailor+Diving helmet,Passenger+Diving helmet,Swimmer+Submarine|Complete with copper helmet and lead boots, air supplied by pump from above.|a heavy diver in a grey canvas suit with a copper helmet and lead boots
-Sea chest|s_drift|#7a4f2c|#c9962f|trouble,luck|Driftwood+Doubloon,Barrel+Doubloon,Doubloon+Doubloon,Wreck+Doubloon,Diver+Wreck,Beach+Treasure map,Treasure map+Desert island,Bucket and spade+Treasure map,Sea cave+Treasure map,Seabed+Wreck,Compass+Treasure map,Doubloon+Buccaneer|Brass corners, rope handle, lock gone. It takes two men to lift.|a closed brown wooden chest with brass corners and a rope handle
+Sea chest|s_drift|#7a4f2c|#c9962f|trouble,luck|Driftwood+Doubloon,Barrel+Doubloon,Doubloon+Doubloon,Wreck+Doubloon,Diver+Wreck,Beach+Treasure map,Treasure map+Desert island,Bucket and spade+Treasure map,Sea cave+Treasure map,Seabed+Wreck,Compass+Treasure map,Doubloon+Buccaneer|Brass bands, rope handle, locked, and sold without the key. It takes two men to lift.|a closed brown wooden chest with brass corners and a rope handle
 Knot|s_gear|#d1b07a|#8a6a3c|luck,trouble|Twine+Twine,Twine+Sailor,Twine+Cabin boy,Octopus+Twine,Eel+Fishing rod,Twine+Tall ship,Twine+Dinghy|Ready-tied. Allow a whole winter if you want it undone.|one fat complicated knot on a piece of brown rope
 Jetty|s_ground|#a98458|#5f8ba0|build,travel|Skerry+Driftwood,Fjord+Driftwood,Beach+Raft,Skerry+Raft|Planks on posts, with an iron ring at the end for whatever comes in.|a short wooden jetty on posts over blue water with one iron ring at the end
 Oil slick|s_drift|#2b2b33|#6f8fb0|trouble,scary|Ocean+Boat engine,Tide+Boat engine,Reef+Motorboat,Reef+Trawler|Black, with all the other colours in it, spilled at the quay by one engine.|a black shiny puddle with a rainbow shimmer and one sad drop beside it
@@ -135,7 +143,7 @@ Lobster pot|s_gear|#a98a5a|#4a5f6a|build|Driftwood+Net,Lobster+Net,Lobster+Twine
 Pufferfish|s_life|#e9c65a|#8f7a3a|sharp,scary,trouble|Herring+Sea urchin,Cod+Sea urchin,Sea urchin+Shoal|Round when it's frightened. Let it calm down before you try to wrap it.|a perfectly round yellow fish with short spikes and an offended face
 Anchor|s_gear|#4a5560|#8f9aa3|luck|Pebble+Twine,Pebble+Knot,Seabed+Twine,Pebble+Dinghy|Cast iron, sound, with a length of rope. Tie the other end to the boat first.|one dark grey iron anchor with a piece of rope through the ring
 Mast|s_gear|#a9703f|#f2ede2|build,travel|Oars+Sail,Wreck+Sail,Cabin boy+Sail,Sailor+Sail|Straight pine, rope on both sides, lookout near the top, no ladder.|a tall wooden ship mast with a crossbar, two ropes and a small platform near the top
-Bucket and spade|s_beach|#e34b35|#ffcf3f|build,pretty|Holiday+Sandcastle,Sandcastle+Cabin boy,Sandcastle+Passenger|Red tin with a yellow handle. The sand has to be damp or the tower won't stand.|a red tin bucket with a yellow spade standing in it
+Bucket and spade|s_beach|#e34b35|#ffcf3f|build,pretty|Holiday+Sandcastle,Sandcastle+Cabin boy,Sandcastle+Passenger|Red tin bucket and a yellow spade. The sand has to be damp or the tower won't stand.|a red tin bucket with a yellow spade standing in it
 Tide table|s_gear|#f7f3e8|#3f7fa0|write,luck|Tide+Logbook,Ebb+Logbook,Tide+Sea chart,Ebb+Sea chart,Calculating machine+Tide,Calculating machine+Ebb|Find the day and read across. It's been right to the minute since the machine did it.|a thin open booklet with rows of small blue waves instead of letters and a string through one corner
 Pilot|s_folk|#28357a|#f7f9fb|travel,luck||Knows the way in past every rock on the coast. White cap, own boat.|a straight-backed man in a dark blue coat with brass buttons, a white cap under his arm and a coffee cup in his hand
 Puffin|s_fur|#2f3640|#f08a2a|pet,pretty|Cliff+Seagull,Cliff+Parrot,Seagull+Parrot|Lands hard because the wings are on the small side.|a small black and white puffin with a big orange striped beak
@@ -169,11 +177,11 @@ Ice floe|s_ground|#e6f4f9|#6fa9c9|float,scary|Icicle+Icicle,Tide+Icicle,Wave+Ici
 Foghorn|s_gear|#c9502f|#d9a02e|loud,scary,music|Sea mist+Boat engine,Sea mist+Lighthouse keeper,Sea mist+Ferry,Sea mist+Concertina,Sea mist+Buoy|One long blast every minute for as long as you can't see the jetty.|a big red and brass horn on a small white tower with sound rings
 Pineapple|s_food|#f0b52e|#4f8f3f|eat,pretty,sharp|Sea urchin+Coconut,Sea urchin+Palm,Umbrella drink+Palm|Yellow inside, prickly to carry.|one golden pineapple with a green leafy crown
 Bad omen|s_yarn|#3a3a48|#a9b0c0|scary,trouble,magic||Not to be taken on board on a Friday.|a black bird sitting on an empty rocking chair on a ship's deck
-Packed lunch|s_food|#d9b98a|#8fb0a0|eat,travel|Holiday+Ship's biscuit,Passenger+Ship's biscuit,Ship's biscuit+Cabin boy|Brown bread with brown cheese, in a tin that stays dry in an open boat.|a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
+Packed lunch|s_food|#d9b98a|#8fb0a0|eat,travel|Holiday+Ship's biscuit,Passenger+Ship's biscuit,Ship's biscuit+Cabin boy|Brown bread and yellow cheese, in a red tin that stays dry in an open boat.|a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
 Parrot|s_fur|#d9382c|#2f8fc0|loud,pet,pretty|Seagull+Palm,Seagull+Buccaneer,Seagull+Desert island,Puffin+Buccaneer,Puffin+Coconut,Puffin+Palm|Careful what you say when it's in the room.|a red parrot with blue and yellow wings sitting on a wooden perch
 Barrel|s_gear|#9a6a3a|#5f6a72|build,float|Driftwood+Ginger beer,Driftwood+Pickled herring,Driftwood+Grog,Driftwood+Aquavit|Oak, thirty gallons, iron hoops. Fill it with water first so that the staves swell.|one brown wooden barrel with dark iron hoops
 Motorboat|s_boat|#f4f4ef|#d9462f|loud,travel,float|Dinghy+Boat engine,Raft+Boat engine,Sailing boat+Boat engine,Jetty+Boat engine,Oars+Boat engine|White with a red stripe, fast, heard from a good way off.|a small white motorboat with a red stripe, nose up, foam behind
-Otter|s_fur|#8a6242|#cdb08c|pet,float|Ocean+Ship's cat,Seal+Ship's cat,Fjord+Ship's cat|Sold in pairs because they sleep holding on to each other.|a brown otter floating on its back with a mussel on its belly
+Otter|s_fur|#8a6242|#cdb08c|pet,float|Ocean+Ship's cat,Seal+Ship's cat,Fjord+Ship's cat|Eats lying on its back in the water, so let it finish the mussel before you pick it up.|a brown otter floating on its back with a mussel on its belly
 Fishwife|s_folk|#d98a6a|#3f7f8f|loud,trouble|Jetty+Cod,Jetty+Shoal,Fisherman+Sweetheart,Herring+Foghorn,Cod+Foghorn|Clean apron, rolled-up sleeves, loud voice. Shouts the price before you've asked for it.|a stout woman with a headscarf and apron holding up a big fish and shouting
 Iceberg|s_ground|#cfe6f2|#3f7fa8|scary,trouble,float|Ocean+Icicle,Ice floe+Ice floe,Cliff+Icicle,The deep+Ice floe,Ocean+Ice floe,The deep+Icicle,Skerry+Blizzard|White on top and blue underneath, with most of it underneath.|a white iceberg with a small tip above the water and a huge blue lump below
 Lifebuoy|s_gear|#f0672f|#f7f4ea|float,heal|Swimmer+Buoy,Twine+Buoy,Buoy+Rescue,Barrel+Rescue|Cork, orange and white, to be thrown a little past him so that he drifts onto it.|one orange and white ring lifebuoy with a rope around it
@@ -184,8 +192,8 @@ Blizzard|s_weather|#dce7ee|#8fa5b5|scary,loud,trouble|Breeze+Icicle,Gale+Icicle,
 Oilskins|s_gear|#f2c02e|#c08f1a|shelter,warm|Sideways rain+Fisherman,Sideways rain+Sail,Sideways rain+Sailor,Sideways rain+Captain,Spray+Fisherman,Spray+Sailor,Gale+Fisherman|Yellow, oiled twice, with hat. Still tacky under the arms.|an empty yellow raincoat and rain hat hanging on a peg
 Buoy|s_gear|#e2432f|#f4efe2|float,loud|Anchor+Barrel,Twine+Barrel,Anchor+Lifebuoy,Barrel+Reef|Red and white, with a bell on top that rings when there's a swell.|a red and white striped cone buoy with a bell on top, tilting in the water
 Diving helmet|s_gear|#c07a3a|#5f7f8a|shiny,scary|Sea glass+Diver,The deep+Diver,Seabed+Diver,Diver+Barrel|Copper, with one small round window. Goes on with an eighth of a turn.|a round copper diving helmet with a small round window and bolts
-One that got away|s_yarn|#3f6f86|#a9c4cf|scary,trouble|Cod+Fish story,Fisherman+Fish story,Fishing rod+Fish story,Humpback+Fishing rod,Eel+Fish story,Fisherman+Eel,Humpback+Fish story|Comes as a broken line and a bent hook.|a snapped fishing line and a huge blue tail disappearing in the water
-Sail|s_gear|#f5efdf|#c9b48a|travel,shelter|Beach towel+Twine,Beach towel+Fishing rod,Breeze+Hammock,Raft+Hammock|Cut from a bedsheet, monogram in one corner.|one triangular cream sail full of wind on a short mast
+One that got away|s_yarn|#3f6f86|#a9c4cf|scary,trouble|Cod+Fish story,Fisherman+Fish story,Fishing rod+Fish story,Humpback+Fishing rod,Eel+Fish story,Fisherman+Eel,Humpback+Fish story|Comes as a broken line and a good view of the tail.|a snapped fishing line and a huge blue tail disappearing in the water
+Sail|s_gear|#f5efdf|#c9b48a|travel,shelter|Beach towel+Twine,Beach towel+Fishing rod,Breeze+Hammock,Raft+Hammock|Cut from a double bedsheet and hemmed at home, for light winds.|one triangular cream sail full of wind on a short mast
 Dinghy|s_boat|#3f8f6f|#f4efe2|float,travel|Raft+Oars,Driftwood+Oars,Jetty+Raft,Raft+Lifebuoy|Goes on a rope behind the big boat. Bail it out before you get in.|a small round green rowing dinghy with a white rim
 Calculating machine|s_gear|#6f7a80|#e9b93f|write,magic||Brass and grey steel with a crank, fed with all that the boats have called out.|a big brass and grey machine of cogwheels and pulleys with a crank at the side and a small window with a paper strip coming out
 Bait|s_gear|#c97a55|#7a8f9a|trouble|Shrimp+Fishing rod,Mussel+Fishing rod,Shrimp+Fisherman,Mussel+Fisherman,Herring+Fishing rod|Half a shrimp on a hook. Works better the worse it smells.|a shiny fish hook with half a shrimp on it
@@ -197,13 +205,13 @@ Concertina|s_gear|#b5402f|#e9d9b0|music,loud||Pull, push and press the buttons. 
 Hammock|s_gear|#e0c48a|#6f9a8a|sleep|Net+Sailor,Net+Palm,Twine+Palm|Green and cream stripes. Hang it high, because it sinks when you get in.|a striped green and cream hammock hanging between two posts with a round bulge in it
 Spyglass|s_gear|#b9812c|#4f3a28|travel,shiny|Sea glass+Captain,Sea glass+Sailor,Sea glass+Sea glass,Sea glass+Buccaneer|If the ship looks further off than it did before, you're holding it the wrong way round.|a brass and leather spyglass pulled out to full length
 Customs officer|s_folk|#2f4a6f|#d9b03a|write,scary,trouble|Jetty+Smuggler,Smuggler+Ferry,Jetty+Doubloon,Jetty+Aquavit,Ferry+Aquavit|Opens all boxes on the quay, by hand, one at a time. Have the lid off when he comes.|a stern man in a dark blue uniform and cap looking into a suitcase with a torch
-Lighthouse keeper|s_folk|#e0ab80|#3a5f7a|light,pet|Fisherman+Storm lantern,Sailor+Storm lantern,Light on the rock+Sailor,Light on the rock+Fisherman|Keeper of the five lamps on this coast, but not of the sixth.|a thin old man in a dark blue jumper with a ring of keys and an oil can
+Lighthouse keeper|s_folk|#e0ab80|#3a5f7a|light,pet|Fisherman+Storm lantern,Sailor+Storm lantern,Light on the rock+Sailor,Light on the rock+Fisherman|Comes with jumper, keys and oil can. Keeps the five lamps on this coast, but not the sixth.|a thin old man in a dark blue jumper with a ring of keys and an oil can
 Oars|s_gear|#c08a4a|#d9462f|travel,build|Driftwood+Dinghy,Driftwood+Rower,Dead calm+Dinghy,Dead calm+Sailing boat,Dinghy+Headwind|Red blades, leather on the handles, by the pair. Length to fit the green dinghy.|two crossed wooden oars with red blades
 Ship's cat|s_fur|#6f6a66|#f2ede2|pet,luck,sleep|Herring+Trawler,Herring+Tall ship|Kept for the rats. Don't give it fish until it's been round the hold.|a grey striped cat with a white chest asleep in a coil of rope
 Word from land|s_yarn|#e9b93f|#7a5230|luck,loud||Known to the whole quay, contents not known.|a small paper speech bubble cut out of newspaper with a yellow glow round it and no letters
 Sailing boat|s_boat|#f5f2e8|#2f6fa0|float,travel,pretty|Raft+Sail,Sail+Dinghy,Driftwood+Sail,Holiday+Sail|Duck when it turns.|a small blue sailing boat with one white sail heeling over
 Eiderdown|s_fur|#f3ead9|#8fb0c4|warm,sleep|Eider+Hammock,Beach towel+Eider,Eider+Blizzard|Filled with down from the nests when the young have flown. Leaks at one corner.|a thick puffy cream quilt with one small feather sticking out
-Narwhal|s_life|#8fa9b8|#f0e8d4|sharp,magic,travel|Dolphin+Icicle,Dolphin+Cutlass,Dolphin+Swordfish,Humpback+Swordfish,Swordfish+Ice floe|Keep the cork on the point until it's been delivered.|a grey-blue spotted small whale with one long twisted cream tusk
+Narwhal|s_life|#8fa9b8|#f0e8d4|sharp,magic,travel|Dolphin+Icicle,Dolphin+Cutlass,Dolphin+Swordfish,Humpback+Swordfish,Swordfish+Ice floe|Put a cork on the point before you carry it through a door.|a grey-blue spotted small whale with one long twisted cream tusk
 Sailor|s_folk|#f0b48a|#24466f|loud,trouble,travel|Passenger+Sailing boat,Passenger+Sail,Swimmer+Sailing boat,Sailing boat+Fisherman,Sail+Rower,Passenger+Tall ship,Tall ship+Cabin boy,Sailing boat+Cabin boy,Captain+Cabin boy,Knot+Cabin boy,Cabin boy+Long voyage,Passenger+Tattoo,Cabin boy+Tattoo|Walks as if the quay was rolling when he's been more than a month at sea.|a young sailor in a blue and white striped shirt and round white cap
 Deck mop|s_gear|#d9d3c3|#8a6a3c|clean|Driftwood+Cabin boy,Foam+Cabin boy,Cabin boy+Seasickness,Driftwood+Jellyfish|Cotton head, long handle. Rinse it in fresh water or it goes stiff.|a mop with a brown handle and grey stringy head in a tin bucket
 Rower|s_folk|#f0b48a|#2f6f9f|travel|Oars+Dinghy,Passenger+Oars,Swimmer+Oars,Swimmer+Dinghy,Oars+Sailor,Octopus+Oars|Strong back, sore hands, paid by the trip.|a sweating man with his back turned forward, pulling two oars in a narrow boat
@@ -211,7 +219,7 @@ Draugen|s_yarn|#3f5a4a|#e0b02e|scary,magic|Dinghy+Bad omen,Fisherman+Bad omen,Oi
 Headwind|s_weather|#9fb6c2|#e5edf0|trouble,loud|Breeze+Rower,Breeze+Oars,Gale+Rower,Gale+Oars|Straight from the front, both on the way out and on the way home.|a puffing grey cloud face blowing straight at a tiny rowing boat
 North Pole|s_ground|#f4f8fb|#d9462f|travel,scary|Iceberg+Iceberg,Ice floe+Polar explorer,Iceberg+Polar explorer,Blizzard+Polar explorer,Compass+Ice floe,Compass+Iceberg,Compass+Icicle,Compass+Polar explorer|Walk until the needle points straight down and then look for a pole with stripes on.|a red and white striped pole with a gold ball on top standing in white snow
 Rubber duck|s_drift|#ffd02e|#f08a2a|float,pet,clean|Eider+Cabin boy,Eider+Bucket and spade|One of thirty thousand from a container that went over the side.|one bright yellow rubber duck with an orange beak
-Sea serpent|s_life|#3f8f6a|#cfd98a|scary,magic|Eel+Bad omen,Ocean+Bad omen,Fish story+Bad omen,Octopus+Bad omen,Humpback+Bad omen|Dark green, with three humps, or four according to the vicar.|a green sea serpent with three humps above the water and a small surprised head
+Sea serpent|s_life|#3f8f6a|#cfd98a|scary,magic|Eel+Bad omen,Ocean+Bad omen,Fish story+Bad omen,Octopus+Bad omen,Humpback+Bad omen|Green, with two humps, or four according to the vicar.|a green sea serpent with three humps above the water and a small surprised head
 Cod liver oil|s_food|#e6b23a|#5f7f5a|heal,drink,trouble|Cod+Scurvy,Cod+Oil slick,Cod+Seasickness|One spoonful every morning from September to April, and then a bit of bread.|a brown medicine bottle with a yellow oil drop on a big spoon and a small fish beside it
 Ferry|s_boat|#f4f4ef|#2f7f4f|travel,float|Fjord+Motorboat,Passenger+Motorboat,Archipelago+Motorboat,Jetty+Motorboat|Leaves on Saturday at ten past two. Has been out twice to practise.|a chunky white and green car ferry with an open bow
 Harpoon|s_gear|#a98a5a|#8b98a5|sharp,scary|Twine+Cutlass,Driftwood+Cutlass,Fishing rod+Cutlass,Driftwood+Swordfish,Humpback+Fisherman,Twine+Swordfish|Iron point, ash shaft. Make sure you aren't standing in the rope.|a long wooden harpoon with a barbed iron tip and a coil of rope
@@ -234,13 +242,13 @@ Polar bear|s_fur|#f7f6ee|#c9d6de|scary,warm|Seal+North Pole,Seal+Blizzard,Walrus
 Compass|s_gear|#c9962f|#f3ead2|travel,shiny|Sea mist+Sailor,Sea mist+Captain,Sea mist+Sea chart,Captain+North Pole,Sea chart+North Pole|Points north if you keep it away from the knife in your pocket.|a round brass compass with a red and white needle, lid open
 Wooden leg|s_yarn|#b07a42|#6f4a28|build,trouble|Driftwood+Buccaneer,Humpback+Captain,Captain+Harpoon,Buccaneer+Harpoon,Captain+Swordfish|Oak, with a leather cup, for the right leg. How the old one went depends on who's asking.|one turned wooden peg leg with a leather cup on top
 Jig|s_yarn|#e0a03a|#2f6f8f|music,loud|Wooden leg+Concertina,Passenger+Concertina,Holiday+Concertina,Sailor+Shanty,Grog+Shanty,Wooden leg+Shanty,Beach+Concertina,Midnight sun+Concertina|Keep the arms folded and let the legs get on with it until the tune is over.|a sailor dancing with folded arms and one leg kicked high, sweat drops flying
-Longing|s_yarn|#6f8fb5|#f0c08a|music,trouble||By the trunk, weight unknown. Worst in the evenings and when there's music.|a small lit window with a curtain and an empty chair turned towards the sea
-Sea chart|s_gear|#efe3bd|#5f9fb5|write,travel|Ocean+Captain,Archipelago+Captain,Reef+Captain,Sandbank+Captain,Skerry+Captain,Captain+Compass,Lead line+Captain,Lead line+Fjord,Pilot+Archipelago|Go slowly where it's white.|a rolled out cream chart with blue coastlines, a pair of brass dividers on it
+Longing|s_yarn|#6f8fb5|#f0c08a|music,trouble||By the window, weight unknown. Worst in the evenings and when there's music.|a small lit window with a curtain and an empty chair turned towards the sea
+Sea chart|s_gear|#efe3bd|#5f9fb5|write,travel|Ocean+Captain,Archipelago+Captain,Reef+Captain,Sandbank+Captain,Skerry+Captain,Captain+Compass,Lead line+Captain,Lead line+Fjord,Pilot+Archipelago|Go slowly where there's nothing drawn.|a rolled out cream chart with blue coastlines, a pair of brass dividers on it
 St Elmo's fire|s_yarn|#6fb8ff|#4a3a7a|light,scary,magic|Storm lantern+Bad omen,Beach fire+Bad omen|Blue, cold, seen at the top of the mast when there's thunder about.|the top of a dark wooden ship's mast with small cold blue flames at the tips
 Fiddler crab|s_life|#e39a2f|#3f6f8f|pet,sharp|Hermit crab+Concertina,Hermit crab+Shanty,Hermit crab+Jig|One claw very large, the other hardly worth boiling.|an orange crab with one giant claw held like a violin under its chin
 Signal flag|s_gear|#ffd23c|#1f4fa8|write,pretty|Beach towel+Mast,Beach towel+Oars,Swimming trunks+Mast,Beach towel+Sailor|Look it up before you hoist it. This one means that you're on fire.|a square flag in yellow and blue halves flying from a short stick
 Medal|s_yarn|#ffc930|#2f6fa0|shiny,luck|Captain+Rescue,Sailor+Rescue,Rescue+Rower,Rescue+Fisherman,Rescue+Lifeboat|Gold star on a blue and white ribbon, for jumping in after a man.|a star-shaped gold medal on a blue and white ribbon
-Tattoo|s_yarn|#2f5f8f|#e6ab80|pretty,write,luck|Anchor+Sailor,Octopus+Sailor,Sailor+Sweetheart,Sailor+Grog,Anchor+Captain,Buccaneer+Sweetheart,Anchor+Buccaneer|Anchor and heart, with Mother written across it and one letter short.|a thick bare upper arm with a blue anchor and a red heart drawn on it
+Tattoo|s_yarn|#2f5f8f|#e6ab80|pretty,write,luck|Anchor+Sailor,Octopus+Sailor,Sailor+Sweetheart,Sailor+Grog,Anchor+Captain,Buccaneer+Sweetheart,Anchor+Buccaneer|Anchor and heart, done freehand. Look at the spelling before you pay for any writing.|a thick bare upper arm with a blue anchor and a red heart drawn on it
 Cutlass|s_gear|#cfd8de|#c9962f|sharp,shiny,scary|Sailor+Buccaneer,Captain+Buccaneer,Buccaneer+Customs officer,Buccaneer+Swordfish|Oil it now and then or it'll stick in the sheath.|a short wide curved sword with a brass hand guard
 Siren|s_yarn|#3f9f9a|#e0b06a|music,scary,magic,pretty|Reef+Shanty,Skerry+Shanty,Skerry+Sweetheart,Reef+Sweetheart,Skerry+Figurehead|Long green hair, golden comb and a very good voice, with a pair of wax earplugs.|a woman with long dark green hair sitting on a rock, singing, with bird wings and a golden comb
 Grog|s_food|#a9622a|#d9c08a|drink,warm,sleep,booze|Sailor+Barrel,Barrel+Buccaneer,Captain+Barrel,Fisherman+Barrel,Tall ship+Barrel,Sailor+Lime,Sailor+Aquavit,Lime+Aquavit|Hot, in a tin mug, with a slice of lime.|a dented tin mug with steaming brown drink and a slice of lime
@@ -259,8 +267,8 @@ Equator|s_yarn|#f0a02e|#2f8fa8|warm,travel|Sunshine+Long voyage,Palm+Long voyage
 Edge of the world|s_yarn|#2f5f7f|#cfe6ee|scary,travel,magic|Sea serpent+Long voyage,Sea chart+Sea serpent,Bad omen+Long voyage|The sea goes over here, day and night. Turn back as soon as you can hear it.|a flat disc of blue ocean with water pouring off the rim and a tiny ship turning round
 The horizon|s_yarn|#ffd9a0|#2f6fa0|magic,travel,pretty|Edge of the world+Longing,Edge of the world+Emigrant|Blue, quite straight, always the same distance away.|a thin glowing golden line between blue sea and pale sky, held in two cupped hands
 The innocent shark|lost|#8b99a3|#dfe6ea|pet,trouble||Never bit anyone. It was a deckchair.|a small grey toy shark standing on its tail, fins folded, looking deeply hurt
-The best chip|lost|#f2c14b|#c98a2a|eat||The last one in the paper, a little sandy, with one bite gone.|one fat golden chip on a small wooden fork, a little bite out of the top
-Day twelve|lost|#efe6cf|#3f7f6f|write,scary||It was not water.|a loose yellowed logbook page with a big round bite out of the side and three green sucker marks
+The best chip|lost|#f2c14b|#c98a2a|eat||The last one in the paper, still on the little wooden fork, with one bite gone.|one fat golden chip on a small wooden fork, a little bite out of the top
+Day twelve|lost|#efe6cf|#3f7f6f|write,scary||Whatever came by that day took a bite out of the log and left some of its suckers in it.|a loose yellowed logbook page with a big round bite out of the side and three green sucker marks
 The plug|lost|#2f343a|#9aa5ad|trouble||Don't pull it before you know what's on the other end of the chain.|a big black rubber bath plug with a heavy rusty anchor chain
 The actual length|lost|#9fb6c4|#c98a4a|trouble||Four inches if you include the tail.|a very small silver fish lying at one end of a very long plain wooden ruler
 The last long summer|lost|#e0503c|#ecca84|warm,sleep,pretty||Small red sandal, full of sand, still warm, smelling of sun cream and wet wool.|one small red child's sandal full of yellow sand, with a daisy stuck in it
@@ -269,22 +277,22 @@ The crew|lost|#bcdce8|#5d8fb0|loud,scary||Very pale men with spoons who'd only g
 The eighth sea|lost|#2f7fa8|#f7f9fb|travel,clean||Quite small, with a tide of its own, in an enamel bowl.|a small blue sea with one white wave and one tiny island, inside an enamel washing-up bowl
 A heart|lost|#d9302f|#8f1f1f|warm,heal,pretty||Runs down if it isn't wound up every evening.|a round red tin heart with a brass wind-up key in its side
 The pillowcase|lost|#f7f9fb|#3f7fc0|sleep,clean||Part of a set. Gets a card from the sheet now and then, mostly about the wind.|a white pillowcase with blue stripes, hanging from a clothes line by two wooden pegs
-Good advice|lost|#ffd23c|#f29a1f|heal||One large tube of sun cream, full, seal not broken.|a fat yellow tube of sun cream, quite full, with a small orange sun on it
+Good advice|lost|#ffd23c|#f29a1f|heal||One large bottle of sun cream, full, seal not broken.|a fat yellow tube of sun cream, quite full, with a small orange sun on it
 The other 29 999|lost|#ffd02e|#f2922a|pet,clean,loud||To be kept together. They all want to hear how it went for the one that got out.|a high heap of small yellow rubber ducks, all looking the same way
 Verse twenty-three|lost|#f3e6c0|#d9402f|music,loud||About a lobster, as far as one can tell. Not to be sung when the vicar is on the quay.|a rolled up sheet of yellowed paper with a red lobster claw sticking out of the end
-The fortieth herring|lost|#a9bfcc|#3f6f8f|eat,luck||Slipped off the table when she looked up. Has kept its head down ever since.|a silver herring standing on its tail, with a small red bundle on a stick over its shoulder
+The fortieth herring|lost|#a9bfcc|#3f6f8f|eat,luck||Slipped off the table when she looked up, with its things in a red spotted cloth.|a silver herring standing on its tail, with a small red bundle on a stick over its shoulder
 The last match|lost|#d9302f|#e3c08a|light,warm||Quite dry, from being kept in the lining of a cap.|one big wooden match with a round red head, standing upright, not lit
 The X|lost|#d9302f|#ecca84|trouble,luck||Put it down where you want people to dig.|two rough planks nailed together in a slanting cross, painted bright red, sand on them
-His dignity|lost|#f7f9fb|#23272e|pretty||Stiff collar and black bow tie, wet through but still standing up by themselves.|a stiff white shirt collar with a black bow tie, dripping, standing upright on its own
+His dignity|lost|#f7f9fb|#23272e|pretty||Stiff collar and red bow tie, wet through but still standing up by themselves.|a stiff white shirt collar with a black bow tie, dripping, standing upright on its own
 What she said|lost|#f7f9fb|#d98a3a|loud||Shouted three times from the quay, the last time so loud that the big ship said yes.|a white speech bubble with a small steaming plate of dinner in it, water dripping from its edge
-The key to room six|lost|#d9a441|#8a6a2a|shelter,shiny||Brass ball attached, to stop guests from taking it home.|an old iron key chained to a shiny brass ball as big as an apple
+The key to room six|lost|#d9a441|#8a6a2a|shelter,shiny||On a chain of brass beads, to stop guests from taking it home.|an old iron key chained to a shiny brass ball as big as an apple
 A pinch of nutmeg|lost|#8a5a34|#c3ced8|eat||Grated over the soup when it's off the fire.|a round brown nutmeg leaning on a tiny silver grater
 A reason to stay in|lost|#c9472f|#4f7f5a|warm,sleep,shelter||Slippers and a warm stove, both in perfect order, walked past every morning.|a pair of worn red checked slippers in front of a small black glowing stove
 His bearings|lost|#b9c4cc|#d9302f|travel,shiny||A little to the right of where he'd have sworn they were.|a thick shiny ring of steel balls, a ball bearing, with a red compass needle in the middle
 A good omen|lost|#f7f9fb|#ffd23c|luck,magic||One long white feather, the only one of its kind that's been reported.|one very long white feather standing upright, with a small golden sun shining on its tip
-The name of a whale|lost|#2f6fa8|#d9a441|write,shiny||Blue collar with a brass tag, very large, name on the back.|an enormous blue dog collar with a brass tag in the shape of a whale
+The name of a whale|lost|#2f6fa8|#d9a441|write,shiny||Blue collar, very large, with a tag in the shape of a whale. The name's on the back.|an enormous blue dog collar with a brass tag in the shape of a whale
 The H in Mother|lost|#2f5fa0|#d9402f|write,pretty||Goes between the T and the E. She'd noticed, and said it was lovely all the same.|a blue and red tattoo heart with a ribbon across it, and a hole in the middle of the ribbon
-Thursday|lost|#d9a441|#f7f9fb|luck||It has the day on it, but not the year.|a brass speaking trumpet with one small white calendar leaf fluttering out of the wide end
+Thursday|lost|#d9a441|#f7f9fb|luck||One day out of a calendar that doesn't say which year.|a brass speaking trumpet with one small white calendar leaf fluttering out of the wide end
 Lesson two|lost|#f2822a|#f7f9fb|float,heal||Comes straight after lesson one. The teacher stayed in the water until it got dark.|one orange blown-up swimming armband with a silver whistle hanging from it
 A postscript|lost|#efe6cf|#8a5a34|write||Goes at the bottom, under the name. It says that you may sit down while you wait.|a torn strip of yellowed paper with a small drawing of a wooden chair on it
 The sixth minute|lost|#d9a441|#f7f9fb|shiny,sleep||Stopped, stiff with salt, and exactly the same length as the five before it.|an old brass pocket watch, open, half covered in a crust of white salt crystals
@@ -402,7 +410,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     },
     baltasar: {
       steps: [
-        ['A sailor asked me for MOTHER and they tell me it says MOTOR. I\'ll need a picture to go on top, the sort that sailors have.', ['Anchor', 'Sailing boat', 'Tall ship', 'Sweetheart', 'Siren', 'Octopus']],
+        ['A sailor asked me for MOTHER and they tell me it says MOTOR. I\'ll need a picture to go on top, the sort that sailors have.', ['Tattoo', 'Anchor', 'Sailing boat', 'Tall ship', 'Sweetheart', 'Siren', 'Octopus']],
         ['His mother came to complain and she\'s still here. She wants a whale right across her back, so I need a bigger needle.', ['Harpoon', 'Swordfish', 'Narwhal', 'Cutlass', 'Sea urchin']],
         ['I\'ve put MARY ME across my chest for her and she says her name\'s Gerd. I\'d better ask with something small and shiny.', ['Pearl', 'Amber', 'Sea glass', 'Doubloon', 'Medal']]
       ],
@@ -609,11 +617,23 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'My boat\'s outside. There\'s only half of it, so it shouldn\'t be in the way. Could I trouble you for something warm?',
       'I\'ll stay here by the door, if I may. I can\'t seem to get warm.',
       'I saw your light from below and came up. Is there anything warm here that I could hold for a while?',
-      'What month is it now? Well, never mind that. I\'d like to get warm, please.'
+      'What month is it now? Well, never mind that. I\'d like to get warm, please.',
+      'I knocked at the guest house first, but the lady there had just done the stairs. Might you have something warm?',
+      'Don\'t mind the seaweed, it comes off by itself. It\'s only something warm I\'m after.',
+      'I used to have a stove and a wife who looked after it. Now I\'d be happy with anything that\'s warm.',
+      'They row a good deal faster when I say good evening to them out there, so I thought I\'d ask ashore. Is there anything warm?',
+      'You wouldn\'t have a thing that\'s been lying in the sun, would you? I\'d like to put my hands on it.',
+      'I was told that one gets used to the cold. Something warm, please, if it isn\'t too late to change my mind.',
+      'Could I have something warm to take down with me? It needn\'t last longer than the walk home.',
+      'Is it the custom here to wring oneself out before coming in? I\'ve only come for something warm.',
+      'I can wait until the others have been served. It\'s something warm, when you have a moment.',
+      'I had my good jersey on when I went out, and it\'s still on, but it doesn\'t help any more. What do you have that\'s warm?',
+      'My sister always said I\'d catch my death without a scarf. What\'s warm in here, if I may ask?',
+      'Would you be so kind as to put something warm on the counter and go back a step? People generally like to.'
     ],
-    yes: ['Oh. That\'s what it was like.', 'Thank you. I can feel it, in this hand at least.', 'You\'re very kind. I won\'t shake hands, if you don\'t mind.', 'I\'d forgotten that it tickles.', 'Do keep the change. I haven\'t had any use for it where I\'ve been lying.'],
-    no: ['Thank you, that\'s very nice. I\'m afraid it\'s just as cold as I am.', 'Oh, we have that at home. It drifts by.', 'I\'m sorry, I did say warm. It doesn\'t come out very clearly with the water in.', 'No, thank you. I\'d only make it wet.'],
-    news: ['He stood at the end of the jetty holding it out in both hands, and there was steam coming off him.', 'He took it with him down the steps. The puddle he left was still warm in the morning.', 'The mitten he left on the quay to dry in the spring is still dripping.', 'He paid in coins that we couldn\'t read and had dried every one of them first.'],
+    yes: ['Oh. That\'s what it was like.', 'Thank you. I can feel it, in this hand at least.', 'You\'re very kind. I won\'t shake hands, if you don\'t mind.', 'I\'d forgotten that it tickles.', 'Do keep the change. I haven\'t had any use for it where I\'ve been lying.', 'I believe that\'s my left foot, which I haven\'t heard from in years.', 'May I stand here and hold it for a bit before I go down again?', 'I\'ll keep it inside my jacket, where it\'s driest.', 'Thank you very much. I\'ll try not to put it out.'],
+    no: ['Thank you, that\'s very nice. I\'m afraid it\'s just as cold as I am.', 'Oh, we have that at home. It drifts by.', 'I\'m sorry, I did say warm. It doesn\'t come out very clearly with the water in.', 'No, thank you. I\'d only make it wet.', 'It\'s kind of you, but I\'ve had my hand on it for a while and nothing happens.', 'I\'m afraid the cold comes straight through that one.', 'Would you have one that\'s been nearer the fire?', 'I was hoping for something more like a stove or a blanket.'],
+    news: ['He stood at the end of the jetty holding it out in both hands, and there was steam coming off him.', 'He took it with him down the steps. The puddle he left was still warm in the morning.', 'The mitten he left on the quay to dry in the spring is still dripping.', 'He paid in coins that we couldn\'t read and had dried every one of them first.', 'The ice had melted in a ring round the half of a boat he came in.', 'The cats on the quay follow him as far as the last step now that he\'s warm enough to lie on.', 'He said good night to everyone on the quay by name, and to a few who aren\'t there any more.', 'He hung his jacket on the nail by the door to dry and thanked the nail when he came back for it.'],
     wait: 'He\'s standing very still and trying to drip in just the one place.'
   },
   FIRST: [
@@ -792,8 +812,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     ['Word has come', 'pretty', 'Word from land']
   ],
   SAY: {
-    asleep: ['The {x} would do for that if word had come from land, which it hasn\'t.', 'Leave the {x} alone for now. We\'re still waiting for word about that one.', 'You won\'t get anywhere with the {x} yet. The {x} has to wait for word like the rest of us.'],
-    dead: ['That\'s a fine {x}, but it doesn\'t do anything yet, so I\'ll leave it with you.', 'I\'ll have one of those as soon as it works.', 'My father had one of those. He never got his to work either.'],
+    asleep: ['The {x} would do for that if word had come from land, which it hasn\'t.', 'Leave the {x} alone for now. We\'re still waiting for word about that one.', 'You won\'t get anywhere with the {x} yet. The {x} has to wait for word like the rest of us.', 'I think you\'re right about that one, only the {x} isn\'t working yet.', 'My brother\'s tried that with the {x} as well. He\'s going to try again when there\'s word.'],
+    dead: ['That\'s a fine {x}, but it doesn\'t do anything yet, so I\'ll leave it with you.', 'I\'ll have one of those as soon as it works.', 'My father had one of those. He never got his to work either.', 'There\'s one hanging in the boathouse at home that\'s been waiting for word longer than I have.', 'Will it do anything if I shout at it? Then I\'d better leave it here.'],
     miss: [
       'They went round the tray a couple of times and ended up back where you\'d put them.',
       'The only thing that moved was a gull on the roof.',
@@ -841,6 +861,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'I\'ve been to sea in worse than that.'
     ],
     first: ['{X}! I\'ve only ever seen those wet. I\'ll pay you double.', 'You see the {x} out there now and then, but I never saw it in a shop, so you\'re getting double.', 'I\'ve never been sold the {x} before. Here\'s double.', '{X}! I\'ll be writing home about that. Here, have double.', 'They\'ll be rowing over to look at the {x} when they hear that I\'ve got it. I\'ll pay you double.', '{X}! Take double before I change my mind.'],
+    plain: ['I\'ve lived with the {x} all my life and never been asked to pay for it. Here\'s double.', 'They\'ll laugh at me on the quay for paying double for the {x}, when they\'ve got it right outside the door.', 'I thought the {x} was free. You\'d better have double before the others hear that it isn\'t.', '{X}! I\'ve rowed all the way over here for what I can see from my own window. Have double, then.'], // the four that were here from the beginning
     love: ['{X}! You can have the boat as well as the money.', 'I\'d have swum over here if I\'d known that you had the {x}. Take what you like for it.', '{X}. Don\'t say anything for a moment, I\'d just like to stand here and look.', 'You must have seen me rowing in and known straight away.', '{X}. I\'d hug you if I wasn\'t soaked through.', 'We haven\'t had anything as good as this ashore since we found that crate of oranges.'],
     hate: ["{X}? You're getting half, because I'll have to carry it home at arm's length.", 'Half is what I pay for things that are going behind the nets in the boathouse.', '{X}. Here\'s half. I\'ll have to tell them at home that it washed up.', 'Of all the things in the sea it had to be the {x}. I\'m giving you half.', 'I\'m not paying more than half for a thing I\'d throw back if I didn\'t need it.', '{X}. That\'s what I was afraid of. You can have half for it.'],
     bye: ['I\'ve got to go out with this tide.', 'Never mind, I\'ll go and ask on the ferry.', 'I could have rowed to the big ship and back in the time I\'ve stood here.', 'Don\'t bother. It\'s blown over by itself.', 'I\'m going home. I\'ve got a view of the water from there as well.', 'I\'ll have to go, that\'s my boat drifting past the window.', 'I\'ve stood here so long that my boots have dried. I\'ll be getting along.', 'That\'s all right, don\'t worry about it. We\'re used to waiting out here.'],
@@ -853,7 +874,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'One of them\'s from out here, but the other\'s never seen salt water. You can tell.',
       'That\'s a land thing you\'ve got there. You\'ll have to sell it or take it home with you.'
     ],
-    far: ['{X}? Say that once more, slowly. You can have four times the money for it.', 'I\'ve never come across the {x} anywhere on this coast, so I\'ll pay you four times the price.', '{X}! I\'ll have to put up a shelf for it when I get home. You can have four times the price.', 'I don\'t know what the {x} is for, but I\'ll pay you four times over before anyone else sees it.', '{X}. Does it need water? I\'ll pay you four times the price either way.']
+    far: ['{X}? Say that once more, slowly. You can have four times the money for it.', 'I\'ve never come across the {x} anywhere on this coast, so I\'ll pay you four times the price.', '{X}! I\'ll have to put up a shelf for it when I get home. You can have four times the price.', 'I don\'t know what the {x} is for, but I\'ll pay you four times over before anyone else sees it.', '{X}. Does it need water? I\'ll pay you four times the price either way.', '{X}! They won\'t believe me on the quay until they\'ve held it, so here\'s four times the money.']
   },
   ALONE: {
     itch: 'It smells of salt.',
@@ -904,24 +925,24 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     ['A voice out on the water read your sign aloud, slowly, and then you heard the oars again.']
   ],
   ERRANDS: [
-    { p: 'edel', want: 'Dinghy', when: S => S.sales > 9, pays: 45, text: 'I swim out every morning and hang on to the side of whoever\'s lying there. They think it\'s time I got a small boat of my own.', yes: 'Good, now I can say good morning sitting down.', news: 'She has a boat of her own now and swims beside it.' },
-    { p: 'aslak', want: 'Foghorn', when: S => S.sales > 14, pays: 40, text: 'There used to be a cow out on the rock with such a deep voice that the boats kept off. I\'d like to hear her again.', yes: 'That\'s her.', news: 'He went out when it got dark to say good night to the foghorn.' },
-    { p: 'odd', want: 'Mast', when: S => S.got.Sail, pays: 60, text: 'I\'ve built boats all my life and I stop at the rail. Isn\'t there supposed to be a tall piece that goes up from the middle?', yes: 'So that\'s where the sail goes. I\'ve been using them as lids.', news: 'He\'s up his first mast, holding on with both arms, so they\'re sending his tools up to him on a string.' },
-    { p: 'sigge', want: 'Lead line', when: S => S.got.Wireless, pays: 90, text: 'What do they need me for, if there\'s a thing that can tell how deep it is without going down?', yes: 'It says nine. I could\'ve told them that!', news: 'He raced it to the bottom and won.' },
-    { p: 'borghild', want: 'Trawler', when: S => S.got.Sonar, pays: 130, text: 'There\'s a black thing on the bottom as thick as my arm, and the crew had to let go of it. I\'ll need a boat that can lift it.', yes: 'That\'ll do. It\'s got the shoulders for it.', news: 'She had the winch running before they\'d finished tying it up.' },
-    { p: 'bull', want: 'Log line', when: S => S.got.Sonar, pays: 110, text: 'I\'ve been round the whole world, and my wife says I\'ve rounded it up. What do you measure that sort of thing with?', yes: 'So you count the knots, and then there has to be a man who lets go.', news: 'He measured the way out to the shed with it. It was a good deal shorter than he\'d told us.' }
+    { p: 'edel', want: 'Dinghy', when: S => S.sales > 9, pays: 45, text: 'I swim out every morning and hang on to the side of whoever\'s lying there. They think it\'s time I got a small boat of my own.', more: ['The fishermen say I pull them off course when I hang on. I want a little rowing boat of my own to hang on to.', 'Do you have one of those small boats that get towed behind the big ones? I\'d like it to hold on to when I\'ve swum out.'], yes: 'Good, now I can say good morning sitting down.', news: 'She has a boat of her own now and swims beside it.' },
+    { p: 'aslak', want: 'Foghorn', when: S => S.sales > 14, pays: 40, text: 'There used to be a cow out on the rock with such a deep voice that the boats kept off. I\'d like to hear her again.', more: ['Fog since dusk, and nothing calls from the rock any more. It was one long deep note every minute, to keep the boats off.', 'What is there that stands on a rock and bellows when it\'s foggy? I\'ve been told by now that it can\'t have been a cow.'], yes: 'That\'s her.', news: 'He went out when it got dark to say good night to the foghorn.' },
+    { p: 'odd', want: 'Mast', when: S => S.got.Sail, pays: 60, text: 'I\'ve built boats all my life and I stop at the rail. Isn\'t there supposed to be a tall piece that goes up from the middle?', more: ['They came back for their money. A sailing boat\'s meant to have a long pole standing up in it, they say, and mine hasn\'t.', 'What do you tie the top of a sail to? I\'ve been building them without, and people have been very nice about it.'], yes: 'So that\'s where the sail goes. I\'ve been using them as lids.', news: 'He\'s up his first mast, holding on with both arms, so they\'re sending his tools up to him on a string.' },
+    { p: 'sigge', want: 'Lead line', when: S => S.got.Wireless, pays: 90, text: 'What do they need me for, if there\'s a thing that can tell how deep it is without going down?', more: ['They say there\'s a weight on a string that can do my job. I want to see it before I hand in my helmet.', 'How deep is it, they ask me, and I go down and look. What\'s this they\'ve got with a lump of lead at the end?'], yes: 'It says nine. I could\'ve told them that!', news: 'He raced it to the bottom and won.' },
+    { p: 'borghild', want: 'Trawler', when: S => S.got.Sonar, pays: 130, text: 'There\'s a black thing on the bottom as thick as my arm, and the crew had to let go of it. I\'ll need a boat that can lift it.', more: ['That thing on the bottom won\'t come up for oars. I need one of the big fishing boats, the kind with a winch.', 'The lads have let go of it twice more. What do they use to haul up a whole net of cod? That\'s the boat I want.'], yes: 'That\'ll do. It\'s got the shoulders for it.', news: 'She had the winch running before they\'d finished tying it up.' },
+    { p: 'bull', want: 'Log line', when: S => S.got.Sonar, pays: 110, text: 'I\'ve been round the whole world, and my wife says I\'ve rounded it up. What do you measure that sort of thing with?', more: ['My wife wants to know how far it was, in figures. How does a ship measure that? I always went by how hungry I was.', 'How do they count how far a ship\'s gone? It\'s got knots in it, I know that much, and you throw it out at the stern.'], yes: 'So you count the knots, and then there has to be a man who lets go.', news: 'He measured the way out to the shed with it. It was a good deal shorter than he\'d told us.' }
   ],
 
   // What sleeps until it has had word, and the pages of the notebook
   DEAD: {
     Wireless: { 'Storm warning': 'Comes the day after the storm. People are grateful for it even so.', Lifeboat: 'Goes out when word is sent and gets a coat of paint while it waits. You can see your face in it.' },
     Sonar: { 'Treasure map': 'Has a cross on it. If you row out there, it\'s all water.', Submarine: 'Goes down very well, but you can\'t see a thing from it when you\'re there, so it comes up again.' },
-    'Calculating machine': { 'Tide table': 'Was right on the Saturday. It\'s been out by a little more every day since then, and comes with a pencil.' },
+    'Calculating machine': { 'Tide table': 'Was right on the Saturday. It\'s been out by a little more every day since then, so bring a pencil.' },
     'Word from land': { 'Beach towel': 'Put out on the Saturday to keep the best place, which it\'s still doing.', 'Return ticket': 'Valid on Sunday, and it\'s been Saturday so far.', Ferry: 'Leaves at ten past two, but by the clock on board it\'s only four minutes past.', Pilot: 'Knows the way in. He keeps his cap on in case it\'s today.', Farewell: 'Known by heart on the quay, for when there\'s a person who\'s leaving.' }
   },
   EVEN: 'Gale+Storm warning,Beach fire+Storm warning,Castaway+Lifeboat,Warm rock+Beach towel,Parasol+Beach towel,Fine weather+Beach towel,Shrimp+Ferry,Driftwood+Beach towel,Wave+Ferry,Rogue wave+Ferry,Fish and chips+Ferry,Sea mist+Ferry,Castaway+Ferry,Beach towel+Twine,Beach towel+Fishing rod,Smuggler+Ferry,Ferry+Aquavit,Beach towel+Eider,Sailor+Ferry,Ferry+Bad omen,Ferry+Ice floe,Pilot+Archipelago,Beach towel+Mast,Beach towel+Oars,Beach towel+Sailor,Ocean+Farewell,Tall ship+Farewell,Sailing boat+Farewell,Ferry+Longing,Ferry+Emigrant,Ferry+Sweetheart',
   PAPERS: ['Pilot', 'Return ticket', 'Weather forecast', 'Word from land'],
-  NOTYET: ['You\'ve read it twice, but something in it hasn\'t been made yet.'],
+  NOTYET: ['You\'ve read it twice, but something in it hasn\'t been made yet.', 'The page is stuck to the next one with salt. It\'ll come loose when you know a bit more.', 'Every other word on it is a thing that hasn\'t been on your shelf.', 'It looks as if it was written in a boat. You\'ll have to find out some more before you can guess the rest.'],
   HITS: ['None of those belong here.', 'One of those belongs on this page.', 'Two of those are right.'],
   BENCH: {
     Foghorn: {
@@ -1127,7 +1148,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       text: 'And now the weather for Saturday the thirteenth of August. Fine. Light breeze, good visibility. A good day to be outdoors.',
       then: 'It\'s raining while they all write it down: fine, light breeze, good visibility. "That\'s word from land," says Skipper Bull. "That\'s what it sounds like."'
     },
-    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold the line.', then: '"Number four," says Aslak. "I\'ve put it in the book with the hour, and if it ever says three I\'d like to be told."' }
+    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold the line.', then: '"Number four," says Aslak. "I\'ve put it in the book with the hour next to it."' }
   },
   CABLE: {
     tap: 'It\'s been here longer than the jetty has. The children dry their towels on it.',
@@ -1291,6 +1312,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'It goes out in the morning, a bit at a time, from the left.',
     'One more of them is lit than last week.'
   ],
+  // when everything is done except the shop across the water
+  ONLYDOOR: 'They\'re all sitting with their backs to you tonight, looking at the light on the white rock.',
   LEAD: ['The water\'s just as it was.', 'It\'s quiet out there.', 'You haven\'t had any calls.'],
   CHANGE: 'It is Sunday. The crew out there is to be changed. They are sitting in the boat already, with their sandwiches.',
   LETTER: 'There\'s a letter on the paper.',
@@ -2051,7 +2074,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   KEY: 'Diving helmet',
   UNLOCK: [
     ['Diving helmet', 'It fits into the brass ring in the hatch. You turn it an eighth of the way round and hear it click.'],
-    ['', 'Under the floor there\'s only sea, black and flat as a lid. You\'ve got one foot in the air above it. You\'ve never cared for getting wet.', { low: 1 }],
+    ['', 'Under the floor there\'s only sea, black and as flat as a lid, and you stand there with one foot in the air above it. You\'ve never cared for getting wet.', { low: 1 }],
     ['Diving helmet', 'You put the helmet on. The hose should go to a man with a pump. Nobody\'s holding the end of it, but there\'s air in it all the same.'],
     ['', 'The water goes down one step ahead of you and stops. You take the step and it goes down another. That\'s how you get to the bottom, you and the water, all twelve steps.', { low: 1 }]
   ],
@@ -2063,6 +2086,76 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   ],
   // where things stand on the land: the boardwalk is 38 to 56, on the right it climbs to 70 and ends at 1048. A creek between 300 and 405, sand from 970, water after 1050. The shop stands where the two strips meet
   SHOPAT: [720, 42], PLOTS: [[806, 60, 54], [630, 57, 54], [858, 64, 54], [578, 57, 54], [910, 67, 54], [526, 57, 54], [962, 69, 54], [474, 57, 54], [1010, 70, 50], [428, 57, 50], [266, 57, 54], [214, 57, 54], [162, 57, 54], [110, 57, 54]],
+  /* The same rows as VIEW in view.js, with the extras named at awayHTML there. The window hides what is below 16.
+     Grass and rocks in front of the boardwalk at 16 to 34, the tops of the rocks behind the houses at about 100, open water in the creek from 62 to 90, the horizon at 107.
+     The tide pool lies over the place where the two strips do not quite meet. The siren sits on the skerry, the polar explorer stands on the ice floe, and only the upper half of the sunset, the cliff and the fjord shows above the land */
+  VIEW: [
+    ['Sunshine', 850, 158, 64, '', 'You\'ll see people lying all over the rocks now that it\'s come out.', { g: 'sky' }],
+    ['Breeze', 566, 176, 42, 'drift', 'You could sail in that if you had all day.', { g: 'sky' }],
+    ['Gale', 1016, 180, 50, 'drift', 'That\'s my hat up there! It usually comes back when the wind turns.', { g: 'sky' }],
+    ['Sideways rain', 268, 166, 52, 'drift', 'There goes another umbrella. You\'re drier without one when it\'s coming up from underneath.', { g: 'sky' }],
+    ['Albatross', 1150, 196, 42, 'fly', 'I\'ve been watching that one since the boats went out and it hasn\'t flapped once.', { left: 1, d: 170, t: 28, z: 290 }],
+    ['Sunset', 1334, 72, 84, '', 'Bring a jumper if you\'re going out on the jetty to watch that because it gets freezing cold the minute it\'s gone down.', { g: 'far', pad: 21 }],
+    ['Cliff', 40, 80, 110, '', 'They say there\'s a lovely view from up there. I get dizzy standing on a chair.', { g: 'far' }],
+    ['Fjord', 344, 74, 104, '', 'Shout something in there and you\'ll hear it again on your way home.', { g: 'far', pad: 17 }],
+    ['Foghorn', 216, 98, 46, '', 'You\'d better finish what you were saying before that thing goes off again.', { pad: 12 }],
+    ['Signal flag', 446, 104, 40, 'sway', 'It says that we\'re on fire, if I\'ve got the right page in the book.'],
+    ['Storm warning', 792, 106, 52, '', 'I\'d tie that boat of yours twice now that the ball\'s up.', { off: 'They never know when to hoist the ball so it usually goes up the day after.' }],
+    ['Mast', 946, 98, 58, '', 'I went up there for the view once and stayed until they\'d sent the boy up to get me down.'],
+    ['Cormorant', 654, 107, 30, '', 'That\'s how I stand in front of the stove when I\'ve been out in the boat.'],
+    ['Puffin', 30, 108, 23, '', 'You should\'ve seen it land! It went straight over on its beak.'],
+    ['Herring', 314, 84, 22, 'hop', 'Get the pan out, quick!', { left: 1, pad: 55 }],
+    ['Eider', 344, 66, 24, 'bob', 'It says ooh when you row past and I still turn round to see what\'s happened.', { wet: 1, pad: 24 }],
+    ['Rubber duck', 368, 61, 16, 'bob', 'I got one of those in the net with the herring. The children have it in the bath now.', { wet: 1 }],
+    ['Fishing rod', 336, 20, 40, '', 'The float\'s gone under again while we\'ve been standing here. Whose rod is that?', { flat: 1, pad: 8 }],
+    ['Tide pool', 722, 16, 31, '', 'Put your hand in if you like, it\'s nearly warm in there.', { pad: 15, flat: 1 }],
+    ['Net', 608, 22, 34, '', 'I walked into that in the dark and they had to cut me out of it.', { pad: 11 }],
+    ['Sea chest', 868, 19, 32, '', 'Go on, have a look! We\'ve all been through it since the lock went.', { pad: 22 }],
+    ['Octopus', 438, 20, 29, '', 'It\'s good with jars. If you\'ve got one at home that won\'t open you can bring it down here.', { pad: 9 }],
+    ['Davy Jones\' locker', 236, 18, 36, '', 'I can see my other glove in there but I\'m not putting my hand in to get it.', { pad: 7 }],
+    ['Hammock', 130, 19, 48, '', 'I only lay down in that for a minute after dinner and they had to tip me out for supper.', { pad: 18 }],
+    ['Anchor', 58, 20, 34, '', 'Whoever that belongs to must have drifted a good way off by now.'],
+    ['Seal', 934, 30, 36, '', 'That one lies there until the water comes up to its chin and then floats off without moving.', { pad: 15 }],
+    ['Wreck', 1002, 18, 52, '', 'If you need nails, that\'s where the rest of us get ours.', { pad: 15 }],
+    ['Holiday', 576, 44, 25, '', 'You can tell from the flippers that he\'s never been out here before.', { pad: 9 }],
+    ['Seagull', 654, 44, 28, '', 'Mind your sandwich!'],
+    ['Ship\'s cat', 790, 46, 28, '', 'They\'d have cast off by now if she hadn\'t been asleep on the rope.', { pad: 20 }],
+    ['Bad omen', 290, 42, 36, '', 'If it\'s any comfort to you, the chair was rocking before the bird came.'],
+    ['Customs officer', 846, 48, 34, 'walk', 'He went all the way through my lunch and wrote me a receipt for the egg.', { d: 60, t: 30 }],
+    ['Emigrant', 100, 43, 34, 'walk', 'The boat must be late, because he\'s been along the whole quay saying goodbye and now he\'s on his way back to me.', { d: 130, t: 40 }],
+    ['Cabin boy', 470, 44, 28, '', 'Salute him back or he\'ll stand there like that all day.'],
+    ['Jig', 536, 44, 32, 'sway', 'They stopped playing a good while ago and I haven\'t got the heart to tell him.'],
+    ['Diver', 950, 54, 36, 'walk', 'You\'d walk like that too in his boots.', { d: 40, t: 50 }],
+    ['Sweetheart', 1032, 58, 34, 'sway', 'I\'m fairly sure it\'s only the post boat, but let her wave.', { pad: 7 }],
+    ['Palm', 1082, 46, 66, '', 'Put something on your head before you sit down under there.'],
+    ['Parasol', 1080, 26, 38, '', 'That ought to stay where it is this time. I\'ve dug it down as far as my arm goes.'],
+    ['Deckchair', 1110, 28, 28, '', 'Ask him first. That chair has been in the family longer than he has.'],
+    ['Sandcastle', 1140, 24, 27, '', 'If I lived in that I\'d have moved the furniture out before high water.'],
+    ['Beach fire', 1052, 39, 24, '', 'You\'ll get the smoke in your eyes whichever side you sit on.'],
+    ['Starfish', 1094, 17, 15, '', 'We\'ve gone in round the back ever since we hung one of those over the front door for luck.', { pad: 10 }],
+    ['Hermit crab', 1116, 17, 18, 'walk', 'I left a bigger shell out for it and it\'s been all the way round it without making up its mind.', { left: 1, d: 22, t: 40, pad: 11 }],
+    ['Skinny-dipper', 1176, 22, 32, '', 'His clothes went out with the tide while he was in. You haven\'t got a towel with you, have you?'],
+    ['Sea cave', 1124, 88, 58, '', 'Keep your head down and you can row straight through at low water.', { wet: 1, pad: 10 }],
+    ['Waterspout', 1186, 98, 76, 'sway', 'We go out with buckets when it\'s been past and pick up the fish.', { wet: 1 }],
+    ['Tall ship', 1256, 98, 70, 'bob', 'There are a great many ropes on that ship and I have yet to meet a man who would own up to pulling the wrong one.', { wet: 1, pad: 10 }],
+    ['Iceberg', 1422, 100, 46, '', 'Most of it is under the water. Tell them to go well round.', { wet: 1, pad: 81 }],
+    ['Spray', 1150, 46, 30, '', 'Wait until it\'s drawn back and then run past.', { flat: 1, pad: 9 }],
+    ['Wave', 1290, 48, 30, 'bob', 'That\'ll go straight over your boots.', { wet: 1, pad: 11 }],
+    ['Skerry', 1168, 70, 52, '', 'My father used to row out to that rock with his lunch and sit there until the water was up to his knees.', { wet: 1, pad: 39 }],
+    ['Siren', 1168, 86, 32, '', 'We get most of our planks from the boats that go over to tell her how well she sings.', { flat: 1, z: 232 }],
+    ['Desert island', 1300, 70, 56, '', 'I walked all the way round that while the kettle was boiling.', { wet: 1 }],
+    ['Castaway', 1036, 16, 27, '', 'I rowed out to fetch him and he wanted to know if there was room for the coconut too.'],
+    ['Trawler', 1382, 74, 54, 'bob', 'Listen to those gulls! There\'ll be fish for dinner in every house on the quay.', { wet: 1 }],
+    ['Whirlpool', 1236, 62, 50, 'flat', 'The oar going round in there used to be mine.', { z: 238 }],
+    ['Dead calm', 1196, 46, 38, '', 'They were lying there when I went in to eat. You can hear them arguing about who was supposed to bring the oars.', { wet: 1 }],
+    ['Submarine', 1252, 42, 40, 'bob', 'I knocked on the lid once and they asked me down for coffee, but there was only room for my legs.', { wet: 1, pad: 40, off: 'They went down once and bumped into everything. They\'re staying up here until they can see where they\'re going.' }],
+    ['Humpback', 1340, 46, 40, 'bob', 'You\'ll know when it\'s breathed out if the wind\'s coming this way.', { wet: 1, pad: 13 }],
+    ['Sea serpent', 1414, 50, 46, 'bob', 'The vicar was standing a bit higher up than me and he says there is another hump behind those.', { wet: 1, pad: 13 }],
+    ['Dolphin', 1222, 19, 34, 'bob', 'It goes along with the boats as far as the last rock and then comes back for the next one out.', { wet: 1 }],
+    ['Motorboat', 1300, 20, 40, 'swim', 'He only does that when there are people on the beach.', { wet: 1, pad: 30, d: 40, t: 14 }],
+    ['Ice floe', 1400, 16, 56, '', 'Stand in the middle and you\'ll be fine as long as you don\'t mind where you get off.', { wet: 1, pad: 34 }],
+    ['Polar explorer', 1390, 24, 28, '', 'He\'s walking north as fast as he can, and the ice under him is on its way south.', { z: 285 }]
+  ],
   DOWN: {
     first: 'You\'re under your own floor. What people drop ends up here, and it talks. Tap what you think this one was with and send it down on the rope. If you\'re right, it holds on.',
     beam: 'Who had the other end?',
@@ -2209,7 +2302,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Breeze: [[S => (S.sib.sea || 0) >= 5, 'When the door closes behind you, it\'s Nobody. He says he\'s sorry.']],
     'Light on the rock': [[S => (S.sib.sea || 0) >= 5, 'Two short, one long, every night from dusk. It means good night.'], [S => (S.sib.sea || 0) >= 1, 'Two short, one long, every night from dusk, and it gets an answer now.']],
     'Sea salt': [[S => (S.sib.sea || 0) >= 5, 'What stays behind on the rock when the sea has gone out. Writes a very neat hand.']],
-    Ocean: [[S => S.got['The eighth sea'], 'By the cask, from any of the eight. The last one is missing from the old lists.']],
+    Ocean: [[S => S.got['The eighth sea'], 'By the block, from any of the eight. The last one is missing from the old lists.']],
     Twine: [[S => S.got['The other end'], 'When a parcel has to be tied up, somebody always goes to fetch some. The other end is found.']],
     Sunset: [[S => S.got['A tear'], 'Every evening, weather allowing. Out on the rock there\'s one who looks at the floor until it\'s over.']],
     'Diving helmet': [[S => S.low.open, 'Comes off with an eighth of a turn. So does the hatch in the floor.']],
@@ -2224,7 +2317,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Logbook: [[S => S.got['Day twelve'], 'Day twelve is back in its place, but the pages on either side have been glued together.']],
     Shanty: [[S => S.got['Verse twenty-three'], 'All forty verses, now that the one about the lobster is back. Ask the vicar for the tune.']],
     Sail: [[S => S.got['The pillowcase'], 'Used to be a bedsheet, and goes home to the others for Christmas.']],
-    Sunburn: [[S => S.got['Good advice'], 'Red, on one side only. The number on the tube turned out not to be the price.']],
+    Sunburn: [[S => S.got['Good advice'], 'Red, on one side only. The number on the bottle turned out not to be the price.']],
     Herring: [[S => S.back['The fortieth herring'], 'Silver, fat, forty to the barrel. The missing one has been put back.']],
     'Lighthouse keeper': [[S => S.back['The last match'], 'Has five lamps on this coast to see to. He knows that there\'s one match left over and he hasn\'t said a word about it.']],
     'Treasure map': [[S => S.back['The X'], 'The X is back in the right place, so there\'s a queue for it.']],
@@ -2234,7 +2327,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Compass: [[S => S.back['His bearings'], 'Points north. Skipper Bull has a look at it now before he answers.']],
     Albatross: [[S => S.back['A good omen'], 'Went over again today, and for once they took it for a good sign.']],
     Humpback: [[S => S.back['The name of a whale'], 'Answers to Ingeborg, and to Excuse Me.']],
-    Tattoo: [[S => S.back['The H in Mother'], 'Says Mother, with the H in it now. She cried this time as well.']],
+    Tattoo: [[S => S.back['The H in Mother'], 'Anchor and heart. Mother goes underneath in blue if you ask for it, and it comes with the H now.']],
     Farewell: [[S => S.seen.word, 'You wave until you can\'t see them any longer. A few of them came back for their bags.'], [S => S.back['Thursday'], 'You wave until you can\'t see them any longer, and then you ask what day it is.']],
     Swimmer: [[S => S.back['Lesson two'], 'Red cap. Comes with a man in an orange life jacket who\'s still holding on to the edge.']],
     'Lamp oil': [[S => S.seen.tables, 'One can, seven lamps, one night. He says you can come along again if you like.']],
@@ -2252,15 +2345,24 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     cost: 900,
     wants: ['Telephone', 'Engine'],
     say: 'It\'s out, and then it\'s a good deal further out. He\'s packed sandwiches.',
-    not: 'He won\'t say why, but he wants something on board that pulls and something he can call home with.'
+    not: 'He won\'t say why, but he wants something on board that pulls and something he can call home with.',
+    // what he says from hint things on, about what is missing (pageway in engine.js). For each page in the manual: you have not got the thing it is about, something is missing for it, you could do it now
+    hint: 70,
+    way: {
+      Socket: ['He won\'t go out there from a place he couldn\'t find again in the dark, so there\'ll have to be a light on here first. He\'s heard a rumour about a thing that sits in the wall by the floor.',
+        'He can\'t leave before there\'s a light on here, and page twelve in your manual wants something that isn\'t on your shelf yet. He\'s heard a rumour about that.',
+        'You\'ve got everything that page twelve in your manual asks for, he says, and he\'s put his sandwiches back in the cupboard until you\'ve had a go at it.'],
+      Phone: ['He promised at home that he\'d ring when he got there. There\'s a page about how you do it in your manual, but you haven\'t got the thing it\'s about, and he\'s heard a rumour.',
+        'He wants to be able to ring home from out there. Page forty in your manual is waiting for something that isn\'t on your shelf yet, and he\'s heard a rumour about it.',
+        'He\'s written the number down for when you\'ve finished page forty in your manual, because he thinks you\'ve got all of it lying here.'],
+      Car: ['The engine you\'ve got is too heavy for a trip that long. There\'s a smaller one at the back of your manual, under a drawing of a room on four wheels, and he\'s heard a rumour about where you\'d get one of those.',
+        'He wants the small engine from page two hundred and four in your manual, and there\'s still something missing for it. He\'s heard a rumour that it\'s what\'s left at the bottom of a tank.',
+        'It\'s only page two hundred and four in your manual he\'s waiting for now, he says, and you could do it tonight with what\'s on your shelf.']
+    },
+    // what he says to whoever has gone home in the meantime
+    afar: 'He\'s measured the rope again and it reaches a good bit further out than this now. It\'s from the quay in the city that he wants to try it, so you\'d have to go there first.'
   },
-  LEAVE: [
-    null,
-    ['Stockfish', "Ship's biscuit", 'Grit', 'Sea salt', 'Driftwood', 'Logbook', 'Postcard', 'Beach towel', 'Packed lunch', 'Sea chart', 'Warm rock', 'Twine', 'Amber', 'Sunshine', 'Pebble', 'Seashell', 'Compass'],
-    ['Street'],
-    null,
-    ['Tide table']
-  ]
+  LEAVE: [null, { not: WET }, ['Street', 'Dark alley', 'Motorway', 'Corner', 'Square', 'Roundabout'], null, ['Tide table', 'Calculating machine', 'Weather forecast', 'Newspaper', 'Timetable']]
 });
 // what the sea changes in the lines of other places
 for (const [x, l] of [['Broken door', [S => S.seen.cable, 'This is the half with the handle. It says minutes on the other half.']], ['Flat black stone', [S => S.seen.tables, 'It\'s a phone. There was one lying beside every plate.']], ['Radio', [S => along(S, 'Wireless'), 'It hisses. Every three hours a voice in it says nine degrees.']]]) (LINES[x] = LINES[x] || []).unshift(l);

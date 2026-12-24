@@ -176,7 +176,7 @@ function viewHTML(S, now = new Date()) {
   });
   PEOPLE.filter(p => STORIES[p.id] && p.at === 'home').forEach((p, i) => {
     const f = S.folk[p.id], q = VPLOTS[i]; if (!f || !f.met || !q) return;
-    L.near += vPut(house(PEOPLE.indexOf(p), f.home) + (night && f.home !== 'burnt' ? '<em></em><em></em>' : ''), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 13, cls: 'vw-house' });
+    L.near += vPut(house(PEOPLE.indexOf(p), f.home), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 13, cls: 'vw-house' });
   });
   if (along(S, 'Wireless')) L.far += vPut(icon('Mast'), { v: '*mast', x: 700, b: 112, s: 58, pad: 4, cls: 'vw-noshade' }); // what the other places have sent home
   if (night && ((S.at.night || {}).got || {}).Satellite) L.sky += `<b class="vw-s vw-over" data-v="*over"><span></span></b>`;

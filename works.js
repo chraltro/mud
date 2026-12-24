@@ -8,7 +8,7 @@ let topic = null, put = [], where = null, through = null, told = ''; // what lie
 
 /* ---------- the sign beside the families: with something in your hand it takes it apart, with nothing it opens this page ---------- */
 const floor = G.on.floor, alone = G.on.alone, dark = S => !!here(S).QUARTERS && !S.got[Object.keys(here(S).DEAD)[0]];
-G.on.dots = () => { if (here(G.S).POSTS || home(G.S)) return; const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
+G.on.dots = () => { if (here(G.S).POSTS || here(G.S).CHART || home(G.S)) return; const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
 G.on.floor = () => { floor(); app.classList.toggle('unlit', dark(G.S)); G.on.dots(); };
 G.on.alone = () => {
   const S = G.S, id = G.sel; if (!works(S)) return alone();
@@ -91,7 +91,7 @@ function wake(l) {
   setTimeout(() => e.forEach(b => b.classList.remove('wake')), (e.length * at + 1.2) * 1000);
 }
 // the picture it sends down: first one light, then all four, then the fifth, and the whole of it at last
-const aboveScene = l => { const u = SCENES.above_night, cam = [0, [.5, .5, 1.5], [.2, .74, 2.4], [.68, .5, 2.4], [.68, .5, 3.4], null, null, null]; return l.map((t, n) => ({ text: t, ...(u && n ? { photo: 'above_night', cam: cam[n] } : {}), hold: 800 })); };
+const aboveScene = l => { const u = SCENES.above_night, cam = [0, [.5, .5, 1.5], [.2, .76, 2.4], [.68, .5, 2.4], [.68, .5, 3.4], null, null, null]; return l.map((t, n) => ({ text: t, ...(u && n ? { photo: 'above_night', cam: cam[n], cls: 'low above' } : {}), hold: 800 })); };
 function invented(r) {
   const S = G.S, P = here(S), x = r.item, woke = r.woke; G.hide(); G.drawFams(); G.drawPurse();
   const show = () => G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: x === 'Electricity' ? lineOf(S, x) : r.text, then: () => { const go = () => { G.draw(); G.msg(x, lineOf(S, x)); wake(woke); if (!$('street').hidden) G.street.look(); }; if (x === 'Telephone' && !S.seen.poster) { S.seen.poster = 1; G.save(); return scene(P.STONE.map(G.dressUp), go); } go(); } });

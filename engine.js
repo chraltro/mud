@@ -47,18 +47,27 @@ function travel(S, to, trunk = S.trunk) {
 }
 // The next place the captain could take the shop to: [place, what it costs], once there is enough on the shelf here
 // The fourth part is there when he cannot: he needs something that pulls, and Sundry has to be up to mind the goose
+const nextPlace = S => Object.values(PLACE).find(p => p.TOW && openTo(p.id) && p.TOW.from === S.place && !S.tow.includes(p.id));
+// A place he could tow to, only not from here: he says where he would have to start from, to whoever has gone home in the meantime
+const afar = S => Object.values(PLACE).find(p => p.TOW && p.TOW.afar && openTo(p.id) && p.TOW.from !== S.place && !S.tow.includes(p.id) && S.at[p.TOW.from] && Object.keys(S.at[p.TOW.from].got || {}).length >= p.TOW.need);
 function nextTow(S) { // where he will tow the shop next, what it costs, what he says about it, and whether he is waiting for something
-  const p = Object.values(PLACE).find(p => p.TOW && openTo(p.id) && p.TOW.from === S.place && !S.tow.includes(p.id)), T = p && p.TOW; if (!p || count(S) < T.need) return null;
+  const p = nextPlace(S), T = p && p.TOW, w = p && T.way ? ropeway(S) : ''; if (!p || count(S) < T.need && !w) return null; if (w) return [p.id, T.cost, wayLine(S, w), true];
   const late = T.after && !(typeof T.after === 'function' ? T.after(S) : [].concat(T.after).every(x => S[x] || S.seen[x])), no = [].concat(T.wants || []).some(x => !S.got[x] && !along(S, x)); if (late && !T.wait) return null;
   return [p.id, T.cost, late ? typeof T.wait === 'function' ? T.wait(S) : T.wait : no ? (WAY[ropeway(S)] || T.not) : T.say, !!(late || no)];
 }
 // What has to be done at home before the captain gets his engine: the first step that can be taken now, by its name in WAY. Nothing once he has it, or before he asks
 const enough = (S, x) => BENCH[x].right.filter(y => S.got[y]).length > 2, roped = S => home(S) && yardOpen() && !S.got['Steam engine'] && !!PLACE.city && openTo('city') && !S.tow.includes('city') && count(S) >= PLACE.city.TOW.need; // enough: three things on the shelf that belong with it
 function ropeway(S) {
-  if (!roped(S)) return ''; const G = S.got, t = S.trip, ask = G.Lens ? 'Cage on wheels' : 'Flat black stone'; if (t && t.left <= 0) return 'back'; if (!G.Spade) return 'spade'; if (!G.Map) return 'map'; if (!G['Cage on wheels'] && !t) return 'send';
+  if (!roped(S)) return pageway(S); const G = S.got, t = S.trip, ask = G.Lens ? 'Cage on wheels' : 'Flat black stone'; if (t && t.left <= 0) return 'back'; if (!G.Spade) return 'spade'; if (!G.Map) return 'map'; if (!G['Cage on wheels'] && !t) return 'send';
   if (!G.Museum) return 'museum'; if (!G.Lens && !G[ask]) return 'dig'; return !G[ask] ? 'wait' : !enough(S, ask) ? 'parts' : G.Lens ? 'last' : 'lens';
 }
-const RUMOURED = ['spade', 'map', 'museum', 'parts'], hasWord = S => { const w = ropeway(S); return !!w && S.seen.way !== w && (!S.seen.way || RUMOURED.includes(w)); }; // he has something to say about it that has not been read
+// The same away from home, where he waits for what is in the manual (TOW.way): the first page that can be done now, otherwise what is missing for the first one that is left. 0: the thing it is about, 1: something that belongs in it, 2: it can be done
+function pageway(S) {
+  const p = nextPlace(S), W = p && p.TOW.way; if (!W || count(S) < p.TOW.hint) return ''; const T = topics(S), has = y => !!S.got[y] || along(S, y), l = Object.keys(W).filter(x => !has(T[x].make)); if (!l.length) return '';
+  const x = l.find(x => has(x) && (!T[x].needs || has(T[x].needs)) && T[x].groups.every(g => g.some(has))); return x ? x + 2 : l[0] + (has(l[0]) ? 1 : 0);
+}
+const wayLine = (S, w) => WAY[w] || nextPlace(S).TOW.way[w.slice(0, -1)][+w.slice(-1)];
+const RUMOURED = ['spade', 'map', 'museum', 'parts'], hasWord = S => { const w = ropeway(S), p = afar(S); return !!w && S.seen.way !== w && (!S.seen.way || !home(S) || RUMOURED.includes(w)) || !!p && !S.seen['afar ' + p.id]; }; // he has something to say about it that has not been read
 function payTow(S) { const n = nextTow(S); if (!n || n[3] || S.coins < n[1]) return false; S.coins -= n[1]; S.tow.push(n[0]); S.t = Date.now(); return true; }
 const count = S => Object.keys(S.got).length - !!S.got.AGI - !!S.got.RSI; // those two are on no list
 // A machine that does nothing until what it needs has been invented, and a mix that waits for one
@@ -246,6 +255,8 @@ function across(S, id) {
   if (!s) return { type: 'done' }; if (!s.when(S) && !HELPER.doors(S)) return { type: 'wait' }; if (s.touch) return { type: 'touch', step: s }; if (!id) return { type: 'ask', step: s };
   if (!s.any.includes(id)) return { type: 'no', step: s, item: id }; stepOver(S); return { type: 'yes', step: s, item: id };
 }
+// something new to read or to do over there. n: how far it was when somebody last looked
+const doorNews = S => { const A = here(S).ACROSS, n = S.sib[S.place] || 0, s = A && A.steps[n]; return !!s && !!(s.when(S) || HELPER.doors(S)) && S.seen['step ' + S.place] !== n; };
 function stepOver(S) { if (S.place === 'sea' && !S.seen.salt0) S.seen.salt0 = Date.now(); S.sib[S.place] = (S.sib[S.place] || 0) + 1; S.t = Date.now(); }
 const pass = S => { for (const x of [S.net, S.trip]) if (x && x.left > 0) x.left--; BOATS.pass(S); HELPER.pass(S); }; // time, as it is counted here: one mix or one sale
 function mix(S, a, b) {
@@ -374,7 +385,7 @@ function lacking(S) {
 function rumour(S) {
   const o = openMixes(S), c = rumourCost(S), l = o.length ? o : openOnes(S); if (!l.length || S.coins < c) return null;
   const told = k => { S.told = k; return k.split('+'); }; S.coins -= c; S.rum++; S.t = Date.now(); const w = lacking(S).map(x => toward(S, x)).find(w => w && l.includes(w.length > 1 ? key(...w) : w[0]));
-  if (w && (crateWaits(S, nextCrate(S)) || HELPER.wanted(S).length || roped(S) || Math.random() < .5)) return told(w.length > 1 ? key(...w) : w[0]); // when he will not bring more before it is done, he is interested in getting it done
+  if (w && (crateWaits(S, nextCrate(S)) || HELPER.wanted(S).length || ropeway(S) || Math.random() < .5)) return told(w.length > 1 ? key(...w) : w[0]); // when he will not bring more before it is done, he is interested in getting it done
   return told(pick(l)); // one name alone: something for the machine, the net or the lamp
 }
 // He asked for nothing and got it
@@ -581,7 +592,7 @@ const tills = S => ['city', 'sea'].reduce((n, p) => n + Math.floor(((S.at[p] || 
 function sendFor(S) { if (!fetchable(S)) return null; S.works.bucket = { turn: S.turn + 9, c: Math.floor(tills(S) / 3) }; for (const p of ['city', 'sea']) { const a = S.at[p]; if (a && a.coins) a.coins -= Math.floor(a.coins / 2); } S.t = Date.now(); return S.works.bucket; }
 function bucket(S) { const b = S.works.bucket; if (!b || b.done || S.turn < b.turn) return null; b.done = 1; S.coins += b.c; S.t = Date.now(); return b; }
 // When there is nothing left to buy in the city he rows coins home at the same rate, never more than half of the till, and only until the one at home is full. c: what gets there. Nobody has to wait for it, because nobody is at home to count
-const sack = S => { if (S.place !== SACK.from || !S.at.home || nextCrate(S) || lit(S) < here(S).QUARTERS.length) return null; const room = SACK.most - S.at.home.coins, c = Math.min(room, Math.floor(S.coins / 6)); return room < 100 ? { c: 0, full: 1 } : c < 100 ? null : { c }; };
+const sack = S => { if (!SACK.from.includes(S.place) || !S.at.home || nextCrate(S) || (here(S).QUARTERS ? lit(S) < here(S).QUARTERS.length : !S.seen.cable)) return null; const room = SACK.most - S.at.home.coins, c = Math.min(room, Math.floor(S.coins / 6)); return room < 100 ? { c: 0, full: 1 } : c < 100 ? null : { c }; };
 function sendSack(S) { const k = sack(S), c = k ? k.c : 0; if (c) { S.coins -= c * 3; S.at.home.coins += c; S.t = Date.now(); } return c; }
 const nightNo = S => 25613 + Math.floor(((S.works.came || Date.now()) - (S.born || S.made)) / 864e5); // the shift book: seventy years, and the days the shop was open before it came. It stands still from the door scene on
 const costly = S => asking(S).some(p => S.coins >= owed(S, p)), dotted = S => street(S) && (!S.works.came && !!S.got['Night shift'] || here(S).POSTS.some(p => ['open', 'lamp', 'wrong'].includes(post(S, p.id))) || costly(S) || arvidWaits(S) || (!!S.got.Network && all8(S) && !S.works.tied) || (!!S.works.tied && !S.works.sundry && !HELPER.slippers(S)) || (HELPER.asks(S) && HELPER.nextUp(S).id === 'chair') || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn)); // the yellow dot on the sign
@@ -682,19 +693,20 @@ const BOATS = (() => {
   // everybody out here who is waiting for word: 4 011, eight, seven and those on the quay, and three for each boat that lies where you let go of it
   const number = S => S.seen.word ? 0 : C.waiting + 3 * S.paper.b.filter(out).length, strip = S => S.got['Calculating machine'] ? String(number(S)).replace(/(\d)(\d{3})$/, '$1 $2') : '';
   const wordReady = S => !S.paper.word && !!S.got.Homecoming && (S.sib.sea || 0) >= 5 && !!S.seen.tables && C.harbours.every(h => of(S, h.id));
+  const onlyDoor = S => !S.paper.word && !S.seen.word && !!S.got.Homecoming && (S.sib.sea || 0) < 5 && !!S.seen.tables && C.harbours.every(h => of(S, h.id));
   const tables = S => !!(S.paper.shore && S.seen.cable && S.paper.asked && !S.seen.tables);
   // to the other places and back
   function sail(S, n, to) { const b = S.paper.b[n]; if (!b.id || S.paper.ship || !S.got.Wireless || S.coins < 200 || !S.at[to]) return false; S.coins -= 200; S.paper.ship = { to, id: b.id, left: 12, want: '' }; S.trunk = S.trunk.filter(x => x !== b.id); b.id = ''; return true; }
   function unload(S) { const x = S.paper.back; S.paper.back = ''; if (x) { S.trunk = [...S.trunk.filter(y => y !== x), x]; S.fresh[x] = 1; } return x; }
   function pass(S) { const Q = S.paper; if (!has(S)) return; Q.now++; Q.b.forEach(b => { if (b.net && b.net.left > 0) b.net.left--; }); if (Q.ship && --Q.ship.left <= 0) { if (Q.ship.want) { Q.back = Q.ship.want; Q.from = Q.ship.to; } Q.ship = null; } }
-  const waiting = S => !!(has(S) && (S.paper.b.some(b => b.net && b.net.left <= 0) || letters(S).length || S.paper.back || S.paper.put || wordReady(S) || S.paper.oil === 1 || bookOpen(S) && onBench(S).some(x => knows(S, x) && !S.seen['book ' + x]))), bookOpen = S => has(S) && !!topics(S);
+  const waiting = S => !!(has(S) && (S.paper.b.some(b => b.net && b.net.left <= 0) || letters(S).length || S.paper.back || S.paper.put || wordReady(S) || S.paper.oil === 1 || bookOpen(S) && onBench(S).some(x => knows(S, x) && !S.seen['page ' + x]))), bookOpen = S => has(S) && !!topics(S);
   // the captain's own page: what he says about crates, what stands on his deck, and what he asks
   function captain(S) {
     const A = T.ABOARDSHIP; if (!has(S)) return S.seen.tables ? { cap: A.crates } : {}; const Q = S.paper, l = []; if (Q.put) l.push(T.STILLOUT); if (S.got['Lamp oil'] && !S.seen.tables) l.push(A.oil); if (Q.shore && !S.seen.tables) l.push(A.herring); if (Q.asked && !S.seen.tables) l.push(A.line);
     return { cap: S.seen.tables ? A.crates : '', lines: l, coat: tables(S) ? T.COAT : null, cans: S.seen.tables && !Q.oil ? A.cans : null };
   }
   function cans(S) { const c = T.ABOARDSHIP.cans[1]; if (!S.seen.tables || S.paper.oil || S.coins < c) return false; S.coins -= c; S.paper.oil = 1; return true; }
-  return { far, sound, nearRock, askRock, whereIs, captain, cans, PAPER: C, COST, has, open, fresh, coast, deep, step, over, bank, been, lamp, out, lying, row, lift, land, give, wants, hState, trouble, letters, rockName, span, crew, man, load, fits, fit, cast, haul, coin, hear, caught, ping, targets, path, ask, number, strip, wordReady, tables, sail, unload, pass, waiting, bookOpen, quayside, wage };
+  return { far, sound, nearRock, askRock, whereIs, captain, cans, PAPER: C, COST, has, open, fresh, coast, deep, step, over, bank, been, lamp, out, lying, row, lift, land, give, wants, hState, trouble, letters, rockName, span, crew, man, load, fits, fit, cast, haul, coin, hear, caught, ping, targets, path, ask, number, strip, wordReady, onlyDoor, tables, sail, unload, pass, waiting, bookOpen, quayside, wage };
 })();
 /* ---------- the helper: the last hours, from the chair in the night to the lid. Words, prices and tables are in helper.js, the screens in cord.js ---------- */
 // Answers for everybody, also when helper.js or the night is not there: then nothing in here says or does anything. In a shop:
@@ -892,4 +904,4 @@ const HELPER = (() => {
   return { on, away, stage, asks: asks_, holes, cord, pair, mark: mark_, look, refuse, shelf: shelf_, layers, deep, hole, wall, rings, crate, guest, side, waiting, under, nextUp, tally, canRest, full, wanted, doors, react, minded, slippers, have, chair, book, hatch, ask, leaf,
     told, make, missing, mind, rest, mirror, stones, pull: pull_, sit, answer, drill, pay, stone, take, seen, tried, no, push, hold, lid, show, tap, reopen, digUnder, swap, empty: empty_, pass: pass_, clear, fix: fix_ };
 })();
-if (typeof module !== 'undefined') module.exports = { HELPER, served, sells, suits, about, unmade, firstCost, toldOf, jobOf, plea, unsaid, BOATS, visitor, guesses, holdsOn, listening, onward, wasDown, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, enough, ropeway, hasWord, outBack, sack, sendSack, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };
+if (typeof module !== 'undefined') module.exports = { HELPER, afar, doorNews, pageway, nextPlace, served, sells, suits, about, unmade, firstCost, toldOf, jobOf, plea, unsaid, BOATS, visitor, guesses, holdsOn, listening, onward, wasDown, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, enough, ropeway, hasWord, outBack, sack, sendSack, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };

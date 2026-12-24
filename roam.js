@@ -11,6 +11,7 @@ G.on.floor = () => {
   const S = G.S, a = $('alone'), x = $('across'), P = here(S), w = NAMES[S.place], net = S.net, state = net ? net.left > 0 ? 'out' : 'ready' : '';
   a.hidden = !w || (S.place === 'sea' && !BOATS.open(S)); if (w && a.dataset.k !== S.place + state) { a.dataset.k = S.place + state; a.className = state; a.innerHTML = (pic2('alone-' + S.place + (state && has2('alone-' + S.place + '-' + state) ? '-' + state : '')) || `<b>${state === 'ready' ? 'Haul in' : w}</b>`); a.setAttribute('aria-label', w); }
   x.hidden = !P.ACROSS; if (P.ACROSS) { const n = kin(S).includes(S.place), k = S.place + n; if (x.dataset.k !== k) { x.dataset.k = k; x.className = (pic2('across-' + S.place + (n ? '-open' : '')) ? 'pic ' : 'plain ') + S.place + (n ? ' open' : ''); x.innerHTML = pic2('across-' + S.place + (n ? '-open' : '')) || `<b><s>${n ? P.ACROSS.name : ''}</s> &amp; Sundry</b><i></i>`; } }
+  x.classList.toggle('dot', !x.hidden && doorNews(S));
   const T = $('shopsign'), all = S.table ? '1' : ''; if ((T.dataset.all || '') !== all) { if (all) T.dataset.all = 1; else delete T.dataset.all; T.innerHTML = `<span id="nMud">Mud</span>${all ? '<em>, Soot, Salt, Dust</em>' : ''}&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span>`; } // the captain had it repainted
 };
 const clunk = () => { for (let i = 0; i < 5; i++) tone(120 - i * 9, i * .11, .08, 'square', .09); tone(60, .6, .4, 'triangle', .28, 40); buzz([30, 40, 30, 40, 80]); };
@@ -70,6 +71,7 @@ function door() {
   D.hidden = false; void D.offsetWidth; D.classList.add('on'); tone(66, 0, 1.4, 'triangle', .16, 50); if (!open) G.breath(1);
   if (!was) { S.seen['door' + S.place] = 1; G.save(); let i = 0; const go = () => { dsay(A.first[i++], i < A.first.length ? '<button class="btn" data-more>Go on</button>' : null); D.onmore = go; }; return go(); }
   if (open) return dsay(next('open' + S.place, A.open)); if (r.type === 'wait') return dsay(next('idle' + S.place, A.idle));
+  if (['ask', 'touch'].includes(r.type)) { S.seen['step ' + S.place] = S.sib[S.place] || 0; G.save(); }
   if (r.type === 'ask') return dsay(r.step.say, null, leaving ? '' : A.bare || ACROSS.city.bare); dsay(r.step.say, `<button class="btn" data-touch>${{ wipe: 'Wipe the glass', signal: 'Take the lamp', still: 'Stand still' }[r.step.touch]}</button>`);
 }
 function dsay(t, b, more) { const p = $('pane'), w = D.classList.contains('painted') && !D.classList.contains('open') && (t.match(/\b[A-Z][A-Z' ,.?]{7,}(?![a-z])/g) || []).map(x => x.replace(/([.?]) [AI] *$/, '$1').replace(/[, ]+$/, '')).join(' '); p.innerHTML = w ? `<span class="under says hand">${w}</span>` : ''; p.classList.toggle('live', !!w); // what is written on the glass is on the glass

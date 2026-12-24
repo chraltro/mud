@@ -23,6 +23,7 @@ const SCENES = { shutter: 'scenes/shutter.webp?v=c1c0143e', land: 'scenes/land.w
   land_city: 'scenes/land_city.webp?v=25aed1ca', shore_city: 'scenes/shore_city.webp?v=f77c5b04', door_city: 'scenes/door_city.webp?v=3592301f', cellar_city: 'scenes/cellar_city.webp?v=fb8011c0', kin_city: 'scenes/kin_city.webp?v=a67970a7',
   chart: 'scenes/chart.webp?v=80679cbd', laid: 'scenes/laid.webp?v=6ff10740', lamps: 'scenes/lamps.webp?v=58173c19', fleet: 'scenes/fleet.webp?v=1921dc48', kin_sea: 'scenes/kin_sea.webp?v=1e4f7ff4',
   door_night: 'scenes/door_night.webp?v=d1e4b635', cellar_night: 'scenes/cellar_night.webp?v=915cb90f', street_night: 'scenes/street_night.webp?v=4cb9cdbb', window_night: 'scenes/window_night.webp?v=96446eb7',
+  lying_night: 'scenes/lying_night.webp?v=e1583bde', kin_night: 'scenes/kin_night.webp?v=01617bce', above_night: 'scenes/above_night.webp?v=e7473737', quay: 'scenes/quay.webp?v=05521358', table: 'scenes/table.webp?v=79059109',
   tow: 'scenes/tow.webp?v=dc2e5eb7', land_sea: 'scenes/land_sea.webp?v=6983802d', shore_sea: 'scenes/shore_sea.webp?v=4ae57a10', door_sea: 'scenes/door_sea.webp?v=1c3bfea0', cellar_sea: 'scenes/cellar_sea.webp?v=1f5f3e62',
   lit: 'scenes/lit.webp?v=262feaa6', earrings: 'scenes/earrings.webp?v=a3009695', box: 'scenes/box.webp?v=55a0634b', poster: 'scenes/poster.webp?v=b843bed5', meeting: 'scenes/meeting.webp?v=4d634524' }, FIGSHEET = 'icons/figures.webp?v=e956a943', FACESHEET = 'icons/faces.webp?v=1167950d';
 const FIGS = ['mud', 'mudwave', 'mudwalk', 'mudback', 'sundry', 'sundrylamp', 'sundrysit', 'nisse', 'hood0', 'hood', 'hoodhappy', 'cloak', 'hatch', 'hatchopen', 'parcel', 'parceltied', 'boots', 'rope', 'lamp', 'lampout', 'eyes0', 'eyes1', 'eyes2', 'eyes3', 'shop', 'grave', 'bunting', 'chair', 'postcard', 'note', 'string', 'hole'];
@@ -38,7 +39,7 @@ const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept 
 const STANDIN = { on: 'Glass pear', off: 'Glass pear', city: 'Glass pear', rsi: 'Glass pear', stone: 'Hollow stone', stones: 'Hollow stone', drill: 'Spade with a twist', thumb: 'Mud' };
 const bulb = n => SHEETOF.last ? cell(SHEETOF.last, HELP.CELL[n]) : STANDIN[n] ? `<span class="bulb ${n}">${icon(STANDIN[n]).repeat(n === 'rsi' ? 3 : 1)}</span>` : '';
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
-const PAINTED = Object.fromEntries(['icons/sheet1.webp?v=22eeff2f', 'icons/sheet2.webp?v=d5603441', 'icons/sheet3.webp?v=b6c783ea', 'icons/sheet4.webp?v=7a62cf2a', 'icons/sheet5.webp?v=c6fa2f8b', 'icons/sheet6.webp?v=8cf5b908', 'icons/sheet7.webp?v=8c931c56', 'icons/sheet8.webp?v=83cf756c', 'icons/sheet9.webp?v=9b701b42', 'icons/sheet10.webp?v=efcd40fe', 'icons/sheet11.webp?v=762ded9f', 'icons/sheet12.webp?v=440a1128', 'icons/sheet13.webp?v=dd25cdd6', 'icons/sheet14.webp?v=3f441238', 'icons/sheet15.webp?v=de7f5614', 'icons/sheet16.webp?v=79b21dc8', 'icons/sheet17.webp?v=394c64af', 'icons/sheet18.webp?v=38042f86', 'icons/sheet19.webp?v=a6b394e8', 'icons/sheet20.webp?v=317bca8c'].map(u => [u.match(/\d+/)[0], u])), painted = n => !!PAINTED[n + 1], atlas = n => PAINTED[n + 1]; // 8 by 4 icons each, in the order of the list in data.js. The marks behind the names come from tools/stamp.js
+const PAINTED = Object.fromEntries(['icons/sheet1.webp?v=22eeff2f', 'icons/sheet2.webp?v=d5603441', 'icons/sheet3.webp?v=b6c783ea', 'icons/sheet4.webp?v=7a62cf2a', 'icons/sheet5.webp?v=c6fa2f8b', 'icons/sheet6.webp?v=8cf5b908', 'icons/sheet7.webp?v=8c931c56', 'icons/sheet8.webp?v=83cf756c', 'icons/sheet9.webp?v=e0131fd1', 'icons/sheet10.webp?v=efcd40fe', 'icons/sheet11.webp?v=762ded9f', 'icons/sheet12.webp?v=440a1128', 'icons/sheet13.webp?v=e516644a', 'icons/sheet14.webp?v=5cedf21e', 'icons/sheet15.webp?v=de7f5614', 'icons/sheet16.webp?v=2ebc5bc4', 'icons/sheet17.webp?v=394c64af', 'icons/sheet18.webp?v=38042f86', 'icons/sheet19.webp?v=a6b394e8', 'icons/sheet20.webp?v=317bca8c', 'icons/sheet21.webp?v=5c9c3ba7', 'icons/sheet22.webp?v=312d1b33', 'icons/sheet23.webp?v=c8f95d11', 'icons/sheet24.webp?v=eec0f88d', 'icons/sheet25.webp?v=0e872ce5'].map(u => [u.match(/\d+/)[0], u])), painted = n => !!PAINTED[n + 1], atlas = n => PAINTED[n + 1]; // 8 by 4 icons each, in the order of the list in data.js. The marks behind the names come from tools/stamp.js
 const icon = id => {
   const t = BY[id]; if (t.own === 'last') return bulb(t.c ? 'rsi' : 'on'); if (t.own) return SHEETOF[t.own] ? cell(SHEETOF[t.own], t.c) : shape(t.fam, t.a, t.b); if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
   const s = t.i >> 5, c = t.i % 32; if (!painted(s)) return shape(t.fam, t.a, t.b);
@@ -82,25 +83,22 @@ function head(pid, mood = 0) { // mood: 1 pleased, 0 waiting, -1 cross
   const br = mood < 0 ? 'M34 42l10 4M66 42l-10 4' : mood > 0 ? 'M34 41q5-4 10 0M56 41q5-4 10 0' : 'M35 42h8M57 42h8';
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${back}<path d="M12 104c0-18 14-26 38-26s38 8 38 26z" fill="${p.top}" ${O}/><path d="M25 46c0-19 10-27 25-27s25 8 25 27c0 21-10 36-25 36S25 67 25 46z" fill="${p.skin}" ${O}/><path d="M75 46c0 21-10 36-25 36-4 0-8-1-11-3 18-1 28-16 30-46 4 3 6 7 6 13z" fill="#14284f" opacity=".12"/>${front}<path d="${br}" fill="none" ${O}/><g class="blink">${eye(39, 51, 3.4)}${eye(61, 51, 3.4)}</g><path d="${m}" fill="none" ${O}/></svg>`;
 }
-const CRATE = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 14h48v42H8z" fill="#c98a4a"/><path d="M46 14h10v42H8v-7h38z" fill="#9a6331"/><path d="M8 28h48M8 42h48" stroke="#14284f" stroke-width="2.5"/><path d="M14 14v42M50 14v42" stroke="#14284f" stroke-width="2.5"/><path d="M8 14h48v42H8z" fill="none" stroke="#14284f" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="35" r="11" fill="#f7f9fb" stroke="#14284f" stroke-width="3"/><path d="M28.500 32c0-5 7-5 7-.5 0 3-3.500 2.500-3.500 5.500M32 40.500v.2" fill="none" stroke="#14284f" stroke-width="3" stroke-linecap="round"/></svg>';
-const BRASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#14284f" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#b97d10" stroke-width="2"/></svg>';
-
-let COIN = BRASS;
+// What used to be drawn here and is painted now, icons/again.webp?v=b15f7fef: the coin, the crate, the rope on its post, the fourteen houses of the village in the order of PEOPLE, and what a fire leaves of a house in each place and how it looks when it has been built up again
+const AGAINSHEET = 'icons/again.webp?v=b15f7fef', AGAIN = n => cell(AGAINSHEET, n), CRATE = AGAIN(6), MOORING = AGAIN(7), RUIN = { home: 22, city: 24, sea: 26, night: 28 };
+let COIN = `<span class="money">${AGAIN(5)}</span>`;
 
 // A villager's house. state: '' as it was, 'burnt', 'new'
 function house(n, state) {
-  const at = PEOPLE[n] && PEOPLE[n].at; if (at && at !== 'home' && fig2('house-' + at)) return state === 'burnt' ? `<span class="charred">${fig2('house-' + at)}</span>` : fig2('house-' + at);
-  const O = 'stroke="#14284f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"', w = ['#d8463a', '#f7f9fb', '#ffc93c', '#5d9fd0', '#e9b48f', '#c3ced8', '#b78fe0'][n % 7], r = ['#55637f', '#c9252d', '#8c2c1c', '#2b2f55'][n % 4];
-  if (state === 'burnt') return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="smoke" fill="#79838f" opacity=".6"><circle cx="40" cy="38" r="8"/><circle cx="50" cy="24" r="10"/><circle cx="63" cy="10" r="8"/></g><path d="M16 92V62l10 8 6-22 9 16 12-24 7 26 10-9 6 14 8-8v29z" fill="#3a3f48" ${O}/><path d="M28 92l14-34M70 92L54 52M20 78h60" stroke="#1b1f27" stroke-width="5" fill="none"/><path d="M24 92c2-7 6-8 8-13 4 5 6 7 6 13zM60 92c1-6 5-7 6-11 4 4 6 6 6 11z" fill="#f4772a"/></svg>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20h11v22H66z" fill="#8c5a44" ${O}/><path d="M16 48h68v44H16z" fill="${state ? '#fff' : w}" ${O}/><path d="M70 48h14v44H70z" fill="#14284f" opacity=".13"/><path d="M8 50L50 14l42 36z" fill="${state ? '#1e4aa8' : r}" ${O}/><path d="M43 92V66h16v26z" fill="${w === '#f7f9fb' || state ? '#c9252d' : '#f7f9fb'}" ${O}/><path d="M23 60h12v12H23zM67 60h11v12H67z" fill="#ffe08a" ${O}/>${state ? '<path d="M50 14V2l14 4-14 5" fill="#ffc928" stroke="#14284f" stroke-width="2.5" stroke-linejoin="round"/>' : ''}</svg>`;
+  const p = PEOPLE[n], at = p && RUIN[p.at] ? p.at : 'home', i = FACES.indexOf(p && p.id); if (state) return AGAIN(RUIN[at] + (state === 'burnt' ? 0 : 1)); if (at !== 'home') return fig2('house-' + at);
+  return i < 0 || i > 13 ? AGAIN(30) : i === 4 || i === 11 ? `<span class="infront">${icon('House')}${AGAIN(8 + i)}</span>` : AGAIN(8 + i); // two of them are only what stands before the house
 }
 
-// Each place has its own money and its own colours. Until its money is painted it is the same coin in another metal
-const MONEY = { home: ['#ffc928', '#b97d10'], city: ['#c9d3dc', '#6d7a88'], sea: ['#f6e3cf', '#c98f6a'], night: ['#f7f9fb', '#8b98a5'] }; let dressed = '';
+// Each place has its own money and its own colours
+let dressed = '';
 const PLACE_SHEETS = p => [...new Set(ITEMS.filter(i => i.at === p && !i.own).map(i => i.i >> 5))];
 function dress(p) {
   if (dressed === p) return; dressed = p; document.getElementById('app').dataset.place = document.documentElement.dataset.place = p;
-  COIN = fig2('money-' + p) ? `<span class="money">${fig2('money-' + p)}</span>` : BRASS.replace(/(fill=")#\w+(" stroke="#14284f")/, `$1${MONEY[p][0]}$2`).replace(/(fill="none" stroke=")#\w+/, `$1${MONEY[p][1]}`);
+  COIN = `<span class="money">${p === 'home' ? AGAIN(5) : fig2('money-' + p)}</span>`;
   for (const k of ['land', 'shore']) document.documentElement.style[p !== 'home' && SCENES[k + '_' + p] ? 'setProperty' : 'removeProperty']('--' + k, `url(${SCENES[k + '_' + p]})`); // what lies behind the customers
   const n = document.querySelector('#nPlace span'); if (n) n.textContent = PLACE[p].short || 'Village'; const u = document.getElementById('purse'); if (u) u.textContent = '';
 }

@@ -918,6 +918,121 @@ Object.entries({
     ["What do people take with them when they go out on top of the water? I've run out of reasons not to.", ["Lifebuoy", "Oars", "Rower", "Packed lunch", "Oilskins", "Compass", "Sail", "Sea chart", "Rubber duck", "Lifeboat", "Anchor", "Sweetheart"]]
   ], "Odd's been out to the rock in one of his own boats. He only let go of the edge to point out a nail to the man at the oars."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
+// the same step once more, for whoever had to leave without it
+Object.entries({
+  borghild: [
+    "I'm still off work and I've gutted every potato in the house. Give me fish.",
+    "There isn't a button left on the sofa. I want something for these hands that takes a good while to get open.",
+    "I'd sooner have a cat in my lap of an evening than my own two hands. A man would do.",
+    "He won't let go of my hand in the mornings, and the herring's waiting. What would keep him company while I'm out?",
+    "He's come along to the quay again and wants a job. What can I set him to that hasn't got an edge on it?",
+    "The two of us had the last cod done by noon again. Tell me a nice place to go where it doesn't smell of fish."
+  ],
+  aslak: [
+    "Up at two again, clear night, and nothing here to put a match to.",
+    "Calm sea, clear night, two boats in my garden. What's loud enough to turn the third one round?",
+    "I counted six lamps last night and there are only five on the list. What do I hold up to my eye to see the last one better?",
+    "That gull hasn't missed a night with the lamp. I'd like to send word over to say well done.",
+    "Light wind, so I could row over to the white rock today. I'd want a little present to leave on the step there.",
+    "With the lamp looked after I could sleep at night, but I've only the bench from the watch room to lie on."
+  ],
+  petra: [
+    "I tried it with a hen and she got off at the first corner. Haven't you got a bird that wants to go to sea?",
+    "The headmaster's been to our house, so me and the bird have got to stay hidden. Where's good?",
+    "Mum's asking where the forks are. We only buried them, but now we've got to find the place and dig them up.",
+    "Mum had the crown out again but she saw me in the door. I need something to hide behind that I can still look out from.",
+    "Mum's in the crew now and she's only got an apron on. What's a pirate got to have?",
+    "Captain Mum's made us wash our necks before boarding. How do you get rid of a captain, only for a bit?"
+  ],
+  konrad: [
+    "We were all out on the sun deck again today, under umbrellas. One would so like to find out what it's like with sun.",
+    "The staff have turned me twice and I've gone quite red. Could I have something to put between me and the sun?",
+    "My shirt has sailing boats on it and the rain comes straight through. What do people who live here wear?",
+    "I've been sleeping on bare boards in my new house while I wait for the staff to make the bed. What goes on one?",
+    "I sat down at my own table at one and nothing was brought in. Could I have something to put in a frying pan?",
+    "Dagny's breakfast tables look a little bare, and my whole old corridor's coming over. Something nice to look at, perhaps?"
+  ],
+  sigge: [
+    "It was a pretty thing off the seabed she wanted, that much I got. I'd rather not ask her again.",
+    "My wife's explaining it a third time and I can only see her mouth move. Give me something loud that she can use.",
+    "There's a whale singing down there, and my wife can't hear him from the jetty. What could she listen through?",
+    "I can walk to the bins all right, they're only nine fathoms down, but I'd need something to haul them up with.",
+    "Not a note out of the whale, only a cough. Have you anything for a throat that size?",
+    "My wife can hear a small whale answering the big one, and I can't. What do I put my ear to?"
+  ],
+  dagny: [
+    "It's running down as far as the front door now, from the gentleman in four. I want something that takes up water.",
+    "He's got my winter coat on top of him now as well, the gentleman in four. It'll have to be feathers.",
+    "I've kept room four empty for my wet gentleman, but he can't see that from the sea unless there's a light in the window.",
+    "There's a boy in room four with nothing to do. What do children play with?",
+    "I've put them right up against the stove, the gentleman and the boy, and their hands are still like ice.",
+    "The boy's sleeping in my laundry basket up in room four, with his feet over the edge. He wants something longer to lie in."
+  ],
+  isak: [
+    "The passenger's sent his plate back again. It's had nothing added since my grandmother, but give me some salt for him.",
+    "Now it's got the big ladle as well, whatever's down there in my soup. How do I catch it?",
+    "The octopus has his day off and I'm no good at seasoning on my own. Who could stand in for him at the pot?",
+    "That soup's hot, and there's never been a fire under it. I can't see what's at the bottom of the pot.",
+    "They're getting cold soup up there and they're still sending me compliments. What do I light under that pot?",
+    "The octopus has been up and pointed at the bottom of the pot with all eight. He wants a warm stone in there again."
+  ],
+  edel: [
+    "There's a whiskered fellow swimming beside me and he's after my breakfast. A fish, quick!",
+    "Gunnar's coming to dinner and it can't be raw this time. What have you got that's hot, with fish in it?",
+    "Gunnar went under again off the jetty. I'm not marrying him until he floats!",
+    "He's still lying there coughing, and it's perfect water today! What gets a man of eighty on his feet again?",
+    "Gunnar's not allowed out yet and he's read the wallpaper twice. Give me something to amuse him with!",
+    "We got as far as the gate. You can't go for a walk in a bathing costume, Gunnar says, so I'll have to put something on."
+  ],
+  bull: [
+    "My wife's asked me where I've been, and it's too long to say at the table. What could I write it all down on?",
+    "My wife won't let go of that milk. There's a kind they drink round the other side that hangs in a tree, in a hairy ball.",
+    "My wife's on the quay with her bag and the milk can. All we're short of now is a sail, and preferably a boat under it.",
+    "We're still without potatoes. I offered to go and my wife stood in front of the door. Who else is there?",
+    "The man I sent for potatoes must be a good way round by now. I need something he can see or hear from out there.",
+    "He's at my table telling them about the whale again, and it was my whale! Put something tough between his teeth for me."
+  ],
+  tordis: [
+    "The sheets are still hanging dead straight out there, and I told them all to take them in. I need a storm before dark.",
+    "They're all down on the quay waiting for my stranger. He's to come walking up out of the sea, so who do you have?",
+    "They've said goodbye to each other and put on their good clothes, so the world had better end. What with?",
+    "I can see as far as Thursday, and they'd like to plan. What would show me what's coming after that?",
+    "I've been through the whole week and found nothing wrong with it. They expect a disaster of me, so give me one.",
+    "I told them it'll be an ordinary week and now they're packing. What settles people's nerves?"
+  ],
+  ulrik: [
+    "They've put the water on for Torleif, so I'll have to bring them another dinner soon. One without a face, if you have it.",
+    "Torleif still hasn't anywhere to go when I wash. It ought to be hollow and about his size.",
+    "I've written the first sixty of Torleif's children up my sleeve. They ought to be in a book, if you've a thick one.",
+    "I still haven't written to that girl. I'd like to, only I've nothing to put it on.",
+    "She's nobody to read to now, the girl on the big ship. Do you know of a small animal that wouldn't mind being read to?",
+    "We tried it in my hat, Torleif and I, and it leaks. What do you have that'd hold a lobster and some water?"
+  ],
+  baltasar: [
+    "He won't go home to his mother until that word's covered up. What sort of picture do sailors like to have on an arm?",
+    "I'd still be at that whale at Christmas with the needle I've got. She's a broad woman. Do you have a bigger point?",
+    "I went down on one knee for Gerd and then I'd nothing in my hand. It ought to glitter a bit.",
+    "Gerd's boy goes aboard as an engineer and he's only ever oiled a door. He'd like to take an engine apart here at home first.",
+    "I'm not starting on the boy's other arm until I've seen how MOTHER's written. It must be in a letter somewhere.",
+    "The boy's bag is packed. Gerd's put in socks, and now she wants something in there that'll bring him safe home."
+  ],
+  maren: [
+    "Do you know what six years of standing on a jetty does to your feet? I'm not going out there again without a seat.",
+    "There was a sail out there last night with the wind right behind it. I want some that blows the other way, and hard.",
+    "It's lovely on the jetty now that I'm not waiting for anything. A bit of music wouldn't hurt.",
+    "That ship hasn't moved, and I can't read the name from the jetty. I'll have to see better or send somebody.",
+    "I've got a letter for the man behind the point, and I won't go out there myself. How does it get to him?",
+    "He's coming ashore, and none of us wants to be sitting on that jetty. Where does a whole bench of women go for an outing?"
+  ],
+  odd: [
+    "She's been ready on the slip for a while now and I'm a builder. Who do you know that goes to sea?",
+    "I've been practising swimming on the kitchen floor. What'll hold me up when I try it in water?",
+    "I can't stop thinking about what it looks like down there. I'd like to see what people use when they go under on purpose.",
+    "Three of my boats are on the bottom and I don't know why. Who'd go down and have a look?",
+    "There's another of mine gone on that rock by the point. You can't see it at night, so what do I put out there?",
+    "I've told them I'll come out in the boat today. I've got my life jacket on already. What else do I need with me?"
+  ]
+}).forEach(([p, l]) => { STORIES[p].again = l; });
 // Lines that anybody may say are not for everybody: the landlady is not looking for a room, and the boatbuilder has never been out in a boat.
 // Read by may() in engine.js, for what they ask, what they come back with and the second half of a picky request.
 // They look for words in the lines, so whoever writes a line anew has to look here too. A full stop stands for any sign, also an apostrophe

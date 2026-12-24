@@ -139,7 +139,7 @@ for (const p in PLACE) ERRANDS.push(...PLACE[p].ERRANDS || []); // the ones in t
 
 /* ---------- money that has nothing to do in the city ---------- */
 // from: where he offers it. most: what the till at home takes, so that nobody comes back to a village where nothing costs anything any more
-const SACK = { from: 'city', most: 3000, name: 'A sack for the village', text: 'You\'ve bought everything he had for you here, and there\'s always something to pay for at home. He\'ll row it over at three coins here for one there, and this time that makes {n}.', sent: 'The captain\'s sitting on the sack and won\'t get up again until he\'s at the village. There\'ll be {n} more in the till when you get home.', full: 'He\'s tried, but the till at home won\'t shut if he puts any more in it.' };
+const SACK = { from: ['city', 'sea'], most: 3000, name: 'A sack for the village', text: 'You\'ve bought everything he had for you here, and there\'s always something to pay for at home. He\'ll row it over at three coins here for one there, and this time that makes {n}.', sent: 'The captain\'s sitting on the sack and won\'t get up again until he\'s at the village. There\'ll be {n} more in the till when you get home.', full: 'He\'s tried, but the till at home won\'t shut if he puts any more in it.' };
 
 /* ---------- the way to the rope: what the captain says as long as he lacks something that pulls ---------- */
 // One line for each step, always the first one that can be taken (ropeway in engine.js). None of them names a thing that has not been found

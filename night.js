@@ -1988,6 +1988,6 @@ LINES: {
 },
 { name: 'The night', short: 'Night', to: 'the night', from: 'the night', FIRST: ['arvid', 'light'],
   TOW: { from: 'sea', need: 90, cost: 1200, wants: ['Engine', 'Telephone', 'Wireless', 'Calculating machine'], after: S => S.seen.word && S.seen.queue, say: 'It isn\'t far, as long as you sit still until he says that it\'s got to you.',
-    not: 'They\'re going to ask you for something up there that you haven\'t made yet. The captain says that he doesn\'t know what it\'s called.', wait: S => S.seen.word ? 'There\'s one voice on your wireless that you haven\'t heard to the end. He says that it\'s rude to leave in the middle.' : 'He wants to see them all home first. After that he\'s got all night.' },
+    not: 'They\'re going to ask you for something up there that you haven\'t made yet. The captain says that he doesn\'t know what it\'s called.', afar: 'He\'s measured the rope once more, and there\'s a good bit left when he gets to the sea. You\'d have to go out there first if you want to see where it ends.', wait: S => S.seen.word ? 'There\'s one voice on your wireless that you haven\'t heard to the end. He says that it\'s rude to leave in the middle.' : 'He wants to see them all home first. After that he\'s got all night.' },
   LEAVE: [null, ['Pillow', 'Duvet', 'Teddy bear', 'Blanket fort', 'Clean sheets', 'Slippers', 'Pile of clothes', 'Armchair', 'Cradle', 'Bed'], ['Sunshine'], null] }
 ));

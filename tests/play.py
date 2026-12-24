@@ -29,7 +29,7 @@ MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.r
   else{const o=$('#out');if(!o.hidden)o.click();$('#fams button').click()}
   await W(p([0,15,60,100]))}
  await W(5400);for(let i=0;i<9&&$('#reveal').className;i++){$('#reveal').click();await W(900)}$('#fams button').click();const S=__game.S;
- return{things:count(S),tiles:document.querySelectorAll('.t').length,coins:S.coins,shown:+$('#purse span').textContent,left:document.querySelectorAll('.fly,.spark').length,scrolled:$('#app').scrollTop+document.scrollingElement.scrollTop,people:[...document.querySelectorAll('.v')].every((v,i)=>v.dataset.p===S.vis[i].p+S.vis[i].tag),sales:S.sales}}"""
+ return{things:count(S),tiles:document.querySelectorAll('.t').length,coins:S.coins,shown:+$('#purse').lastChild.textContent,left:document.querySelectorAll('.fly,.spark').length,scrolled:$('#app').scrollTop+document.scrollingElement.scrollTop,people:[...document.querySelectorAll('.v')].every((v,i)=>v.dataset.p===S.vis[i].p+S.vis[i].tag),sales:S.sales}}"""
 # ---------- the last hours. Eight parts: `last` goes as far as the call, `stones` as far as the two of them, `chairs` is No, `push` is the fourteen seconds, `taps` is the same without a press, `five` is the five minutes and what is under them, `room` is about small screens, `eyes` about reading. They need helper.js and cord.js as well, so they have pages of their own
 HOUR = ('last', 'tow', 'stones', 'chairs', 'push', 'taps', 'five', 'room', 'eyes'); url = f'http://127.0.0.1:{srv.server_port}/'
 def places(page): # the places that are not in index.html yet are put in on the way
@@ -339,6 +339,27 @@ with sync_playwright() as p:
         # what is left over goes home with the captain, three for one, until the till there is full
         ev("(()=>{const S=__game.S;S.at.home.coins=1000;S.coins=9000;__game.show('boat')})()"); wait(200); a = ev("!!document.querySelector('[data-sack]')"); ev("here(__game.S).CRATES.forEach(c=>__game.S.got[c[0]]=1)"); ev("__game.show('boat')"); wait(200); g.tap('[data-sack]'); wait(300); ok('a sack for the village, when there is nothing left to buy', not a and ev("__game.S.coins===4500&&__game.S.at.home.coins===2500") and '1500' in text('#body') and ev("!document.querySelector('[data-sack]')"))
         ev("__game.show('boat')"); wait(200); g.tap('[data-sack]'); wait(300); ev("__game.S.coins=9000;__game.show('boat')"); wait(200); ok('until the till at home is full', ev("__game.S.at.home.coins===3000&&!document.querySelector('[data-sack]')&&document.querySelector('#body').textContent.includes(SACK.full)")); ev("__game.hide()"); wait(300)
+    def way():
+        # nobody gets stuck between two places: the captain says what is missing, one step at a time, and what waits has a dot that stays
+        wait = g.wait_for_timeout; ev = g.evaluate; dot = lambda x: ev("x=>document.querySelector(x).classList.contains('dot')&&!document.querySelector(x).hidden", x); tray = lambda: ev("document.querySelector('#msg').textContent")
+        ev("""()=>{window.CITY=['Socket','Phone','Car','Magnet','Copper','Wire','Loudspeaker','Petrol','Electricity','Telephone','Engine'];const s=newGame();s.seen.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').slice(0,90).forEach(i=>s.got[i.id]=1);s.got['Steam engine']=1;fix(s);s.tow.push('city');const t=travel(s,'city',[]);ITEMS.filter(i=>i.at==='city'&&i.fam!=='lost'&&!CITY.includes(i.id)).slice(0,84).forEach(i=>t.got[i.id]=1);t.sales=40;t.coins=950;fix(t);__game.load(t);document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}"""); wait(400)
+        def step(js, w): # w: which step it is now. He has a dot, says that line, will not go, and then the dot is out
+            ev(f"(()=>{{const S=__game.S;{js};__game.draw();__game.save()}})()"); wait(150); a = ev("ropeway(__game.S)") == w and dot('#nBoat'); g.tap('#nBoat'); wait(350)
+            r = ev("w=>{const b=document.querySelector('#body [data-tow]');return b.disabled&&b.parentElement.textContent.includes(PLACE.sea.TOW.way[w.slice(0,-1)][+w.slice(-1)])}", w); g.tap('#x'); wait(400); return a and r and not dot('#nBoat')
+        give = lambda *l: f"for(const x of {list(l)})S.got[x]=1"
+        ok('no light yet', step('', 'Socket0')); ok('something is missing for it', step(give('Socket'), 'Socket1')); ok('it can be done', step(give('Magnet', 'Copper'), 'Socket2'))
+        ok('then the telephone', step(give('Electricity') + ';S.bench.Socket=1', 'Phone0')); ok('and what it needs', step(give('Phone'), 'Phone1')); ok('what can be done comes first', step(give('Car', 'Petrol'), 'Car2')); ok('and then the rest', step(give('Wire', 'Loudspeaker', 'Gossip'), 'Phone2'))
+        ev("(()=>{const S=__game.S;S.got.Telephone=S.got.Engine=1;S.coins=950;__game.draw()})()"); wait(150); ok('he is willing', ev("count(__game.S)>=90&&!nextTow(__game.S)[3]") and dot('#nBoat'))
+        # everything mixed, and a page left
+        ev("""()=>{const S=__game.S;delete S.got.Telephone;delete S.got.Engine;S.bench={Socket:1};ITEMS.filter(i=>i.at==='city'&&i.fam!=='lost'&&!INVENT.includes(i.id)).forEach(i=>S.got[i.id]=1);for(const c of here(S).CRATES)if(['Telephone','Engine'].includes(c[3]))delete S.got[c[0]];S.coins=10;S.low.open=0;S.seen['step city']=S.sib.city||0;__game.draw();document.querySelector('#w0').click();__game.greet?.();(__game.idle||__game.drop||(()=>{}))()}"""); wait(300)
+        ok('the tray says that a page is left', ev("!openMixes(__game.S).length") and 'a page in the manual' in tray()); g.tap('#nBoat'); wait(350); ok('and so does the captain', 'that page in the manual' in ev("document.querySelector('#body').textContent") and 'until you buy a crate' not in ev("document.querySelector('#body').textContent")); g.tap('#x'); wait(400)
+        # whoever has gone home hears that there is more
+        ev("(()=>{const t=travel(__game.S,'home',[]);__game.load(t);document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting')})()"); wait(400); a = dot('#nBoat') and ev("hasWord(__game.S)"); g.tap('#nBoat'); wait(350); ok('at home he says where the rope starts', a and ev("document.querySelector('#body').textContent.includes(PLACE.sea.TOW.afar)&&!document.querySelector('#body [data-tow]')")); g.tap('#x'); wait(300); ok('and only once', ev("!hasWord(__game.S)"))
+        # at sea: a dot on the paper stays as long as something waits there, and there is one on the shop across
+        ev("""()=>{const S=__game.S;S.tow.push('sea');const t=travel(S,'sea',[]);ITEMS.filter(i=>i.at==='sea'&&i.fam!=='lost').slice(0,60).forEach(i=>t.got[i.id]=1);t.sales=30;t.seen.paper=1;fix(t);t.paper.back='Street';__game.load(t);document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting');__game.draw()}"""); wait(400); ok('something waits on the paper', dot('#alone') and ev("BOATS.waiting(__game.S)"))
+        for _ in range(3): ev("(()=>{const [a,b]=openMixes(__game.S)[0].split('+');for(const x of [a,b])document.querySelector('.t[data-id=\"'+x+'\"]').click()})()"); wait(1100); gone(); wait(300)
+        ok('the dot is there after three mixes as well', dot('#alone')); ok('a dot on the shop across', dot('#across')); ev("__game.S.seen.doorsea=1"); ev("__game.on.across()"); wait(400); t = ev("document.querySelector('#dsay').textContent"); ev("document.querySelector('#dbtn [data-home]').click()"); wait(600); ok('until it has been read', len(t) > 20 and not dot('#across'))
+        ok('no script errors', not errs)
     def paper():
         # the paper at sea: boats that are led by a finger and wait where it lets go
         import math
@@ -847,4 +868,5 @@ with sync_playwright() as p:
     if PART in ('', 'shelf'): shelf(); tray()
     if PART in ('', 'cellar'): cellar()
     if PART in ('', 'yard'): yard()
+    if PART in ('', 'way'): way()
     n = g.evaluate("count(__game.S)"); g.reload(); g.wait_for_timeout(500); ok('save survives reload', g.evaluate("count(__game.S)") == n); ok('no script errors', not errs)
