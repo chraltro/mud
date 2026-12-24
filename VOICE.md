@@ -61,6 +61,12 @@ Seven writers followed the rules above, and a reader who hunted for the machine 
 - "Since breakfast", "all week", "this morning" in place of the odd numbers. Leave the time out.
 - Things and animals that look at you, wave, pretend or are polite about it. Animals eat, bolt, stink and fall asleep.
 
+### Fourth list: what was left after that
+
+- The question first, and the reason in a sentence of its own after it: "What gets soot off? I hugged the chimney sweep." It was a quarter of all requests in the village and nearly half of the small jobs, because it is how you obey the third list. People do it perhaps one time in ten. The trouble alone, the request alone, five words, a false start, an order, an answer to something the shopkeeper must have asked: use them all.
+- The odd fact packed into a long subject: "The ship's crew that saw the anchor and sailed into my garden would like to..." Nobody talks like that.
+- The same joke in two places, by two writers who could not see each other.
+
 ## What to do instead
 
 1. **Put the joke inside the sentence.** Not at the end, and not after a full stop. "The conductor's given up on the hen and sold her a season ticket."
