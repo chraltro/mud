@@ -534,6 +534,8 @@ with sync_playwright() as p:
         # the bar over the page, the cellar when there is nothing to lower, and the one who sits there afterwards
         c0 = ev(SKY); q.tap('#nBook'); wait(400); ev('__game.hide()'); ev("(()=>{const S=__game.S;Object.keys(LOST).filter(x=>BY[x].at==='home').forEach(x=>{S.got[x]=1;if(LOST[x][2])S.back[x]=LOST[x][2]});S.nob=5;S.body='';fix(S);S.low.ask=[];S.low.on='';__game.down()})()"); wait(500)
         ok('a cellar with nothing in it to do says why', ev("document.querySelector('#cellar').classList.contains('still')&&getComputedStyle(document.querySelector('#lgrid')).display==='none'&&document.querySelector('#lsay').textContent.length>40")); ok('the bar over the page is as dark as the cellar', ev(SKY) != c0); q.tap('#up'); wait(500); ok('and red again upstairs', ev(SKY) == c0)
+        # a quick hand mixes something new and then something that does nothing, before the first has landed: the streak is over by then, and the tune has to find a bar all the same
+        ok('a hit that lands after a miss still sounds', ev("(()=>{try{__game.snd.hit(0);return true}catch(e){return e.message}})()") is True)
         ev("(()=>{const S=__game.S;S.got.Sundry=1;S.end=Date.now();S.body='Golem';S.coins=100;__game.save();__game.draw()})()"); l = []
         for _ in range(3): ev("document.querySelector('#hatch').click()"); wait(150); l.append(ev("document.querySelector('#msg').textContent")); q.reload(); wait(450)
         ok('Sundry goes on where he was after a reload', len(set(l)) == 3); dot = lambda n: (ev(f"(()=>{{const S=__game.S;CRATES.forEach(c=>S.got[c[0]]=1);S.cards=S.cards||0;S.coins={n};__game.drawPurse()}})()"), wait(80), ev("document.querySelector('#nBoat').classList.contains('dot')"))[2]

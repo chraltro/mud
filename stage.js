@@ -16,7 +16,7 @@ const TUNES = { home: [[[0, 1], [4, 1], [7, 1]], [[9, 1.5], [7, .5], [4, 1]], [[
   night: [[[24, .5], [23, .5], [19, 2]], [[21, 1], [17, 2]], [[19, .5], [21, .5], [23, 2]], [[24, 3]], [[23, .5], [19, .5], [16, 2]], [[21, 1], [24, 2]], [[23, 1], [26, 1], [19, 1]], [[24, 1], [16, 2]]] };
 const CHORDS = [[0, 4, 7], [5, 9, 12], [7, 11, 14], [0, 4, 7], [4, 7, 12], [5, 9, 12], [7, 11, 14], [0, 7, 12]], HOLE = 12, hz = n => 587.33 * 2 ** (n / 12), dark = n => ({ 4: 3, 9: 8, 11: 10 }[n] ?? n);
 function bar(i, at = 0, beat = .13, o = {}) {
-  let t = at; i %= 8; const at0 = o.tune || G.S.place, BARS = TUNES[at0]; if (at0 === 'city' && !o.len) o = { ...o, len: .28 };
+  let t = at; i = Math.max(0, i) % 8; const at0 = o.tune || G.S.place, BARS = TUNES[at0]; if (at0 === 'city' && !o.len) o = { ...o, len: .28 };
   for (const [n, d] of BARS[i]) { if (n !== HOLE || at0 !== 'home' || G.S.back['A piano key'] || o.whole) box(hz((o.dark ? dark(n) : n) + (o.shift || 0)), t, o.len || Math.max(.7, d * beat * 1.6), o.vol || .13); t += d * beat; }
   if (o.chords || BARS[i].length === 1) CHORDS[i].forEach((n, k) => box(hz((o.dark ? dark(n) : n) - 12 + (o.shift || 0)), at + (o.chords ? k * beat : k * .05), o.chords ? beat * 3 : .8, (o.vol || .13) * .55));
   return t;
