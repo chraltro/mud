@@ -881,7 +881,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     did: 'went over the side',
     nudge: 'There\'s nothing left to mix. One of the things on the shelf still smells of salt, though, and there\'s a net in the boat.',
     rumour: 'He\'s seen that one go over the side. He won\'t say what came up instead.',
-    what: 'The net needs a crew to look after it. Pick up a thing, open the paper and give it to a boat that\'s lying out there.',
+    how: 'It smells of salt. That\'s one for the net, so open the paper while you\'re holding it and tap a boat that\'s lying out there.',
     cast: 'Down it goes. They\'ll keep an eye on the line for you.',
     wait: ['You can\'t hurry a net that\'s only just gone down.', 'The line\'s moving a little about halfway down, though there isn\'t any wind.', 'It\'s nearly there. You can feel it on the line when the tide\'s about to turn.'],
     none: [
@@ -1155,7 +1155,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     piece: 'Something black\'s lying down there, and it goes on.',
     end: 'It\'s been torn off here. The end of it points to the north-west.',
     far: 'Here\'s the other end, which goes in towards the land.',
-    lifted: "They've got it up and stand there holding it. It's as thick as Borghild's arm.",
+    lifted: "They've got it up and stand there holding it. The rest of the way takes new cable, and you pay for that as it goes over the side, about four thousand shells if you keep it straight.",
     hold: 'They stand there and hold it.',
     words: 'BACK IN 5 MINUTES.',
     after: ['It\'s been lying in there the whole time on its way out, and it\'s addressed to everybody.', 'All along the quay the caps come off. "Five minutes," says Skipper Bull. "Well, then there\'s no hurry."', 'There\'s more. A name begins and then it goes quiet, because it\'s broken again further in where a boat can\'t go.'],
@@ -1195,8 +1195,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     dark: 'They\'ve turned the boat round to look at you because they can\'t see your lamp any more.',
     nobody: 'They won\'t go ashore there because nobody lives there.',
     land: 'It\'s too shallow for them to go any further in.',
-    poor: 'There\'s nothing left in the purse to pay them with, so they\'ve pulled in the oars right there.',
-    poorcable: 'That was all the cable there is. They\'re holding the end of it and say it\'s no trouble.'
+    poor: 'There\'s nothing left in the purse to pay them with, so they\'ve stopped right there.',
+    poorcable: 'There isn\'t enough in the purse for any more cable until you\'ve sold something. They\'ll hold the end of it for as long as that takes and say it\'s no trouble.'
   },
   YARD: { title: 'At the slip', BIGGER: 'Another boat', FURTHER: 'Send it further', ELSE: 'What else is there?', send: 'They\'ll be gone for a while. You choose what they bring back.' },
   FIT: {
@@ -1264,6 +1264,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   FETCHED: 'They stand on the jetty with their knees bent because they\'ve been in the boat so long. They haven\'t been fetched before.',
   NOTEBOOK: 'There\'s a notebook under the thwart, wrapped in oilcloth, and you can tell from the handwriting when it was blowing.',
   LETGO: 'They\'ve pulled in the oars to wait for word.',
+  MOTOR: ['They\'ve put her out of gear and are eating their sandwiches.', 'They wait, with the engine running.', 'They\'ve switched off so that they can hear if you say anything.'],
   PUTIN: ['They\'ve pulled the oars in again.', 'They wait.', 'They sit there and look at you.'],
   CRUNCH: '"{calls}" Then there was a rock, and it\'s called {rock} now.',
   LEADLINE: 'They\'ve got a lead on board and throw it where you point when they\'re lying still.',
@@ -1275,6 +1276,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   HEPAYS: 'He pays them until it\'s on the quay and doesn\'t ask where they\'ve been with it.',
   BOXED: 'They have to row round the crate now that it\'s on board, right in the middle.',
   FLOATS: 'The crate\'s floating where you lost it.',
+  CUTNET: 'They had to cut the net loose to get off it.',
+  AWAY: 'They\'re out past the edge of the paper with the {x} and won\'t be home for a while.',
   LANDED: 'It\'s on the quay',
   FIVEFAR: 'They\'re too far out to hear you.',
   FIVEEAT: 'He took a very small piece so as not to be rude and then passed it back. He says he can wait.',
@@ -1304,7 +1307,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   UNLOADED: 'The {x} is on the shelf now.',
   DIAL: 'It hisses. Turn it.',
   DIALEND: 'It ate the shell and went quiet in the middle of a word.',
-  ASKFIRST: 'What do you have so far?',
+  ASKFIRST: 'Ask the machine what it has so far',
   ASKMORE: 'Point at something on the paper.',
   LIGHT: [
     'On the other side there\'s a light that\'s lit every night, though nobody lives there.',

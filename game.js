@@ -292,7 +292,7 @@ function describe(id, also) {
   if (BY[id].fam === 'lost') return tell(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here has been missing this.' : " Whoever's missing this will come in and ask for it."));
   if (id === 'Crystal ball') return tell(id, "It's cloudy until you ask it nicely.", '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return tell(id, lineOf(S, id));
-  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? "Nothing new in it until there's more on the shelf." : "That's all you'll get out of it.");
+  const itch = itches(S, id) && !S.was[id] ? ` ${S.place === 'sea' && !S.seen.net && BOATS.lying(S).length ? P.ALONE.how : P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? "Nothing new in it until there's more on the shelf." : "That's all you'll get out of it.");
   tell(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery

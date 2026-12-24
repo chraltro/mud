@@ -6,7 +6,7 @@ Covers: the shutters, an old save, tapping, dragging, selling, opening a crate, 
 Set CHROMIUM to a browser binary if Playwright has none of its own."""
 import time, functools, http.server, json, math, os, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
-AWAY = {'city': 'city', 'sea': 'sea', 'paper': 'sea', 'cable': 'sea', 'night': 'night', 'street': 'night', 'sky': 'night', 'ring': 'night', 'thumb': 'sea', 'small': 'night'}
+AWAY = {'city': 'city', 'sea': 'sea', 'paper': 'sea', 'cable': 'sea', 'debt': 'sea', 'night': 'night', 'street': 'night', 'sky': 'night', 'ring': 'night', 'thumb': 'sea', 'small': 'night'}
 PART = (sys.argv + [''])[1] # shop, shelf, cellar, yard, calm, all five, or one of the other places: city, sea, night
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -381,6 +381,30 @@ with sync_playwright() as p:
                 if not ev("document.querySelector('#scene').classList.contains('on')"): ev("delete performance.now"); return
                 ev("(performance.now=()=>window.__n=(window.__n||1e12)+1e5,document.querySelector('#scene').click())"); wait(60)
         shut = lambda: gone(); keep = lambda: ev("JSON.stringify(__game.S.paper.b.map(b=>[b.x,b.y]))")
+        if PART == 'debt':
+            # nobody may owe anything for water they have not been let out on, and what somebody has just said is not talked over
+            go = lambda js: (ev("(()=>{const S=__game.S,Q=S.paper,C=BOATS.PAPER;" + js + ";__game.save()})()"), wait(60)); coins = lambda: ev("__game.S.coins"); held_ = lambda q, ms, n=0: (m.move(*at(boat(n))), m.down(), wait(300), [(m.move(at(q)[0] + (k % 2) * .4, at(q)[1] + 34), wait(50)) for k in range(ms // 50)])
+            go("S.sales=30;S.coins=20000;S.paper=BOATS.fresh();S.sib.sea=2;delete S.seen.word;delete S.seen.cable;delete S.seen.net;S.paper.oar=1;['Wireless','Sonar','Trawler'].forEach(x=>S.got[x]=1);delete S.got['Calculating machine'];PLACE.sea.CRATES.forEach(c=>S.got[c[0]]=1);S.seen.hepays=1;BOATS.fit(S,'trawler')")
+            go("const b=Q.b[1];b.x=73;b.y=64;b.away=1;b.lay=[73,64];Q.c.seen=C.old.map((_,i)=>i);Q.c.end=1;S.coins=30"); ev("__game.paper.come()"); wait(500)
+            ok('a ring where the cable was torn off', ev("[...document.querySelectorAll('#paper .marks .ring')].some(r=>r.getAttribute('cx')==BOATS.PAPER.old.at(-1)[0])")); held_([72, 62], 100, 1); m.up(); wait(200)
+            ok('they get it up from close by', ev("__game.S.paper.b[1].hold===1&&__game.S.paper.b[1].x===BOATS.PAPER.old.at(-1)[0]") and 'four thousand' in said())
+            c = coins(); ev("__game.S.coins=30"); held_([57, 57], 1500, 1); ok('with too little in the purse nothing happens and nothing is owed', coins() <= 30 and ev("__game.S.paper.b[1].cab<1&&__game.S.paper.b[1].due<1")); m.up(); wait(150); ok('and it stays there to be read', 'until you' in said())
+            c = coins(); ev("__game.S.coins=2000"); p = boat(1); held_([57, 57], 700, 1); m.up(); wait(150); d = ev("__game.S.paper.c.path.reduce((s,q,i,l)=>i?s+Math.hypot(q[0]-l[i-1][0],q[1]-l[i-1][1]):0,0)"); ok('what has been sold for since buys cable', math.dist(p, boat(1)) > 1 and abs(2000 - coins() - d * 115) < 260)
+            go("Q.b[1].hold=0;Object.assign(Q.b[0],{x:50,y:140,away:1,lay:[50,140]});S.coins=0"); held_([50, 120], 1200); ok('no wages for standing still', coins() == 0 and ev("__game.S.paper.b[0].due<1")); m.up(); wait(100)
+            ok('an old debt is struck out', ev("(()=>{const S=JSON.parse(JSON.stringify(__game.S));S.paper.b[0].due=89.5;S.paper.b[1].cab=3302.25;fix(S);return S.paper.b[0].due<1&&S.paper.b[1].cab<1})()"))
+            # a rock says what it costs, and what went with it
+            go("S.coins=335;const r=C.rocks.map((r,i)=>[...r,i]).filter(r=>r[1]>40&&r[1]<140).sort((a,b)=>b[1]-a[1])[0];window.__r=r;Object.assign(Q.b[0],{x:r[0],y:r[1]+r[2]+5,away:1});Q.b[0].net={id:'Driftwood',left:5}"); ev("__game.paper.draw()"); ok('a net that is down can be seen', ev("!!document.querySelector('#paper .boat .net')")); r = ev("[__r[0],__r[1]]"); held_(r, 1500); m.up(); wait(900)
+            ok('a rock says what it costs', said().endswith('-40') and coins() <= 295 and coins() > 270); ok('and that the net is gone, and nothing about a crate', 'net loose' in said() and 'floating' not in said())
+            # the lead, before the first boat has come home
+            go("Q.oar=0;Q.crunch=2;Q.s=[];Object.assign(Q.b[0],{x:50,y:120,away:1});S.coins=500"); ev("__game.paper.draw()"); tapped([61, 109]); ok('the lead can be thrown when they have said that there is one', ev("__game.S.paper.s.length===1")); go("Q.oar=1")
+            # sent further: they are gone until they are back
+            go("S.at.home=S.at.home||newGame();Q.b[0].id='Driftwood';Object.assign(Q.b[0],{x:C.berths[0][0],y:C.berths[0][1],away:0});S.got.Driftwood=1;BOATS.sail(S,0,'home');S.paper.ship.want='Fire'"); ev("__game.paper.draw()"); ok('a boat that has been sent away is not there', ev("!document.querySelector('#paper [data-b=\"0\"]')&&!!document.querySelector('#paper [data-b=\"1\"]')"))
+            # the net is explained while somebody holds something for it
+            go("Q.ship=null;Object.assign(Q.b[0],{x:50,y:120,away:1})"); ev("__game.paper.away()"); wait(500); x = ev("(()=>{const S=__game.S,x=Object.keys(ONE).find(x=>BY[x].at==='sea'&&ONE[x].some(r=>!S.got[r]));S.got[x]=1;delete S.was[x];__game.draw();return x})()"); tile = lambda: ev("x=>[...document.querySelectorAll('.t')].find(t=>t.dataset.id===x).click()", x); msg = lambda: ev("document.querySelector('#msg').textContent")
+            tile(); wait(300); ok('what the net is for', 'one for the net' in msg() and ev("(()=>{const r=document.querySelector('#msg').getBoundingClientRect(),t=document.querySelector('#msg').parentElement.getBoundingClientRect();return r.bottom<=t.bottom+1})()")); ev("document.querySelector('#alone').click()"); wait(500); tapped([50, 120]); click_ = g.locator('#pgo .btn').first; click_.tap(); wait(200); ok('it is let down', ev("!!__game.S.paper.b[0].net&&__game.S.seen.net===1")); ev("__game.paper.away()"); wait(500)
+            # an invention made from the paper comes back to the shop
+            go("S.coins=9000;S.got['Calculating machine']=1"); ev("__game.paper.come()"); wait(400); ev("__game.works.invented({item:'Calculating machine',text:'It counts.',woke:[]})"); wait(900); gone(); wait(900); ok('what is worked out over the paper is shown in the shop', ev("document.querySelector('#paper').hidden") and len(msg()) > 20)
+            ok('no script errors', not errs); return
         if PART == 'paper':
             ev("(()=>{const S=__game.S;S.sales=3;S.coins=900;S.paper=BOATS.fresh();S.sib.sea=0;['Wireless','Sonar','Calculating machine','Trawler','Dinghy','Lamp oil','Weather forecast'].forEach(x=>delete S.got[x]);PLACE.sea.CRATES.forEach(c=>delete S.got[c[0]]);S.got['Warm rock']=1;S.vis.forEach(v=>v.left=9);__game.draw()})()"); wait(200)
             g.tap('#alone'); wait(500); tapped(boat()); ok('the first boat asks', 'Are you the word' in said()); x = keep(); lead([[74, 146]]); ok('an oar goes overboard', ev("__game.S.paper.drop===1") and ev("PLACE.sea.OARUP") == said()); y = keep(); ok('it has moved', x != y)
@@ -564,7 +588,7 @@ with sync_playwright() as p:
         g.evaluate("(()=>{const t=[...document.querySelectorAll('#grid .t')],h=t.find(x=>BY[x.dataset.id].at!==__game.S.place),n=t.find(x=>BY[x.dataset.id].at===__game.S.place);h.click();n.click()})()"); wait(300); ok('strangers do not mix', g.evaluate("Object.keys(__game.S.mixes).length===0"))
         g.evaluate(f"""()=>{{const S=__game.S;PLACE['{to}'].THINGS.filter(i=>i.fam!=='lost').slice(0,70).forEach(i=>{{if(!Object.values(ONE).flat().includes(i.id))S.got[i.id]=1}});Object.keys(PLACE['{to}'].ONE).slice(0,3).forEach(x=>S.got[x]=1);fix(S);S.coins=3000;S.vis.forEach(v=>{{v.any=v.want=null}});document.querySelector('#grid').textContent='';__game.draw()}}"""); wait(300)
         x = g.evaluate(f"Object.keys(PLACE['{to}'].ONE).find(x=>__game.S.got[x]&&itches(__game.S,x))"); y = g.evaluate(f"ONE[{x!r}][0]"); tile = lambda t: f'.t[data-id="{t}"]'
-        if PART in ('paper', 'cable'): paper(); ok('no errors on the way', not errs); return
+        if PART in ('paper', 'cable', 'debt'): paper(); ok('no errors on the way', not errs); return
         if PART in ('thumb', 'small'): mended(); ok('no errors on the way', not errs); return
         if PART in ('street', 'sky', 'ring'): street(); ok('no errors on the way', not errs); return
         if to == 'sea': pass

@@ -26,7 +26,7 @@ function fix(S) {
   if (S.clue) Object.keys(S.clue).forEach(x => { if (clueFor(S, x) !== S.clue[x] || (S.hint[x] && !fits(S, x, S.hint[x]))) ['clue', 'hint', 'warm'].forEach(k => delete S[k][x]); });
   S.pit = S.pit || { at: 0, hole: [], known: {}, row: 0 }; S.bench = S.bench || {}; S.trips = S.trips || {}; // the hole, what the bench has said, who has come home with nothing
   S.works = Object.assign({ q: {}, done: {}, next: 0, min: 0 }, S.works); // the wire, the calls that have been put through, when the next one comes, how much of the minutes you have
-  if (here(S).CHART) S.paper = Object.assign(BOATS.fresh(), S.paper); // the boats, and what they have drawn
+  if (here(S).CHART) { S.paper = Object.assign(BOATS.fresh(), S.paper); for (const b of S.paper.b) { b.due = (b.due || 0) % 1; if (b.cab) b.cab %= 1; } } // the boats, and what they have drawn
   S.rum = S.rum || 0; S.told = S.told && unmade(S, S.told) ? S.told : ''; // how often the captain has been asked, and the last thing he said
   S.how = S.how || {}; for (const x in S.got) if (!S.how[x]) S.how[x] = 'o'; // how each thing came and after how many sales: m12. The letters are at enter()
   reps(S); HELPER.fix(S);
@@ -611,8 +611,8 @@ const BOATS = (() => {
   const quayside = (S, b) => { [b.x, b.y] = C.berths[S.paper.b.indexOf(b)]; b.run = 0; b.step = 1; b.at = ''; b.away = 0; b.str = 1; b.lay = null; b.waited = 0; b.last = []; if (b.cell !== undefined) S.paper.k[b.cell] = 1; b.cell = undefined; };
   const rockName = (S, i) => { const r = S.paper.r[i]; if (!r) return ''; const [w, n] = r.split(' '); return T.ROCKS[w] + (n > 1 ? ' ' + T.AGAIN[Math.min(n - 2, T.AGAIN.length - 1)] : ''); };
   function aground(S, b, i) {
-    const Q = S.paper, calls = b.last.slice(-3), n = Object.values(Q.r).filter(r => r.split(' ')[0] === b.w).length + 1; Q.r[i] = b.w + ' ' + n; Q.wet = i; Q.crunch++; S.coins = Math.max(0, S.coins - 40); b.id = ''; b.net = null; if (b.hold) { b.hold = 0; Q.c.at = pos(b); } // the end lies where they let go of it
-    if (b.box) { Q.put = { id: b.box, at: pos(b) }; b.box = ''; } quayside(S, b); return { type: 'rock', i, calls }; // a crate floats
+    const Q = S.paper, calls = b.last.slice(-3), n = Object.values(Q.r).filter(r => r.split(' ')[0] === b.w).length + 1; Q.r[i] = b.w + ' ' + n; Q.wet = i; Q.crunch++; const cost = Math.min(40, S.coins), net = !!b.net, box = !!b.box; S.coins -= cost; b.id = ''; b.net = null; if (b.hold) { b.hold = 0; Q.c.at = pos(b); } // the end lies where they let go of it
+    if (b.box) { Q.put = { id: b.box, at: pos(b) }; b.box = ''; } quayside(S, b); return { type: 'rock', i, calls, cost, net, box }; // a crate floats
   }
   const found = (S, x) => S.got[x] ? {} : gain(S, x, 'p');
   // one frame with the finger down. to: where they row, dt: seconds
@@ -625,14 +625,14 @@ const BOATS = (() => {
       if (!p) return { type: 'known' }; if (p[0] < 0 || p[0] > C.w || p[1] > C.h) return { type: 'edge' }; if (!lamp(S, p)) return { type: 'dark' };
       if (!Q.heard.forecast && span(p, C.shore) < 24) return { type: 'nobody' }; if (bank(p) < 1.2 && span(p, C.shore) > 5) return { type: 'land' };
       const i = C.rocks.findIndex((r, m) => Q.r[m] === undefined && over(p, r) < C.draught[b.k]); if (i >= 0) return aground(S, b, i);
-      const wet = been(S, p); if (wet && Q.oar) once('free', 'FREE'); if (!wet) { b.due += d * wage(S, b); while (b.due >= 1) { if (S.coins < 1) return { type: 'poor' }; S.coins--; b.due--; } }
-      if (b.hold) { b.cab = (b.cab || 0) + LAY * d; while (b.cab >= 1) { if (S.coins < 1) return { type: 'poorcable' }; S.coins--; b.cab--; Q.paid = (Q.paid || 0) + 1; } Q.c.path.push(p); }
+      const wet = been(S, p); if (wet && Q.oar) once('free', 'FREE'); const due = (b.due || 0) + (wet ? 0 : d * wage(S, b)), cab = b.hold ? (b.cab || 0) + LAY * d : 0, pay = Math.floor(due), more = Math.floor(cab); // a step is paid for whole, or they do not take it and nobody owes anything
+      if (pay + more > S.coins) return { type: b.hold ? 'poorcable' : 'poor' }; S.coins -= pay + more; b.due = due - pay; if (b.hold) { b.cab = cab - more; Q.paid = (Q.paid || 0) + more; Q.c.path.push(p); }
       b.x = p[0]; b.y = p[1]; b.run += d; if (b.str && off(p) > 4) b.str = 0; if (cell(p) !== b.cell) { if (b.cell !== undefined) Q.k[b.cell] = 1; b.cell = cell(p); } // a square is known when they have left it
       const s = step(Math.min(deep(ahead(10)), deep(ahead(7)), deep(ahead(4)))); if (s !== b.step || (!wet && b.run >= 8)) { e.call = s; b.run = 0; b.last = [...b.last.slice(-2), s]; } b.step = s;
       if (!Q.oar && !Q.lifts && !Q.drop && span(p, C.first) > 14) { Q.drop = 1; return { ...e, type: 'oar' }; } // everybody lets go once in the first minute
       if (Q.heard.forecast && !Q.shore && b.str && span(p, C.quay) > 74) once('line', 'GOODLINE'); if (wordReady(S) && Q.all > 6 && span(p, C.first) < 4) return { ...e, type: 'ring' };
       if (Q.put && !b.box && span(p, Q.put.at) < 4) { b.box = Q.put.id; Q.put = null; const first = !(Q.seen = Q.seen || {})[b.box]; Q.seen[b.box] = 1; return { ...e, type: 'crate', id: b.box, first }; }
-      if (b.hold && span(p, C.inn[0]) < 3) { b.hold = 0; Q.c.done = 1; Q.due = 'cable'; S.seen.cable = 1; S.coins += 900; return { ...e, type: 'cable' }; }
+      if (b.hold && span(p, C.inn[0]) < 5) { b.hold = 0; Q.c.done = 1; Q.c.path.push([...C.inn[0]]); Q.due = 'cable'; S.seen.cable = 1; S.coins += 900; return { ...e, type: 'cable' }; }
       if (b.at && span(p, b.at === 'shore' ? C.shore : harbour(b.at).at) >= 6) b.at = ''; const h = C.harbours.find(h => span(p, h.at) < 5); if (h && b.at !== h.id) { b.at = h.id; return { ...e, ...land(S, n, h.id) }; }
       if (span(p, C.shore) < 5 && b.at !== 'shore') { b.at = 'shore'; if (!Q.shore) { Q.shore = Math.max(1, Q.now); if (b.str) Q.straight = 1; b.brings = 'Word from land'; return { ...e, type: 'shore' }; } return { ...e, type: 'there' }; }
       if (Q.c.done && !S.seen.word) { const f = C.five.findIndex((q, i) => !(Q.five || {})[i] && span(p, q) < 4); const n5 = Object.keys(Q.five || {}).length, eat = b.id && BY[b.id].tags.includes('eat'); if (f >= 0) { (Q.five = Q.five || {})[f] = 1; if (n5 === 4) { Q.hungry = f; if (eat) b.lay = 'five'; } return { ...e, type: 'five', n: n5 + 1, eat: n5 === 4 && eat }; } if (n5 === 5 && eat && !Q.fed && span(p, C.five[Q.hungry]) < 4 && b.lay !== 'five') { b.lay = 'five'; return { ...e, type: 'five', n: 5, eat }; } }
@@ -644,7 +644,7 @@ const BOATS = (() => {
   // the lead: thrown from a boat that lies still, and the depth is written on the paper
   function sound(S, n, deg) { const b = S.paper.b[n], a = deg * Math.PI / 180, q = [b.x + Math.cos(a) * 10, b.y + Math.sin(a) * 10]; if (!out(b) || q[0] < 0 || q[0] > C.w || q[1] > C.h || q[1] < 0) return null; const s = step(deep(q)); S.paper.s.push([+q[0].toFixed(1), +q[1].toFixed(1), s]); return s; }
   // the finger is taken away: they put the oars in and wait, exactly there
-  function lift(S, n) { const Q = S.paper, b = Q.b[n]; Q.lifts++; if (!b.lay || b.lay === 'five' || span(b.lay, pos(b)) > 1) { b.since = Q.now; b.lay = pos(b); } if (out(b) && b.away) b.str = 0; if (Q.all > 6 && wordReady(S)) { Q.word = 1; Q.due = 'word'; S.seen.word = 1; Q.b.forEach(b => quayside(S, b)); return { type: 'word' }; } if (b.k === 'trawler' && !b.hold && !Q.c.done && Q.c.end && span(pos(b), Q.c.at || C.old.at(-1)) < 3) { b.hold = 1; return { type: 'lifted' }; } return { type: 'wait' }; }
+  function lift(S, n) { const Q = S.paper, b = Q.b[n]; Q.lifts++; if (!b.lay || b.lay === 'five' || span(b.lay, pos(b)) > 1) { b.since = Q.now; b.lay = pos(b); } if (out(b) && b.away) b.str = 0; if (Q.all > 6 && wordReady(S)) { Q.word = 1; Q.due = 'word'; S.seen.word = 1; Q.b.forEach(b => quayside(S, b)); return { type: 'word' }; } if (b.k === 'trawler' && !b.hold && !Q.c.done && Q.c.end && span(pos(b), Q.c.at || C.old.at(-1)) < 7) { b.hold = 1; [b.x, b.y] = Q.c.at || C.old.at(-1); b.lay = pos(b); if (!Q.c.path.length) Q.c.path.push(pos(b)); return { type: 'lifted' }; } return { type: 'wait' }; }
   // what a harbour wants: first what it suffers from, then what it would like to have
   const harbour = id => C.harbours.find(h => h.id === id), of = (S, id) => S.paper.h[id];
   function hState(S, id) { const w = of(S, id); return !w ? 'unseen' : !w.id ? 'open' : w.ok ? (w.n === 1 && S.paper.shore && S.paper.now >= S.paper.shore + harbour(id).after ? 'again' : 'well') : S.turn >= w.turn ? 'trouble' : 'given'; }
@@ -667,7 +667,7 @@ const BOATS = (() => {
   const fits = S => [['dinghy', S.got.Dinghy], ['trawler', S.got.Trawler && S.got.Sonar]].filter(([k, ok]) => ok && !S.paper.b.some(b => b.k === k)).map(k => k[0]);
   function fit(S, k) { if (!fits(S).includes(k) || S.coins < COST[k]) return false; S.coins -= COST[k]; const n = S.paper.b.length, w = crew(S).find(w => !S.paper.b.some(b => b.w === w)) || 'aslak'; S.paper.b.push(boat(k, ...C.berths[n], w)); return true; }
   // the net: one for each boat, and only when it lies out there
-  function cast(S, id, n) { const b = S.paper.b[n]; if (!out(b) || b.net) return null; b.net = { id, left: S.paper.now < 60 ? 6 : TIDE }; return true; }
+  function cast(S, id, n) { const b = S.paper.b[n]; if (!out(b) || b.net) return null; b.net = { id, left: S.paper.now < 60 ? 6 : TIDE }; S.seen.net = 1; return true; }
   function haul(S, n) { const b = S.paper.b[n]; if (!b.net || b.net.left > 0) return null; const id = b.net.id; b.net = null; return { from: id, ...alone(S, id) }; }
   // the dial
   const degrees = (a, b) => (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 360) % 360, STAT = Object.keys(T.VOICES), place = v => v.at === 'shore' ? C.shore : v.at ? harbour(v.at).at : null, on = (S, k) => { const v = T.VOICES[k]; return !v.after || S.paper.heard[v.after]; };
@@ -696,7 +696,7 @@ const BOATS = (() => {
   const onlyDoor = S => !S.paper.word && !S.seen.word && !!S.got.Homecoming && (S.sib.sea || 0) < 5 && !!S.seen.tables && C.harbours.every(h => of(S, h.id));
   const tables = S => !!(S.paper.shore && S.seen.cable && S.paper.asked && !S.seen.tables);
   // to the other places and back
-  function sail(S, n, to) { const b = S.paper.b[n]; if (!b.id || S.paper.ship || !S.got.Wireless || S.coins < 200 || !S.at[to]) return false; S.coins -= 200; S.paper.ship = { to, id: b.id, left: 12, want: '' }; S.trunk = S.trunk.filter(x => x !== b.id); b.id = ''; return true; }
+  function sail(S, n, to) { const b = S.paper.b[n]; if (!b.id || S.paper.ship || !S.got.Wireless || S.coins < 200 || !S.at[to]) return false; S.coins -= 200; S.paper.ship = { to, n, id: b.id, left: 12, want: '' }; S.trunk = S.trunk.filter(x => x !== b.id); b.id = ''; return true; }
   function unload(S) { const x = S.paper.back; S.paper.back = ''; if (x) { S.trunk = [...S.trunk.filter(y => y !== x), x]; S.fresh[x] = 1; } return x; }
   function pass(S) { const Q = S.paper; if (!has(S)) return; Q.now++; Q.b.forEach(b => { if (b.net && b.net.left > 0) b.net.left--; }); if (Q.ship && --Q.ship.left <= 0) { if (Q.ship.want) { Q.back = Q.ship.want; Q.from = Q.ship.to; } Q.ship = null; } }
   const waiting = S => !!(has(S) && (S.paper.b.some(b => b.net && b.net.left <= 0) || letters(S).length || S.paper.back || S.paper.put || wordReady(S) || S.paper.oil === 1 || bookOpen(S) && onBench(S).some(x => knows(S, x) && !S.seen['page ' + x]))), bookOpen = S => has(S) && !!topics(S);

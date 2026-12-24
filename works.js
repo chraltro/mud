@@ -94,7 +94,7 @@ function wake(l) {
 const aboveScene = l => { const u = SCENES.above_night, cam = [0, [.5, .5, 1.5], [.2, .76, 2.4], [.68, .5, 2.4], [.68, .5, 3.4], null, null, null]; return l.map((t, n) => ({ text: t, ...(u && n ? { photo: 'above_night', cam: cam[n], cls: 'low above' } : {}), hold: 800 })); };
 function invented(r) {
   const S = G.S, P = here(S), x = r.item, woke = r.woke; G.hide(); G.drawFams(); G.drawPurse();
-  const show = () => G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: x === 'Electricity' ? lineOf(S, x) : r.text, then: () => { const go = () => { G.draw(); G.msg(x, lineOf(S, x)); wake(woke); if (!$('street').hidden) G.street.look(); }; if (x === 'Telephone' && !S.seen.poster) { S.seen.poster = 1; G.save(); return scene(P.STONE.map(G.dressUp), go); } go(); } });
+  const show = () => G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: x === 'Electricity' ? lineOf(S, x) : r.text, then: () => { const go = () => { if (!$('paper').hidden) G.paper.away(); G.draw(); G.msg(x, lineOf(S, x)); wake(woke); if (!$('street').hidden) G.street.look(); }; if (x === 'Telephone' && !S.seen.poster) { S.seen.poster = 1; G.save(); return scene(P.STONE.map(G.dressUp), go); } go(); } });
   if (x === 'Electricity') scene(P.LIGHT.map(G.dressUp), show); else if (x === 'Satellite') G.reveal({ id: x, title: P.MADEIT || 'It works', name: x, line: r.text, then: () => scene(aboveScene(P.ABOVE), () => { G.draw(); G.msg(x, lineOf(S, x)); if (!$('street').hidden) G.street.look(); }) }); else show();
 }
 

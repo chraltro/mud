@@ -69,7 +69,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `way`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
+    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `way`, `calm`, `city`, `sea`, `paper`, `cable`, `debt`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
     python3 tests/play.py last       the last hours. The other parts of them are `tow`, `stones`, `chairs`, `push`, `taps`, `five`, `room` and `eyes`. Without a name none of them run
     node tools/sim.js 4 city         the bot in another place
     node tools/voice.js              measures the habits in VOICE.md: how many lines end on a short punch, and so on
@@ -220,6 +220,8 @@ The bot's numbers in the city: Electricity after about 125 mixes, the Telephone 
 Everybody out there has lost their way, and nobody knows where anything is. You have one sheet of paper. The rules are `BOATS` in `engine.js`, the tables are in `sea.js`, the screen is `paper.js`.
 
 - **The paper** (`CHART`). Tap a boat lying at the quay, and keep the finger on the paper: they row where the finger goes, and they sing out how many fathoms there are. The pencil line stays. When the finger is lifted they lie still, wherever they are. Nobody comes home by themselves, and the game does not remind anybody of it. That is the point.
+- **A step is paid for whole or not taken** (`row`). Wages and cable used to run up a debt behind the player's back for as long as the finger was held down with an empty purse, and it swallowed whatever was sold for afterwards. `play.py debt` holds that, and the smaller things a first player ran into at sea.
+- **What has just been said is not talked over** (`mute` in `paper.js`), also not when the finger is lifted.
 - **Harbours** (`HARBOURS`) want something for everybody and complain about it afterwards, as the parts of the city do. Things have to be rowed out (`load`, `land`).
 - **Crates** are put down where there is water enough for the captain, and have to be fetched (`S.paper.put`, `come`).
 - **The wireless** (`VOICES`, `CABLE`) has a dial, and what is heard is a line to follow. Then the sonar, the cable in pieces, and the machine that is asked for a course.
@@ -352,7 +354,7 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 - Tested in Chromium at phone size with simulated touch. Never run on a real iPhone or Android phone, so hold-to-drag and sound need a check there.
 - The bot measures pacing. It cannot tell whether the late game is fun.
 - Offline play was tested in Chromium only.
-- The avalanche icon is cut off straight on its right side in the original painting.
+- The avalanche icon is cut off straight on its right side in the original painting, and so is Rescue (sheet 21, cell 15). Put it on the next sheet of things to paint again.
 
 ## Hosting
 

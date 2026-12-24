@@ -13,6 +13,7 @@
 #paper text{font-family:'Familjen Grotesk',sans-serif;fill:var(--pen)}
 #paper .no{font-size:var(--tx,3px);text-anchor:middle;dominant-baseline:middle;opacity:.62}
 #paper .nm{font-size:var(--tx,3.1px);fill:#8d1c23}#paper .hn{font-size:calc(var(--tx,3.1px)*1.1);font-weight:700}
+#paper :is(.nm,.hn){paint-order:stroke;stroke:#e9e2c9d9;stroke-width:1.1px;stroke-linejoin:round}
 #paper .hb{fill:#fbf4dd;stroke:var(--pen);stroke-width:.6}
 #paper .ring{fill:none;stroke:#c3262f;stroke-width:.55}
 #paper .dim>rect{fill:#16213d;opacity:.5}
@@ -25,7 +26,7 @@
 #paper .ic{display:block;width:100%;height:100%}
 #paper .boat.pull s{scale:1.07 .95}#paper .boat.sel::before,#paper .boat:focus-visible::before{content:"";position:absolute;left:4px;top:8px;width:48px;height:48px;border-radius:50%;border:2px solid #f5bb30}
 #paper .boat:focus{outline:0}
-#paper .boat>i{position:absolute;left:36px;top:34px;width:22px;height:22px;filter:drop-shadow(0 1px 1px #0006)}
+#paper .boat>i.net{left:-2px;width:20px;height:20px}#paper .boat>i{position:absolute;left:36px;top:34px;width:22px;height:22px;filter:drop-shadow(0 1px 1px #0006)}
 #paper .boat em{position:absolute;left:50%;top:-14px;translate:-50% 0;white-space:nowrap;font:700 14px/1 'Familjen Grotesk',sans-serif;color:#fff;background:#1b2740;border-radius:12px;padding:5px 9px;opacity:0;pointer-events:none}
 #paper .boat em.cry{animation:shout 1.5s both}#paper .boat em.n2{background:#a8540f}#paper .boat em.n3{background:#c3262f}
 @keyframes shout{0%{opacity:0;transform:translateY(5px)}10%,72%{opacity:1;transform:none}100%{opacity:0}}
@@ -43,7 +44,7 @@
 #paper .sheet2::after{content:"";position:absolute;inset:0 -100vw -100vh;background:#0b0f18;opacity:0;transition:opacity .3s;pointer-events:none}#paper.dials .sheet2::after{opacity:.62}
 #paper .dial>i{position:absolute;inset:14px;display:grid}
 #paper.crunch .sheet2{animation:crunch .42s}@keyframes crunch{20%{transform:translate(5px,-3px)}45%{transform:translate(-6px,2px)}70%{transform:translate(3px,1px)}}
-#paper.still .top{pointer-events:none}#paper.all .boat s{transition:rotate .2s}
+#paper.still .top{pointer-events:none}#paper .top,#paper .marks :is(.nm,.hn,.no,.hb,.rock){transition:opacity .3s}#paper.still .top,#paper.still .marks :is(.nm,.hn,.no,.hb,.rock){opacity:0}#paper.all .boat s{transition:rotate .2s}
 #paper.looks .boat s,#paper.looks .five,#paper.rowhome .boat s,#paper.rowhome .five{rotate:180deg!important;transition:rotate 1.4s}
 #paper.rowhome .boat,#paper.rowhome .five{transition:left 4.4s ease-in-out 1s,top 4.4s ease-in-out 1s,translate 4.4s 1s,opacity .8s 4.8s;left:calc(52*var(--px));top:calc(160*var(--px));translate:0 0!important;opacity:0}
 #paper.rowhome .boat.leads{transition-delay:0s,0s,0s,4s}#paper .stub{width:44px;height:40px;margin:-20px 0 0 -8px;background:none;border:0;z-index:1}#paper.points .boat{pointer-events:none}#paper.wickonly{background:#05070d}

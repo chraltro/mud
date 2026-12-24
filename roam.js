@@ -21,7 +21,7 @@ G.on.alone = async () => {
   if (S.place === 'sea') {
     if (S.net && S.net.left > 0) return msg('The net', A.wait[Math.min(2, Math.floor((9 - S.net.left) / 3))]);
     if (S.net) { const r = haul(S); working = 1; $('alone').classList.add('busy'); for (let i = 0; i < 6; i++) tone(150 + i * 26, i * .09, .06, 'triangle', .14); await wait(calm ? 100 : 700); working = 0; $('alone').classList.remove('busy'); G.save(); G.on.floor(); if (r.type === 'new') return G.gained(r.from, r); snd.miss(); return msg(r.from, r.text); }
-    if (!id) return msg('The net', A.what);
+    if (!id) return msg('The net', A.how);
     if (BY[id].at !== S.place) return msg('', pick(A.abroad)); if (S.was[id] && !itches(S, id)) return msg('', pick(A.again));
     cast(S, id); G.save(); G.fly($('w0'), $('alone'), icon(id), 40, 320, () => { fx('rain'); tone(300, 0, .3, 'sine', .14, 90); }); G.drop(); G.on.floor(); return msg('Over the side', A.cast);
   }
