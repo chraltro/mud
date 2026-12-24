@@ -17,7 +17,7 @@ READ = """()=>{const N=c=>{const m=c.match(/[\\d.]+/g).map(Number);return[m[0],m
   let o=1,seen=1;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x);if(c.visibility==='hidden'||c.display==='none')seen=0;o*=+c.opacity}if(!seen||o<.5)continue;
   const at=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),Math.min(innerHeight-1,Math.max(0,r.top+r.height/2)));if(at&&!(e.contains(at)||at.contains(e)))continue;
   let bg=null;for(let x=e;x;x=x.parentElement){const c=getComputedStyle(x),q=N(c.backgroundColor);if(q[3]>.85){bg=q;break}if(c.backgroundImage!=='none'||q[3]>.15)break}if(!bg)continue;
-  const f=N(getComputedStyle(e).color),a=L(f),z=L(bg),k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(k<3)bad.add(k.toFixed(1)+' '+(e.className||e.tagName)+': '+s.slice(0,40))}
+  const f=N(getComputedStyle(e).color),a=L(f),z=L(bg),k=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(k<(e.closest('#sheet')?4.5:3))bad.add(k.toFixed(1)+' '+(e.className||e.tagName)+': '+s.slice(0,40))}
  return[...bad]}"""
 MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.random()*a.length|0],$=s=>document.querySelector(s);
  for(let n=0;n<500;n++){const S=__game.S,q=Math.random();if($('#reveal').className)$('#reveal').click();
