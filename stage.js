@@ -46,7 +46,7 @@ G.fx = fx; G.on.made = id => { const m = MADE[id] || (here(G.S).MADE || {})[id];
 /* ---------- scenes: one thing at a time, tap to go on ---------- */
 // the last picture, and a camera over it. at: where to look, in parts of the picture, and how close. Without at, all of it
 function camera(at, pic = 'finale') {
-  const p = $('scene').firstChild.firstChild, W = $('scene').clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
+  const p = $('scene').firstChild.firstChild, W = p.parentNode.clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
   if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); }
   const [x, y, z] = at || [.5, 0, all], w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
   p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
@@ -269,6 +269,12 @@ document.addEventListener('DOMContentLoaded', () => { const dots = G.on.dots, bo
 const later = f => document.readyState === 'complete' ? f() : addEventListener('load', f, { once: true }), art = G.fetchArt; G.fetchArt = () => later(art);
 // the letters have come after the words: measure once more, if nobody has touched anything
 if (document.fonts.status !== 'loaded') { let touched = 0; for (const ev of ['touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { touched = 1; }, { once: true, capture: true, passive: true }); document.fonts.ready.then(() => { if (touched || step) return; const m = $('msg'), t = m.innerHTML; G.draw(); m.innerHTML = t; }); }
+/* ---------- two columns: a phone on its side, a tablet and a laptop (wide.css) ---------- */
+const WIDE = matchMedia('(min-width:600px),(orientation:landscape) and (min-width:560px)');
+const fitSay = () => { if (app.classList.contains('fold') && !WIDE.matches) return; for (const e of $('folk').querySelectorAll('.say')) { e.classList.remove('much', 'most'); if (e.offsetTop < 0) e.classList.add('much'); if (e.offsetTop < 0) e.classList.add('most'); } }; // smaller letters until the words stay under the awning
+new MutationObserver(() => { if (WIDE.matches) fitSay(); }).observe($('folk'), { childList: true, subtree: true }); addEventListener('resize', fitSay); $('folk').addEventListener('transitionend', e => { if (e.target === $('folk') && WIDE.matches) fitSay(); });
+$('stall').addEventListener('touchend', e => { if (WIDE.matches) e.stopImmediatePropagation(); }, { capture: true }); // there is nothing to fold away here, so a finger that slides over the customers does nothing
+
 document.body.addEventListener('touchstart', () => {}, { passive: true }); // without this no button gives under the finger in Safari
 $('body').addEventListener('click', e => { const h = e.target.closest('[data-hung]')?.dataset.hung; if (h && SCENES[h] && !step) { snd.pick(); scene([{ photo: h, cam: null, cls: h === 'finale' ? 'rainy end' : 'end', text: '' }]); } }); // a picture in the book can be looked at
 
