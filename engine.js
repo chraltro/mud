@@ -1,5 +1,5 @@
 // Rules only, no drawing. Every action changes the save and returns what happened.
-if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.js'), require('./below.js'), require('./places.js'), require('./kin.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}.js`)) Object.assign(globalThis, require(`./${p}.js`)); Object.assign(globalThis, require('./asks.js')); }
+if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.js'), require('./below.js'), require('./places.js'), require('./kin.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}.js`)) Object.assign(globalThis, require(`./${p}.js`)); Object.assign(globalThis, require('./asks.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}-asks.js`)) require(`./${p}-asks.js`); }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 // A name inside a sentence: "The {x}" becomes "The kettle", but also "The pea", "Tomorrow" and "Under the bed" instead of "The the pea"
 const OWN = /^(The|A|An) /, BARE = new Set(['Tomorrow', 'Yesterday', 'Sundry', 'Monday', 'Thursday', 'Midnight', 'Father', 'Mother', 'Aunt Inger', 'Under the bed', 'Once upon a time', 'Not tired', 'Half past two', 'Page four', 'Two cups', 'Another meeting', 'One percent', 'One that got away', "St Elmo's fire", "Davy Jones' locker", "That man's name", "An honest day's work", 'His dignity', 'His bearings', 'What she said', 'What she got up for', 'Do not wake']);
@@ -331,7 +331,7 @@ function offer(S, i, id) {
 function tick(S) {
   if (S.ev) { if (--S.ev.left <= 0) { S.ev = null; S.evNext = S.sales + 9; } return; }
   if (S.sales < S.evNext || S.sales < 12) return;
-  const { own } = reach(S), EVENTS = here(S).EVENTS, o = EVENTS.map((e, i) => i).filter(i => !EVENTS[i][2] && own[EVENTS[i][1]] && i !== S.evLast);
+  const { own } = reach(S), EVENTS = here(S).EVENTS, o = EVENTS.map((e, i) => i).filter(i => !EVENTS[i][2] && (!EVENTS[i][3] || EVENTS[i][3](S)) && own[EVENTS[i][1]] && i !== S.evLast);
   if (o.length) { S.ev = { i: pick(o), left: 7 }; S.evLast = S.ev.i; }
 }
 // The next crate. In some places the fourth part of its line is something you have to have first, and the fifth is why

@@ -9,17 +9,17 @@ const given3 = n => S => given(S) >= n, shelf3 = n => S => Object.keys(S.got).le
 
 const ACROSS = {
   city: {
-    who: 'soot', name: 'Soot', sign: 'the black shop', nobody: 'There is no answer. There is a smudge on the inside of the glass that was not there before.',
-    first: ['Right across the street there is another shop. It is closed. It has the same awning as yours, only black. It has the same sign as yours. The first word has gone.', 'There is a note on the door. Back in 5 minutes. The signature has run in the rain. It could be anybody.'],
-    idle: ['The windows are black. They have been blackened from the inside.', 'You knock. Somebody in there stops doing something.', 'There was a light on at the back. When you looked at it, it went out.', 'Somebody has written on the glass from the inside: CLOSED. The finger slipped on the D.', 'A man walks past and crosses the street. He says he always does.'],
+    who: 'soot', name: 'Soot', sign: 'the black shop', nobody: 'You get no answer when you knock. There\'s a smudge on the inside of the glass that wasn\'t there when you came.',
+    first: ['Right across the street there\'s a closed shop with the same awning as yours, only black, and the same sign over the door, except that the first word has gone.', 'There\'s a note on the door that says Back in 5 minutes. The signature\'s run in the rain and it could be anybody\'s.'],
+    idle: ['You can\'t see in. The windows have been blackened from the inside.', 'You can hear paper being unwrapped in there until you knock.', 'The light at the back goes out as soon as you look at it.', 'It says CLOSED on the glass, written with a finger from the inside, and the finger slipped on the D.', 'People cross the street before they get to it.'],
     steps: [
-      { when: shelf3(45), say: 'A corner of the glass has been wiped. In the black somebody has written: WHAT DO YOU WANT. And under it, smaller: LEAVE SOMETHING. NOTHING WHITE.', any: [], no: 'It is still on the step in the morning. Somebody has drawn a circle round it. It is too white for this shop.',
-        yes: 'In the morning it is gone. On the step there are four black fingerprints and a coin. The coin is black too.', pays: 30 },
-      { when: given3(2), say: 'New letters on the glass: I TOUCHED IT AND NOTHING HAPPENED. NOW BRING SOMETHING I CAN RUIN.', any: [], no: 'It is back on the step with a note. THAT IS RUINED ALREADY. BRING SOMETHING WHITE.',
-        yes: 'It has been put back on the step. It is black all over now, except for one small white spot in the middle, where somebody stopped in time.', pays: 60 },
-      { when: given3(5), say: 'The letters are smaller today. WHERE DO YOU COME FROM. LEAVE SOME OF IT.', any: ['Mud'], no: 'It is still there in the morning. Under the letters it now says: NO. WHERE YOU COME FROM. WHAT IS ON THE FLOOR THERE.',
-        yes: 'You leave a lump of mud on the step. In the morning somebody has patted it. The print is still there. You put your own hand in it. It is the same size.', pays: 90 },
-      { when: given3(8), touch: 'wipe', say: 'The whole window is black tonight. Somebody is tapping on it from the inside, quite low down. You could wipe the glass.', under: 'HERE', hold: 'Somebody has put a hand on the glass, on the other side. Put yours there.' }
+      { when: shelf3(45), say: 'There\'s writing in the black on the window: WHAT DO YOU WANT. Under it, in smaller letters, it says: LEAVE SOMETHING. NOTHING WHITE.', any: [], no: 'In the morning it\'s still on the step with a black circle round it. It must\'ve been too white for this shop.',
+        yes: 'It\'s gone in the morning, and on the step there are some black fingerprints and a black coin.', pays: 30 },
+      { when: given3(2), say: 'Now it says on the glass: I TOUCHED IT AND NOTHING HAPPENED. NOW BRING SOMETHING I CAN RUIN.', any: [], no: 'It\'s back on the step with a note: THAT IS RUINED ALREADY. BRING SOMETHING WHITE.',
+        yes: 'It\'s back on the step and black all over, apart from one small white spot in the middle where whoever it was managed to stop.', pays: 60 },
+      { when: given3(5), say: 'The letters are smaller today: WHERE DO YOU COME FROM. LEAVE SOME OF IT.', any: ['Mud'], no: 'In the morning it\'s still on the step, just as you left it. Under the letters it says: NO. WHERE YOU COME FROM. WHAT IS ON THE FLOOR THERE.',
+        yes: 'You leave a lump of mud on the step. In the morning it\'s been patted, and the handprint\'s still in it. Yours is the same size.', pays: 90 },
+      { when: given3(8), touch: 'wipe', say: 'You could wipe the glass, which is black all over tonight. There\'s a tapping on the inside of it, quite low down.', under: 'HERE', hold: 'There\'s a hand against the glass on the other side. Put yours where it is.' }
     ],
     scene: S => [
       { text: 'It is warm on the other side. Neither of you moves.', hold: 1500, low: 1 }, { cls: 'black', text: 'A key turns. It has to try twice. It has forgotten which way.', hold: 1200, low: 1 },
@@ -29,7 +29,7 @@ const ACROSS = {
       { text: 'The glass is clean now, and the light falls on the note. The signature has run all the way down the door and out over the step. Soot has looked at it every day. "I think it was a short name," it says.' },
       { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'They are all black. Soot names a price.', hold: 2600 }
     ],
-    open: ['Soot sells umbrellas, liquorice and shoes. Everything is black. There is a queue.', 'Soot has put up a sign. TOUCH EVERYTHING.', 'Soot has shaken hands with eleven people today. It has written them down.', 'There is a cake of soap in Soot\'s window. It is not for sale. It is there to be looked at.', 'Soot waves. There is a mark on the glass at the exact height.']
+    open: ['Soot sells umbrellas, liquorice and shoes, all of them black. There\'s a queue outside most mornings.', 'There\'s a sign in Soot\'s window now that says TOUCH EVERYTHING.', 'Soot\'s shaken hands with every customer today. It\'s got all their names written down.', 'Soot has a cake of soap in the window that people can look at but can\'t buy.', 'When Soot waves, its hand is exactly level with the old mark on the glass.']
   },
   sea: {
     who: 'salt', name: 'Salt', sign: 'the white shop', nobody: 'The light goes round. That is all.',
