@@ -1,7 +1,7 @@
 /* The other places: their colours, the small sign beside the families, the lamp turned down, the closed shops */
 :root[data-place=city]{--wall:#8d98a6;--wall2:#78838f;--sky:#c3ccd4;--hill:#7d8791}
 :root[data-place=sea]{--wall:#7fc3c4;--wall2:#66acae;--sky:#bfe3ea;--hill:#3f8fb0}
-:root[data-place=night]{--wall:#3a2f63;--wall2:#2e2552;--on:#f7f9fb;--sky:#1a1a44;--hill:#2a2450;--veil2:.62;--tint:#101c4a99}
+:root[data-place=night]{--ring:#8fb4ff;--wall:#3a2f63;--wall2:#2e2552;--on:#f7f9fb;--sky:#1a1a44;--hill:#2a2450;--veil2:.62;--tint:#101c4a99}
 @media(prefers-color-scheme:dark){:root[data-place=city]:not([data-theme=light]){--wall:#2c333c;--wall2:#232930;--sky:#3b4653;--hill:#30363e}:root[data-place=sea]:not([data-theme=light]){--wall:#14474f;--wall2:#0f3a41;--sky:#1f4f66;--hill:#1b4a63}:root[data-place=night]:not([data-theme=light]){--wall:#221b42;--wall2:#191433;--sky:#0e0e2c;--hill:#1a1638}}
 :root[data-theme=dark][data-place=city]{--wall:#2c333c;--wall2:#232930;--sky:#3b4653;--hill:#30363e}:root[data-theme=dark][data-place=sea]{--wall:#14474f;--wall2:#0f3a41;--sky:#1f4f66;--hill:#1b4a63}:root[data-theme=dark][data-place=night]{--wall:#221b42;--wall2:#191433;--sky:#0e0e2c;--hill:#1a1638}
 body{transition:background .6s}
@@ -71,8 +71,10 @@ header{transition:margin .35s cubic-bezier(.2,.8,.25,1)}#shopsign{transition:opa
 #app.fold #folk{inset:calc(4px + env(safe-area-inset-top,0px)) 112px 18px 6px}#app.fold #sill{height:18px;padding-right:112px}#app.fold .v .say{display:none}#app.fold .v .face{width:50px;height:46px}#app.fold .v .face svg{height:50px}#app.fold .pips{gap:2px}#app.fold .pips i{width:6px;height:6px}#app.fold .pips b{inset:1px 6px;font-size:12px}
 #app.fold .v.unread::after{content:"";position:absolute;left:calc(50% + 15px);top:5px;width:17px;height:13px;border-radius:6px 6px 6px 1px;background:radial-gradient(circle at 5px 6.5px,#14284f 1.4px,#0000 1.8px),radial-gradient(circle at 8.5px 6.5px,#14284f 1.4px,#0000 1.8px),radial-gradient(circle at 12px 6.5px,#14284f 1.4px,#0000 1.8px),#fff}
 #app.fold #tray{height:112px;margin-top:8px}#app.fold .well{width:52px;height:52px}#app.fold .well>span{width:40px;height:40px}#app.fold #keep{height:22px;bottom:9px;width:58px}
-#app.fold .t{height:72px;padding-top:4px}#app.fold .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app.fold #grid{gap:6px}
+#app.fold .t{min-height:72px;padding-top:4px}#app.fold .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app.fold #grid{gap:6px}
 /* a phone with the browser's bars showing has room for one row less, so everything is a little tighter there */
-@media(max-height:740px){#app #tray{height:112px;margin-top:8px}#app .well{width:52px;height:52px}#app .well>span{width:40px;height:40px}#app #keep{height:22px;bottom:9px;width:58px}#app .t{height:72px;padding-top:4px}#app .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app #grid{gap:6px}#app #out span{width:74px;height:74px}}
+@media(max-height:740px){#app #tray{height:112px;margin-top:8px}#app .well{width:52px;height:52px}#app .well>span{width:40px;height:40px}#app #keep{height:22px;bottom:9px;width:58px}#app .t{min-height:72px;padding-top:4px}#app .t>span:first-child{width:40px;height:40px;margin-bottom:3px}#app #grid{gap:6px}#app #out span{width:74px;height:74px}}
+/* and a small phone in Safari has room for very little */
+@media(max-height:600px){#app #fams{padding-top:6px;padding-bottom:2px}#app #fold{margin:6px 10px 2px 4px}#app #alone{margin-top:6px;margin-bottom:2px}#app #shelf{padding-top:4px}#app #tray{height:100px;margin-top:6px}#app:not(.fold) #stall{height:196px}#app:not(.fold) #stall.ev{height:222px}#app:not(.fold) .v .face{height:52px}#app:not(.fold) .v .say{margin-bottom:4px}}
 #app.fold #out span{width:74px;height:74px}
 @media(prefers-reduced-motion:reduce){header,header::before,#stall,#tray,#fold svg,.well,#plus{transition:none!important}}
