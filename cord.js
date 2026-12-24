@@ -82,7 +82,7 @@ $('body').addEventListener('click', e => {
   else if (q.hold) { const n = four.indexOf(q.hold); if (n >= 0) { four[n] = ''; hole = n; } else four[hole] = q.hold; snd.pick(BY[q.hold].fam); remake(); if (n < 0 && open_().every(i => four[i])) $('body').scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } // up to the button, once every hole has something in it
   else if ('chair' in q) {
     const l = four.filter(Boolean), r = HELPER.make(S, l); if (!r) return; four = []; if (G.save()) return; if (r.type === 'made') { snd.coin(); G.drawPurse(); return play('wake', () => { if ($('street').hidden) return flow('wake'); G.street.look(); $('ssay').textContent = HELP.MAKE.after; }); }
-    r.ok.some(n => n >= 0) ? G.bar3(r.hits, 0, .2) : snd.miss(); remake([r.text, r.putBack].filter(Boolean).map(t => `<span>${t}</span>`).join('') + (r.type === 'no' && r.fam && !r.away ? `<span>You think of something ${FAM[r.fam][1]}.</span>` : ''));
+    r.ok.some(n => n >= 0) ? G.bar3(r.hits, 0, .2) : snd.miss(); remake([r.text, r.away].filter(Boolean).map(t => `<span>${t}</span>`).join('') + (r.type === 'no' && r.fam && !r.away ? `<span>You think of something ${FAM[r.fam][1]}.</span>` : ''));
   }
   else if ('blank' in q) { if (!HELPER.take(S) || G.save()) return; G.hide(); tone(140, 0, .09, 'square', .07); tone(140, .16, .09, 'square', .07); flow(); }
 });
