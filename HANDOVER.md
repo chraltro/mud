@@ -322,7 +322,7 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 
 ## Hosting
 
-https://mud.demant.app, a Coolify app that builds the `Dockerfile` and deploys on every push to the branch `claude/admiring-knuth-6vcqr2`. If that branch is merged or deleted, point the app at `main` in Coolify. Only the game is served: no `art/`, tools, tests or notes. nginx sends `no-cache`, so a reload always gets the newest version.
+https://mud.demant.app, a Coolify app that builds the `Dockerfile` and deploys on every push to `main`. All work goes there. Only the game is served: no `art/`, tools, tests or notes. nginx sends `no-cache`, so a reload always gets the newest version.
 
 ## The other copy
 
