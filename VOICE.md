@@ -40,6 +40,27 @@ Three fresh copies of the machine were asked for witty shop lines. They wrote ou
 - "..., and that's four Christmases ago now." The trailing clause with a date in it is the same punchline with a comma in front.
 - One oddly precise household detail in every line.
 
+### Third list: what the first rewrite of the village came up with
+
+Seven writers followed the rules above, and a reader who hunted for the machine still found it. 38 % of the lines ended on a clause hung on with a comma, against 12 % for people. All of it was written once more.
+
+- The punchline after a comma. "He put the bell back in the night, and it has not said a word since." Move the odd fact to the front, and let the line end on something dull: the request, a name, a place. Cover the last clause: if the rest is only plain, the line leans on its tail.
+- Every line the same length. People say "Anything for a burn?" as well. A quarter of what people say is under 50 letters. Do not fill a line because there is room.
+- "I have a problem, so what can I do about it?" Not once in 7,000 lines written by people.
+- A question with its reason as a tail: "Could I have a light, because..." A question ends when it has been asked.
+- News told as questions, or without a subject ("Got the goat down"). Whole sentences: who did what.
+- Somebody has started, begun or stopped doing a small thing, and you are meant to shiver. Say what he did.
+- "What would you do if a pig had sat on you?" People own up: "A pig sat on me."
+- "Something pretty", "something warm", "something sweet", straight after "I need". Name a thing, use a verb, refuse one.
+- A list of three with a joker last, on a label. Two labels in three have nothing funny in them. The funny ones are funny because the seller is honest about a fault.
+- Funny uncles, aunts, priests, millers and neighbours. Most people come on their own account.
+- A hint that says "It has to be something that". Let them react to the wrong thing first, each in their own way.
+- A thank you that says "Good" and then something wry. Many are two words, because they are on their way out.
+- One tic for each person, in every line. A tic belongs in one line out of five. Give them a way of thinking: Holm avoids the question, Ida bargains, Jonas does not finish.
+- "I'd be glad of", "Would you have", "I'd be grateful", from everybody. Keep that sort of thing for one person.
+- "Since breakfast", "all week", "this morning" in place of the odd numbers. Leave the time out.
+- Things and animals that look at you, wave, pretend or are polite about it. Animals eat, bolt, stink and fall asleep.
+
 ## What to do instead
 
 1. **Put the joke inside the sentence.** Not at the end, and not after a full stop. "The conductor's given up on the hen and sold her a season ticket."
