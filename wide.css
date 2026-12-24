@@ -94,7 +94,7 @@ html #app{--face:138px}#app #hills{--k:.44}#app .v .say{font-size:16.5px;padding
 @media (orientation:portrait) and (min-width:600px){#app #cellar>*{--w:min(100cqw,60cqh)}#app .says .q{font-size:20px}#app .says .w{font-size:18px}#app #voices,#app #lsay{width:min(100%,680px);margin-left:auto;margin-right:auto}}
 @media (orientation:landscape) and (min-width:560px){
 #cellar{display:grid;grid-template:auto auto minmax(0,1fr)/46% 54%}#app #cellar>*{--w:min(46cqw,98cqh);--t:calc(env(safe-area-inset-top,0px) - 2cqh)}#app #cave,#app #hole{left:23%}
-#app #ltop{right:54%;padding-left:calc(14px + env(safe-area-inset-left,0px))}#app #beam{font-size:min(24px,2.7cqw)}
+#app #ltop{right:54%;padding-left:calc(14px + env(safe-area-inset-left,0px))}#app #beam{font-size:min(24px,2.15cqw)}
 #app #voices{grid-area:1/2;margin:0;padding:clamp(8px,3cqh,30px) calc(18px + env(safe-area-inset-right,0px)) 0 6px;min-height:0}#app #lsay{grid-area:2/2;padding:8px calc(18px + env(safe-area-inset-right,0px)) 8px 6px}#app #lbox{grid-area:3/2;padding-right:env(safe-area-inset-right,0px)}
 #app #cellar.still #lsay{grid-area:1/2/4/3}
 }
