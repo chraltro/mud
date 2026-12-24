@@ -330,6 +330,7 @@ with sync_playwright() as p:
         ok('a hand that rests wakes nobody', ev("(__game.street.W.waked||0)===0&&(__game.street.W.no||0)===0&&__game.street.W.turned<60")); touch('End'); wait(100); tap('[data-s=street]'); tap('[data-s=out]'); wait(500)
         x = ev("Object.keys(P=PLACE.night.ONE).find(x=>!ONE[x].some(y=>__game.S.got[y])&&(__game.S.got[x]=1))"); ev("()=>{__game.S.coins=900;__game.draw()}"); wait(200); g.tap('#alone'); wait(400); tap('[data-s=out]') if ev("!document.querySelector('#street').hidden") else 0; wait(400); ev("()=>{const t=document.querySelector('.t');t.click();document.querySelector('#alone').click()}"); wait(500)
         ok('the lamp is up', ev("__game.S.dim===true||__game.app.classList.contains('dim')")); ev("x=>document.querySelector('.t[data-id=\"'+x+'\"]').click()", x); wait(600); ok('nothing is found in full light', ev("x=>!ONE[x].some(y=>__game.S.got[y])", x))
+        g.emulate_media(color_scheme='dark'); ev("()=>{const r=document.querySelector('#street');if(r&&!r.hidden)document.querySelector('[data-s=out]').click();__game.show('watch',here(__game.S).POSTS[0].id)}"); wait(500); ok('what they need can be read in the dark', ev("!!document.querySelector('#wsay em')") and not ev(READ)); g.emulate_media(color_scheme='light'); ev('__game.hide()')
     def away(to):
         # another harbour: the rope, the trunk, the way to make something out of one thing, and the closed shop to the end
         wait = lambda ms: g.wait_for_timeout(ms)
@@ -442,13 +443,14 @@ with sync_playwright() as p:
         ok('the doctor says it when he has bought something', q.evaluate("document.querySelector('#msg').textContent").find('RSI') > 0 and not q.evaluate("document.querySelector('#reveal').className"))
         q.evaluate("document.querySelector('#nPlace').click()"); q.clock.run_for(600); T = "document.querySelector('[data-v=\"#mill\"] span').click(),document.querySelector('#viewsay').textContent"; a, b2 = q.evaluate(T), q.evaluate(T); ok('a new building is news once', 'yesterday' in a and a != b2)
         n = q.evaluate('__game.S.coins'); q.evaluate("document.querySelector('[data-v=Goose] span').click()"); ok('the goose takes a coin when you go near it', q.evaluate('__game.S.coins') == n - 1); q.context.close()
+    GROWN = "()=>{const s=newGame();s.seen.open=1;s.sales=400;s.coins=9000;s.riddles=8;s.low.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').forEach(i=>s.got[i.id]=1);__game.load(fix(s));__game.save()}"
+    SKIP = """async until=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),s=document.querySelector('#scene'),p=performance.now;for(let i=0;i<90&&s.className;i++){if(until&&s.querySelector('.say').textContent.includes(until))break;performance.now=()=>window.__n=(window.__n||1e12)+1e5;if(document.querySelector('#app').classList.contains('naming'))document.querySelector('#nMud').click();else s.click();await W(40)}delete performance.now;await W(300)}"""
     def looks():
         # the same for the village: names on their tiles, the big moments after a reload, the two columns, and what a page looks like
         reqs = []; c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); q = c.new_page(); q.on('pageerror', lambda e: errs.append(str(e))); q.on('request', lambda r: reqs.append(r.url)); q.set_default_timeout(8000); q.goto(url)
         ev, wait = q.evaluate, q.wait_for_timeout; size = lambda w, h: (q.set_viewport_size({'width': w, 'height': h}), wait(250)); TXT, SKY = "document.querySelector('#scene .say').textContent", "document.querySelector('meta[name=theme-color]').content"
         q.wait_for_function("document.querySelector('#shut').classList.contains('there')"); ok('the note comes with its paper', ev("(()=>{const i=document.querySelector('#shut img');return i.complete&&i.naturalWidth>0&&document.fonts.check('40px \"Reenie Beanie\"')})()")); q.tap('#shut'); wait(1300)
         ok('the letters are our own', ev("Promise.all(['16px \"Bowlby One\"','500 16px \"Familjen Grotesk\"','700 16px \"Familjen Grotesk\"'].map(f=>document.fonts.load(f))).then(l=>l.every(x=>x.length))") and all(r.startswith((url, 'data:', 'blob:')) for r in reqs)); ok('nobody else is asked for anything', not [r for r in reqs if not r.startswith((url, 'data:', 'blob:'))])
-        GROWN = "()=>{const s=newGame();s.seen.open=1;s.sales=400;s.coins=9000;s.riddles=8;s.low.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').forEach(i=>s.got[i.id]=1);__game.load(fix(s));__game.save()}"
         ev(GROWN); wait(300)
         for w, h in ((320, 568), (375, 667), (430, 860)):
             size(w, h); r = ev("""()=>{const W=t=>{const g=document.createRange();g.selectNodeContents(t.lastElementChild||t);const b=g.getBoundingClientRect(),k=t.getBoundingClientRect();return b.left<k.left-.5||b.right>k.right+.5};return [...document.querySelectorAll('.t')].filter(t=>W(t)&&(t.classList.add('long'),W(t))).map(t=>t.dataset.id)}"""); print('       ', r[:6]) if r else None; ok(f'every name stays on its tile, {w} wide', not r)
@@ -464,7 +466,6 @@ with sync_playwright() as p:
         for k in range(3): ev(f"__game.S.coins=9000;__game.S.cards={k};__game.on.passage()"); wait(250); l.append(ev(TXT)); wait(500); q.tap('#scene'); wait(700); q.tap('#scene'); wait(700); ev("document.querySelector('#scene').className&&document.querySelector('#scene').click()"); wait(500)
         ok('no two passages begin alike', len(set(l)) == 3)
         # the last tap has been paid with an evening's work: a reload in the middle of it must not swallow it
-        SKIP = """async until=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),s=document.querySelector('#scene'),p=performance.now;for(let i=0;i<90&&s.className;i++){if(until&&s.querySelector('.say').textContent.includes(until))break;performance.now=()=>window.__n=(window.__n||1e12)+1e5;if(document.querySelector('#app').classList.contains('naming'))document.querySelector('#nMud').click();else s.click();await W(40)}delete performance.now;await W(300)}"""
         ev(GROWN); ev("(()=>{const S=__game.S;S.nob=5;S.body='Golem';ITEMS.filter(i=>i.at==='home').forEach(i=>{if(i.id!=='Sundry')S.got[i.id]=1});__game.save();__game.draw();__game.down()})()"); wait(500); ev("document.querySelector('.lt[data-id=\"Mud\"]').click();document.querySelector('[data-go]').click()"); wait(400); ev(SKIP, 'Nothing comes off')
         q.reload(); wait(700); ok('the rain is still there after a reload', 'You go out' in ev(TXT) and ev('!!__game.S.end')); ev(SKIP, ''); q.reload(); wait(700); ok('and only once', not ev("document.querySelector('#scene').className"))
         ev("__game.show('book')"); wait(400); ok('a picture in the book is a button', ev("(()=>{const h=document.querySelector('#body [data-hung]');h&&h.click();return !!h&&document.querySelector('#scene').classList.contains('wide')})()")); ev(SKIP, ''); ev('__game.hide()'); wait(300)
@@ -473,8 +474,10 @@ with sync_playwright() as p:
         for _ in range(80):
             if ev("!!__game.S.got['Glass pear']"): break
             ev('__game.pit.press()'); wait(90); ev('__game.pit.release()'); wait(20)
-        wait(900); q.tap('#reveal'); wait(400); ok('a hole that is finished says what it wants', ev("document.querySelector('#phold').disabled&&document.querySelector('#phold').textContent==='Not with this one'&&document.querySelector('#psay').textContent.length>20")); q.tap('#pup'); wait(400)
+        wait(900); q.tap('#reveal'); wait(400); ok('a hole that is finished says what it wants', ev("document.querySelector('#phold').disabled&&document.querySelector('#phold').textContent==='Not with this one'&&document.querySelector('#psay').textContent.length>20")); q.tap('#pup'); wait(400); c.close()
+    def wide():
         # two columns: a phone on its side, tablets, a laptop
+        c = b.new_context(viewport={'width': 568, 'height': 320}, has_touch=True, is_mobile=True, service_workers='block'); q = c.new_page(); q.on('pageerror', lambda e: errs.append(str(e))); q.set_default_timeout(8000); q.goto(url); ev, wait = q.evaluate, q.wait_for_timeout; size = lambda w, h: (q.set_viewport_size({'width': w, 'height': h}), wait(250)); ev(GROWN); wait(200); ev("document.querySelector('#shut').hidden=true;__game.app.classList.remove('shutting')")
         IN = "l=>l.filter(s=>{const e=document.querySelector(s);if(!e)return 1;const r=e.getBoundingClientRect();return r.width<8||r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1})"
         ev("()=>{const S=__game.S;['Glass pear'].forEach(x=>delete S.got[x]);S.vis.forEach((v,i)=>Object.assign(v,{p:['gudrun','anton','holm'][i],text:'It is quiet over there. '.repeat(5).slice(0,116),back:null,left:9}));S.ev={i:0,left:4};__game.save();__game.draw()}")
         for w, h in ((568, 320), (667, 331), (844, 390), (1280, 800), (820, 1180)):
@@ -507,7 +510,7 @@ with sync_playwright() as p:
         st['cut'] = lambda p: True; q.reload(); q.wait_for_timeout(700); ok('and not the next time either', whole()); st['cut'] = None; q.reload(); q.wait_for_timeout(1500); ok('when the line is back the whole of it comes', whole() and q.evaluate("[...document.scripts].some(s=>s.src.endsWith('engine.js?v=two'))")); c.close(); sv.shutdown()
     if PART in AWAY: away(AWAY[PART])
     if PART in ('', 'small'): looks()
-    if PART in ('', 'thumb'): update()
+    if PART in ('', 'thumb'): update(); wide()
     if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs()
     if PART in ('', 'read'): readable()
