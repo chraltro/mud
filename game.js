@@ -46,7 +46,7 @@ function save() {
   if (unsaved) { COPY.forEach(bin); unsaved = !put(SAVE, t); if (unsaved && !warned) { warned = 1; setTimeout(() => cloud || G.toast('Nothing is being written down', 'This browser has no room, or will not let the shop use it.'), 9000); } }
   if (!unsaved) wrote = t; if (was !== unsaved) dots(); if (cloud && !cloudT) cloudT = setTimeout(push, 4000);
 }
-const more = () => { const n = deed; deed = 0; return n ? `<p class="dim">And ${n * 25} for something in the book.</p>` : ''; };
+const more = () => { const n = deed; deed = 0; return n ? `And ${n * 25} for something in the book.` : ''; }, dim = (...l) => (t => t ? `<p class="dim"${l.slice(1).some(Boolean) ? ' data-told' : ''}>${t}</p>` : '')(l.filter(Boolean).join(' ')); // the small line under it. told: there is more in it than what was counted, so it only goes when nothing else helps
 async function push() { clearTimeout(cloudT); cloudT = 0; if (!cloud) return; try { await cloud.set({ save: JSON.stringify(S), t: S.t }); } catch (e) {} }
 async function connect() {
   if (locked) return;
@@ -173,7 +173,7 @@ function drawPurse() {
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
-  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); if (m.offsetHeight > room) m.classList.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (m.offsetHeight > room) m.classList.add('tiny'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
+  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (tall()) c.add('tiny'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
   void m.offsetWidth; m.classList.add('sw');
 }
 // a thing that goes with itself says so; a first letter would send people looking for something they do not have
@@ -309,28 +309,29 @@ function finish(r, a, b, res) {
   if (r !== run) return; mid = 0; if (stale) sift(); G.on.floor?.();
   const was = lately && performance.now() - lately.t < 1600 && lately.id, made = was ? `You made: ${was}.` : '', note = more(); lately = null; // the hand was quicker than the tray
   if (res.type === 'new') {
+    const n = count(S), lost = !S.sales && n > 5 && (n < 10 || n % 5 === 0); // lost: somebody who mixes and mixes, and has not seen that there are people
     pending = null; lately = { id: res.item, t: performance.now() };
     if (famByClue) { fam = null; famByClue = false; sift(); }
     result = born = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first || res.won ? [14, 40, 14] : res.streak > 3 ? 24 : 14);
-    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), `<p class="dim">+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}${!S.sales && count(S) > 5 ? `. ${PROBLEMS}` : res.first ? `. ${firstOf(res.item)}` : ''}</p>` + aha(res.item) + note);
+    G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), dim(`+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}.`, lost ? PROBLEMS : res.first && firstOf(res.item), note) + aha(res.item)); if (lost && (n === 6 || n > 9) && $('msg').matches('.terse')) msg(res.item, PROBLEMS);
     drawFams(); drawShelf(res.item); drawPurse();
-  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); buzz(10); msg(res.item, `${res.text || 'Another way to make it.'} +1`, note); drawPurse(); drawShelf(); }
-  else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item), note); drawPurse(); drawShelf(); }
-  else if (res.type === 'wonder') { tone(392, 0, .5, 'sine', .1); tone(523, .16, .7, 'sine', .08); msg('', res.text, (made ? `<p class="dim">${made}</p>` : '') + note); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 1400); }
-  else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.', note); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
+  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); buzz(10); msg(res.item, `${res.text || 'Another way to make it.'} +1`, dim('', note)); drawPurse(); drawShelf(); }
+  else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item), dim('', note)); drawPurse(); drawShelf(); }
+  else if (res.type === 'wonder') { tone(392, 0, .5, 'sine', .1); tone(523, .16, .7, 'sine', .08); msg('', res.text, dim('', made, note)); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 1400); }
+  else if (res.type === 'lost') { snd.no(); msg('', res.text || 'You leave it alone. It belongs to somebody.', dim('', note)); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
   else {
     snd.miss(); buzz([8, 50, 8]); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
-    msg('', made || (res.type === 'again' ? 'You tried that. It has not changed its mind.' : res.text), (res.clue ? tipFor(res.clue) : `<p class="dim">${res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : 'Neither of them has anything new with this shelf.'}</p>`) + note);
+    msg('', made || (res.type === 'again' ? 'You tried that. It has not changed its mind.' : res.text), res.clue ? tipFor(res.clue) + dim(note) : dim(res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : 'Neither of them has anything new with this shelf.', note));
     drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700);
   }
   if (result && sel) setTimeout(() => { if (r === run) { shelve(); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
 }
 const aha = id => { const t = twin(S, id); return t ? `<p class="aha">${t}</p>` : ''; };
-const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}`;
+const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}.`;
 // What came out of one thing alone. from: the thing that went in
 function gained(from, res) {
   flush(); if (save()) return; ++run; const [a, b] = res.items; sel = tale = null; app.classList.remove('held'); result = born = a; wells(); showOut(a); snd[res.won ? 'big' : 'hit'](res.streak); sparks(a, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first ? [14, 40, 14] : 14); G.on.made?.(a);
-  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), `<p class="dim">${from} ${here(S).ALONE.did}. +${res.bonus}${res.first ? `. ${firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a)}` : ''}</p>` + res.items.map(aha).join('') + more()); drawFams(); drawShelf(a); drawPurse();
+  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), dim(`${from} ${here(S).ALONE.did}. +${res.bonus}.`, res.first && firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a), more()) + res.items.map(aha).join('')); drawFams(); drawShelf(a); drawPurse();
   if (res.won) setTimeout(() => show('win'), 2100);
 }
 function bubble(i, text, mood) {
@@ -354,7 +355,7 @@ function ask(i) {
   if (v.miss) { look('lost', 1); $('shelf').scrollTop = 0; return msg(p.name, `You have ${say('the {x}', v.any[0])}. It came up out of the cellar. Tap it, and then ${p.name}.`, '<button class="tip" data-all>Show the whole shelf</button>'); }
   if (v.want) return msg(p.name, 'One thing is the answer. Pick it up and give it to him.');
   if (v.job) return msg(p.name, v.no && jobOf(S, v)[2] || 'One of a few things will do. You may have it already.');
-  if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.', `<p class="dim">${about(S, v)}</p>`);
+  if (v.any) return msg(p.name, 'This is about something bigger than usual. Only the right thing will do.', dim('', about(S, v)));
   if (!S.sales) return msg(p.name, `Pick something up from the shelf, and then tap ${p.name}.`);
   if (v.also) return msg(p.name, `Two things at once: ${TAGNAME[v.tag]} and ${TAGNAME[v.also]}. Pays double.`);
   if (!known) return msg(p.name, `${about(S, v)} New things pay double.`);
@@ -373,7 +374,7 @@ function give(i, at) { // at: where the finger let go of it
   if (res.type === 'no') { // what they did not want is put back, so that the next thing you pick up is a new try and not a mix
     drop(); const n = since[i] = performance.now(), r = run; drawPips(i); busy[i] = 2; if (res.gone) { busy[i] = 1; leave(S, i); save(); }
     return fly(from, face, icon(id), 44, 170, () => {
-      if (since[i] !== n || !busy[i]) return; snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); if (r === run) msg(name, res.text, (res.about ? `<p class="dim">${res.about}</p>` : '') + note);
+      if (since[i] !== n || !busy[i]) return; snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); if (r === run) msg(name, res.text, dim('', res.about, note));
       fly(face, homeOf(id), icon(id), 44, 200); if (res.gone) return goodbye(i);
       buzz([12, 40, 12]); bubble(i, res.text, -1); hold[i] = setTimeout(() => { busy[i] = 0; drawVisitor(i); }, dwell(res.text));
     });
@@ -384,11 +385,11 @@ function give(i, at) { // at: where the finger let go of it
     for (let n = 0; n < Math.min(6, 2 + res.c / 12); n++) setTimeout(() => fly(face, $('purse'), COIN, 20, 420), n * 55);
     setTimeout(() => { drawPurse(); G.on.floor?.(); }, 380);
   });
-  if (res.why === 'back') { msg('Given back', S.folk[who].news, note); setTimeout(() => reveal({ face: who, title: res.item, name, line: res.text, mem: res.mem }), 1500); }
-  else if (res.why === 'nobody') { msg('Nobody', res.line, note); setTimeout(() => G.on.nobody(res), 1300); }
-  else if (res.leaf) msg(name, here(S).HANDED, note);
-  else if (res.why !== 'errand' && aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(a[3], a[4], note); }
-  else msg('Sold for ' + res.c, tucked() && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news, note);
+  if (res.why === 'back') { msg('Given back', S.folk[who].news, dim('', note)); setTimeout(() => reveal({ face: who, title: res.item, name, line: res.text, mem: res.mem }), 1500); }
+  else if (res.why === 'nobody') { msg('Nobody', res.line, dim('', note)); setTimeout(() => G.on.nobody(res), 1300); }
+  else if (res.leaf) msg(name, here(S).HANDED, dim('', note));
+  else if (res.why !== 'errand' && aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(a[3], a[4], dim('', note)); }
+  else msg('Sold for ' + res.c, tucked() && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time. Word gets around, and so do consequences.' : S.folk[who].news, dim('', note));
   if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name, line: res.line }), 1500); }
 }
 
@@ -436,8 +437,8 @@ const pages = {
   // the shop could not be read. Nothing has been written over it, and nothing will be
   stuck() { return ['The door is stuck', `<p>Your shop is in there, and nothing is lost. This version of the game could not open it. Close the page and try again later, or copy the shop and keep the text somewhere safe.</p><div class="sheetrow"><button class="btn" data-wont>Copy my shop</button><button class="btn red" data-fresh>${sure ? 'Tap again for a new shop' : 'Open a new shop'}</button></div><p id="movesay" class="dim" aria-live="polite">If you open a new one, the old one is kept in Settings.</p>`]; },
   more() {
-    return ['Settings', `${iphone && onHome && S.sales < 5 ? '<h3>Played before?</h3><p>What you had in Safari is still in Safari. An iPhone keeps the two apart. Open the game there, go to Settings, tap Copy my shop, and paste it here.</p><button class="btn" data-import>Paste a shop</button>' : ''}<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>${iphone && !mute ? '<p class="dim" style="margin-top:8px">If the shop is quiet, look at the switch on the side of the phone.</p>' : ''}
-      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p><p>The dots under a customer are patience. A mix that comes to nothing costs all three of them one.</p><p>When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there is something new behind that button.</p>
+    return ['Settings', `${iphone && onHome && S.sales < 5 ? '<h3>Played before?</h3><p>What you had in Safari is still in Safari. An iPhone keeps the two apart. Open the game there, go to Settings, tap Copy my shop, and paste it here.</p><div class="sheetrow"><button class="btn" data-import>Paste a shop</button></div>' : ''}<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>${iphone && !mute ? '<p class="dim" style="margin-top:8px">If the shop is quiet, look at the switch on the side of the phone.</p>' : ''}
+      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. Tap a customer with empty hands to see what has worked for that problem before. A blue frame round what they say means only the right thing will do.</p><p style="margin-top:8px">The dots under a customer are patience. A mix that comes to nothing costs all three of them one.</p><p style="margin-top:8px">When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there is something new behind that button.</p>
       ${inside && !cloud ? '<h3>Keep your shop</h3><p>This window belongs to another app. Open the game in Safari before you get attached to it.</p>' : iphone && !onHome && !cloud ? '<h3>Keep your shop</h3><p>An iPhone clears out pages that have not been opened for about a week, and your shop goes with it. On the home screen it is safe. Copy your shop below, tap Share (in newer versions it is behind the three dots), then Add to Home Screen, open the game from there and paste.</p>' : ''}<h3>Move your shop</h3><p>${unsaved && !cloud ? '<b>Nothing is being written down.</b> This browser will not let the shop use it. When you close the page the shop is gone. Copy it first, or open the game in an ordinary window.' : `Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here, paste it on another phone.`}</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${read(WONT) ? '<button class="btn" data-wont>Copy the shop that is stuck</button>' : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
       ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>Every icon is in a painted sheet. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A sheet shows everything on it, found or not.</p>` +
@@ -577,13 +578,13 @@ $('body').addEventListener('click', async e => {
   if (open === 'village') { const v = viewTap(e.target, S); if (v) { if (v.person) { $('home-' + v.person)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); } else { $('viewsay').textContent = v; snd.pick(); G.on.tapped?.(e.target.closest('[data-v]').dataset.v); } return; } }
   const b = e.target.closest('button'); if (!b) return; const q = b.dataset;
   if ('coat' in q) { hide(); return G.paper.coat(); } if ('cans' in q) { if (!BOATS.cans(S)) return snd.no(); if (save()) return; snd.coin(); hide(); draw(); return; }
-  if (q.buy) { const how = buy(S, q.buy); if (how && save()) return; if (how === 'sea') { snd.coin(); hide(); result = null; sel = null; draw(); G.paper.come(here(S).OUT); } else if (how) { snd.coin(); const x = q.buy; hide(); result = born = sel = null; pending = [x]; draw(); reveal({ id: x, crate: 1, title: 'In the crate', name: x, line: BY[x].line, then: () => { pending = null; result = born = x; showOut(x); msg(x, BY[x].line, more()); drawFams(); drawShelf(x); drawPurse(); sparks(x, 16); } }); } } // nothing in the shop knows what it is before the crate does
+  if (q.buy) { const how = buy(S, q.buy); if (how && save()) return; if (how === 'sea') { snd.coin(); hide(); result = null; sel = null; draw(); G.paper.come(here(S).OUT); } else if (how) { snd.coin(); const x = q.buy; hide(); result = born = sel = null; pending = [x]; draw(); reveal({ id: x, crate: 1, title: 'In the crate', name: x, line: BY[x].line, then: () => { pending = null; result = born = x; showOut(x); msg(x, BY[x].line, dim('', more())); drawFams(); drawShelf(x); drawPurse(); sparks(x, 16); } }); } } // nothing in the shop knows what it is before the crate does
   else if ('tow' in q) { const n = nextTow(S); if (n && payTow(S) && !save()) { snd.coin(); drawPurse(); show('pack', n[0]); } }
   else if (q.pack) show('pack', q.pack);
   else if (q.take) { const y = $('body').scrollTop, x = q.take, n = S.trunk.indexOf(x); if (n >= 0) S.trunk.splice(n, 1); else if (S.trunk.length < TRUNK) S.trunk.push(x); else return snd.no(); snd.pick(BY[x].fam); save(); const to = $('body').querySelector('[data-go]').dataset.go; $('body').innerHTML = pages.pack(to)[1]; $('body').scrollTop = y; }
   else if (q.go) { hide(); G.on.go(q.go); }
   else if ('table' in q) { hide(); G.on.table(); }
-  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain says', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He would not say what comes out.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + more()); } }
+  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain says', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He would not say what comes out.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
   else if (q.book) show('book', q.book), $('body').scrollTop = 0;
   else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here. Select the text below.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
   else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
