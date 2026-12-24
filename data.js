@@ -427,6 +427,7 @@ const AFTER2 = {
   music:['sleep','The {x} has been in my head for six days.','got stuck in a head'],
   trouble:['shelter','Because of the {x} I can no longer go home.','made someone unwelcome at home']
 };
+AFTER.hot[3] = 'build'; // a fourth value: the other kind of thing a sensible person would bring. A house that is gone can be built again
 PEOPLE.push(
   { id:'holm', name:'Doctor Holm', job:'doctor, probably', love:'heal', hate:'trouble', skin:'#f0cbb0', hair:'#8f979e', style:'doctor', top:'#f7f9fb', from:6 },
   { id:'solveig', name:'Solveig', job:'blacksmith', love:'sharp', hate:'sweet', skin:'#c98a62', hair:'#3a2418', style:'smith', top:'#5c6773', from:13 },
@@ -447,6 +448,10 @@ SAY.bye.push('I solved it by lying down.','My cousin has a shop. He also has thi
 SAY.plain = ['Everybody has {x}. Yours comes over a counter. Double.', '{X}. I was standing in some on the way here. Double, then.', 'I could have got {x} outside. It would not have been the same. Double.'];
 SAY.riddle = ['{X}. Yes. Few get that one.','{X}. You have done this before.','Correct. I will be back with a worse one.'];
 SAY.near = ['Right shelf, wrong thing.', 'The right sort. The wrong one.', 'It was a relative of this one.'];
+SAY.near.push('Close. They have the same nose.', 'Same family. They do not speak.', 'Right house, wrong floor.', 'Its cousin might have.', "You are knocking on the neighbour's door.", 'Warm. Take one step to the side.', 'They know each other from funerals.');
+SAY.miss.push('They have nothing to say to each other. You can hear it.', 'You waited. They waited.', 'Both of them looked at the clock.', 'It smelled of something for a moment.', 'They have agreed to forget it.', 'The spoon is bent. That is the only news.', 'You now have both of them. You had that before.', 'A bubble came up, looked round and went down again.', 'They were introduced. That was all.', 'Something was about to happen. Then you sneezed.', 'You will be the only one who knows about this.');
+// Another way to something you have already. {X} and The {x} only: they have to do for a goose as well as for the northern lights
+SAY.other = ['{X} again. It came in by the back door.', 'So that works too. Write it down.', '{X}, by the scenic route.', 'Another road, and the same place at the end of it.', 'It turns out they are related.', '{X}. You have met.', 'The book needs a wider margin.', "Somebody's grandmother always did it this way.", '{X}. You put it with the others.', '{X} once more. The old recipe takes it badly.', 'The {x} says it has been here before.', '{X}. Nobody had asked for one more way.'];
 SAY.wrong = ['Listen to the words again.','No. But I like where your head is.','{X}? The riddle is offended.','Colder.'];
 // Names that are more than one thing, in every place: "The chips were good". Read by say() in engine.js
 const MANY = ['Glasses', 'Chips', 'Bagpipes', 'Northern lights', 'Eight lives', 'Eyebrows', 'Five minutes', 'Two cups', 'Roadworks', 'Crumbs', 'Minutes', 'The good intentions', 'Swimming trunks', 'Fish and chips', 'Oilskins', 'Oars', 'His bearings', 'Woods', 'Fairy lights', 'Stairs', 'Ceiling stars', 'Footsteps', 'Clean sheets', 'Long fingers', 'Cold feet', 'Pyjamas', 'Twelve strokes', 'Small hours', 'Slippers', 'The potatoes', 'The trousers'];

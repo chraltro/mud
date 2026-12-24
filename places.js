@@ -29,6 +29,6 @@ function grow(id, d) {
 // A place is only for sale when its pictures are painted. ?everywhere in the address opens them all, for trying things out
 const READY = ['home'], openTo = p => READY.includes(p) || READY.all;
 if (typeof location !== 'undefined' ? /everywhere/.test(location.search) : true) READY.all = 1; // and so does Node, for the bot
-const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare', 'pit', 'bench', 'trip', 'trips', 'works', 'paper'];
+const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare', 'pit', 'bench', 'trip', 'trips', 'works', 'paper', 'rum', 'told'];
 const TRUNK = 4;
 if (typeof module !== 'undefined') module.exports = { READY, openTo, PLACE, ONE, EVEN, INVENT, here, home, grow, LOCAL, TRUNK };

@@ -33,6 +33,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `works.js`, `works.css` | The page The works in the city: the manual, the wire, the exchange and the minutes. The page with a question (`page`) is used in all three places |
 | `paper.js`, `paper.css` | The paper at sea: the boats, the pencil line, the harbours, the wireless, the cable |
 | `street.js`, `street.css` | The street in the night: the windows, the wheel, what goes over the church, who minds whom, the shift book. Also the wheel at the lamp over the shelf (`G.dimWheel`) |
+| `wide.css` | Everything that is wider than a phone held upright. Comes last of the stylesheets, and its rules begin with `#app` because the styles in the body of `index.html` come after it. See Look |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new picture must be added to `FILES` in `sw.js`. Scripts and stylesheets are taken from `index.html` by `tools/stamp.js` |
 | `icons/sheet1-8.webp` | Built icons, 8 by 4 cells of 176 px, in the order of the list in `data.js` |
@@ -40,6 +41,8 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `icons/grown.webp` | Six buildings the village puts up, in the order of `GROWN` in `view.js` |
 | `icons/figures.webp` | 32 figures and props for the scenes, in the order of `FIGS` in `art.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
+| `icons/share.jpg` | What a link to the game shows in a message, 1200 by 630. A photograph of the real shutters, made by the browser at 800 by 420 with a scale of 1.5 and the button and the purse hidden. Take a new one when the shutters change |
+| `fonts/` | The three typefaces, cut down to latin letters, with their licences. Bowlby One has no ext file because it has no such letters. A new typeface needs a file here, an `@font-face` in `index.html` and a name in `FONTS` in `sw.js` |
 | `scenes/` | Big pictures: the closed shop, the cellar, the last picture, the two strips of land, the five bands of earth, the workbench and the ruins |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
 | `BRIEF.md` | What has been ordered, line by line. Nothing is handed over before somebody who has not made it has ticked every line |
@@ -68,6 +71,8 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/scene.py grown art/land-home.png    cut out what differs from art/land.png, into icons/grown.webp
 
 **Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched.
+
+**Half an update.** The worker in `sw.js` fetches all of the code before it takes the page that asks for it, and gives out a page only when every script it names is in the copy. So a line that goes in the middle leaves the old shop, whole, and never a new page with old rules (`update` in `play.py thumb`). `check.js` fails when a file that `sw.js` or the page names is missing, is not in the `Dockerfile`, or comes from somebody else.
 
 `check.js` also fails when a customer asks for something in more than 128 letters, when a person lacks a line for a tag, when a small job names a thing that is not in the village, when a voice in the cellar needs more than 130, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
 
@@ -225,6 +230,8 @@ A thing is one line in `RAW`:
 
 **Nothing shows up by itself.** No timers that put anything on the screen, no notes over the shelf, no visitors walking through. What the game wants to say it says as an answer to a tap: in the tray, on a page, or as a yellow dot on a button at the bottom. Deeds are read at the top of the book (`S.seen.deeds` is how many have been read). The full screen is only for a crate, something dug up, worked out or carried home, something given back, and the end of a story. The only note left over the shelf says that the shop cannot be saved. `play.py calm` leaves a grown shop alone for half an hour and fails if anything moves.
 
+**A big moment that has been paid for is owed.** `S.seen.due` is set when the hood, the body or the ending begins, and deleted when it is over (`over` in `stage.js`). A shop that is opened with something in it plays that first. The next moment that must not get lost goes the same way.
+
 The jokes are dry, short and told straight. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
 
 ## Pictures
@@ -263,7 +270,11 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 
 ## Look
 
-A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a yellow painted wall under a red striped awning. Dark mode turns the wall night blue. Type is Bowlby One and Familjen Grotesk from Google Fonts. Apple-level finish goes without saying: no flicker, no jumps, reduced motion respected.
+A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a yellow painted wall under a red striped awning. Dark mode turns the wall night blue. Type is Bowlby One and Familjen Grotesk, and Reenie Beanie for what Sundry has written, all three served from `fonts/`. Apple-level finish goes without saying: no flicker, no jumps, reduced motion respected.
+
+**Dark pages.** The sheet has colours of its own (`--pg` and what begins with it in `index.html`), so that a page can turn night blue while the enamel in the shop stays white. Pictures stay as they are. `play.py read` wants a contrast of 4.5 for every text on a page.
+
+**Wide screens.** From 600 px, or on its side from 560, the shop has two columns. Three layouts in `wide.css`: a phone on its side (the pages as a rail on the right, what they say beside the faces), a tablet upright, and a tablet on its side or a laptop. The same line stands in `wide.css`, as `WIDE` in `stage.js` and as `wide` in `game.js`. Nothing folds there, because there is room. What somebody says is measured, and gets smaller letters when it would go under the awning (`fitSay`). `play.py thumb` looks at all of it at five sizes.
 
 ## Known gaps
 

@@ -148,7 +148,7 @@ G.on.deeper = () => {
     D.querySelectorAll('[data-n]').forEach(b => b.onclick = e => { e.stopPropagation(); const n = +b.dataset.n; S.step13 = n; G.breath(0); D.classList.remove('on'); setTimeout(() => { D.hidden = true; D.innerHTML = ''; }, 350); G.save(); scene((n === 2 ? STEP13.taken : STEP13.left).map(dressUp), () => { G.up(); G.draw(); }); }); });
 };
 const again = { kin_city: 'The black shop', kin_sea: 'The white shop', kin_night: 'The open shop', quay: 'The quay', table: 'The table' };
-G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><div class="hung" role="img" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></div>`).join('') + (S.step13 === 2 ? `<h3>A note</h3><p class="hand card">Back in 5 minutes. M.</p>` : ''); };
+G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><button class="hung" data-hung="${k}" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></button>`).join('') + (S.step13 === 2 ? `<h3>A note</h3><p class="hand card">Back in 5 minutes. M.</p>` : ''); };
 
 G.draw(); G.on.begin(); G.fetchArt();
 }

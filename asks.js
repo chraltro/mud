@@ -1023,4 +1023,12 @@ DEEDS.push(
   ['Ask at the shop', 'Forty small jobs done. The mayor has started to say it was his idea.', S => Object.keys(S.jobs).length >= 40],
   ['There was more to it', 'You thought one of them was finished, and so did they.', S => PEOPLE.some(p => p.at === 'home' && STORIES[p.id] && S.folk[p.id].step >= 6)]
 );
-if (typeof module !== 'undefined') module.exports = {};
+// What else a sensible person would bring to somebody who comes back with a problem, by the news of it. It becomes the fourth value of the row
+const EITHER = { 'used up a shed': 'shelter', 'was too good for the house': 'shelter', 'shrank a house': 'build', 'was stolen': 'scary', 'started an engagement': 'pretty', "was somebody else's dinner": 'eat', 'started a contest': 'music', 'made someone unwelcome at home': 'travel' };
+for (const T of [PLACE.home.AFTER, PLACE.home.AFTER2, ...Object.values(PLACE.home.AFTERS)]) for (const a of Object.values(T)) if (EITHER[a[2]]) a[3] = EITHER[a[2]];
+// Pairs that lead to something people mostly have already, and that everybody tries
+Object.assign(PAIR, {
+  'Tree+Fire': 'It was a tree a moment ago. The ash remembers.', 'Wood+Fire': 'Warm for a while. Then this.', 'Water+Dust': 'Dust with a drink in it.', 'Rain+Fire': 'They have had this argument before.', 'Earth+Rain': 'Somebody had just washed the step.', 'Wood+Wood': 'Two planks lean on each other and call it a wall.', 'Stone+Brick': 'They have agreed on a wall. It took them all day.',
+  'Brick+Wood': 'Half of it creaks. The other half is cold.', 'Water+Water': 'Water, and then some more of it.', 'Rain+Rain': 'It did not stop in time.', 'Stone+Stone': 'One on top of the other. You stopped too late.', 'Cloud+Cloud': 'Two of them is one too many.', 'Stone+Wind': 'It took nine thousand years. You looked away.', 'Fire+Stone': 'The stone gave in.'
+});
+if (typeof module !== 'undefined') module.exports = { EITHER };

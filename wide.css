@@ -1,0 +1,111 @@
+/* A phone on its side, a tablet and a laptop: two columns, the awning along the whole wall, and the pages as a sheet in the middle.
+   low: a phone on its side. broad: a tablet on its side and a laptop. tall: a tablet standing up. stage.js knows the same line as WIDE, and places.css folds the shop away only below it */
+html #app{max-width:none}
+
+/* low and broad and tall */
+@media (min-width:600px),(orientation:landscape) and (min-width:560px){
+html #app{display:grid}
+#app>header{grid-area:h}#app #stall{grid-area:s;height:auto;min-height:0;background:linear-gradient(var(--sky) calc(100% - var(--ground)),var(--hill) 0);border-right:var(--post,8px) solid #14284f}#app #tray{grid-area:t}#app>#row{grid-area:r}#app>#shelf{grid-area:g}#app>nav{grid-area:n}
+#app #fold{display:none}
+#app #grid{grid-template-columns:repeat(auto-fill,minmax(var(--tile),1fr))}
+#app .v .face{width:var(--face);height:calc(var(--face)*.91)}#app .v .face svg{height:var(--face)}
+#app #sheet{left:50%;right:auto;width:min(100%,620px);translate:-50% 0}
+#app #toast{left:50%;right:auto;width:min(calc(100% - 24px),460px);translate:-50% 0}
+}
+
+/* low: the counter goes along the whole front, everybody has what they say beside them and not above */
+@media (orientation:landscape) and (min-width:560px) and (max-height:500px),(orientation:landscape) and (min-width:560px) and (max-width:819.9px){
+html #app{--tile:66px;--face:50px;--ground:58px;--post:0px;--l:env(safe-area-inset-left,0px);--b:env(safe-area-inset-bottom,0px);grid-template:"h h h" auto "s s n" clamp(100px,27vh,124px) "t g n" auto "r g n" auto ". g n" minmax(0,1fr)/minmax(230px,44fr) minmax(0,56fr) auto}
+#app>header{padding:calc(5px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 14px calc(12px + var(--l))}#app header h1,#app #purse{height:30px}#app header h1{font-size:14px}#app #purse{font-size:15px}
+#app #sign{position:fixed;z-index:4;top:calc(6px + env(safe-area-inset-top,0px));left:calc(50% + 24px);right:auto;height:28px;padding:0 12px;font-size:13px;transform:translate(-50%,-60px)}#app #stall.ev #sign{transform:translate(-50%,0)}
+#app #folk,html #app:not(.low) #stall.ev #folk{inset:14px 6px 16px calc(6px + var(--l));gap:8px}#app #sill{height:16px;padding:0 6px 0 calc(6px + var(--l));gap:8px}#app #hills{bottom:16px;height:84px;--k:.18}@media(min-width:926px){#app #hills{--k:.21}}
+#app .v{flex-direction:row-reverse;justify-content:flex-end;align-items:flex-end;gap:9px}#app .v .face{margin-left:2px}#app .v .say{width:auto;flex:0 1 auto;font-size:13px;line-height:1.17;padding:6px 9px;margin-bottom:8px}#app .v .say.much{font-size:12px;line-height:1.14;padding:5px 8px;letter-spacing:0;margin-bottom:5px}#app .v .say.much.most{font-size:11px;line-height:1.1;letter-spacing:-.1px;padding:3px 7px;margin-bottom:3px}
+#app .v .say::after{left:-7px;bottom:12px;margin:0;border:7px solid transparent;border-right-color:#fff;border-left:0}#app .v.talk .say::after{border-right-color:#ffe9a6}#app .v.special .say::after{border-right-color:var(--ring)}
+#app .pips{justify-content:flex-start;padding-left:3px}#app .pips b{inset:0 auto 0 0;width:88px;font-size:12px}
+#app #tray{height:clamp(88px,28vh,104px);margin:8px 0 0 calc(8px + var(--l));grid-template-columns:99px minmax(0,1fr);gap:8px;border-width:4px;border-radius:16px;padding:0 7px 0 6px}#app .well{width:42px;height:42px}#app .well>span{width:33px;height:33px}#app #plus{font-size:15px}#app #out span{width:62px;height:62px}#app #keep{height:20px;bottom:7px;width:54px;font-size:12px}
+#app #msg h2{font-size:16px}#app #msg p{font-size:13.5px;line-height:1.2}#app #msg.tight p{font-size:12px;line-height:1.14}#app #msg.tiny p{font-size:11.5px;line-height:1.1}#app #msg .tip{margin-top:3px;gap:4px;padding:3px 8px 3px 5px;font-size:13px}#app #msg.tight .tip{font-size:12px;line-height:1.08}#app #msg.bare .tip{margin-top:0}#app #msg.bare.tiny .tip{font-size:11px}
+#app>#row{padding-left:var(--l)}#app #fams{padding:7px 20px 3px 8px;gap:5px}#app #alone{margin:7px 0 3px 8px}#app #shelf{padding:8px 8px calc(10px + var(--b))}#app #grid{gap:6px}#app .t{min-height:68px;padding-top:3px;font-size:11.5px}#app .t.long{font-size:9.8px}#app .t>span:first-child{width:39px;height:39px;margin-bottom:2px}
+#app>nav{margin-top:-14px;padding-top:12px!important;grid-template:repeat(4,minmax(0,1fr))/1fr;width:calc(62px + env(safe-area-inset-right,0px));padding:0 env(safe-area-inset-right,0px) var(--b) 0}#app>nav button{height:auto;font-size:11.5px;gap:1px}#app>nav svg{width:22px;height:22px}#app>nav .dot::after{top:calc(50% - 22px);left:calc(50% + 9px)}
+#app #sheet{height:calc(100% - 10px)}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-width:640px){html #app{grid-template:"h h h" auto "s s n" 112px "t r n" auto "t g n" minmax(0,1fr)/minmax(0,46fr) minmax(0,54fr) auto}#app #tray{height:auto;margin-bottom:calc(8px + var(--b));grid-template:auto minmax(0,1fr)/1fr;gap:2px;padding:6px 8px 8px}#app #wells{height:46px;width:112px;margin:0 auto}#app #tray #wells .well,#app #tray #wells #plus{transform:none}#app #out{height:100%}#app #keep{left:-50px;bottom:12px;width:46px;height:22px;font-size:11.5px}#app #out span{width:46px;height:46px}#app #msg{align-self:start;text-align:center;max-height:100%;overflow-y:auto;scrollbar-width:none;touch-action:pan-y;padding-bottom:0}#app #msg h2{font-size:15px;margin-bottom:1px}#app #msg p{font-size:12px;line-height:1.14}#app #msg p+p{margin-top:2px}#app #msg .tip{font-size:12px;margin-top:2px;line-height:1.08}#app>#row{align-self:start}#app #shelf{padding-top:2px}#app #sign{font-size:12px;padding:0 8px;gap:4px}}
+@media (orientation:landscape) and (min-width:560px) and (min-height:360px) and (max-height:500px),(orientation:landscape) and (min-width:560px) and (min-height:360px) and (max-width:819.9px){html #app{grid-template-rows:auto clamp(100px,27vh,124px) auto minmax(0,1fr) 0}#app>#row{min-height:0}#app #fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));align-content:start;height:100%;overflow:hidden auto;padding:7px 8px 16px;touch-action:pan-y;--fade:linear-gradient(#000 calc(100% - 16px),#0000)}}
+
+/* where the counter goes along the whole front there is room for the other half of the land as well */
+@media (orientation:portrait) and (min-width:600px),(orientation:landscape) and (min-width:560px) and (max-height:500px),(orientation:landscape) and (min-width:560px) and (max-width:819.9px){
+#app:not([data-place=night]) #hills{right:auto;width:calc(2400px*var(--k))}#app:not([data-place=night]) #hills::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:calc(2400px*var(--k));background:var(--shore,url(scenes/shore.webp)) 0 100%/auto calc(800px*var(--k)) no-repeat}#app[data-place=city] #hills::after,#app[data-place=sea] #hills::after{background-image:var(--shore,none)}
+}
+
+/* broad */
+@media (orientation:landscape) and (min-width:820px) and (min-height:500.1px){
+html #app{--tile:clamp(80px,7.4vw,118px);--ground:130px;--face:clamp(68px,8.4vw,116px);--post:10px;grid-template:"h h" auto "s r" auto "s g" minmax(0,1fr) "t g" auto "n n" auto/minmax(270px,min(42vw,620px)) minmax(0,1fr)}
+}
+
+/* tall */
+@media (orientation:portrait) and (min-width:600px){
+html #app{--tile:clamp(82px,11.4vw,118px);--ground:130px;--face:clamp(84px,13vw,124px);--post:0px;grid-template:"h h" auto "s s" clamp(284px,29vh,400px) "t g" auto "r g" minmax(0,1fr) "n n" auto/minmax(240px,38vw) minmax(0,1fr)}
+#app>#row{display:flex;flex-direction:column;align-items:stretch;min-height:0}#app #fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));align-content:start;overflow:hidden auto;padding:14px 0 18px 14px;gap:8px;touch-action:pan-y;--fade:linear-gradient(#000 calc(100% - 16px),#0000)}#app #fams button{height:50px}#app #fams button span{width:30px;height:30px}#app #alone{margin:14px 0 0 14px;align-self:flex-start}
+#app #tray{height:clamp(272px,29vh,360px);grid-template:auto minmax(0,1fr)/1fr;gap:4px;padding:14px 16px 14px;margin:14px 0 0 14px}#app #wells{--wl:84px;height:104px;width:calc(var(--wl)*2 + 54px);margin:0 auto}#app .well{width:var(--wl);height:var(--wl)}#app #out{height:100%}#app #keep{left:calc(var(--wl)/2 - 36px);bottom:-3px;width:72px;height:28px;font-size:14px}#app #msg h2{font-size:23px}#app #msg p{font-size:16px}#app #msg .tip{font-size:15px}#app .well>span{width:64px;height:64px}#app #out span{width:104px;height:104px}#app #msg{align-self:start;text-align:center;max-height:100%;padding-top:8px;overflow-y:auto;scrollbar-width:none;touch-action:pan-y}
+}
+
+@media (orientation:portrait) and (min-width:600px) and (max-width:760px){#app #tray{height:clamp(290px,34vh,340px)}#app #msg p{font-size:14px;line-height:1.24}#app #msg .tip{font-size:13px}#app #msg h2{font-size:19px}#app #wells{--wl:66px;height:84px}#app #keep{bottom:-6px;height:25px}#app .well>span{width:50px;height:50px}#app #out span{width:80px;height:80px}}
+
+/* broad and tall */
+@media (min-width:820px) and (min-height:500.1px),(orientation:portrait) and (min-width:600px){
+#app #folk{inset:26px 12px 30px;gap:12px}html #app:not(.low) #stall.ev #folk{top:68px}#app #sill{height:30px;padding:0 12px;gap:12px}#app #hills{bottom:30px;height:60%;--k:.34}
+#app #sign{top:22px;height:36px;font-size:16px;left:12px;right:12px}
+#app .v .say{font-size:15px;line-height:1.24;padding:10px 12px;border-radius:14px;margin-bottom:8px}#app .v .say.much{font-size:14px;line-height:1.2}#app .v .say.much.most{font-size:13px;letter-spacing:0;padding:8px 9px}
+#app .pips{gap:6px}#app .pips b{transform:translateY(34px);inset:2px 10px}#app.held .pips b{transform:none}#app .pips i{width:10px;height:10px}#app .pips b{font-size:15px}
+#app #shelf{padding:8px 16px 18px}#app #grid{gap:9px}#app .t{min-height:calc(var(--tile)*1.02);font-size:13px;padding:8px 3px 7px}#app .t>span:first-child{width:calc(var(--tile)*.6);height:calc(var(--tile)*.6);margin-bottom:5px}#app .t.long{font-size:11.5px;letter-spacing:-.1px}
+#app>nav{grid-template-columns:repeat(4,minmax(0,150px));justify-content:center}#app>nav button{height:60px;font-size:14px;gap:3px}#app>nav svg{width:26px;height:26px}
+}
+@media (orientation:landscape) and (min-width:820px) and (min-height:500.1px){
+#app #tray{height:clamp(120px,19vh,172px);margin:14px;grid-template-columns:clamp(124px,14vw,176px) minmax(0,1fr);gap:16px;padding:0 16px 0 14px}#app .well{width:clamp(54px,6.2vw,78px);height:clamp(54px,6.2vw,78px)}#app .well>span{width:75%;height:75%}#app #out span{width:clamp(80px,9vw,116px);height:clamp(80px,9vw,116px)}
+#app #fams{flex-wrap:wrap;-webkit-mask:none;mask:none;overflow:visible;padding:14px 16px 4px;gap:8px}#app #alone{margin:14px 0 4px 16px}
+}
+@media (orientation:landscape) and (min-width:1400px) and (min-height:840px){
+html #app{--face:138px}#app #hills{--k:.44}#app .v .say{font-size:16.5px;padding:12px 14px}#app .v .say.much{font-size:15.5px}#app .v .say.much.most{font-size:14px}#app #tray{height:clamp(170px,20vh,216px)}#app #msg h2{font-size:23px}#app #msg p{font-size:17px}#app #msg.tight p{font-size:15px}
+}
+
+/* the shutters: as large as leaves room for the note and the button under it */
+@media (orientation:landscape) and (min-width:560px){
+#app #shut{background:var(--wall)}#shut .front{top:-14.5cqh;width:117.6cqh}#app #have{left:auto;right:16px;top:auto;bottom:16px;transform:none}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:500px),(orientation:landscape) and (min-width:560px) and (max-width:819.9px){#app #shut{top:30px}.first #app::after{top:30px}}
+/* the big moments: the picture on the left, the words on the right */
+@media (orientation:landscape) and (min-width:560px){
+#app #scene{padding-left:9%;padding-right:9%}#app #scene.wide{padding-left:52%;padding-right:5%;padding-bottom:40px;justify-content:center}#app #scene .photo{right:auto;width:50%}#app #scene .photo::after{inset:0;background:linear-gradient(90deg,#0000 80%,var(--late,#1b2340));opacity:1}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:500px){
+#app #scene{gap:10px;padding-top:12px;padding-bottom:16px}#app #scene.wide{padding-bottom:16px}#app #scene .pic{width:104px;height:104px}#app #scene h2{font-size:32px}#app #scene p{font-size:18px;line-height:1.3;max-width:34ch}#app #scene.wide p{max-width:24ch}#app #scene p.hand{font-size:29px;line-height:1}
+#app #reveal{padding-bottom:16px;gap:4px}#app #reveal .pic{width:116px;height:116px;margin-bottom:4px}#app #reveal .crate{width:116px;height:116px;top:calc(50% - 116px)}#app #reveal h2{font-size:28px}#app #reveal p{max-width:48ch}#app #reveal .mem{padding:7px 12px;margin-top:4px;font-size:14px}#app #reveal .rays{margin-top:-650px}
+#app #toast{bottom:calc(12px + var(--b))}
+}
+@media (min-width:820px) and (min-height:500.1px),(orientation:portrait) and (min-width:600px){
+#app #reveal .pic{width:236px;height:236px}#app #reveal .crate{width:206px;height:206px;top:calc(50% - 210px)}#app #reveal h2{font-size:46px}#app #reveal p{font-size:20px}#app #reveal .rays{width:1800px;height:1800px;margin:-990px 0 0 -900px}
+#app #scene .pic{width:230px;height:230px}#app #scene h2{font-size:56px}#app #scene p{font-size:25px}#app #scene p.hand{font-size:42px}
+}
+/* the cellar: the cave on the left, what is said and what can be sent down on the right */
+#app #lgrid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+@media (min-width:600px),(orientation:landscape) and (min-width:560px){
+#app #lgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}#app #lamp::before{width:4400px;height:4400px;left:-2200px;top:-2200px}
+#app #cave .bg{-webkit-mask:linear-gradient(#000 82%,#0000),linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(#000 82%,#0000) intersect,linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+}
+@media (orientation:portrait) and (min-width:600px){#app #cellar>*{--w:min(100cqw,60cqh)}#app .says .q{font-size:20px}#app .says .w{font-size:18px}#app #voices,#app #lsay{width:min(100%,680px);margin-left:auto;margin-right:auto}}
+@media (orientation:landscape) and (min-width:560px){
+#cellar{display:grid;grid-template:auto auto minmax(0,1fr)/46% 54%}#app #cellar>*{--w:min(46cqw,98cqh);--t:calc(env(safe-area-inset-top,0px) - 2cqh)}#app #cave,#app #hole{left:23%}
+#app #ltop{right:54%;padding-left:calc(14px + env(safe-area-inset-left,0px))}#app #beam{font-size:min(24px,2.15cqw)}
+#app #voices{grid-area:1/2;margin:0;padding:clamp(8px,3cqh,30px) calc(18px + env(safe-area-inset-right,0px)) 0 6px;min-height:0}#app #lsay{grid-area:2/2;padding:8px calc(18px + env(safe-area-inset-right,0px)) 8px 6px}#app #lbox{grid-area:3/2;padding-right:env(safe-area-inset-right,0px)}
+#app #cellar.still #lsay{grid-area:1/2/4/3}
+}
+@media (orientation:landscape) and (min-width:820px) and (min-height:500.1px){#app .says .q{font-size:20px}#app .says .w{font-size:18px}#app .gaze{width:56px;height:50px}#app .gaze .ic{width:42px;height:42px}#app #lsay{font-size:16px}#app #voices{min-height:170px}}
+/* the hole */
+#ground .top{height:max(420px,50vh)}#ground .top::before{background-size:max(900px,100vw) auto}
+@media (min-width:600px){#app #pbox{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%)}}
+@media (orientation:landscape) and (min-width:560px) and (max-height:500px){#app #pbox{left:auto;right:0;width:min(42%,360px);transform:none;border-radius:22px 0 0 0;border-left:6px solid var(--rim);padding:10px calc(14px + env(safe-area-inset-right,0px)) calc(12px + var(--b)) 14px}#app #psay{font-size:15px}#app #phold,#app #pup{height:54px}#app #deep{left:calc(14px + var(--l))}#app #pcoin{right:calc(14px + env(safe-area-inset-right,0px))}}
+/* the closed shops, the paper and the street of the other places */
+#paper{box-shadow:0 0 0 100vmax #12161f}#app:has(#paper.on)>:is(header,#stall,#tray,#row,#shelf,nav){pointer-events:none}
+@media (orientation:landscape) and (min-width:560px){
+#door{display:grid;grid-template:minmax(0,1fr) auto auto minmax(0,1fr)/1fr 1fr}#app #door .front2{grid-area:1/1/5/2;width:100%;height:100cqh}#app #door.painted .front2{--w:min(46cqw,96cqh);--t:calc((100cqh - var(--w)*1.5)*.3);width:var(--w);justify-self:center}#app #dsay{grid-area:2/2;margin:0 auto;min-height:0}#app #dbtn{grid-area:3/2;padding-top:18px}#app #door .choose{grid-area:1/1/5/3}
+#app #street{--bh:14px;--pw:min(50cqw,calc(100cqh/1.5))}#app #street .sp{left:25%}#app #street .sbox{left:50%;top:0;min-height:0;border-top:0;border-left:6px solid var(--rim);border-radius:0;padding:62px 24px 24px;justify-content:center;gap:18px}
+}
