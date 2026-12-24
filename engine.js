@@ -89,10 +89,14 @@ function wish(S) {
 // A line nobody has said yet, or else the one that was said longest ago. No longer than most
 const mark = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 function unsaid(S, l, most = 999) { const o = l.filter(t => t.length <= most), q = o.length ? o : l, at = t => S.heard[mark(t)] || 0, m = Math.min(...q.map(at)), t = pick(q.filter(x => at(x) === m)); S.heard[mark(t)] = ++S.said; return t; }
+// Who may say it, and when: words that do not fit somebody (NOTBY), that are over for them (NOTNOW), or that are only true here for a while (WHILE)
+const may = (S, who, t, own) => { const P = here(S), b = (P.NOTBY || {})[who]; return !(b && !own && b.test(t)) && !((P.NOTNOW || {})[who] || []).some(([p, a, z, q]) => S.folk[p].step >= a && S.folk[p].step <= z && q.test(t)) && !(P.WHILE || []).some(([when, q]) => q.test(t) && !when(S)); };
+const only = (S, who, l, own) => l.filter(t => may(S, who, t, own)), orElse = (l, all) => l.length ? l : all;
+const anybody = (S, tag) => [...here(S).WANTS[tag], ...(here(S).MORE || []).filter(m => m[0](S)).flatMap(m => m[1][tag] || [])]; // MORE: what strangers say from then on
 // How somebody asks for a kind of thing: about what goes on this week, in their own words, or in words anybody could use
 function plea(S, who, tag, most) {
-  const P = here(S), own = ((P.PLEAS || {})[who] || {})[tag] || [], ev = S.ev && P.EVENTS[S.ev.i], week = ev && ev[1] === tag && (P.SEASON || {})[ev[0]];
-  return unsaid(S, week && Math.random() < .75 ? week : own.some(t => !S.heard[mark(t)]) && Math.random() < .8 ? own : [...own, ...P.WANTS[tag]], most);
+  const P = here(S), own = only(S, who, ((P.PLEAS || {})[who] || {})[tag] || [], 1), ev = S.ev && P.EVENTS[S.ev.i], week = ev && ev[1] === tag ? only(S, who, (P.SEASON || {})[ev[0]] || []) : [];
+  return unsaid(S, week.length && Math.random() < .75 ? week : own.some(t => !S.heard[mark(t)]) && Math.random() < .8 ? own : orElse([...own, ...only(S, who, anybody(S, tag))], P.WANTS[tag]), most);
 }
 // Can this be handed to anybody, does it answer what this one came for, and is there anything on the shelf that does
 const sells = (S, x) => !asleep(S, x) && !(LOST[x] && LOST[x][2]), suits = (v, x) => (BY[x].tags.includes(v.tag) || !!v.or && BY[x].tags.includes(v.or)) && (!v.also || BY[x].tags.includes(v.also));
@@ -146,7 +150,7 @@ function visitor(S, who, tag) {
   // a small job of their own, once: one of a few things will do. Never two that need something new at the same time
   if (!who && P.JOBS && S.sales >= 3 && !inn.some(v => v.job) && Math.random() < .36) {
     const hard = inn.some(v => !served(S, v)), o = {};
-    free.forEach(q => (P.JOBS[q.id] || []).forEach((j, n) => { if (!S.jobs[q.id + n] && j[1].some(x => far[x] <= (hard ? 0 : most))) (o[q.id] = o[q.id] || []).push(n); }));
+    free.forEach(q => (P.JOBS[q.id] || []).forEach((j, n) => { if (!S.jobs[q.id + n] && may(S, q.id, j[0], 1) && j[1].some(x => far[x] <= (hard ? 0 : most))) (o[q.id] = o[q.id] || []).push(n); }));
     const k = Object.keys(o); if (k.length) { const p = pick(k), n = pick(o[p]), j = P.JOBS[p][n]; S.folk[p].met = 1; return { p, tag: '', any: j[1], job: p + n, n, text: j[0], back: '', left: FULL + 4 }; }
   }
   if (!who) { // someone with a complaint comes first
@@ -165,7 +169,7 @@ function visitor(S, who, tag) {
     // later on they get particular: two things at once, from something you could have within two mixes
     if (!text && S.sales >= 20 && !inn.some(v => v.also) && Math.random() < Math.min(.4, S.sales / 200)) {
       const o = {}; for (const x in far) if (BY[x].tags.includes(tag) && !(x in S.back) && sells(S, x) && (!must || S.got[x])) BY[x].tags.forEach(t => { if (t !== tag && ALSO[t]) o[t] = (o[t] || 0) + 1; });
-      const p = Object.keys(o); if (p.length) { S.folk[who].met = 1; const also = pick(p); return { p: who, tag, also, text: (q => plea(S, who, tag, 127 - q.length) + ' ' + q)(unsaid(S, [ALSO[also], ...(P.ALSOS || {})[also] || []])), back: '', left: FULL + 2 }; }
+      const p = Object.keys(o); if (p.length) { S.folk[who].met = 1; const also = pick(p); return { p: who, tag, also, text: (q => plea(S, who, tag, 127 - q.length) + ' ' + q)(unsaid(S, orElse(only(S, who, [ALSO[also], ...(P.ALSOS || {})[also] || []]), [ALSO[also]]))), back: '', left: FULL + 2 }; }
     }
   }
   S.folk[who].met = 1;
@@ -314,7 +318,7 @@ function offer(S, i, id) {
   const p = PEOPLE.find(q => q.id === v.p);
   if (it.tags.includes(p.love)) f.love = 1; if (it.tags.includes(p.hate)) f.hate = 1;
   f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
-  const t = ['hot', 'booze'].find(q => it.tags.includes(q)) || as, af = (l => { const s = unsaid(S, l.map(a => a[1])); return l.find(a => a[1] === s); })([P.AFTER[t], P.AFTER2[t], ...(P.AFTERS || {})[t] || []]), guest = p.at !== S.place;
+  const t = ['hot', 'booze'].find(q => it.tags.includes(q)) || as, af = (l => { const o = orElse(l.filter(a => may(S, v.p, a[1])), l), s = unsaid(S, o.map(a => a[1])); return o.find(a => a[1] === s); })([P.AFTER[t], P.AFTER2[t], ...(P.AFTERS || {})[t] || []]), guest = p.at !== S.place;
   if (guest) ; else if (af === P.AFTER.hot) { f.home = 'burnt'; S.seen.look = v.p; } else if (f.home === 'burnt' && (it.tags.includes('shelter') || v.tag === 'shelter')) { f.home = 'new'; S.seen.look = v.p; } // look: somebody has something new to show in the village
   f.news = `${say('The {x}', id)} ${af[2]}.`; S.news[t] = (S.news[t] || 0) + 1;
   f.next = !guest && P.WANTS[af[0]] && Math.random() < .8 ? { tag: af[0], text: say(af[1], id), item: id, turn: S.turn + 1, ...af[3] && { or: af[3] } } : null;

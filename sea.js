@@ -1101,7 +1101,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       text: 'And now the weather for Saturday the thirteenth of August. Fine. Light breeze, good visibility. A good day to be outdoors.',
       then: 'Fine, light breeze, good visibility. Everybody has written it down. "That is word from land," says Skipper Bull. "That is what it sounds like." It is raining.'
     },
-    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold the line.' }
+    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold the line.', then: '"Four, was it?" says Skipper Bull. "Write that down. I had a cousin who hung up at number two."' }
   },
   CABLE: {
     tap: 'It was here before the jetty. The children dry their towels on it.',
@@ -1242,7 +1242,6 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   HAS: 'The {x} is on board.',
   EMPTY: 'There is room for something in the middle.',
   NETASK: 'They can let the {x} down in the net and look after it.',
-  NOTNOW: 'They are busy.',
   FISHING: 'They have gone fishing.',
   PLATES: 'There are three plates on the middle thwart. It looks nice.',
   SEARCH: 'Look under the thwart',

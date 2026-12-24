@@ -250,9 +250,10 @@ function quay() {
 /* ---------- the shift book ---------- */
 const clock = t => { const d = new Date(t); return `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')}`; };
 G.pages.shift = () => {
-  const S = G.S, H = here(S).SHIFT, on = shiftOpen(S), f = S.works.flour; let h = `<div class="leaf shiftbook">${H.page.map((t, n) => `<p class="hw${n < 4 ? 0 : n < 5 ? 1 : 2}">${t.replace('{n}', big(nightNo(S)))}</p>`).join('')}`;
+  const S = G.S, H = here(S).SHIFT, on = shiftOpen(S), f = S.works.flour; let h = `<div class="leaf shiftbook">${H.page.map((t, n) => `<p class="hw${n < 4 ? 0 : n < 5 ? 1 : 2}">${t.replace('{n}', big(nightNo(S)))}</p>`).join('')}${S.no ? `<p class="hw hw2">${here(S).LAMP.page[S.no - 1]}</p>` : ''}${H.first ? `<p class="hw3">${H.first[0]}</p>` : ''}`;
   if (on) { h += shifts(S).map(([a, b, c]) => `<p class="hw3${S.wage === 0 ? ' struck' : ''}">${H.row.replace('{from}', clock(a)).replace('{to}', clock(b)).replace('{c}', c)}</p>`).join('') + `<p class="dim">${H.sign}</p>`; if (rows(S) !== S.works.read) { S.works.read = rows(S); G.save(); G.on.floor(); } }
-  return ['The shift book', h + '</div>' + (on ? `<div class="bench selma"><span>${head('selma')}</span><p id="wsay" aria-live="polite">${f === 2 ? H.sure : H.selma}</p>${f ? '' : `<button class="flour" data-flour aria-label="Flour">${icon('Flour')}</button>`}</div><p class="sheetrow" style="justify-content:center">${S.wage === 0 ? `<button class="btn" data-wage="1">${H.back}</button>` : `<button class="btn" data-wage="0">${H.strike}</button><button class="btn" data-wage="2">${H.stand}</button>`}</p>` : '')];
+  if (!on && H.first) h += `<p class="dim">${H.sign}</p>`; const selma = t => `<div class="bench selma"><span>${head('selma')}</span><p id="wsay" aria-live="polite">${t}</p>`;
+  return ['The shift book', h + '</div>' + (on ? `${selma(f === 2 ? H.sure : H.selma)}${f ? '' : `<button class="flour" data-flour aria-label="Flour">${icon('Flour')}</button>`}</div><p class="sheetrow" style="justify-content:center">${S.wage === 0 ? `<button class="btn" data-wage="1">${H.back}</button>` : `<button class="btn" data-wage="0">${H.strike}</button><button class="btn" data-wage="2">${H.stand}</button>`}</p>` : H.first ? selma(H.first[1]) + '</div>' : '')];
 };
 const big = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
 

@@ -240,7 +240,7 @@ A thing is one line in `RAW`:
 
 The jokes are told straight. How to write them is in `VOICE.md`. In short: a line is what a certain person would say, and the joke sits inside the sentence and not in a short one after it. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
 
-**Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them.
+**Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them. `WHILE` (when, words) holds back what is only true for a time in that place, and `MORE` (when, lines for each tag) is what strangers say from then on. The engine reads all four in `may` and `anybody`, for every request, small job and aftermath, and `check.js` fails when somebody has nothing left to say or a rule hits nothing.
 
 ## Pictures
 

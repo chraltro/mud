@@ -126,6 +126,17 @@ with sync_playwright() as p:
                 ev("(performance.now=()=>window.__n=(window.__n||1e12)+1e5,document.querySelector('#scene').click())"); wait(60)
         def shut(): gone(); wait(400)
         ev("(()=>{const S=__game.S;for(const x of ['Electricity','Telephone','Engine','Wire','Switchboard','Socket'])delete S.got[x];S.bench={};S.works={q:{},done:{},next:0,min:0};['Socket','Magnet','Copper','Light bulb','Phone','Loudspeaker','Coffee','Bicycle','Television','Photo','Old record','Paperwork','Blues','Beer','Park','Modern art'].forEach(x=>S.got[x]=1);S.ev=null;S.coins=30000;PEOPLE.forEach(p=>{if(p.at==='city'&&S.folk[p.id])S.folk[p.id].met=1});document.querySelector('#grid').textContent='';__game.draw()})()"); wait(300)
+        # a thing from the village turns up under its real name, and that sentence has to be seen on every screen, whatever else the tray has to say
+        size = g.viewport_size; ev("window.__was=JSON.stringify(__game.S)")
+        for w, h in ((320, 568), (360, 640), (375, 667), (390, 664), (390, 760)):
+            g.set_viewport_size({'width': w, 'height': h}); wait(150); hid = []
+            for x in ev("Object.keys(here(__game.S).TWINS)"):
+                ev("x=>{const S=__game.S,k=Object.keys(R).find(k=>R[k]===x&&k.split('+').every(a=>a!==x)&&runs(S,k)),r=k||Object.keys(R).find(k=>R[k]===x);window.__k=(k||r).split('+');S.at.home.got[here(S).TWINS[x][0]]=1;delete S.seen['twin '+x];delete S.got[x];delete S.mixes[k||r];delete S.tried[k||r];__k.forEach(a=>S.got[a]=1);document.querySelector('#grid').textContent='';__game.reset();__game.draw();__k.forEach(a=>document.querySelector('.t[data-id=\"'+a+'\"]').click())}", x); wait(260); gone()
+                seen = ev("(()=>{const m=document.querySelector('#msg'),e=m.querySelector('.aha');if(!e)return 'missing';const a=e.getBoundingClientRect(),t=document.querySelector('#tray').getBoundingClientRect();return a.height>0&&a.bottom<=t.bottom+1&&a.top>=t.top-1?'':m.className+' '+Math.round(a.top-t.top)+' '+Math.round(a.bottom-t.bottom)})()")
+                if seen: hid.append(x + ' ' + seen)
+            if hid: print('    ', w, h, hid)
+            ok(f'what it is really called can be read, {w} by {h}', not hid)
+        g.set_viewport_size(size); ev("(()=>{const w=JSON.parse(__was),S=__game.S;for(const k in w)S[k]=w[k];document.querySelector('#grid').textContent='';__game.reset();__game.draw()})()"); wait(300)
         ok('the city is dark', ev("__game.app.classList.contains('unlit')&&document.querySelectorAll('.t.off').length>1")); n = ev("[__game.S.streak,__game.S.vis.map(v=>v.left).join()].join('|')")
         ev("(()=>{const S=__game.S;Object.assign(S.vis[0],{tag:'light',any:null,want:null,also:null,errand:undefined});__game.draw();document.querySelector('.t[data-id=\"Light bulb\"]').click();document.querySelector('.v').click()})()"); wait(300); ok('nobody buys what does not work', ev("!__game.S.sold['Light bulb']") and ev("[__game.S.streak,__game.S.vis.map(v=>v.left).join()].join('|')") == n); ev("document.querySelector('#w0').click()"); wait(1500)
         click('#alone'); click('[data-wpage]'); [click(f'[data-wput="{x}"]') for x in ('Bicycle', 'Magnet', 'Copper')]; click('[data-wtry]'); ok('a wrong idea gives a little light', 'pedalled' in text('#wsay') and ev("document.querySelectorAll('.leafy .slots button').length===2"))

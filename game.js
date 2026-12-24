@@ -174,7 +174,7 @@ function drawPurse() {
 }
 function msg(h, p, tip) {
   const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
-  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (tall()) c.add('tiny'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
+  m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (tall()) c.add('tiny'); if (tall() && m.querySelector('.aha')) c.add('named'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
   void m.offsetWidth; m.classList.add('sw');
 }
 // a thing that goes with itself says so; a first letter would send people looking for something they do not have
