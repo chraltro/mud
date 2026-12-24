@@ -55,15 +55,15 @@ const ACROSS = {
     open: ['People row over to Salt\'s shop with fresh fish and home again with fish that\'ll keep.', 'You and the light blink at each other across the water until it\'s late.', 'Salt writes down everything that people say to it, in a thin book that gets carried about all day.', 'Salt wants another street because the first one\'s worn through.', 'There\'s a chair for you in the basket. Salt thinks you should have one as well.']
   },
   night: {
-    who: 'dust', name: 'Dust', sign: 'the open shop', nobody: 'A word has been started on the counter. It stops after the first letter.',
-    first: ['At the end of the quay there is a shop. It is open. That is what is odd about it. The door stands open, the lamp is out, and nobody is in there.', 'It has the same sign as yours. The first word has been dusted off. There is a note on the door frame, so faded that you have to feel it with your fingers. Back in 5 minutes.'],
-    idle: ['Everything in there is covered in dust. It lies very evenly, as if somebody had taken care with it.', 'You breathe out. Something in the corner flinches.', 'Somebody has written on the counter with a finger. Shh.', 'You come in, and a draught comes in with you. The door moves a little. It does not dare to close.', 'You had the feeling that somebody was just about to say something.'],
+    who: 'dust', name: 'Dust', sign: 'the open shop', nobody: 'There\'s one letter in the dust on the counter, with room for the rest of the word behind it.',
+    first: ['There\'s another shop at the end of the quay. The odd thing about this one is that it\'s open, with the lamp out and not a soul in there.', 'It has the same sign as yours, with the first word dusted off. On the door frame there\'s a note so faded that you have to read it with your fingers: Back in 5 minutes.'],
+    idle: ['Everything in there is covered in dust, which is the same thickness all over, right out to the edges.', 'When you breathe out, the dust in the corner moves a little further in, out of your way.', 'Shh, it says in very small letters in the dust on the counter.', 'The door swings halfway shut in the draught that comes in with you.', 'For a moment after you\'ve said hello you think you\'re going to get an answer.'],
     steps: [
-      { when: shelf3(45), touch: 'still', ms: 9000, say: 'Somebody has written in the dust on the counter: STAND STILL.', after: 'The dust comes down. A line draws itself on the counter, and then another. HELL. It stops. It thinks. O.' },
-      { when: given3(2), say: 'On the counter it says: SOMEWHERE SOFT TO', any: [], no: 'It is still clean the next night. The letters have been drawn once more, a little deeper: SOFT', yes: 'The next night it is grey all over. It looks as if somebody has lain on it, very lightly, and turned over once.', pays: 60 },
-      { when: given3(5), say: 'It says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine'], no: 'You wait. The letters are blown away and written again, the same ones.',
-        yes: 'You put the sunshine on the counter. The dust gets up and turns round in it, slowly, like somebody dancing who thinks that nobody is watching. He is.', pays: 90 },
-      { when: given3(8), touch: 'still', ms: 21000, say: 'It says: SIT DOWN. DO NOT SNEEZE. THIS TAKES A WHILE.' }
+      { when: shelf3(45), touch: 'still', ms: 9000, say: 'In the dust on the counter it says: STAND STILL.', after: 'The dust comes down and something\'s being written on the counter. It takes a long time to get from HELL to the O.' },
+      { when: given3(2), say: 'On the counter it says: SOMEWHERE SOFT TO', any: [], no: 'It\'s still clean the next night, and the letters have been drawn once more, a little deeper: SOFT', yes: 'The next night it\'s grey all over, with a dent in the middle where something very light has lain down and turned over once.', pays: 60 },
+      { when: given3(5), say: 'Now it says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine'], no: 'You wait until the letters have blown away and the same ones are written again.',
+        yes: 'You put the sunshine on the counter. The dust gets up to dance in it, slowly, because it thinks that nobody is watching. He is.', pays: 90 },
+      { when: given3(8), touch: 'still', ms: 21000, say: 'The whole counter this time: SIT DOWN. DO NOT SNEEZE. THIS TAKES A WHILE.' }
     ],
     scene: S => [
       { text: 'You sit as still as something on a shelf. You are good at that.', hold: 1500 }, { text: 'It begins at the floor. Two small feet. It loses them again, and starts over.', hold: 1500, low: 1 },
@@ -73,7 +73,7 @@ const ACROSS = {
       { note: 'N.', text: 'It has drawn the signature on the counter, so as not to forget it. It is an N.' },
       { photo: 'kin_night', cam: [.5, .55, 1.6], text: 'It stays until somebody opens a window.', hold: 1800 }, { photo: 'kin_night', cam: null, cls: 'end', text: 'Then it comes back.', hold: 2600 }
     ],
-    open: ['There is somebody in the open shop now. If you look straight at it, there is not.', 'It has written GOOD EVENING on the counter. It took all evening.', 'Dust knows where everything is. It has been lying on it.', 'Somebody sneezed on the quay. You waited together until it was all there again.', 'It asks how long you have been here. It asks every night. It is a good question.']
+    open: ['There\'s a grey sort of person in the open shop now. You see it best if you look a little to one side.', 'It took Dust the whole evening to write GOOD EVENING on the counter.', 'If you\'ve lost something you can ask Dust, who\'s been lying on it.', 'You both had to wait for Dust to come down again after Einar had sneezed on his way past.', 'How long have you been here? Dust has told you on the counter every night, but not in numbers you can read.']
   }
 };
 
