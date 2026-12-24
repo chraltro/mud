@@ -32,7 +32,7 @@ function fx(kinds) {
   for (const k of kinds.split(' ')) {
     if (k === 'quake') { if (!calm) { app.classList.remove('quake'); void app.offsetWidth; app.classList.add('quake'); setTimeout(() => app.classList.remove('quake'), 900); } tone(52, 0, .9, 'triangle', .3, 34); buzz([40, 30, 80]); continue; }
     if (k === 'flicker') { app.classList.add('flicker'); setTimeout(() => app.classList.remove('flicker'), calm ? 300 : 900); continue; }
-    if (k === 'end') { app.classList.add('eclipse'); tone(70, 0, 2.4, 'triangle', .3, 38); buzz([200, 80, 200]); setTimeout(() => { app.classList.remove('eclipse'); msg('Wednesday', 'It is still Wednesday.'); }, 3200); continue; }
+    if (k === 'end') { app.classList.add('eclipse'); tone(70, 0, 2.4, 'triangle', .3, 38); buzz([200, 80, 200]); setTimeout(() => { app.classList.remove('eclipse'); msg('Wednesday', "Well, it's still Wednesday."); }, 3200); continue; }
     if (calm) continue;
     const d = document.createElement('div'); d.className = 'f-' + k;
     if (bits[k]) d.innerHTML = Array.from({ length: bits[k] }, (_, i) => `<i style="left:${rnd(-4, 100)}%;top:${k === 'wind' ? rnd(10, 85) + '%' : ''};animation-delay:${-rnd(0, 3)}s;--d:${rnd(.7, 1.4)};--c:${['#ffc928', '#f7f9fb', '#c9252d', '#1e4aa8'][i % 4]}"></i>`).join('');
@@ -76,7 +76,7 @@ G.on.begin = () => {
   el.innerHTML = `<span class="front"><img src="${SCENES.shutter}" alt="" decoding="sync"><span class="note hand">Back in<br>5 minutes<br>S.</span><span class="openup">Open up</span></span>`;
   paper(el.querySelector('img')).then(n => el.classList.add(n));
   if (inApp && !before && !$('have')) { el.insertAdjacentHTML('afterend', '<button id="have" class="btn">I have a shop already</button>'); $('have').onclick = () => { snd.pick(); G.show('more'); }; } // on an iPhone the home screen has a shop of its own, and the old one is still in Safari
-  el.onclick = () => { el.onclick = null; $('have')?.remove(); G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? 'You have done this before. So has he.' : 'You have a feeling you have done this before.'); else morning(); }, calm ? 0 : 900); };
+  el.onclick = () => { el.onclick = null; $('have')?.remove(); G.wake(); for (let i = 0; i < 9; i++) tone(rnd(90, 150), i * .07, .05, 'square', .06); bar(0, .7); el.classList.add('up'); S.seen.open = 1; G.save(); setTimeout(() => { el.hidden = true; app.classList.remove('shutting'); if (before) msg('', before.end ? "You've done this before, and so has he." : "You've got a feeling you've done this before."); else morning(); }, calm ? 0 : 900); };
 };
 // the note waits for the shutters it hangs on, and for the pen it is written with
 const inApp = navigator.standalone && /iPhone|iPad|Mac/.test(navigator.userAgent);
@@ -86,8 +86,8 @@ const DUE = { rain: () => outside(morning), hood: () => hood(morning), body: () 
 function morning() { const street = !$('street').hidden, msg = (h, t) => street ? G.later = t : G.msg(h, t);
   gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
-  if (a) { msg('', a.c ? `${a.text} ${a.c} coins in the till, counted twice.` : a.text); G.drawPurse(); }
-  if (d) { msg('', a && a.c ? `${a.c} coins in the till. ${d[1]}` : d[1]); d[2] && fx(d[2]); }
+  if (a) { msg('', a.c ? `${a.text} There are ${a.c} coins in the till, counted twice.` : a.text); G.drawPurse(); }
+  if (d) { msg('', a && a.c ? `There are ${a.c} coins in the till. ${d[1]}` : d[1]); d[2] && fx(d[2]); }
 }
 
 /* ---------- the floor ---------- */
@@ -109,7 +109,7 @@ G.on.hatch = () => {
   if (S.low.open) { if (s) G.drop(); return down(); }
   if (s === here(S).KEY) { G.drop(); return unlock(); }
   tone(110, 0, .08, 'triangle', .3, 70); $('hatch').classList.remove('knock'); void $('hatch').offsetWidth; $('hatch').classList.add('knock');
-  msg('', s ? 'It does not fit the lock.' : lineFor(here(S).HATCH)); if (s || S.sales < 4 || ++hits % 3) return;
+  msg('', s ? "That doesn't fit the lock." : lineFor(here(S).HATCH)); if (s || S.sales < 4 || ++hits % 3) return;
   setTimeout(() => { if (!free()) return; if (S.got.Tune && hits % 2) { melody(.34, { vol: .045 }); msg('', turn(ODD.hum)); } else { knock(); msg('', turn(ODD.knock)); } }, 900); // every third time something answers
 };
 $('hatch').addEventListener('click', G.on.hatch); $('parcel').addEventListener('click', () => { snd.pick(); msg('', lineFor(PARCEL)); });
@@ -120,8 +120,8 @@ function unlock() {
   scene([
     { pic: icon('Key'), text: 'It fits.', go: () => { tone(900, 0, .05, 'square', .06); tone(620, .16, .07, 'square', .07); } },
     { text: 'It was locked from the other side.', go: () => tone(60, 0, 1.6, 'triangle', .22, 40) },
-    { pic: pix('hatchopen'), text: 'There are steps. The air that comes up smells of wet wool and old paper. Nothing about it is unfriendly. It just knows you are there.' },
-    { text: 'You count them on the way down. Twelve.', go: () => { for (let i = 0; i < 12; i++) tone(130 - i * 5, i * .16, .09, 'triangle', .2); }, hold: 1500 }
+    { pic: pix('hatchopen'), text: "There are steps going down, and the air that comes up smells of wet wool and old paper. It's friendly enough, but it seems to know you're there." },
+    { text: 'You count them on the way down, and there are twelve.', go: () => { for (let i = 0; i < 12; i++) tone(130 - i * 5, i * .16, .09, 'triangle', .2); }, hold: 1500 }
   ], () => { G.save(); G.draw(); down(); });
 }
 
@@ -139,15 +139,15 @@ function breath(on) { // two low notes a hair apart, and something breathing slo
 const light = (x, y) => { const l = $('lamp'); if (l) l.style.transform = `translate3d(${x}px,${y}px,0)`; };
 const rest = () => { const h = $('hole')?.getBoundingClientRect(), b = C.getBoundingClientRect(); if (h) light(h.left - b.left + h.width / 2, h.top - b.top + h.height / 2); };
 // nobody is talking: because everything has been found, because somebody upstairs is waiting for something, or because the shelf is too short
-const still = S => { const L = lostHere(S), left = L.filter(x => !S.got[x]); return !left.length ? 'It is quiet. The rope hangs there. For once nobody has hold of the other end.' : L.some(x => S.got[x] && LOST[x][2] && !S.back[x]) ? `It is quiet. ${onward(S)}` : left.every(x => x === 'Sundry') ? 'It is quiet. One of them is still holding the rope, and he is far too heavy for one.' : here(S).DOWN.quiet; };
+const still = S => { const L = lostHere(S), left = L.filter(x => !S.got[x]); return !left.length ? "It's quiet, and for once there's nobody holding the other end of the rope." : L.some(x => S.got[x] && LOST[x][2] && !S.back[x]) ? `It's quiet. ${onward(S)}` : left.every(x => x === 'Sundry') ? "It's quiet, but there's still somebody holding the rope, and he's far too heavy for one." : here(S).DOWN.quiet; };
 const back = () => busy ? G.backs?.(back) : up(); // the button Back on an Android phone
 function down() {
   const S = G.S; if (!C.hidden) return; G.sky('cellar', '#020a1c'); G.backs?.(back); S.low.trips++; asks(S); G.save(); bait = lfam = null; busy = 0; dimmed = 0; const on = onward(S);
   C.innerHTML = `<div id="cave"><div class="bg" style="background-image:url(${SCENES['cellar_' + S.place] || SCENES.cellar})"></div><div id="eyes"><span class="stray">${fig('eyes2')}</span></div></div><div id="lamp"></div><div id="ltop"><button id="up">Up</button><p id="beam" class="hand">${here(S).DOWN.beam || "Where did you last see it?"}</p><b id="lcoin"></b></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="voices"></div><div id="lsay" aria-live="polite"></div><div id="lbox"><div id="lfams"></div><div id="lgrid"></div></div>`;
   C.hidden = false; void C.offsetWidth; C.classList.add('on'); breath(1); voices(); shelfBelow(); rest();
-  lsay(ready(S) ? 'The others have gone quiet.' : S.low.ask.length ? S.low.trips === 1 || !Object.keys(S.low.no).length && !found(S) ? here(S).DOWN.first : `${STEPS(S.low.trips)} ${on}` : still(S)); C.dataset.place = S.place; if (S.table && home(S) && !S.step13) lsay(STEP13.ask, `<button class="btn" data-deeper>${STEP13.button}</button>`);
+  lsay(ready(S) ? 'The others have all gone quiet.' : S.low.ask.length ? S.low.trips === 1 || !Object.keys(S.low.no).length && !found(S) ? here(S).DOWN.first : `${STEPS(S.low.trips)} ${on}` : still(S)); C.dataset.place = S.place; if (S.table && home(S) && !S.step13) lsay(STEP13.ask, `<button class="btn" data-deeper>${STEP13.button}</button>`);
 }
-function up() { G.backs?.(); G.sky('cellar', ''); breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', 'Twelve steps up.'); if (!G.S.end && G.S.low.trips % 5 === 3) { const t = [...document.querySelectorAll('.t')].slice(5, 20); t.length && t[G.S.low.trips * 7 % t.length].classList.add('turned'); } } // somebody has been at the shelf while you were down there
+function up() { G.backs?.(); G.sky('cellar', ''); breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', "And it's twelve steps up again."); if (!G.S.end && G.S.low.trips % 5 === 3) { const t = [...document.querySelectorAll('.t')].slice(5, 20); t.length && t[G.S.low.trips * 7 % t.length].classList.add('turned'); } } // somebody has been at the shelf while you were down there
 const lsay = (t, b = '') => { $('lsay').innerHTML = `<p>${t}</p>${b}`; $('lcoin').innerHTML = COIN + G.S.coins; };
 const look = {}, gaze = x => { if (look[x] === undefined) { const used = G.S.low.ask.filter(y => y !== x).map(y => look[y]); look[x] = [0, 1, 2, 3].map(n => (BY[x].i + n) % 4).find(n => !used.includes(n)); } return fig('eyes' + look[x]); }; // no two of them look alike
 function voices(hit) { // one of them is listened to, and what it says stands under the hole. The others are eyes, here and in the niches
@@ -172,22 +172,22 @@ function tie(id) {
   if (busy) return; if (bait === id) return go();
   bait = id; snd.pick(BY[id].fam); const h = $('hole').firstChild; h.className = 'bait'; h.innerHTML = icon(id); void h.offsetWidth; h.className = 'bait tied';
   C.querySelectorAll('.lt').forEach(t => t.classList.toggle('on', t.dataset.id === id));
-  const c = ropeCost(G.S); if (listening(G.S) && wasDown(G.S, listening(G.S), id)) return lsay(`<b>${id}?</b> That has been down already, and this one was not with it.`); lsay(`<b>${id}?</b> If you are right, it will hold on.`, `<button class="btn" data-go ${G.S.coins < c ? 'disabled' : ''}>Send it down ${COIN}${c}</button>`);
+  const c = ropeCost(G.S); if (listening(G.S) && wasDown(G.S, listening(G.S), id)) return lsay(`<b>${id}?</b> That's been down there already, and it wasn't the one.`); lsay(`<b>${id}?</b> If you're right, it'll grab hold of it.`, `<button class="btn" data-go ${G.S.coins < c ? 'disabled' : ''}>Send it down ${COIN}${c}</button>`);
 }
 // what a miss has taught, in plain words
-const TOLD = r => r.near ? 'But that was the right kind of thing.' : r.news === 'fam' ? 'The yellow line says what kind of thing it was.' : r.news === 'letter' ? 'Now you have the first letter as well.' : r.text;
+const TOLD = r => r.near ? "It's the right kind of thing, though." : r.news === 'fam' ? 'The yellow line tells you what kind of thing it was.' : r.news === 'letter' ? "And now you've got the first letter as well." : r.text;
 async function go() {
-  if (busy || !bait) return; const S = G.S, id = bait, r = lower(S, id), h = $('hole').firstChild; if (r.type === 'poor') return lsay(`The rope costs ${r.c}, and you have ${S.coins}.`); if (r.type === 'again') { snd.no(); return lsay(r.text); }
-  busy = 1; bait = null; if (r.type === 'sundry') { breath(0); return last(); } G.save(); lsay('Down.'); h.className = 'bait gone'; for (let i = 0; i < 6; i++) tone(210 - i * 22, i * .13, .06, 'triangle', .13); await wait(calm ? 500 : 1500); if (C.hidden) return;
-  if (r.type === 'none') { h.className = 'bait back'; tone(120, 0, .2, 'triangle', .16, 90); voices(r.hit); lsay(`<b>${say('It was not the {x}.', id)}</b> ${TOLD(r)}`); lfam = null; shelfBelow(); if (r.news) $('lbox').scrollTop = 0; await wait(500); h.className = 'bait'; h.innerHTML = ''; busy = 0; maybeDark(); return; }
-  $('hole').classList.add('tight'); buzz([60, 40, 120]); tone(64, 0, 1.1, 'triangle', .3, 50); lsay(r.type === 'tug' ? 'The rope goes tight.' : r.other ? 'It was not for this one. But somebody else is holding on.' : here(G.S).DOWN.up[0]); await wait(r.type === 'tug' ? 2600 : r.other ? 1900 : 1100); $('hole').classList.remove('tight'); h.className = 'bait'; h.innerHTML = ''; busy = 0; if (C.hidden) return;
+  if (busy || !bait) return; const S = G.S, id = bait, r = lower(S, id), h = $('hole').firstChild; if (r.type === 'poor') return lsay(`The rope costs ${r.c}, and you've only got ${S.coins}.`); if (r.type === 'again') { snd.no(); return lsay(r.text); }
+  busy = 1; bait = null; if (r.type === 'sundry') { breath(0); return last(); } G.save(); lsay('Down it goes.'); h.className = 'bait gone'; for (let i = 0; i < 6; i++) tone(210 - i * 22, i * .13, .06, 'triangle', .13); await wait(calm ? 500 : 1500); if (C.hidden) return;
+  if (r.type === 'none') { h.className = 'bait back'; tone(120, 0, .2, 'triangle', .16, 90); voices(r.hit); lsay(`<b>${say("It wasn't the {x}.", id)}</b> ${TOLD(r)}`); lfam = null; shelfBelow(); if (r.news) $('lbox').scrollTop = 0; await wait(500); h.className = 'bait'; h.innerHTML = ''; busy = 0; maybeDark(); return; }
+  $('hole').classList.add('tight'); buzz([60, 40, 120]); tone(64, 0, 1.1, 'triangle', .3, 50); lsay(r.type === 'tug' ? 'The rope goes tight.' : r.other ? "It wasn't for this one, but somebody else has got hold of it." : here(G.S).DOWN.up[0]); await wait(r.type === 'tug' ? 2600 : r.other ? 1900 : 1100); $('hole').classList.remove('tight'); h.className = 'bait'; h.innerHTML = ''; busy = 0; if (C.hidden) return;
   if (r.type === 'tug') { lsay(r.text); return shelfBelow(); }
-  const own = LOST[r.item][2]; lfam = null; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? ' Somebody in the village has lost this. They will come into the shop and ask for it.' : ' There is no name on it, so you can sell it.'), then: () => { voices(); shelfBelow(); $('lbox').scrollTop = 0; lsay(S.low.ask.length ? `The rope is a little longer now, and costs ${ropeCost(S)}. Tap what you think this one was with.` : still(S)); } }); melodyBit();
+  const own = LOST[r.item][2]; lfam = null; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? " It belongs to somebody in the village, who'll come into the shop and ask for it." : " There's no name on it, so it's yours to sell."), then: () => { voices(); shelfBelow(); $('lbox').scrollTop = 0; lsay(S.low.ask.length ? `The rope's a bit longer now, so it costs ${ropeCost(S)}. Tap what you think this one was with.` : still(S)); } }); melodyBit();
 }
 const melodyBit = () => { bar(found(G.S) % 8, .5, .2, { dark: 1, vol: .1 }); };
 // once in a while the light goes, and something has changed places
 // The light goes, and afterwards two of them sit in the wrong hole in the wall. In the list nobody moves, and the next tap puts them back
-function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay('The light went.'); setTimeout(() => { if (!C.hidden) { const o = L.ask.filter(x => x !== L.on); voices(); const [a, b] = o.map(x => $('eyes').querySelector(`[data-v="${x}"]`)); if (a && b) [a.className, b.className] = [b.className, a.className]; } }, 700); setTimeout(() => { if (C.hidden) return; C.classList.remove('out'); breath(1); lsay('There. Everything is where it was. Nearly.'); busy = 0; }, 2600); }, 700); }
+function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay("The light's gone out."); setTimeout(() => { if (!C.hidden) { const o = L.ask.filter(x => x !== L.on); voices(); const [a, b] = o.map(x => $('eyes').querySelector(`[data-v="${x}"]`)); if (a && b) [a.className, b.className] = [b.className, a.className]; } }, 700); setTimeout(() => { if (C.hidden) return; C.classList.remove('out'); breath(1); lsay("There, it's back, and everything's where it was. More or less."); busy = 0; }, 2600); }, 700); }
 C.addEventListener('click', e => { const v = e.target.closest('[data-v]'); if (v) return listen(v.dataset.v); const t = e.target.closest('button'); if (!t) return; if ('deeper' in t.dataset) return G.on.deeper(); if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lbox').scrollTop = 0; } });
 for (const ev of ['pointermove', 'pointerdown', 'touchmove']) C.addEventListener(ev, e => { const p = e.touches ? e.touches[0] : e, b = C.getBoundingClientRect(); light(p.clientX - b.left, p.clientY - b.top); }, { passive: true });
 
@@ -196,13 +196,13 @@ const over = (k, f) => then => { const S = G.S; S.seen.due = k; G.save(); f(S, (
 const hood = over('hood', (S, done) => {
   const him = (e, m) => { LOOK.nob = 1; return FIGSHEET ? fig(e) : head('stranger', m); };
   scene([
-    { text: 'You hold out your hands. There is nothing in them.' }, { pic: cell(FACESHEET, 15), text: 'He takes it. He turns it over. "It fits," he says.' }, { text: 'He takes down the hood.', go: () => tone(58, 0, 1.8, 'triangle', .24, 40), hold: 900 },
-    { cls: 'black', text: '', hold: 1100 }, { pic: him('hood0', 0), text: 'There is nobody under it.', go: () => buzz([30, 60, 30]) }, { pic: him('hood', 0), text: 'Then two eyes open, about where you would expect them.', go: () => bar(0, 0, .3, { dark: 1 }) },
-    { pic: him('hood', 0), text: '"He made me first," says Nobody. "He remembered the breath. He forgot the rest."' }, { pic: him('hoodhappy', 1), text: '"I have been to every party in this village. I am all over your book. Look me up."' }
-  ], () => done('Nobody', 'He is all over your book. Look him up.'));
+    { text: 'You hold out your hands to him, with nothing in them.' }, { pic: cell(FACESHEET, 15), text: 'He takes it and turns it over. "It fits," he says.' }, { text: 'Then he takes down the hood.', go: () => tone(58, 0, 1.8, 'triangle', .24, 40), hold: 900 },
+    { cls: 'black', text: '', hold: 1100 }, { pic: him('hood0', 0), text: 'There is nobody under it.', go: () => buzz([30, 60, 30]) }, { pic: him('hood', 0), text: "Then two eyes open, about where you'd expect them.", go: () => bar(0, 0, .3, { dark: 1 }) },
+    { pic: him('hood', 0), text: '"He made me first," says Nobody. "He remembered the breath and forgot the rest."' }, { pic: him('hoodhappy', 1), text: '"I have been to every party in this village, and if you look me up you will find me all over your book."' }
+  ], () => done('Nobody', "You'll find him all over your book, if you look him up."));
 });
 G.on.nothing = i => { nothing(G.S, i); hood(); };
-const moved = over('body', (S, done) => { const b = icon(S.body); scene([{ pic: b, text: 'He climbs in. It takes a while to find the sleeves.' }, { pic: b, move: 'wave', text: BODY[S.body], go: () => bar(1, 0, .24) }, { pic: b, text: '"There was one before you who could not hold anything," he says. "Now there are two of us who can hold a rope."' }, { text: '"He is still down there, you know. He said five minutes. I was standing right there."' }], () => done('', 'There is one voice left in the cellar.')); });
+const moved = over('body', (S, done) => { const b = icon(S.body); scene([{ pic: b, text: 'He climbs in, and it takes him a while to find the sleeves.' }, { pic: b, move: 'wave', text: BODY[S.body], go: () => bar(1, 0, .24) }, { pic: b, text: '"There was one before you who could not hold anything," he says, "but now there are two of us who can hold a rope."' }, { text: '"He is still down there, you know. I was standing right beside him when he said five minutes."' }], () => done('', "There's one voice left in the cellar.")); });
 G.on.nobody = r => G.S.body === r.item ? moved() : G.reveal({ face: 'stranger', title: 'Nobody', name: r.item, line: r.line });
 
 /* ---------- five minutes ---------- */
@@ -210,25 +210,25 @@ const years = () => { const d = new Date(); return d.getFullYear() - 1887 - (d.g
 function last() {
   const S = G.S, b = icon(S.body), him = pix('sundry', 'Sundry');
   scene([
-    { pic: icon('Mud'), move: 'sink', text: 'You tie on the mud. It goes down for a long time.', hold: 1600 }, { text: 'The rope goes tight.', go: () => { tone(60, 0, 1.4, 'triangle', .32, 46); buzz([80, 60, 160]); }, hold: 900 }, { text: 'You pull. It is far too heavy for one.' },
-    { pic: b, text: 'Nobody takes hold of the rope behind you.', hold: 900 }, { pic: b, move: 'pull', text: 'You pull.' }, { cls: 'black', text: 'Somebody is on the stairs. He stops on every step.', go: () => { for (let i = 0; i < 12; i++) tone(70 + i * 5, i * .42, .12, 'triangle', .3); }, hold: 5200 },
-    { pic: pix('sundrylamp', 'Sundry'), text: '"I found the string," he says.', hold: 1200 }, { pic: him, text: 'He looks at the shelves. He looks at the awning. He looks at you for a long time.' }, { pic: him, text: '"You kept it open," he says.', hold: 1200 },
-    { pic: pix('lampout', 'Candle'), text: '"I locked it behind me, so nothing down there could come up to you. Then the lamp went out again."' }, { pic: him, text: 'He asks what year it is. You show him. He sits down on the top step.' },
-    { pic: pix('parcel', 'Sundry'), text: 'After a while he gets up and takes the parcel from the floor.' }, { pic: pix('parceltied', 'Sundry'), text: 'He ties the string round it. He does it properly, with a bow.', go: () => bar(2, 0, .3) }, { pic: him, text: '"It was your birthday," he says. "I only went down for the string."', hold: 1200 },
-    { pic: pix('parceltied', 'Sundry'), text: '"There is a name on it. Can you read it? You used to know it. It is over your head."', go: naming, hold: 1e9 },
-    { cls: 'warm', title: 'Mud', text: '"Yes," he says. "I made you on a wet Tuesday. I had nobody to talk to."', go: () => { [0, 4, 7, 12, 16].forEach((n, i) => box(hz(n - 12), i * .09, 2.4, .13)); }, hold: 1500 },
-    { cls: 'warm', pic: b, text: '"You had me," says Nobody.' }, { cls: 'warm', pic: fig('boots', S.got['The other boot'] ? 'The other boot' : 'Sundry'), text: S.got['The other boot'] ? 'There is a boot in the parcel. A yellow one. You have had the other one on the shelf for a while.' : 'There are boots in the parcel. Yellow ones.' },
-    { cls: 'warm', pic: him, text: '"So you can go out when it rains," he says.' }, { cls: 'warm', text: 'You made the rain. You have never stood in it.', hold: 1200 },
+    { pic: icon('Mud'), move: 'sink', text: 'You tie on the mud and let it go, and it goes down for a long time.', hold: 1600 }, { text: 'The rope goes tight.', go: () => { tone(60, 0, 1.4, 'triangle', .32, 46); buzz([80, 60, 160]); }, hold: 900 }, { text: "You pull, but it's far too heavy for one." },
+    { pic: b, text: 'Nobody takes hold of the rope behind you.', hold: 900 }, { pic: b, move: 'pull', text: 'You pull again.' }, { cls: 'black', text: "Somebody's coming up the stairs, and he stops on every step.", go: () => { for (let i = 0; i < 12; i++) tone(70 + i * 5, i * .42, .12, 'triangle', .3); }, hold: 5200 },
+    { pic: pix('sundrylamp', 'Sundry'), text: '"I found the string," he says.', hold: 1200 }, { pic: him, text: 'He looks at the shelves and the awning, and then he looks at you for a long time.' }, { pic: him, text: '"You kept it open," he says.', hold: 1200 },
+    { pic: pix('lampout', 'Candle'), text: '"I locked it behind me so that nothing down there could come up to you, and then the lamp went out again."' }, { pic: him, text: 'He asks what year it is. When you show him, he sits down on the top step.' },
+    { pic: pix('parcel', 'Sundry'), text: 'After a while he gets up and takes the parcel from the floor.' }, { pic: pix('parceltied', 'Sundry'), text: 'He ties the string round it, properly, with a bow on top.', go: () => bar(2, 0, .3) }, { pic: him, text: '"It was your birthday," he says, "and I only went down for the string."', hold: 1200 },
+    { pic: pix('parceltied', 'Sundry'), text: '"There\'s a name on it. Can you read it? You used to know it, and it\'s up there over your head."', go: naming, hold: 1e9 },
+    { cls: 'warm', title: 'Mud', text: '"Yes," he says. "I made you one wet Tuesday because I had nobody to talk to."', go: () => { [0, 4, 7, 12, 16].forEach((n, i) => box(hz(n - 12), i * .09, 2.4, .13)); }, hold: 1500 },
+    { cls: 'warm', pic: b, text: '"You had me," says Nobody.' }, { cls: 'warm', pic: fig('boots', S.got['The other boot'] ? 'The other boot' : 'Sundry'), text: S.got['The other boot'] ? "There's a yellow boot in the parcel, and you've had the other one on the shelf for a while." : "There's a pair of boots in the parcel, yellow ones." },
+    { cls: 'warm', pic: him, text: '"So you can go out when it rains," he says.' }, { cls: 'warm', text: "You made the rain, but you've never stood in it.", hold: 1200 },
     ...rain(S)
   ], indoors());
 }
 // from the moment you go out the ending has happened, and the rest of it is owed
-const indoors = then => () => { delete G.S.seen.due; G.save(); C.hidden ? G.draw() : up(); msg('', 'He has gone to find you a chair.'); then && then(); }, outside = then => scene(rain(G.S), indoors(then));
+const indoors = then => () => { delete G.S.seen.due; G.save(); C.hidden ? G.draw() : up(); msg('', "He's gone to find you a chair."); then && then(); }, outside = then => scene(rain(G.S), indoors(then));
 const rain = S => [
     { cam: [.46, .64, 2.7], cls: 'rainy', text: 'You go out.', go: () => { if (!S.end) ending(S); S.seen.due = 'rain'; G.save(); melody(.46, { chords: 1, whole: 1, vol: .14, len: 1.6 }, .4); }, hold: 2600 },
-    { cam: [.46, .61, 3.3], cls: 'rainy', text: 'Nothing comes off.', hold: 2200 }, { cam: [.1, .295, 2.5], cls: 'rainy', text: '"Morning, Mud," says Gudrun.', hold: 1500 }, { cam: [.23, .285, 2.7], cls: 'rainy', text: '"Morning, Mud," says Anton, as if he had always known.', hold: 1100 },
-    { cam: [.19, .65, 2.5], cls: 'rainy', text: '"Are you allowed to sit down now?" says Little Ida.', hold: 1500 }, { cam: [.76, .73, 2.5], cls: 'rainy', text: S.goose ? 'The goose goes by. It does not mention the coins.' : 'A goose goes by. Nobody has invited it.', hold: 1500 },
-    { cam: [.5, .39, 2.1], cls: 'rainy', text: 'Nobody waves. He has put the cloak back on for the occasion.', hold: 1800 }, { cam: null, cls: 'rainy end', text: `Open. ${years()} years and five minutes.`, hold: 4200 }
+    { cam: [.46, .61, 3.3], cls: 'rainy', text: 'Nothing comes off.', hold: 2200 }, { cam: [.1, .295, 2.5], cls: 'rainy', text: '"Morning, Mud!" shouts Gudrun.', hold: 1500 }, { cam: [.23, .285, 2.7], cls: 'rainy', text: '"Morning, Mud," says Anton, as if he\'d known all along.', hold: 1100 },
+    { cam: [.19, .65, 2.5], cls: 'rainy', text: "Little Ida asks if you're allowed to sit down now.", hold: 1500 }, { cam: [.76, .73, 2.5], cls: 'rainy', text: S.goose ? "The goose goes by and doesn't mention the coins." : "A goose goes by as well, though it wasn't invited.", hold: 1500 },
+    { cam: [.5, .39, 2.1], cls: 'rainy', text: "Nobody waves to you, and he's put his cloak back on for the occasion.", hold: 1800 }, { cam: null, cls: 'rainy end', text: `Open again, after ${years()} years and five minutes.`, hold: 4200 }
 ];
 let asking = 0;
 function naming() { asking = 1; app.classList.add('naming'); setTimeout(() => { if (asking) $('scene').querySelector('p').textContent = '"Look up," he says. "I painted it myself."'; }, 9000); }
@@ -236,10 +236,10 @@ function naming() { asking = 1; app.classList.add('naming'); setTimeout(() => { 
 let taps = 0;
 $('shopsign').addEventListener('click', e => {
   const w = e.target.closest('span')?.id, s = $('shopsign'), S = G.S;
-  if (asking) { if (w === 'nMud') { asking = 0; app.classList.remove('naming'); $('nMud').classList.add('known'); return step(1); } if (w === 'nSun') { snd.no(); $('scene').querySelector('p').textContent = '"No," he says. "That one is me."'; } return; }
-  if (!$('scene').className) { tone(700, 0, .3, 'triangle', .08); s.classList.remove('swing'); void s.offsetWidth; s.classList.add('swing'); if (++taps % 6 === 5) { s.classList.add('loose'); snd.no(); S.seen.nail = 1; G.save(); msg('', S.end ? 'One nail let go. He says he will fix it in five minutes. You look at each other.' : 'One nail let go. The paint under the first word is newer than the rest. It used to say only Sundry.'); } else if (s.classList.contains('loose')) { s.classList.remove('loose'); msg('', 'You hang it straight. It has been over your head the whole time.'); } }
+  if (asking) { if (w === 'nMud') { asking = 0; app.classList.remove('naming'); $('nMud').classList.add('known'); return step(1); } if (w === 'nSun') { snd.no(); $('scene').querySelector('p').textContent = '"No," he says, "that one\'s me."'; } return; }
+  if (!$('scene').className) { tone(700, 0, .3, 'triangle', .08); s.classList.remove('swing'); void s.offsetWidth; s.classList.add('swing'); if (++taps % 6 === 5) { s.classList.add('loose'); snd.no(); S.seen.nail = 1; G.save(); msg('', S.end ? "One of the nails has let go. He says he'll fix it in five minutes, and you look at each other." : "One of the nails has let go. The paint under the first word is newer than the rest, so it must've said only Sundry once."); } else if (s.classList.contains('loose')) { s.classList.remove('loose'); msg('', "You hang it straight again. It's been over your head this whole time."); } }
 });
-$('purse').addEventListener('click', () => { if (G.open || step) return; snd.coin(); msg('', Math.random() < .03 ? 'You flip a coin. It lands on its edge. You leave it.' : Math.random() < .5 ? 'You flip a coin. Heads.' : 'You flip a coin. Tails.'); });
+$('purse').addEventListener('click', () => { if (G.open || step) return; snd.coin(); msg('', Math.random() < .03 ? 'You flip a coin and it lands on its edge, so you leave it there.' : Math.random() < .5 ? 'You flip a coin and get heads.' : 'You flip a coin and get tails.'); });
 
 /* ---------- small secrets. Nothing here happens by itself: it answers a tap ---------- */
 for (const ev of ['touchend', 'click']) addEventListener(ev, G.wake, { once: true, capture: true });
@@ -279,6 +279,6 @@ document.body.addEventListener('touchstart', () => {}, { passive: true }); // wi
 $('body').addEventListener('click', e => { const h = e.target.closest('[data-hung]')?.dataset.hung; if (h && SCENES[h] && !step) { snd.pick(); scene([{ photo: h, cam: null, cls: h === 'finale' ? 'rainy end' : 'end', text: '' }]); } }); // a picture in the book can be looked at
 
 Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, camera, hz, TUNES }); G.scene = scene; G.up = up; G.finale = last; G.down = down;
-console.log('%cBack in 5 minutes. S.', 'font:28px cursive;color:#1e4aa8'); console.log('You are looking behind the shelf. Nobody comes here.');
+console.log('%cBack in 5 minutes. S.', 'font:28px cursive;color:#1e4aa8'); console.log("You're looking behind the shelf. Nobody ever comes here.");
 if ('serviceWorker' in navigator && location.protocol === 'https:') later(() => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
