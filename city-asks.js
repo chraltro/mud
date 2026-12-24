@@ -24,7 +24,7 @@ Object.assign(PLACE.city, {
       trouble: ["A man drove over my hat on purpose. I hope he gets into difficulties.", "My sister got the medal this year. Could something happen to it?"],
       money: ["I've had a fine from my own sister. I want to put the money in her hand.", "I'm short of money. People think we get to keep some of the fines."],
       official: ["The drivers ask me who says so. I'd like a paper I can hold up.", "I've lost my badge, and now I'm only a woman shouting at a van."],
-      excuse: ["I've parked wrong myself. What do people usually come up with?", "I need an excuse for my sister. She checks."],
+      excuse: ["I've parked wrong myself. What do people usually come up with?", "I need an excuse that'll stand up to my sister, because she checks."],
       sweet: ["I've run out of the sweets I give the children when their father gets a fine.", "Do you have the kind of toffee a boy gave me once when he said sorry?"]
     },
     osman: {
@@ -34,7 +34,7 @@ Object.assign(PLACE.city, {
       light: ["There's a key on the floor of the taxi and I can't see it.", "I took a gentleman to the wrong door because I couldn't see the numbers in the dark."],
       clean: ["What does one clean a back seat with?", "The mats need a wash. I drove a fishing club home."],
       scary: ["Some of the young ones want to be frightened on the way home, and I don't know how one does it.", "She'd like him to hold her hand, she told me. What would frighten a man that size?"],
-      loud: ["I say we're here, and they sleep on. I could do with being a bit louder.", "There's only a whisper left in my horn."],
+      loud: ["I say we're here, and they sleep on. I could do with being a bit louder.", "The horn in my taxi's down to a whisper, and I need something a cyclist would hear."],
       pretty: ["There's a lady who cries all the way home. I'd like her to have something nice to look at.", "I want flowers in the car tomorrow, because I'm driving a young man to ask a question."],
       travel: ["A lady asked me to drive her to the sea, but I'd need something that goes further than the taxi.", "I'd like to go somewhere myself."],
       shelter: ["One gentleman pays me to sit in the taxi till the rain's over, and I'd like to get him under a roof.", "It's raining on the driver's seat."],
@@ -69,7 +69,7 @@ Object.assign(PLACE.city, {
       heal: ["I've burned my tongue and I can't argue.", "He explained my own subject to me. Have you anything for a headache?"],
       shiny: ["The coffee machine has been polished and now I'm the dull one.", "It says glitter on the invitation, which I take to be an instruction, and I don't own any."],
       music: ["We've got one tune in the café and I've pointed out that there are others.", "One customer holds that silence is music. I'd like to play him some music."],
-      trouble: ["The students agree about everything. What starts a quarrel?", "My landlord says I've got a point. I don't want a point, I want him to have a problem."],
+      trouble: ["The students agree about everything. What starts a quarrel?", "My landlord agrees about the damp and does nothing, so I'd like him to have some trouble."],
       money: ["I don't believe in money, but the landlord does and he's got the keys.", "How do people get hold of money, in general?"],
       official: ["The inspector wants a certificate and I've offered him my reasoning.", "The library's only given me a guest card. I want a real one, with a number."],
       excuse: ["What's a better thing to tell the boss than that I was reading?", "What would get me out of a wedding that I've already told them is a mistake?"],
@@ -97,7 +97,7 @@ Object.assign(PLACE.city, {
       money: ["I'm confident about the invoice. Could I borrow some money?", "We don't talk about money. I would, if you had some."],
       official: ["It says partner on my card. I printed it myself. Can it be made more official?", "What papers do other people have? They'd like to see mine."],
       excuse: ["What do you say when you haven't read it and you're the one who wrote it?", "We've missed a deadline and it's been noticed. What can we agree on that happened?"],
-      sweet: ["I've promised cake because there's bad news after lunch.", "We'd like to get back to when my mother put a biscuit in with my lunch."]
+      sweet: ["I've promised cake because there's bad news after lunch.", "We'd like to get back to the biscuit my mother used to put in with my lunch."]
     },
     fru_lie: {
       build: ["I want to put up a wall in the bedroom, a thin one.", "It's hammering above me and sawing below. What would I start with, if I wanted to build something?"],
@@ -142,7 +142,7 @@ Object.assign(PLACE.city, {
       shiny: ["The magpie only comes over for things that glitter, and I haven't met her yet.", "The birds miss the brass button I had on this coat, and they'd like another that shines."],
       music: ["There used to be a band in the park on Sundays.", "One of them's going round and round out there, and she wants something to dance to."],
       trouble: ["He kicked at one of my birds! I'd want him to have a bad day.", "The bank's put spikes on the ledge where they sit. Could something go a little wrong for the bank?"],
-      money: ["The baker wants paying for his old bread now and I've got nothing but the bread.", "I never think about money, and now I haven't any."],
+      money: ["The baker wants paying for his old bread now and I've got nothing but the bread.", "I went for bread, for the birds, and there was no money left in the jar."],
       official: ["Do you need a paper for sitting on a bench? I've been asked for mine.", "The pigeons live here. I'd like the town hall to put its name to that."],
       excuse: ["My niece has asked me for Sunday. I can't leave the birds, and I can't tell her that.", "I said I'd only be out a moment. What shall I tell them at home?"],
       sweet: ["I used to get a peppermint for sitting still.", "Is there a bun with sugar on? The birds can have the outside."]
@@ -166,14 +166,14 @@ Object.assign(PLACE.city, {
       shiny: ["I've turned my neck green with this chain. Have you got one that goes on shining?", "I want something that glitters over the hatch."],
       music: ["They're standing there reading the prices! Put some music on!", "My hands go faster with music."],
       trouble: ["The hot dog man asks my queue if they've seen his cat. What can I do to him?", "He sent back the sauce! What's the worst that could happen to him?"],
-      money: ["Tomorrow, they say, I'll pay tomorrow. The meat was today.", "I'm out of coins and he's only got a big one."],
+      money: ["They all say they'll pay tomorrow, and I've got to pay for the meat today.", "I'm out of coins and he's only got a big one."],
       official: ["He says my onions need a certificate. Onions! What do I show him?", "The town hall's eating here tonight. I want a diploma on the wall."],
       excuse: ["Nearly ready, I said, and I've forgotten his order! What do I blame?", "How do I get out of dinner at my cousin's new restaurant? I said I'd come, and then I smelt it."],
       sweet: ["The students want dessert and all I've got is onion.", "There's a girl crying into my napkins. Chocolate, quick!"]
     },
     milo: {
       build: ["I'm putting a second floor on my office, which is a box, and I've run out of box.", "What can I build a stall with?"],
-      warm: ["My staff are freezing and they want extra for it.", "This jacket was my brother's and the wind gets in it."],
+      warm: ["My staff want extra for standing there freezing, and it'd be cheaper to warm them up.", "This jacket was my brother's and the wind gets in it."],
       drink: ["I buy one drink from you, I sell it in the queue for double and you get the cup back. All right?", "Can I have something to drink and pay on Friday?"],
       light: ["Mum thinks I go home when it gets dark. I'm going to need a light of my own.", "Do you have a really small light?"],
       clean: ["I've got to be clean by supper or she looks in my pockets.", "Which soap does hands, neck and marbles?"],
@@ -213,7 +213,7 @@ Object.assign(PLACE.city, {
       heal: ["I was shown out by way of the stairs. What do you have for an elbow?", "I've got cramp in my writing hand and three pages to go."],
       shiny: ["I've seen his bills. He likes anything that glitters. What have you got?", "I'm going to the gala as a guest, for once, and I'd better sparkle."],
       music: ["Could you put some music on? I've got to ask her something the next table can't hear.", "I heard a tune through a wall one night. I'd like to hear it played properly."],
-      trouble: ["There hasn't been one scandal on the council. That can't be right.", "He told me he didn't want any trouble, and I hadn't even said there was any to be had."],
+      trouble: ["Is it true that there hasn't been a single scandal on the council? I need one before the deadline.", "He told me he didn't want any trouble, and I hadn't even said there was any to be had."],
       money: ["The paper pays by the line and I write short.", "What does it cost to get into that club? And could you lend it to me?"],
       official: ["What does a paper look like that says I may read the rest of the papers?", "He says it's only a rumour if it hasn't got a stamp on it."],
       excuse: ["I wasn't supposed to be on that roof. What would you say I was doing there?", "My editor wanted it yesterday. What happened to it?"],
@@ -227,7 +227,7 @@ Object.assign(PLACE.city, {
       clean: ["The drain came up and I went down. What gets that off?", "There's lime in the tank and soot in the flue and I've got both of them on me."],
       scary: ["The tenants come down and ask me when. What do I hang on the door to scare them off?", "I told the boys on the banister about the screws, and they liked that. What does scare them?"],
       loud: ["I tap on the pipe when I turn the water off, and they don't hear it on the top floors.", "What makes a noise like a man working?"],
-      pretty: ["The tenants want the hall to look nice. I've told them it's got a floor.", "That crack wants filling and I'm out of filler. We'll have to hang a picture there."],
+      pretty: ["The tenants want the hall to look nice, and it's full of meters. What do people put up?", "That crack wants filling and I'm out of filler. We'll have to hang a picture there."],
       travel: ["The part's lying at the depot out past the ring road, and I'd need something that goes there.", "There's a tenants' meeting tonight. What would get me out of town before it?"],
       shelter: ["I can't put the ceiling back without a beam. Where can a family stay dry until I've got one?", "Can I stand somewhere dry? The roof's all right, it's the gutter that does it."],
       eat: ["I'd need food I can hold in one hand, because the other one's on the valve.", "A tenant's asked me to dinner, so it'll be about the tap, and I'd rather eat first."],
@@ -320,12 +320,12 @@ Object.assign(PLACE.city, {
       warm: ["I've burnt the easel. What else is warm?", "I painted my only blanket. I'm cold."],
       drink: ["I've been advised to drink something other than turpentine.", "I'm told one should drink with critics."],
       light: ["Shadow needs a source of light. I read that, and I've only got a north wall.", "I painted all night and in the morning it was the table, so I'll be needing a light."],
-      clean: ["I've explained to my mother that dirt is a statement. She says wash.", "What takes oil paint off a neighbour?"],
+      clean: ["My mother won't accept dirt as a statement, so I've got to wash before she lets me in.", "What takes oil paint off a neighbour?"],
       scary: ["My next picture has to be one I daren't turn my back on.", "My last exhibition made people feel better. I want the next one to frighten them."],
       loud: ["I want a racket. This silence is too figurative to work in.", "The piece is called Scream and you can't hear it from the door."],
       pretty: ["I've been asked to paint something pretty and I don't know what one looks like.", "My sister wants a picture for her birthday, a pretty one, so it can't be one of mine."],
       travel: ["An artist must be in exile. How do you get there?", "They understand me here now. I need to get out of town."],
-      shelter: ["Where can I put a big canvas that's had enough rain on it?", "The council calls my studio a garage. I can't live in a garage."],
+      shelter: ["Where can I put a big canvas that's had enough rain on it?", "The council's ruled that I can't live in my studio, so I need another roof, preferably a high one."],
       eat: ["I haven't eaten since I finished the blue one.", "I painted my lunch for so long that I can't eat it now. What else is there?"],
       pet: ["I need something alive to look at me while I work that won't ask for money.", "I've used up my loneliness on the last picture. Do you sell animals?"],
       sleep: ["The great ones dreamed their pictures. I can't get to sleep, so I've done the ceiling.", "I haven't slept since I understood perspective."],
@@ -350,7 +350,7 @@ Object.assign(PLACE.city, {
         "He says that isn't him either. Who saw him do it?", "There he is, back left wheel and all.", "The driver paid on the spot when Berit showed him, for that one and for the older ones as well."],
       ["One of the men I fine every week has asked me to his party, and I don't know what people take along.", ["Apology", "Beer", "Potted plant", "Dandelion", "Refund", "Free lunch", "Kebab", "Old record", "Coffee", "Takeaway", "Money", "Free parking", "Photo", "Sausage", "Saxophone", "Sandwich"],
         "He's been very decent about the fines. I can't turn up with that.", "I'll hold it out in front of me when he opens the door.", "Berit stayed at the party till past midnight and sang."],
-      ["I need something new to stand behind, because they've cut down the tree and the drivers can see me coming.", ["Forgotten statue", "Bus stop", "Food truck", "Lost umbrella", "Headline", "Door", "Potted plant", "Moving box", "Old magazine", "Corner", "Crowd", "Sofa", "Flat-pack shelf", "Fountain", "Vending machine", "Rubbish truck"],
+      ["I need something new to stand behind, because they've cut down the tree and the drivers can see me coming.", ["Forgotten statue", "Bus stop", "Food truck", "Lost umbrella", "Headline", "Door", "Potted plant", "Moving box", "Old magazine", "Corner", "Crowd", "Sofa", "Flat-pack shelf", "Fountain", "Vending machine", "Rubbish truck", "Street lamp", "Car", "Bus"],
         "I stood behind that for a while and people said good morning to me.", "Could you see me just now?", "The butcher looked both ways that afternoon and was fined from there all the same."],
       ["My left boot has gone through and I've got half the round to do. Is there anything I could ride on, at walking speed?", ["Bicycle", "Moped", "Tram", "Taxi", "Lawnmower", "Food truck", "Car", "Bus", "Escalator", "Rubbish truck", "Ambulance", "Underground"],
         "I'd still be on foot with that. Have you got one with a seat?", "I'd no idea how the street looks sitting down.", "Berit does the whole street before breakfast now, sitting down."],
@@ -386,7 +386,7 @@ Object.assign(PLACE.city, {
         "He thanked me for that and stayed where he was. Have you got anything nastier?", "He's standing up. He says he was just leaving.", "Frida got the table back and sat down at it herself with the thickest book in the café."],
       ["A customer says all coffee tastes the same. He's shut his eyes so I can prove him wrong. What do I put in the other cup?", ["Cold coffee", "Espresso", "Beer", "Petrol", "Drizzle", "Asphalt", "Coffee", "Fountain", "Vending machine", "Coffee machine"],
         "I can't get that into a cup, and I did try.", "Look at his face! That's a counterexample.", "The customer admitted it, once he could speak."],
-      ["They won't go at closing time. I've made a sign, but it's a page and a half and they sit down to read it.", ["Door", "Out of order", "Traffic light", "Neon sign", "Power cut", "Strike", "Weekend", "Loudspeaker", "Burglar alarm", "Rubbish truck", "Sick day", "Roadworks", "Taxi", "Drill", "Rat", "Police officer"],
+      ["They won't go at closing time. I've made a sign, but it's a page and a half and they sit down to read it.", ["Door", "Out of order", "Traffic light", "Neon sign", "Power cut", "Strike", "Weekend", "Loudspeaker", "Burglar alarm", "Rubbish truck", "Sick day", "Roadworks", "Taxi", "Drill", "Rat", "Police officer", "Lift music", "Saxophone", "Traffic warden"],
         "They looked at that and ordered another round. It'll have to be blunter.", "They went, without a single question.", "Frida closed on time. She read for the rest of the evening with the lights off at the front."],
       ["I've lost my pencil, they say it's in my hair (which isn't an answer), and I've got orders to take.", ["Pen on a chain", "Printer", "Form", "Stamp", "Answering machine", "Camera", "Photo", "Graffiti", "Telephone", "Paperwork", "Old magazine"],
         "I'd be thinking about something else before I got to the counter with that.", "Right, who was having what?", "A whole row of pencils fell out when Frida took her hair down."],
@@ -394,7 +394,7 @@ Object.assign(PLACE.city, {
         "Now it rocks the other way. Have you got anything flatter?", "They've let go of their cups.", "Frida's got her book back from under the table and says it's improved."],
       ["I've been told to be nice, and when I asked for an example they counted that against me. What do I give them with the coffee?", ["Free lunch", "Small talk", "Dandelion", "Crumbs", "Photo", "Refund", "Potted plant", "Lap dog", "Jazz", "Sandwich", "Old magazine", "Apology", "Old record", "Idea", "Corner shop", "Vending machine"],
         "I gave her that and she asked if she'd done something wrong.", "She smiled! I've made a note of it.", "The boss has written in the book that Frida was nice all day."],
-      ["Stian tells his clients that my café is his reception, and now I've got one here who wants to speak to a person.", ["Small talk", "Form", "Old magazine", "Waiting room", "Another meeting", "Answering machine", "Committee", "Queue", "Coffee", "Helpline", "Consultant", "Espresso", "Lift music", "Minutes", "Paperwork", "Colleague"],
+      ["Stian tells his clients that my café is his reception, and now I've got one here who wants to speak to a person.", ["Small talk", "Form", "Old magazine", "Waiting room", "Another meeting", "Answering machine", "Committee", "Queue", "Coffee", "Helpline", "Consultant", "Espresso", "Lift music", "Minutes", "Paperwork", "Colleague", "Telephone", "Switchboard"],
         "He looked straight through that and asked again. What do they get in a real reception?", "He's sat down with it and he looks pleased, which is a bit depressing.", "Stian got a bill on a napkin, made out to the head of reception, for the use of the tables."],
       ["There's a pigeon in the café that won't leave. Knut says it's a customer, and I can't actually refute that.", ["Crumbs", "Door", "Sandwich", "Lap dog", "Rat", "Loudspeaker", "Kebab", "Park", "Lawnmower", "Lost umbrella", "Hot dog", "Pensioner", "Burglar alarm", "Saxophone", "Balcony"],
         "It's up on the lamp now. I've no principles in this, I just want it out.", "It's out on the pavement with Knut.", "The pigeon flew out over the heads of the queue. Frida has washed the lamp and Knut has said thank you for having it."],
@@ -406,17 +406,17 @@ Object.assign(PLACE.city, {
         "We tried that and now it drips on both sides. I think the real ones bring a tool.", "It's dry! I'd like it noted that I was there.", "Stian was holding the tap when it stopped dripping and got the applause for it."],
       ["My desk's too tidy and it's been remarked on. I need to know what busy people have lying about.", ["Paperwork", "Form", "Minutes", "Contract", "Cold coffee", "Old magazine", "Electricity bill", "Invoice", "Telephone", "Sandwich", "Flat battery", "Printer", "Crumbs", "Paper jam", "Timetable", "Small print"],
         "They saw that on the desk and asked if I was moving out.", "That's a lot of work just lying there.", "They've given Stian an assistant to help him with the desk."],
-      ["I'm on stage this afternoon with a few minutes of material, and we'd like to fill the rest.", ["Coffee", "Film", "Saxophone", "Politician", "Power cut", "Small talk", "Awkward silence", "Free lunch", "Busker", "Opinion", "Dance", "Concert", "Lift music", "Jazz", "Old record", "Radio"],
+      ["I'm on stage this afternoon with a few minutes of material, and we'd like to fill the rest.", ["Coffee", "Film", "Saxophone", "Politician", "Power cut", "Small talk", "Awkward silence", "Free lunch", "Busker", "Opinion", "Dance", "Concert", "Lift music", "Jazz", "Old record", "Radio", "Blues", "Duet", "Parade"],
         "That got us another minute. Have you got anything that goes on for longer?", "Perfect, they'll think that was the point.", "Stian wasn't sure where it ended, so he clapped first, and then the others did."],
       ["The whole team's coming round with soup because I've reported sick, for strategic reasons, so I need to look ill.", ["Sick day", "Hangover", "Doctor", "Hospital", "Ambulance", "Cold coffee", "Drizzle", "Beer", "Excuse", "Kebab", "Monday", "Sofa", "Laundry", "Barbecue"],
         "They'd say that I looked rested. We need me to look worse.", "Is that what I look like? Perfect.", "The team left the soup on the mat and went home quickly."],
-      ["I'm giving a colleague his leaving present in a minute, and it turns out that we haven't got one.", ["Photo", "Suitcase", "Potted plant", "Old record", "Beer", "Suit", "Bicycle", "Hotel", "Radio", "Lost umbrella", "Money", "Lap dog", "Weekend", "Restaurant", "Old magazine", "Free lunch"],
+      ["I'm giving a colleague his leaving present in a minute, and it turns out that we haven't got one.", ["Photo", "Suitcase", "Potted plant", "Old record", "Beer", "Suit", "Bicycle", "Hotel", "Radio", "Lost umbrella", "Money", "Lap dog", "Weekend", "Restaurant", "Old magazine", "Free lunch", "Coffee machine", "Dandelion", "Camera"],
         "He thought that was the invoice. We want it to say thank you without any of us having to.", "He's crying. I've told him it was a joint decision.", "The colleague took his present home. Stian's name was the first one on the card."],
       ["I told a row of clients that we should all sleep on it, and they've brought pillows. Where do I put them?", ["Hotel", "Sofa", "Waiting room", "Bench", "Flat", "Park", "Laundrette", "Cinema", "Basement", "Underground", "Prison", "Office", "Tower block", "Meeting", "Another meeting", "Car park"],
         "They were very nice about that, but you couldn't lie down on it.", "They're lying in order of seniority.", "The clients said yes in the morning."],
       ["We need a stand-in for the office plant, which has gone brown and turns out to have been my responsibility.", ["Potted plant", "Dandelion", "Forgotten statue", "Fountain", "Modern art", "Park", "Street lamp", "Neon sign", "Lost umbrella", "Pigeon", "Vending machine", "Coffee machine", "Photo"],
         "We stood that in the pot, and people noticed. It ought to fill the corner.", "Same corner, same height. We'll say it's been pruned.", "Stian was praised for the plant at the next meeting, and it's down in the minutes as his idea."],
-      ["I've invited a client to the expensive place, and I need to get us both through dinner on a few coins.", ["Money", "Loan", "Free lunch", "Kebab", "Hot dog", "Refund", "Bribe", "Cash machine", "Excuse", "Barbecue", "Takeaway", "Food truck", "Numbered account", "Sandwich", "Burglar alarm", "Kebab pizza"],
+      ["I've invited a client to the expensive place, and I need to get us both through dinner on a few coins.", ["Money", "Loan", "Free lunch", "Kebab", "Hot dog", "Refund", "Bribe", "Cash machine", "Excuse", "Barbecue", "Takeaway", "Food truck", "Numbered account", "Sandwich", "Burglar alarm", "Kebab pizza", "Sale", "Loophole"],
         "He's got the menu open and that wouldn't get us past the bread.", "I'll say it was the plan all along.", "The client had a good dinner and signed over the coffee."],
       ["There's only Milo and me, and we'd like to look like a big company by the time the customers come.", ["Skyscraper", "Office", "Suit", "Crowd", "Neon sign", "Door", "Committee", "Start-up", "Waiting room", "Queue", "Answering machine", "Telephone", "Switchboard", "Loudspeaker", "Colleague", "Town hall"],
         "With that we still look like a man and a boy.", "That's us, then. I'll get Milo a chair with arms.", "The customers shook hands with Milo first, because he had the tie on."]
@@ -436,15 +436,15 @@ Object.assign(PLACE.city, {
         "It's gone up a note, listen. What do babies fall asleep to?", "Shh. She's sat down.", "The baby sleeps through now and so does the mother."],
       ["I've found a key and I know whose it is, but only by his step. How does he get it back without asking me?", ["Lost property", "Post office", "Police officer", "Doorbell", "Headline", "Loudspeaker", "Landlord", "Answering machine", "Wrong number", "Detective", "Gossip", "Stairwell", "Magnet", "Neighbour"],
         "Then he'd ask me how I knew that it was his.", "He's picked it up and he didn't look at my door.", "The key's back with its owner, who comes home at ten, no, five to."],
-      ["She's got a cold, I can hear it in the low notes, and she's got to blow tonight. What's good for that?", ["Coffee", "Espresso", "Doctor", "Park", "Beer", "Hospital", "Ambulance", "Sick day", "Barista", "Takeaway", "Café", "Weekend"],
+      ["She's got a cold, I can hear it in the low notes, and she's got to blow tonight. What's good for that?", ["Coffee", "Espresso", "Doctor", "Park", "Beer", "Hospital", "Ambulance", "Sick day", "Barista", "Takeaway", "Café", "Weekend", "Miracle", "Corner shop"],
         "That won't do her throat any good and it's nearly seven.", "I'll be down again before she's found her slippers.", "Nadia doesn't know who left it on her mat."],
-      ["There's a new man on the sixth who doesn't make a sound. I'd like to give him something we could hear him by.", ["Radio", "Drill", "Lap dog", "Washing machine", "Saxophone", "Doorbell", "Television", "Telephone", "Flat-pack shelf", "Old record", "Moped", "Loudspeaker", "Burglar alarm", "Printer", "Coffee machine", "Remote control"],
+      ["There's a new man on the sixth who doesn't make a sound. I'd like to give him something we could hear him by.", ["Radio", "Drill", "Lap dog", "Washing machine", "Saxophone", "Doorbell", "Television", "Telephone", "Flat-pack shelf", "Old record", "Moped", "Loudspeaker", "Burglar alarm", "Printer", "Coffee machine", "Remote control", "Engine", "Lawnmower", "Busker"],
         "I listened until ten, twenty past, and he's left it in the box.", "There he is. I was afraid that he was ill.", "You can hear the new man every evening. Mrs Lie is quite easy in her mind about him."]
     ],
     knut: [
       ["The bread's so hard today that it bounced off the path and hit Gerd. I'd like to soften it up for her.", ["Coffee", "Cold coffee", "Espresso", "Fountain", "Drizzle", "Beer", "Café", "Barista", "Coffee machine", "Burst pipe", "Bar", "Washing machine", "Corner shop"],
         "She'd break her beak on that as well. Couldn't we pour something over it?", "That's gone nice and soft. One at a time, now.", "Knut's pigeons ate the lot, crust and all."],
-      ["I need somewhere else to sit, because they've painted the bench and hung a sign on it.", ["Sofa", "Moving box", "Suitcase", "Bus stop", "Stairwell", "Waiting room", "Fountain", "Escalator", "Taxi", "Balcony", "Café", "Tram", "Bus", "Flat-pack shelf", "Car", "Bench"],
+      ["I need somewhere else to sit, because they've painted the bench and hung a sign on it.", ["Sofa", "Moving box", "Suitcase", "Bus stop", "Stairwell", "Waiting room", "Fountain", "Escalator", "Taxi", "Balcony", "Café", "Tram", "Bus", "Flat-pack shelf", "Car", "Bench", "Park"],
         "I can't sit on that, not with my knees.", "That'll do nicely.", "Knut sat on that all afternoon with the birds round him and got up when it was too dark to see the bread."],
       ["One of the birds has got a letter for a lady at the very top of the tower block, and he doesn't care for heights.", ["Lift", "Escalator", "Telephone", "Post office", "Stamp", "Loudspeaker", "Neighbour", "Answering machine", "Stairwell", "Commuter", "Student", "Doorbell", "Pigeon"],
         "That wouldn't get any higher up than he does.", "You can come down off the bin now, it's being seen to.", "The lady at the top of the tower block has got her letter and written one back."],
@@ -472,7 +472,7 @@ Object.assign(PLACE.city, {
         "That hasn't got eyes in its head! Who's been out all night?", "A big man in a veil. There can't be that many, can there?", "A tidy person had handed the bridegroom in at Lost Property, veil and all."],
       ["The hot dog man's put his price down and I'm standing here on my own. How do I get them over to my side?", ["Neon sign", "Headline", "Loudspeaker", "Sale", "Free lunch", "Celebrity", "Busker", "Saxophone", "Dance", "Street lamp", "Photo", "Concert", "Radio", "Modern art", "Fountain", "Television"],
         "They walked straight past that.", "They're looking. Don't stare at them, cut the onions.", "Tariq sold out that night. The hot dog man still had most of a tin left, and came over to buy a kebab."],
-      ["I'm closing, I've got half a spit left, and I need people who are still hungry at this hour.", ["Student", "Taxi driver", "Commuter", "Rat", "Police officer", "Lap dog", "Busker", "Burglar", "Pigeon", "Crowd", "Nightclub", "Hospital", "Prison", "Pensioner", "Rubbish truck"],
+      ["I'm closing, I've got half a spit left, and I need people who are still hungry at this hour.", ["Student", "Taxi driver", "Commuter", "Rat", "Police officer", "Lap dog", "Busker", "Burglar", "Pigeon", "Crowd", "Nightclub", "Hospital", "Prison", "Pensioner", "Rubbish truck", "Queue", "Tourist", "Couple", "Neighbour"],
         "I said hungry! That hasn't even got a mouth.", "Extra sauce and it won't cost you anything, it's nearly morning.", "There wasn't a scrap left on Tariq's spit."],
       ["What do I offer a boy in a big jacket who sells places in my queue and wants a cut from me as well?", ["Kebab", "Free lunch", "Contract", "Money", "Loan", "Promise", "Small print", "Takeaway", "Kebab pizza", "Hot dog", "Bribe", "Sandwich", "Corner shop", "Permit"],
         "He looked it over and handed it back and said he'd expected more.", "He's got a grip on him, that boy.", "Milo gets his supper from Tariq now and has to be home before dark."],
@@ -484,7 +484,7 @@ Object.assign(PLACE.city, {
     milo: [
       ["My pocket's got a hole in it, and I need something to carry money in that hasn't.", ["Suitcase", "Moving box", "Suit", "Bank", "Parking meter", "Numbered account", "Cash machine", "Banker", "Ticket machine", "Lost umbrella", "Vending machine", "Laundry", "Sofa"],
         "It'd fall out of that too, and then I'd have to pay for it as well.", "If I give you a coin now, you never saw this.", "Milo doesn't jingle any more when he walks."],
-      ["The teacher wants to see one of my parents. I need to hire a grown-up, and I pay all right.", ["Consultant", "Taxi driver", "Pensioner", "Neighbour", "Politician", "Colleague", "Banker", "Boss", "Suit", "Artist", "Busker", "Barista", "Tourist", "Doctor", "Plumber", "Commuter"],
+      ["The teacher wants to see one of my parents. I need to hire a grown-up, and I pay all right.", ["Consultant", "Taxi driver", "Pensioner", "Neighbour", "Politician", "Colleague", "Banker", "Boss", "Suit", "Artist", "Busker", "Barista", "Tourist", "Doctor", "Plumber", "Commuter", "Landlord", "Electrician", "Journalist", "Detective", "Celebrity"],
         "She's never going to believe that's my mother.", "You say very good and then you nod. That's the whole job.", "Milo's teacher says you rarely meet a parent who listens like that."],
       ["I've got a table, a sign and a lot of cups. Now I need something to put in the cups.", ["Coffee", "Cold coffee", "Fountain", "Beer", "Drizzle", "Espresso", "Burst pipe", "Coffee machine", "Corner shop", "Supermarket", "Vending machine", "Café", "Barista"],
         "You can't pour that. I tried it with a small one.", "You can have the first cup free if you drink it where people can see you.", "Milo sold every cup he had."],
@@ -504,7 +504,7 @@ Object.assign(PLACE.city, {
     ingrid: [
       ["I've got a free table right next to them, but they know my face, so I'd have to sit behind something.", ["Potted plant", "Old magazine", "Lost umbrella", "Headline", "Door", "Modern art", "Suitcase", "Forgotten statue", "Sofa", "Couple", "Paperwork", "Television", "Laundry", "Moving box", "Small print"],
         "They'd see my hair over the top of that.", "You haven't seen me.", "Ingrid sat through the whole lunch without being noticed."],
-      ["He won't open his door to a journalist. What does a man like that open it to?", ["Plumber", "Electrician", "Takeaway", "Kebab pizza", "Post office", "Neighbour", "Insurance", "Doctor", "Police officer", "Landlord", "Suit", "Lap dog", "Potted plant", "Refund", "Money", "Free lunch"],
+      ["He won't open his door to a journalist. What does a man like that open it to?", ["Plumber", "Electrician", "Takeaway", "Kebab pizza", "Post office", "Neighbour", "Insurance", "Doctor", "Police officer", "Landlord", "Suit", "Lap dog", "Potted plant", "Refund", "Money", "Free lunch", "Doorbell"],
         "He looked at that through the letterbox and went back to bed.", "Do I look like that? I'd let me in.", "The man who won't talk to journalists let Ingrid in and talked till the coffee pot was empty."],
       ["I've got a photograph where he's turned his back to the camera. Who would know a man by his back?", ["Taxi driver", "Barista", "Detective", "Police officer", "Neighbour", "Doctor", "Commuter", "Colleague", "Landlord", "Boss", "Traffic warden", "Pensioner", "Gossip", "Waiting room"],
         "That's never stood behind him. Who has?", "The shoulders? You're sure about the shoulders?", "Half the street knew Ingrid's man by his back."],
@@ -512,7 +512,7 @@ Object.assign(PLACE.city, {
         "He says his wife's sister goes there. He'd like it darker.", "And what do I wear? No, don't say it out loud.", "Ingrid got all of it in the dark and can read some of her notes."],
       ["My editor has cut it down to one line. How would you get the rest of it round the city by morning?", ["Loudspeaker", "Graffiti", "Printer", "Gossip", "Neighbour", "Television", "Radio", "Taxi driver", "Neon sign", "Post office", "Telephone", "Protest", "Busker", "Barista", "Headline", "Journalist"],
         "That can keep a secret. I want one that can't.", "Spell the name the way it's written there.", "The whole city knew by morning what the paper had left out."],
-      ["The landlord has burnt the list of the flats he's sold twice, and I think there's a copy of it somewhere.", ["Printer", "Camera", "Photo", "Answering machine", "Minutes", "CCTV", "Paperwork", "Paper jam", "Bank", "Rubbish", "Rubbish truck", "Town hall", "Committee", "Form", "Lost property", "Office"],
+      ["The landlord has burnt the list of the flats he's sold twice, and I think there's a copy of it somewhere.", ["Printer", "Camera", "Photo", "Answering machine", "Minutes", "CCTV", "Paperwork", "Paper jam", "Bank", "Rubbish", "Rubbish truck", "Town hall", "Committee", "Form", "Lost property", "Office", "Detective", "Burglar"],
         "He burnt that as well.", "And he told me there wasn't one.", "Ingrid's list was in the paper the next day, all of it."],
       ["They're going to search my flat tonight. Where would you put a notebook?", ["Moving box", "Laundry", "Potted plant", "Basement", "Old magazine", "Numbered account", "Sofa", "Lost property", "Paperwork", "Washing machine", "Suitcase", "Bank", "Rubbish", "Flat-pack shelf", "Kebab"],
         "That's the first place I'd look, and I'm paid to.", "If they ask, I came in here for a newspaper.", "Ingrid's flat was turned upside down. The notebook wasn't in it, and neither was Ingrid."],
@@ -548,7 +548,7 @@ Object.assign(PLACE.city, {
         "That'd never pass for a drummer. All he has to do is sit there.", "Give it the sticks, and don't let anybody ask it to play.", "Nadia's new drummer didn't play a note and was in time the whole evening."],
       ["They always leave before the last number. What could I put in the doorway to hold them up?", ["Queue", "Ticket machine", "Sofa", "Traffic warden", "Flat-pack shelf", "Roadworks", "Moving box", "Door", "Crowd", "Police officer", "Paperwork", "Free lunch", "Vending machine", "Bench"],
         "They stepped over that. It'll have to fill the doorway.", "That'll hold them for a whole chorus.", "Nadia's audience stayed to the end, and some of them clapped."],
-      ["We're on at eight and all my singer can do is point. What gets a voice going?", ["Coffee", "Espresso", "Café", "Doctor", "Beer", "Corner shop", "Argument", "Hospital", "Restaurant", "Bar", "Kebab", "Rat"],
+      ["We're on at eight and all my singer can do is point. What gets a voice going?", ["Coffee", "Espresso", "Café", "Doctor", "Beer", "Corner shop", "Argument", "Hospital", "Restaurant", "Bar", "Kebab", "Rat", "Loudspeaker", "Cold coffee", "Coffee machine", "Barista", "Miracle"],
         "She shook her head at that and pointed at her throat.", "There she goes. You could hear that on the square.", "The singer had her voice back by the second number."],
       ["The double bass is stuck on the turn of the stairs with the bass player on the wrong side of it. How do we get it past?", ["Drill", "Allen key", "Sausage", "Kebab", "Hot dog", "Petrol", "Crowd", "Neighbour", "Plumber", "Electrician", "Lift", "Balcony", "Roadworks", "Barbecue"],
         "That didn't shift it. Have you got anything slippery?", "It's moving! Mind the paint. No, on the bass.", "The double bass got up to Nadia's with all its strings on."],
@@ -556,7 +556,7 @@ Object.assign(PLACE.city, {
         "The rain would get in at the top of that, and then I'd be blowing bubbles.", "There's a bit sticking out, but that's only the mouthpiece.", "Nadia and the saxophone got home dry."],
       ["I've got to announce the new tune tonight and it hasn't got a name. It's the slow one. What would you call it?", ["Blues", "Monday", "Drizzle", "Dark alley", "Street lamp", "Secret", "Cold coffee", "Wrong number", "Stairwell", "Weekend", "Promise", "Lie", "Awkward silence", "Lift", "Balcony", "Park"],
         "I couldn't announce that with a straight face.", "That's the one. I can hear it on a poster.", "The slow one went down well under its new name."],
-      ["There's one in the front row who claps on the wrong beat, and I want his hands full.", ["Beer", "Coffee", "Hot dog", "Kebab", "Sandwich", "Lap dog", "Camera", "Old magazine", "Lost umbrella", "Suitcase", "Pigeon", "Potted plant", "Takeaway", "Phone"],
+      ["There's one in the front row who claps on the wrong beat, and I want his hands full.", ["Beer", "Coffee", "Hot dog", "Kebab", "Sandwich", "Lap dog", "Camera", "Old magazine", "Lost umbrella", "Suitcase", "Pigeon", "Potted plant", "Takeaway", "Phone", "Sausage", "Kebab pizza"],
         "He'd still have a hand free with that.", "Run over with it before we start the next one, would you?", "The one who claps had his hands full the whole evening, and the band finished every number together."],
       ["Ragnhild wants me to play while she eats and this jacket's been in every bar in town, so I can't go in that.", ["Suit", "Laundry", "Laundrette", "Washing machine", "Balcony", "Fountain"],
         "She's a judge, she'd notice. It smells as if I'd slept in the bar.", "I hardly know myself in it.", "Nadia played for Ragnhild till the pudding was gone. She'd been asked for something quiet and chose it herself."]
@@ -570,7 +570,7 @@ Object.assign(PLACE.city, {
         "They passed it round and thanked me. I want them to forget their manners.", "Splendid. I'll put Roar next to the silver.", "Ragnhild's guests talked until late, and the spoons were all there in the morning."],
       ["I haven't broken a single rule in my life. Which one would you begin with if you were my age and had the afternoon off?", ["Bicycle", "Graffiti", "Beer", "Loophole", "Lie", "Rubbish", "Parking space", "Hangover", "Barbecue", "Nightclub", "Moped", "Bribe", "Burglary", "Bank robbery", "Getaway car", "Argument"],
         "That's perfectly legal, I'm afraid. I'd want to be a little ashamed afterwards.", "Oh, that's shabby. How much is it?", "Berit hadn't the heart to write it down when Ragnhild came and gave herself up."],
-      ["I'd like to put something in the window, as the gentleman opposite has nothing better to do than watch me read.", ["Potted plant", "Laundry", "Flat-pack shelf", "Modern art", "Forgotten statue", "Suit", "Photo", "Moving box", "Door", "CCTV", "Neon sign", "Television", "Lost umbrella", "Camera"],
+      ["I'd like to put something in the window, as the gentleman opposite has nothing better to do than watch me read.", ["Potted plant", "Laundry", "Flat-pack shelf", "Modern art", "Forgotten statue", "Suit", "Photo", "Moving box", "Door", "CCTV", "Neon sign", "Television", "Lost umbrella", "Camera", "Dandelion", "Graffiti", "Old magazine", "Fountain"],
         "He can see over that. He turned his head to get the title.", "That settles it. Now I can get back to the second murder.", "The gentleman opposite has taken up the crossword."],
       ["My witness can't remember where he was that evening. What does one use to help a man remember?", ["Photo", "Coffee", "Espresso", "CCTV", "Old magazine", "Camera", "Clue", "Detective", "Old record", "Minutes", "Timetable", "Answering machine", "Cold coffee", "Gossip"],
         "He looked at that and remembered his schooldays. I want that evening.", "Look, he's gone red. That's very often a good sign.", "The witness remembered everything, including the name of the lady."],
@@ -588,37 +588,37 @@ Object.assign(PLACE.city, {
         "He went in when he saw that. He does like green things.", "He's put his horns out. He'll be all right now.", "Thorvald's snail has eaten and moved over to the other shoulder."],
       ["The lady behind me has bad legs and won't say so. What could I put down next to her, as if by chance?", ["Bench", "Sofa", "Suitcase", "Moving box", "Flat-pack shelf", "Washing machine", "Taxi", "Bicycle", "Car"],
         "I'm afraid she thanked me and went on standing. Is there one she could sit on?", "I'll tell her that I found it there.", "The lady with the legs sits down at the tram stop now."],
-      ["There's a draught at the stop that goes in at my left ear, and I'd like something to stand behind.", ["Door", "Potted plant", "Flat-pack shelf", "Sofa", "Old magazine", "Laundry", "Moving box", "Forgotten statue", "Crowd", "Neighbour", "Lost umbrella", "Suit", "Bus stop"],
+      ["There's a draught at the stop that goes in at my left ear, and I'd like something to stand behind.", ["Door", "Potted plant", "Flat-pack shelf", "Sofa", "Old magazine", "Laundry", "Moving box", "Forgotten statue", "Crowd", "Neighbour", "Lost umbrella", "Suit", "Bus stop", "Food truck", "Vending machine", "Bus", "Car", "Taxi"],
         "It came straight round that. A bit wider, if it's no trouble.", "That's a great deal better.", "It's out of the wind at the tram stop now, as far as the end of the queue."],
       ["A gentleman asked me to hold his dog, and he's been gone for a bit. What do dogs like?", ["Sausage", "Hot dog", "Kebab", "Sandwich", "Park", "Takeaway", "Lap dog", "Crumbs", "Street lamp", "Sofa", "Free lunch", "Kebab pizza", "Supermarket"],
         "He sniffed at it and lay down on my foot. He might be hungry.", "He's wagging. I'll tell the gentleman you were very kind.", "The gentleman came back for his dog. He'd been in the wrong queue all afternoon and thanked Thorvald for waiting."],
-      ["There's a rude word on the tram sign. I wouldn't mention it, but the others can read. How would one get rid of it?", ["Laundry", "Headline", "Photo", "Graffiti", "Old magazine", "Stamp", "Timetable", "Apology", "Potted plant", "Fountain", "Form", "Laundrette", "Drizzle"],
+      ["There's a rude word on the tram sign. I wouldn't mention it, but the others can read. How would one get rid of it?", ["Laundry", "Headline", "Photo", "Graffiti", "Old magazine", "Stamp", "Timetable", "Apology", "Potted plant", "Fountain", "Form", "Laundrette", "Drizzle", "Washing machine", "Supermarket", "Corner shop", "Artist"],
         "One can still read it, I'm sorry to say.", "That's gone. I'd just as soon not know who it was.", "The sign at the tram stop is clean again, and you can read all of what it says."],
       ["My father's picture blows off the post at the stop when there's a wind, and I'd like him to stay put.", ["Magnet", "Wire", "Stamp", "Allen key", "Drill", "Copper", "Pen on a chain", "Police officer", "Neighbour", "Kebab"],
         "The post's made of iron, if that's any help to you.", "There he is. He's facing the right way, too.", "Some of the regulars say good morning to Thorvald's father."],
-      ["I've been asked to a birthday, and it's a bad moment to leave. How could I be there without going?", ["Telephone", "Photo", "Stamp", "Post office", "Answering machine", "Apology", "Potted plant", "Camera", "Radio", "Colleague", "Takeaway", "Switchboard", "Forgotten statue", "Suit"],
+      ["I've been asked to a birthday, and it's a bad moment to leave. How could I be there without going?", ["Telephone", "Photo", "Stamp", "Post office", "Answering machine", "Apology", "Potted plant", "Camera", "Radio", "Colleague", "Takeaway", "Switchboard", "Forgotten statue", "Suit", "Phone"],
         "They wouldn't know that was from me.", "They'll think I'm just round the corner.", "What Thorvald sent was put on his chair at the birthday and given cake."],
       ["What does a man carry when he's going somewhere? I'd want to look like that if it came this evening.", ["Suitcase", "Old magazine", "Lost umbrella", "Timetable", "Camera", "Suit", "Sandwich", "Money", "Phone", "Headline", "Coffee", "Takeaway", "Moving box"],
         "People might think I was only out shopping. I'd want to look as if I meant it.", "I feel further away already.", "Osman has wished Thorvald a good journey."]
     ],
     vilde: [
-      ["He says my portrait doesn't look like him. It's grey and tired, and I'm not changing it. What do I do to the man?", ["Suit", "Hangover", "Monday", "Beer", "Electricity bill", "Rent", "Landlord", "Another meeting", "Drizzle", "Deadline", "Electricity", "Debt", "Doctor", "Argument", "Paperwork", "Burst pipe"],
+      ["He says he isn't as grey and tired as my portrait of him. What would make him look more like it?", ["Suit", "Hangover", "Monday", "Beer", "Electricity bill", "Rent", "Landlord", "Another meeting", "Drizzle", "Deadline", "Electricity", "Debt", "Doctor", "Argument", "Paperwork", "Burst pipe", "Neighbour", "Politician", "Roadworks", "Delay", "Complaint", "Fine", "Accident", "Scandal"],
         "He's still too cheerful. The one in the picture hasn't slept.", "That's got the mouth right.", "The man's wife says he looks exactly like Vilde's portrait now."],
       ["I've used up all the black. What else comes out dark?", ["Coffee", "Cold coffee", "Espresso", "Petrol", "Asphalt", "Barbecue", "Power cut", "Tunnel", "Dark alley", "Basement", "Engine", "Flat battery", "Suit", "Rubbish"],
         "Darker. It should look like the inside of a drawer.", "It's nearly black, so I'll do the sunrise with it.", "Vilde's sunrise is finished, and people walk past it rather quickly."],
-      ["I've made a sculpture about stability, and it falls over when people breathe. What can I prop it up with?", ["Flat-pack shelf", "Old magazine", "Allen key", "Manual", "Bench", "Door", "Moving box", "Magnet", "Potted plant", "Street lamp", "Colleague", "Wire", "Forgotten statue", "Suitcase"],
+      ["I've made a sculpture about stability, and it falls over when people breathe. What can I prop it up with?", ["Flat-pack shelf", "Old magazine", "Allen key", "Manual", "Bench", "Door", "Moving box", "Magnet", "Potted plant", "Street lamp", "Colleague", "Wire", "Forgotten statue", "Suitcase", "Asphalt", "Sofa"],
         "It leaned on that and then they both fell.", "That'll do. If they ask, it was always there.", "The critics wrote very warmly about what's holding Vilde's sculpture up."],
-      ["My model keeps breathing. What could I get that sits still?", ["Forgotten statue", "Potted plant", "Pensioner", "Commuter", "Traffic jam", "Bench", "Parking meter", "Queue", "Sofa", "Suit", "Old magazine", "Colleague", "Committee", "Student"],
+      ["My model keeps breathing. What could I get that sits still?", ["Forgotten statue", "Potted plant", "Pensioner", "Commuter", "Traffic jam", "Bench", "Parking meter", "Queue", "Sofa", "Suit", "Old magazine", "Colleague", "Committee", "Student", "Photo", "Dandelion", "Sandwich"],
         "It ought to sit there like a sack. I'm not chasing it round the room.", "Good. It's bored already.", "Vilde has painted her new model, and it's the best likeness she's done."],
       ["A critic's coming at noon and the room's empty. What do I put in the middle?", ["Rubbish", "Flat-pack shelf", "Socket", "Lost umbrella", "Out of order", "Vending machine", "Washing machine", "Bench", "Potted plant", "Parking meter", "Modern art", "Forgotten statue", "Sofa", "Moving box", "Fountain", "Bicycle"],
         "That's too interesting. He'd see at once what it was for.", "He'll hate that. He'll write about it for weeks.", "The critic walked round the thing on Vilde's floor twice and took off his glasses."],
       ["There's a school class on the way and I need something that keeps small hands off wet paint.", ["Traffic warden", "Police officer", "Queue", "Door", "Traffic light", "Burglar alarm", "CCTV", "Fine", "Out of order", "Contract", "Wire", "Roadworks", "Boss", "Landlord"],
         "They'd have climbed over that. I don't want to have to speak to them.", "Stand it in front, and don't let it smile.", "The school class kept well back from Vilde's picture."],
-      ["They're fetching my picture tonight and I've got to hurry the paint, because it won't dry.", ["Barbecue", "Balcony", "Laundrette", "Electricity", "Engine", "Light bulb", "Kebab", "Bicycle", "Food truck", "Coffee machine", "Underground", "Café"],
+      ["They're fetching my picture tonight and it's still wet. What do people dry things with?", ["Barbecue", "Balcony", "Laundrette", "Electricity", "Engine", "Light bulb", "Kebab", "Bicycle", "Food truck", "Coffee machine", "Underground", "Café"],
         "I've tried that, and I've tried looking at it. It's still wet.", "It's drying. It's also turning brown, and I'll say that I meant it.", "Vilde got the picture dry in time, and it's hanging in the bank."],
       ["He bought a picture that I hadn't meant to sell. How do I get into a man's flat?", ["Burglar", "Allen key", "Police officer", "Electrician", "Plumber", "Doorbell", "Excuse", "Suit", "Bribe", "Refund", "Burglary", "Loophole", "Lie", "Burst pipe", "Door", "Invoice"],
         "I've tried asking. He says that he's fond of it.", "I'll go tonight. He can keep the nail.", "The buyer has been told that the empty wall is also by Vilde."],
-      ["My mother thinks I paint flowers, and now she'd like to see them. What can I put in front of this?", ["Potted plant", "Dandelion", "Photo", "Laundry", "Door", "Sofa", "Old magazine", "Flat-pack shelf", "Television", "Fountain", "Moving box", "Lost umbrella", "Lap dog"],
+      ["My mother thinks I paint flowers, and now she'd like to see them. What can I put in front of this?", ["Potted plant", "Dandelion", "Photo", "Laundry", "Door", "Sofa", "Old magazine", "Flat-pack shelf", "Television", "Fountain", "Moving box", "Lost umbrella", "Lap dog", "Modern art", "Neon sign", "Suitcase"],
         "She'd look behind that. It's flowers she's come for.", "That's awful. She'll love it.", "Vilde's mother says that the girl can paint after all."]
     ]
   },
@@ -636,7 +636,7 @@ Object.assign(PLACE.city, {
       "It gets dark before I've had my lunch. Do you have some sort of light?",
       "What would light up a front door? I've been trying my key in the neighbour's.",
       "What do you have against the dark?",
-      "What can I hang on my daughter, who walks home from school in the dark?",
+      "What can I hang on my niece, who walks home from school in the dark?",
       "What do you read the paper by at half past three?",
       "Could I have a small light for the table?",
       "What else is there besides candles, if the little one blows them all out and sings?"
@@ -680,7 +680,7 @@ Object.assign(PLACE.city, {
     "No water until Friday": [
       "Nothing comes out of our tap but air. What do you have to drink?",
       "I've brushed my teeth in the last of the beer and now we've got nothing to drink at all.",
-      "I'm the one who's been sent down with the bucket. What can you put in it?",
+      "I've been sent down with the bucket because there's nothing to drink on the whole staircase.",
       "There'll be no water until Friday, it says on the door, and I've just eaten a whole herring.",
       "We've drunk what was in the kettle and now we're looking at the flowers.",
       "I don't mind if it's cold and I don't mind if it's coffee, as long as you can drink it.",
@@ -688,9 +688,9 @@ Object.assign(PLACE.city, {
     ],
     "The radiators are off": [
       "Do you have a blanket?",
-      "What else is there that's warm, when we're all in one bed with the dog already?",
+      "What else is there that's warm, when all the coats in the flat are on the bed already?",
       "The heating goes on again when the form's been approved. What do people do until then?",
-      "The baby's wearing my hat, my scarf and both my gloves.",
+      "My sister's baby is wearing my hat, my scarf and both my gloves.",
       "How do you warm up a bathroom? I can see my breath in ours.",
       "My husband says my feet are like ice and he's moved to the sofa.",
       "I've got all my clothes on and I'm still cold."
@@ -719,7 +719,7 @@ Object.assign(PLACE.city, {
       "I turned mine the wrong way and now I can't get to sleep at all.",
       "The clock says get up and I say it's the middle of the night.",
       "Do you have anything for a person who's awake at the wrong end of the night?",
-      "The cat hasn't been told and wants feeding at the old time. I'm so tired.",
+      "The clocks took one hour of my sleep and the cat took the next, and I'd like them both back.",
       "What do you take for an hour you haven't slept?"
     ],
     "The boss is back": [
@@ -746,7 +746,7 @@ Object.assign(PLACE.city, {
       "What sort of animal is happy in two rooms on the fifth floor?",
       "The only person who's talked to me today asked if I was in the queue.",
       "It needn't be a big dog.",
-      "Where do people go to meet each other in this town?",
+      "I haven't got a soul to say good morning to. What do people keep for company?",
       "What do you have that breathes? My flat's so quiet."
     ],
     "Spring is on Thursday": [
@@ -783,7 +783,7 @@ Object.assign(PLACE.city, {
       "There's something living in the bags by our gate. What do you wash a gateway down with?",
       "What gets stairs clean? My shoes stuck to ours, so I've come in my socks.",
       "My hands won't come clean.",
-      "My mother-in-law gets here tonight. How do I make the yard smell of something else?"
+      "My mother-in-law gets here tonight and she'll smell the yard before she sees it. How do I get it clean?"
     ],
     "It came out of the wall": [
       "It's light all night now and I haven't shut an eye.",
@@ -798,26 +798,26 @@ Object.assign(PLACE.city, {
       "I don't dare go out in case it rings. Could I have some music while I wait?",
       "It hasn't rung. I'd like something to listen to instead.",
       "What music do you play to people who've been asked to hold?",
-      "We sit round it every evening and it's very quiet. Could you make it play something?",
+      "We sit round the telephone every evening, and we could do with a tune until it rings.",
       "It's only rung once and it was for the people next door, so I'd like a song or something in the meantime.",
       "What can you play softly, so that you still hear it if it rings?",
       "My daughter's going to ring when she's got a minute, so I'd like a long piece of music."
     ],
     "Everybody is out driving": [
       "Could I stand indoors somewhere? I've been splashed on every corner from here to the square.",
-      "Could I stay here until my husband's back from his drive with the door key in the car?",
+      "Could I stay here until my sister's back from her drive? She's got my door key in the car.",
       "Have you got a corner for a person who hasn't got a car?",
       "There's a van on my bench. Where else can you sit when it rains?",
       "We drove until the petrol was gone and now we need a roof for the night.",
       "Could I stand behind a wall here until they've learned to steer?",
-      "How much is a room? I'm sleeping in the car so as not to lose the space."
+      "I'm sleeping in the car so as not to lose the space. Is there a room with a view of it?"
     ]
   },
   AFTERS: {
     hot: [["clean", "My shirts smell of the {x}, all of them. How do you get that out?", "got into all the shirts"], ["warm", "We've had to air the place after the {x} and there's ice on the goldfish bowl.", "had every window open in January"], ["drink", "It gets so hot in the room with the {x} that we've drunk everything we had.", "made a whole family thirsty"], ["official", "What sort of papers do you need for the {x}? The fire brigade's asking.", "had a visit from the fire brigade"]],
     booze: [["heal", "What's good for a head? I stayed until the end with the {x}.", "gave a man a headache"], ["official", "I signed a paper after the {x}. I need one that says I didn't.", "led to a signature"], ["write", "I wrote to my boss after the {x} and now I need to write to him again.", "sent a letter to the boss"], ["pretty", "All I remember after the {x} is that I promised her flowers.", "promised flowers to a stranger"], ["eat", "What's got a lot of fat in it? It's for after the {x}.", "called for something greasy"]],
     pet: [["eat", "The {x} ate my dinner off the plate while I was getting a fork.", "ate a dinner"], ["shelter", "Is there anywhere I could move to? There's no room for me at home with the {x}.", "took over a small flat"], ["clean", "You can see where the {x} has been on my good sofa. What gets that out?", "left a mark on a good sofa"], ["sweet", "Do you have any sweets? The children won't go home without the {x} otherwise.", "was nearly taken home by some children"], ["write", "I'd like to put up a notice about the {x}, which wasn't there when I got up.", "went missing overnight"]],
-    scary: [["sleep", "I've been lying there with my eyes open since I got the {x}.", "kept a grown man awake"], ["sweet", "My daughter's under the table because of the {x}, and it'll take a lollipop to get her out.", "sent a little girl under the table"], ["drink", "Could I have a drink? I came round the corner and there was the {x}.", "was waiting round a corner"], ["excuse", "I screamed at the {x} in front of my whole department. What can I say it was?", "made a head of department scream"]],
+    scary: [["sleep", "I've been lying there with my eyes open since I got the {x}.", "kept a grown man awake"], ["sweet", "My niece is under the table because of the {x}, and it'll take a lollipop to get her out.", "sent a little girl under the table"], ["drink", "Could I have a drink? I came round the corner and there was the {x}.", "was waiting round a corner"], ["excuse", "I screamed at the {x} in front of my whole department. What can I say it was?", "made a head of department scream"]],
     loud: [["sleep", "How do you get any sleep with the {x} going?", "kept a whole street awake"], ["sweet", "The neighbours have been round about the {x}. Which chocolates say sorry best?", "brought the neighbours to the door"], ["heal", "My ears haven't been right since the {x}.", "left a ringing in a pair of ears"], ["excuse", "I had the {x} with me at the minute's silence. What do I tell them?", "broke a minute's silence"], ["shelter", "I've been thrown out because of the {x}. Is there anywhere for me and a chair?", "got a tenant thrown out"]],
     shiny: [["trouble", "My brother-in-law saw the {x} and bought a bigger one. What ruins a thing like that?", "made a brother-in-law jealous"], ["scary", "What would frighten off the people who stand outside and look at the {x}?", "drew a crowd to a window"], ["build", "The {x} is too good for the floor. Have you got brackets, and something to put across them?", "was too good for the floor"], ["official", "The police want me to prove that the {x} is mine.", "had to be accounted for"]],
     travel: [["eat", "There isn't a thing to eat where the {x} took me.", "went out to where there's no food"], ["heal", "I'm so stiff after the {x} that I can't get my own shoes off.", "gave a traveller a bad back"], ["write", "What can I write to my mother with? She wants to hear all about the {x}.", "went far enough to write home about"], ["money", "I had money for the {x} one way and now I need some for the other.", "cost more coming home than going"]],
@@ -836,7 +836,7 @@ Object.assign(PLACE.city, {
     money: [["shiny", "I've come into money with the {x} and I want people to notice.", "had to be shown off"], ["trouble", "My brother got twice as much out of the {x} as I did and I don't want him to enjoy it.", "paid the brother better"], ["official", "The tax man's asked about the {x}. Do you have a paper I can hand him?", "interested the tax man"], ["sleep", "I slept better before I had the {x}.", "cost a customer some sleep"]],
     official: [["pretty", "My wife says that the {x} needs flowers beside it now that I've hung it over the sofa.", "got hung over a sofa"], ["drink", "It took all day to get the {x} through and there's nothing to drink in that corridor.", "took all day to get through"], ["trouble", "The man at the counter turned down my {x}. I know where he parks.", "was turned down at the counter"], ["heal", "I had to sign for the {x} on every page. Could you look at this wrist?", "gave a customer cramp in the hand"]],
     excuse: [["write", "He believed me about the {x}, but he wants it in writing.", "was wanted in writing"], ["eat", "What can you eat straight out of the tin? After what I said about the {x} I can't be seen outside.", "kept a customer indoors without food"], ["pretty", "She's forgiven me because of the {x}. Flowers, please, before she thinks it over.", "was forgiven for the time being"], ["trouble", "Could something happen to a colleague who used the {x} on the same morning as I did?", "was used twice on the same morning"]],
-    music: [["sleep", "I've had the {x} on my brain for days. How do I get to sleep?", "stuck in a customer's head"], ["heal", "My neighbour threw a boot at me because of the {x}. It was a good shot.", "was answered with a boot"], ["drink", "What do you have to drink? We sang along to the {x} until we were hoarse.", "made a whole party hoarse"], ["loud", "My aunt talks all the way through the {x}. What goes over an aunt?", "got talked through"], ["shiny", "My wife's heard the {x} and wants to go dancing, and she's got nothing that glitters.", "got a married couple out dancing"]],
+    music: [["sleep", "I've had the {x} on my brain for days. How do I get to sleep?", "stuck in a customer's head"], ["heal", "My neighbour threw a boot at me because of the {x}, and he's got a good arm. What do you put on a lump?", "was answered with a boot"], ["drink", "What do you have to drink? We sang along to the {x} until we were hoarse.", "made a whole party hoarse"], ["loud", "My aunt talks all the way through the {x}. What goes over an aunt?", "got talked through"], ["shiny", "My wife's heard the {x} and wants to go dancing, and she's got nothing that glitters.", "got a married couple out dancing"]],
     sweet: [["drink", "I've got such a thirst after the {x}.", "made a customer thirsty"], ["heal", "I've got a stomach ache from the {x}.", "gave a customer a stomach ache"], ["clean", "My fingers stick to the banister after the {x}.", "made some fingers sticky"], ["sleep", "The children were at the {x} right before bedtime and they're still running about.", "kept some children running all night"]]
   },
   ALSOS: {
@@ -878,7 +878,7 @@ Object.entries({
   frida: [[
     ["He hasn't been in for his usual, the one who read my paper and quit. Who'd know where a man lives if I only know his cup?", ["Taxi driver", "Neighbour", "Detective", "Police officer", "Gossip", "Journalist", "Post office", "Pensioner", "Landlord"]],
     ["My customer's writing me an answer (page two is wrong, he says). Where can we argue, if I can't do it at work?", ["Bench", "Park", "Restaurant", "Bar", "Laundrette", "Sofa", "Square", "Waiting room", "Balcony", "Fountain", "Flat", "Cinema"]],
-    ["I've looked at that page from every side and he's right. How do other people say that to a person?", ["Apology", "Dandelion", "Telephone", "Potted plant", "Free lunch", "Graffiti", "Loudspeaker", "Headline", "Form", "Beer"]]
+    ["I've looked at that page from every side and he's right. How do other people say that to a person?", ["Apology", "Dandelion", "Telephone", "Potted plant", "Free lunch", "Graffiti", "Loudspeaker", "Headline", "Form", "Beer", "Coffee"]]
   ], "The usual turned out to have been a different coffee every time, as Frida didn't like to ask and he didn't like to say. They argue now about who was being polite."],
   stian: [[
     ["My mother's department has asked for a consultant and we'd be ideal. What do I put on so that she won't know me?", ["Suit", "Laundry", "Lost property", "Lost umbrella", "Moving box", "Old magazine", "Celebrity", "Headline"]],
@@ -886,8 +886,8 @@ Object.entries({
     ["My report says they can do without a head of department. I should have read it. I need a packed lunch for my mother.", ["Sandwich", "Takeaway", "Free lunch", "Hot dog", "Kebab", "Sausage", "Kebab pizza", "Supermarket", "Corner shop", "Food truck"]]
   ], "Stian and his mother sell packed lunches to the whole building now. She makes them and he carries them up, and when he says we he means the two of them."],
   fru_lie: [[
-    ["I want them quiet. The whole staircase waits for the lift at seven now, like me, and they talk all through her playing.", ["Awkward silence", "Sandwich", "Kebab", "Hot dog", "Sausage", "Police officer", "Boss", "Film", "Takeaway", "Kebab pizza", "Traffic warden", "Sofa"]],
-    ["One of them clapped, and she came out and saw all of us in our slippers. What do we tell her we're standing there for?", ["Excuse", "Queue", "Delay", "Meeting", "Committee", "Strike", "Out of order", "Lie", "Another meeting", "Protest", "Bus stop", "Small talk"]],
+    ["I want them quiet. The whole staircase waits for the lift at seven now, like me, and they talk all through her playing.", ["Awkward silence", "Sandwich", "Kebab", "Hot dog", "Sausage", "Police officer", "Boss", "Film", "Takeaway", "Kebab pizza", "Traffic warden", "Sofa", "Old magazine"]],
+    ["One of them clapped, and she came out and saw all of us in our slippers. What do we tell her we're standing there for?", ["Excuse", "Queue", "Delay", "Meeting", "Committee", "Strike", "Out of order", "Lie", "Another meeting", "Protest", "Bus stop", "Small talk", "Power cut", "Burst pipe", "Burglar alarm", "Burglary", "Accident", "Rubbish", "Roadworks"]],
     ["She didn't believe a word of it, and she's asked us in, all of us. What does one bring to the fourth floor?", ["Potted plant", "Dandelion", "Coffee", "Beer", "Sofa", "Bench", "Old record", "Takeaway", "Apology", "Kebab", "Sandwich", "Photo", "Kebab pizza"]]
   ], "The whole staircase sits on Nadia's floor at seven now. Mrs Lie has the chair nearest the door, in case the lift should come."],
   knut: [[
@@ -897,7 +897,7 @@ Object.entries({
   ], "The statue on the square has Knut's hat on now, with an egg in it. People wish it good evening and Knut answers them from the bench."],
   tariq: [[
     ["The couple from the wedding have had a boy, and I'm to hold him at the town hall before noon. What gets me up at that hour?", ["Espresso", "Coffee", "Burglar alarm", "Loudspeaker", "Drill", "Doorbell", "Telephone", "Radio", "Neighbour", "Rubbish truck", "Coffee machine", "Lap dog", "Cold coffee"]],
-    ["They carry the boy down to my counter at night because I'm the one who's open. How do you get a baby to sleep?", ["Lift music", "Blues", "Old record", "Taxi", "Car", "Bus", "Tram", "Sofa", "Duet", "Helpline", "Washing machine", "Radio", "Television", "Film", "Saxophone"]],
+    ["They carry the boy down to my counter at night because I'm the one who's open. How do you get a baby to sleep?", ["Lift music", "Blues", "Old record", "Taxi", "Car", "Bus", "Tram", "Sofa", "Duet", "Helpline", "Washing machine", "Radio", "Television", "Film", "Saxophone", "Park", "Old magazine", "Meeting", "Another meeting", "Minutes", "Power cut", "Jazz"]],
     ["I'm going to see him by daylight for once, and I'm not bringing a kebab. What do small boys like?", ["Lap dog", "Magnet", "Car", "Bus", "Pigeon", "Vending machine", "Saxophone", "Film", "Cinema", "Corner shop", "Fountain", "Moped", "Rubbish truck", "Bicycle"]]
   ], "The boy saw Tariq coming across the square at noon without the apron and with nothing wrapped in paper. He shouted his name so loud that people turned round."],
   milo: [[
@@ -917,8 +917,8 @@ Object.entries({
   ], "The notice says the lift doesn't go. Bosse rides home to his cellar in it every evening after supper and still hasn't mended a thing."],
   nadia: [[
     ["The man in the suit has got my tune in four hundred lifts and still hasn't paid for it. What do I send him?", ["Invoice", "Complaint", "Fine", "Form", "Debt", "Detective", "Police officer", "Contract"]],
-    ["He's written back. It's his tune now, he says, and I owe him for humming it on the stairs. How do I get out of that?", ["Loophole", "Small print", "Excuse", "Lie", "Refund"]],
-    ["I've got to write down a better ending to my tune. The two in our lift have made it up, and they've had it on since June.", ["Form", "Paperwork", "Old magazine", "Answering machine", "Pen on a chain", "Printer", "Headline", "Manual"]]
+    ["He's written back. It's his tune now, he says, and I owe him for humming it on the stairs. How do I get out of that?", ["Loophole", "Small print", "Excuse", "Lie", "Refund", "Contract"]],
+    ["The two in our lift have made it up, so my tune needs another ending, and I've nothing to write it down with.", ["Form", "Paperwork", "Old magazine", "Answering machine", "Pen on a chain", "Printer", "Headline", "Manual"]]
   ], "The man in the suit offered Nadia good money for the new ending. She told him to take the stairs, where he can hear it every evening at seven."],
   ragnhild: [[
     ["The dog has served his six months and is sitting outside my door. What would you offer him, in my position?", ["Sausage", "Hot dog", "Kebab", "Sandwich", "Takeaway", "Crumbs", "Sofa", "Kebab pizza", "Free lunch", "Apology"]],
@@ -926,15 +926,80 @@ Object.entries({
     ["A good many of them were true. I've got to tell those people why I didn't believe them, and I find I haven't an excuse.", ["Excuse", "Lie", "Sick day", "Delay", "Hangover", "Apology", "Loophole", "Power cut", "Flat battery", "Traffic jam", "Strike"]]
   ], "Ragnhild read her excuse aloud to all the people who'd told her the truth. They gave it good marks, and the man with the dog lets her walk him on Sundays."],
   thorvald: [[
-    ["There's a lady waiting across the road for the one the other way, and she's cold. What could I send over?", ["Coffee", "Espresso", "Hot dog", "Kebab", "Suit", "Takeaway", "Café", "Kebab pizza", "Food truck"]],
+    ["There's a lady across the road who's waiting for the tram the other way, and she's cold. What could I send over?", ["Coffee", "Espresso", "Hot dog", "Kebab", "Suit", "Takeaway", "Café", "Kebab pizza", "Food truck", "Taxi", "Coffee machine"]],
     ["She's asked me over to see it from her side, but I'd lose my place. Who could stand here for me?", ["Neighbour", "Pensioner", "Colleague", "Student", "Commuter", "Police officer", "Tourist", "Forgotten statue", "Queue", "Taxi driver", "Couple", "Busker", "Traffic warden"]],
     ["You can see my stop from over there! We'd like to sit down for a bit, if it wouldn't look as if we'd given up.", ["Bench", "Sofa", "Suitcase", "Moving box", "Flat-pack shelf"]]
   ], "Thorvald waits on her side of the road now, and Milo keeps his old place for a coin a week. The two of them have agreed to let the first tram go by."],
   vilde: [[
     ["The cleaner says my bucket's disturbing her composition. I need a floor of my own, where they won't come and look.", ["Flat", "Basement", "Stairwell", "Office", "Waiting room", "Car park", "Laundrette", "Tunnel", "Dark alley", "Tower block", "Underground", "Corner shop"]],
-    ["I've washed the floor every day, and now I'm happy and can't paint a stroke. What could go badly wrong for me?", ["Burst pipe", "Accident", "Burglary", "Power cut", "Scandal", "Argument", "Debt", "Landlord", "Monday", "Fine", "Rent", "Blind date", "Hangover", "Complaint", "Electricity bill", "Opinion"]],
+    ["I've washed the floor every day, and now I'm happy and can't paint a stroke. What could go badly wrong for me?", ["Burst pipe", "Accident", "Burglary", "Power cut", "Scandal", "Argument", "Debt", "Landlord", "Monday", "Fine", "Rent", "Blind date", "Hangover", "Complaint", "Electricity bill", "Opinion", "Drizzle", "Rat", "Gossip", "Lie", "Delay", "Roadworks", "Neighbour", "Out of order", "Bank robbery"]],
     ["That worked, and I've painted it. What do I drop on the floor to get the cleaner to come and see it?", ["Rubbish", "Crumbs", "Cold coffee", "Old magazine", "Kebab", "Takeaway", "Laundry", "Dandelion", "Burst pipe", "Sandwich", "Coffee"]]
   ], "The cleaner stood in front of Vilde's new picture, took it down, washed it and hung it up again. Vilde won't have a brush near it now."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
 STORIES.milo.waits = "tariq";
+// Who may say a general line and when, as in asks.js: Mrs Lie has nobody at home, Bosse has nobody below him, Milo is eleven and Thorvald lives at the tram stop.
+// They look for words in the lines, so whoever writes a line anew has to look here too. A full stop stands for any sign, also an apostrophe
+{
+  const no = (...l) => new RegExp(l.map(r => r.source).join('|'));
+  const married = /[Mm]y wife|[Mm]y husband|wash a husband|[Mm]other-in-law/, spouse = /[Mm]y husband|wash a husband/; // two men have a wife, and Berit gets a husband
+  const nursery = /a nursery/, little = /the little one blows|with a pram when|for a pram/, bedtime = /right before bedtime/;
+  const kids = /meeting my daughter|My daughter.s going to ring|My son.s playing|come on Sundays|My grandson/, cat = /you.ve got a cat|[Tt]he cat (hasn|took)/;
+  const shaves = /I shave in the dark/, beard = /frost in my beard/, dress = /The dress I.ve borrowed/, courting = /ask her on Thursday/, books = /all of her books/;
+  const shes = no(shaves, beard);
+  // what they live by: only some of them have a boss, an office or wages
+  const boss = /[Mm]y boss/, firm = /The firm was/, office = /whole department|my whole office/, away = /while he was away|had the streamers up|sofa in the meeting room/, early = /home before lunch/, minutes = /read the minutes/, finished = /it was all finished and/;
+  const work = /when I went to work|tell them at work/, wages = /My wages/, report = /the report.s due/, colleague = /to a colleague/, doorman = /as a doorman/, leaflets = /handing out leaflets/;
+  const teacher = /my teacher/; // only an eleven-year-old with a business
+  // where they live
+  const flat = /bought a flat/, move = /between flats|room to let|a flat in a nicer street/, mate = /[Ff]latmate/, livein = /now and there isn.t a kitchen/;
+  const below = /a drill underneath me/, fourth = /I live on the fourth/, fifth = /on the fifth floor/, tapping = /the woman below me/;
+  const car = /parked in my space|a better car than mine/, camping = /until the petrol was gone|sleeping in the car/, ex = /My ex has/;
+  const aunt = /[Mm]y aunt/, mother = /visited my mother|write to my mother|My mother.s come|for my mother/; // the old ones have neither
+  PLACE.city.NOTBY = {
+    berit: no(/[Mm]y wife/, teacher, nursery, little, bedtime, shes, courting, books, firm, leaflets, /my whole office/),
+    // he drives by night, alone, and the one above him is one man
+    osman: no(/night bus|on the bus all day|full and I.ve got to get across|got in with a ladder|My grandson|hasn.t got a car|the couple above us/, married, teacher, nursery, little, bedtime, beard, dress, boss, firm, office, away, early, minutes, report, doorman, leaflets, flat, move, mate, below),
+    frida: no(/pay for a coffee|sofa in the meeting room|read the minutes|breathing this city/, married, teacher, little, bedtime, kids, shes, firm, office, flat),
+    stian: no(married, teacher, nursery, little, bedtime, kids, beard, dress),
+    // alone on the third floor, longest of them all, and there is nothing wrong with her ears. She hears other people's children run about at bedtime
+    fru_lie: no(/mended my ears|hasn.t got a car|My son.s playing/, married, teacher, nursery, little, shes, courting, books, boss, firm, office, away, early, finished, work, wages, report, colleague, doorman, leaflets, flat, move, mate, livein, fourth, fifth, tapping, camping, ex, aunt, mother),
+    knut: no(/My son.s playing|come on Sundays/, spouse, teacher, nursery, little, bedtime, cat, shaves, dress, courting, books, boss, firm, office, away, early, minutes, finished, work, wages, report, colleague, doorman, leaflets, flat, move, mate, car, camping, ex, aunt, mother),
+    // his own master, behind the counter until five in the morning
+    tariq: no(/come on Sundays|My grandson/, spouse, teacher, shaves, dress, courting, books, boss, firm, office, away, early, minutes, wages, report, colleague, doorman, mate, below),
+    milo: no(/my spare room|on my niece|My niece is|My sister.s baby/, /our kitchen that.s|a wall in the flat|rip out our|the old kitchen|[Ll]andlord|[Mm]y nephew|I was absent|My back.s|breathing this city|school reunion|for Brekke|bank wants its money|out of a committee|residents. meeting|the wrong flat|until the end with|promised her flowers|my good sofa|The children won.t|I.ve been thrown out|brother-in-law|my candlesticks|see my kitchen|kept the rent|lend me the rent|housing association.s sent|children afraid of|last of the beer|children to sleep|makes children go|a child with me|Mine.s gone up|night bus|thinks I live in a hole|pay for a coffee|My flat.s so quiet/, married, nursery, little, bedtime, kids, shes, dress, courting, books, boss, firm, office, away, minutes, work, wages, colleague, doorman, flat, /between flats|a flat in a nicer street/, mate, livein, car, camping, ex, mother),
+    ingrid: no(/come on Sundays|My grandson/, married, teacher, nursery, little, bedtime, shes),
+    // he lives in the cellar, so there is nothing below him and not much sun
+    bosse: no(/in June\. What|for my skis|moved in downstairs|the people downstairs/, married, teacher, nursery, little, bedtime, beard, dress, office, leaflets, flat, move, mate, livein, books, below, fourth, fifth, tapping),
+    // she plays at weddings for a living
+    nadia: no(/who can play at a wedding|only know one song|said I.d play at a wedding|on a saucepan|My flat.s so quiet/, married, teacher, nursery, little, bedtime, kids, shes, boss, firm, office, away, early, minutes, wages, report, doorman, flat, move, livein, fifth),
+    // she has not broken a single rule in her life
+    ragnhild: no(/dated yesterday|the week before|as if I.d applied|money on every floor|My son.s playing|come on Sundays/, married, teacher, nursery, little, bedtime, shes, courting, books, boss, firm, office, away, early, finished, work, wages, colleague, doorman, leaflets, flat, mate, ex, aunt, mother),
+    // no house, no neighbours, no job, and he goes nowhere, because then he would lose his place
+    thorvald: no(/my spare room/,
+      /[Kk]itchen(?!\. )|\bflats?\b|[Ll]andlord|rip out our|The radiators go|our water.s|sofa|the keyhole|My neighbour|the neighbour.s\.|The neighbours|for my skis|in a hole|a windowsill|every floor of|the builders have|What does a roof|my fridge|a doorbell|table for two|my bedroom|(a|the|my) bed\b|the bedroom|their letterbox|residents. meeting|moved in downstairs|goldfish|so hot in the room|my keys|in the house|my ceiling|hold up a ceiling|The builder.s gone off|the couple above us|bank wants its money|a window that I.ve|move to\? There|in bed last|too good for the floor|candlesticks|balcony|the whole yard|an extra room|at ours now|a wall that.s|the rent|in the hall|stairwell|supper burned|wallpaper|the hall\.|in the building|the banister/,
+      /on both sides of me|wanted a shelf|for the table\?|in front of my door|the second floor|over my washing|on our landing|their doormat|our tap|with the bucket|it says on the door|in the kettle|a bathroom|I built a wall|the bus stop|through my keyhole|be in a window|the Christmas things|outside our door|by our gate|gets stairs clean|stairs are dark|up the hall|sitting up with it|in case it rings|It hasn.t rung|We sit round|only rung once|children to sleep|makes children go|My flat.s/,
+      /(on|from) the bus|night bus|whole way|the airport|from the park|on the tram and he|my bus pass|at the station|the accounts|I was absent|at the restaurant|a party|for the lessons|splitting the bill|I.m late|swimming baths|the waiter put|an opening night|the talk\?|asleep on the tram|coming to tea|on a full tram|be seen outside|I.ve been thrown out|It.s the chair|supports the others|seats at the far end|umbrella over him|get across town\.|a cello|with a ladder|singing in church|middle of the bus|beside me on the bus|the back row/,
+      married, teacher, nursery, little, bedtime, kids, shaves, dress, cat, books, boss, firm, office, away, early, minutes, finished, work, wages, report, colleague, doorman, leaflets, mate, fourth, fifth, below, tapping, car, camping, ex, aunt, /write to my mother|My mother.s come|for my mother/),
+    vilde: no(/breathing this city/, married, teacher, nursery, little, bedtime, kids, shes, boss, firm, office, away, early, minutes, wages, colleague)
+  };
+}
+// The step is how many parts of the story have been told: 3 is the first ending, 6 the second
+PLACE.city.NOTNOW = {
+  // she marries the man in the car, and it turns out that the car was never his. The fine she wrote them hangs in the hall
+  berit: [['berit', 0, 2, /[Mm]y husband|wash a husband|[Mm]other-in-law/], ['berit', 3, 9, /from his drive with the door key|come on Sundays|table for two again|one to talk to|[Ff]latmate|between flats|price list for fines/]],
+  // on Sundays he is at the neighbour's, and from the second ending on the neighbour drives and he sleeps in the back seat
+  osman: [['osman', 3, 9, /come on Sundays|table for two again|moved out because of/], ['osman', 6, 9, /between my knees|to the wrong door|drove a fishing club|and they sleep on|driving a young man|drive her to the sea|the last kitchen shuts|all sit in the back|when I.ve lain down|of an empty road|write a receipt|at the wrong wife|asleep at the lights|one at each end|I take a nurse home|when I.m asleep, and/]],
+  frida: [['frida', 0, 5, /a nursery/], ['frida', 3, 9, /ask her on Thursday/], ['frida', 6, 9, /win every discussion|table for two again/], ['stian', 6, 9, /Stian tells his clients/]],
+  // his mother gets the job and the flat, and in the end the two of them sell packed lunches
+  stian: [['stian', 0, 1, /has taken the flat/], ['stian', 2, 9, /as if I live there|a wall in the flat|looking at my flat|My flat.s so quiet|[Ff]latmate/], ['stian', 6, 9, /[Cc]lient|[Mm]y boss|my whole office|whole department|The firm was|[Tt]he board|The next meeting|the other firm|on the agenda|to a conference|lunch meetings|in with my lunch|partner on my card|my appraisal|sold them a solution|the office plant|My desk.s|The whole team|a colleague his|like a big company|visited my mother|write to my mother|who.s on her own/]],
+  // the saxophone stops for a while, and that is the only time the building is without a tune
+  fru_lie: [['fru_lie', 0, 2, /blow tonight/], ['fru_lie', 0, 0, /a tune in the building/], ['fru_lie', 3, 9, /a tune in the building/]],
+  milo: [['milo', 3, 9, /If Gran had a good/], ['stian', 6, 9, /talk to Stian instead/]], // the account has a number and no name, so the bank does not tell her
+  bosse: [['bosse', 6, 9, /table for two again/]], // he has his supper in the lift
+  // the old drummer gets a job in an office, and in the end the whole staircase sits on her floor
+  nadia: [['nadia', 0, 0, /My new drummer/], ['nadia', 1, 9, /drummer in shorts/], ['fru_lie', 6, 9, /sit there while I practise|a doorbell/]],
+  ragnhild: [['ragnhild', 3, 9, /One verdict keeps/], ['ragnhild', 6, 9, /on Sundays and not plead/]], // the man is found and cleared, and then she gets to walk his dog
+  thorvald: [['thorvald', 0, 3, /ask her on Thursday/], ['thorvald', 6, 9, /the place is taken/]], // there is a lady across the road, and then Milo keeps his place
+  vilde: [['vilde', 4, 4, /painted all night|finished the blue one|my lunch for so long|I paint to music|done the ceiling|fetching my picture|used up all the black|My model keeps/]] // she is happy and cannot paint
+};
 if (typeof module !== 'undefined') module.exports = {};

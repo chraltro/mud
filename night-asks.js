@@ -43,14 +43,14 @@ Object.assign(PLACE.night, {
     },
     gunnhild: {
       scary: ["My lot have had the wolf, the witch and the man with the bag. What else comes in at night?", "What's the worst you have? Don't tell me now, say it when I've turned round."],
-      sleep: ["The wolf goes on talking when I've gone to bed.", "As the baby's too young for my stories he'll have to sleep instead."],
+      sleep: ["When I've gone to bed I lie there doing the wolf's voice. How do I get to sleep?", "As the baby's too young for my stories he'll have to sleep instead."],
       quiet: ["Here I stop. It has to be so quiet that they can hear me not saying it.", "There's a boy in the second row who rustles his bag whenever I say hush."],
       heal: ["I did the wolf on all fours last night, and look at these knees.", "I've hurt my hip falling off the stool in the middle of the storm."],
       light: ["One lamp, from below. They're to see my chin.", "I've had to stop in the middle of a word because I can't see the rest of it."],
       warm: ["They're freezing in the front row before I've even frightened them.", "I've no shawl for myself tonight because it's playing the lake."],
-      safe: ["The story's over and the child won't let go of my skirt.", "The littlest one sits with her back to the door. Put a thing there that nothing gets past."],
+      safe: ["The story's over and the child won't let go of my skirt. What could she hold on to instead?", "The littlest one sits with her back to the door. Put a thing there that nothing gets past."],
       trouble: ["It's going too well for the princess.", "The other grandmother's doing puppets tonight. It'd be a pity if her strings got in a tangle."],
-      wake: ["Wake the back row for me. I've got a ghost coming on.", "It's for me. I fell asleep during my own ending."],
+      wake: ["I've got a ghost coming on and the back row's nodding off. What'll keep their eyes open for her?", "It's for me. I fell asleep during my own ending."],
       shelter: ["Where do I put the children, now that it's raining in the forest?", "He's wet through, it's midnight, and every door in the village is shut. Where does he go?"],
       magic: ["The frog I'm standing here with is supposed to have turned into something by now.", "Is there a way to make the lamp go out by itself as soon as I point at it?"],
       write: ["I can't give them yesterday's again word for word when I made it up as I went.", "I've done them the almanac with all the voices, and next it has to be a book with people in it."],
@@ -66,18 +66,18 @@ Object.assign(PLACE.night, {
       quiet: ["She's told me I breathe too loudly.", "Her clock's down here ticking in my ear."],
       heal: ["My hand was there when they pushed the bed back to the wall.", "I've had a splinter in my back since they changed the slats."],
       light: ["I can't see whose shoe this is.", "A small lamp would do. It could stand behind something."],
-      warm: ["It's cold down here along the floor.", "The sock she gave me fits on one finger."],
+      warm: ["It's cold down here along the floor.", "The sock she gave me for the cold fits on one finger."],
       safe: ["There are boots in here I don't know. I'd feel better if I wasn't alone.", "She holds my finger when it thunders, but she's away tonight."],
       trouble: ["At work they want me to be more trouble. I don't know where to begin.", "I'd like his coats to fall down, the one in the wardrobe who's been talking about me."],
       wake: ["I slept through it last night when she said boo.", "She's telling me a long one tonight. I mustn't drop off."],
       shelter: ["There's no room for me since they put boxes under the bed.", "Is there a place where the ceiling doesn't come down when they sit?"],
       magic: ["Is there a spell for being smaller when I go out?", "She thinks I can make it snow. I said I'd look into it."],
-      write: ["When she reads aloud she skips the pages with me on.", "She can read her own name. I thought I might leave her a note."],
+      write: ["She skips the pages with me on when she reads aloud. I'd like a book where they stay in.", "She can read her own name. I thought I might leave her a note."],
       pretty: ["I look at bed slats all night. There's nothing hanging on them.", "I still think about some gold shoes that were here once, with a bow on."],
-      loud: ["My growl's so low that she thinks it's her own stomach.", "When I say boo it goes into the floor."],
+      loud: ["My growl's so low that she thinks it's her own stomach.", "When I say boo it goes down into the floor, and she can't hear it up in the bed."],
       eat: ["The crumbs she drops me are kindly meant but they're small.", "I like porridge. People don't expect that."],
       pet: ["Bjarne was good company for a ball of dust. They swept yesterday.", "There's a mouse who goes past, but she doesn't stop."],
-      travel: ["The furthest I've been is the wardrobe.", "Where do all the shoes go when they leave the room?"]
+      travel: ["The furthest I've been is the wardrobe.", "All the shoes go out of the door and I've never seen where to. I'd like to go along once."]
     },
     tove: {
       scary: ["I could have a bed back if the boy in it, who isn't ill, got a good fright.", "One of the visitors won't go home until he's met something nasty in the corridor."],
@@ -124,7 +124,7 @@ Object.assign(PLACE.night, {
       heal: ["Flour, down the wrong way! I've been coughing for two whole batches!", "I've put my back out on the cat after carrying flour sacks all night."],
       light: ["I've been putting the icing on by feel.", "I can hear when a loaf's done but I can't see if it's brown in there."],
       warm: ["There are so many people warming their hands on my oven that I'm standing at the back freezing.", "You've no idea how cold a bed feels when you've come straight from an oven!"],
-      safe: ["What could look after a girl who sits alone in a window all night?", "I whistle through the churchyard with the bread, but it isn't because I'm happy."],
+      safe: ["What could look after a girl who sits alone in a window all night?", "I've run out of things to whistle in the churchyard! Who can come with me?"],
       trouble: ["My friend put yeast in my pillow on my birthday, and tonight it's his.", "I want the wheels to come off the cart of the man who's selling my buns as his!"],
       wake: ["My apprentice fell asleep standing, with his whole face in the icing!", "What can I take a girl on the late shift so she's awake when I go past?"],
       shelter: ["The wind takes the lot when I sell buns at the station, so I've got to have walls.", "Where can I move in? They've just sold the flour sack I sleep on from under me!"],
@@ -158,13 +158,13 @@ Object.assign(PLACE.night, {
     linnea: {
       scary: ["There are couples in the grass outside the dome with a lantern. Could they be frightened off?", "The boy who carries my books sits on the edge of the roof and isn't nearly frightened enough."],
       sleep: ["I've observed that other people lie down now and then. What do they take for it?", "It's clouded over, so I may as well sleep."],
-      quiet: ["The lens shakes so much when they shout in the street that I see two of everything.", "I see better when it's quiet."],
+      quiet: ["The lens shakes so much when they shout in the street that I see two of everything.", "I lose my place in the sky every time a door slams. How does one get a street to be quiet?"],
       heal: ["My neck has set. I had to lie down on the floor to see who'd come in.", "My hip came off the ladder while my eye was still on the star."],
       light: ["I'll have to ask for a light, which I don't often do. I've put my foot through the star chart.", "Is there a lamp that lights up a notebook and leaves the rest alone?"],
       warm: ["I work in my coat with the roof open. I'm told there are things that are warmer than a coat.", "My eyelashes froze to the telescope tonight."],
       safe: ["What would catch me if I fell asleep at the top of the ladder?", "I've worked out that it's going to miss us. I'd still like to sit somewhere safe while it does."],
-      trouble: ["Arvid's hung up another lamp, and since I'm finished with writing to him about it I've come to you.", "Let something happen to the roof of the man who writes to me that the stars are holes."],
-      wake: ["I keep sleeping through the one that comes up just before six.", "I can't shut my eyes tonight, there's something large due."],
+      trouble: ["Arvid's hung up another lamp. I've given up writing to him about it, so now I'd like it to break.", "Let something happen to the roof of the man who writes to me that the stars are holes."],
+      wake: ["There's a star that comes up just before six, and I sleep through it every time.", "I can't shut my eyes tonight, there's something large due."],
       shelter: ["It's snowing on my chair and into my soup because the roof on the dome has stuck open.", "I've moved my chair up on the hill, away from the lamps, and all it needs is walls."],
       magic: ["I've ruled out birds, weather and dirt on the lens. What do you have in the way of magic?", "I don't hold with magic, but my sums only come out right if I put some in."],
       write: ["I've had to write tonight on my cuff.", "What is there to read when it's cloudy?"],
@@ -205,7 +205,7 @@ Object.assign(PLACE.night, {
       wake: ["I'm usually asleep by ten, but it doesn't get going until midnight.", "The last time I dozed off on the broom I came to in Rolf's hedge."],
       shelter: ["We meet outdoors and my hat's made of felt. Is there a roof we could borrow?", "I have to change into all this behind a hedge (the others have a hut)."],
       magic: ["My magic only works on milk.", "I've got the hat and the boots and the book and I still can't turn a man into anything."],
-      write: ["I'm supposed to know it by heart when I haven't even got it on paper.", "It has to be stirred all night (clockwise) when I've already read everything it says on the salt."],
+      write: ["I'm supposed to know it by heart when I haven't even got it on paper.", "It has to be stirred all night (clockwise), and I've already read everything it says on the salt."],
       pretty: ["Mine's the only hat up there without a bit of trimming on it.", "What would I look loveliest in, climbing out of a cauldron?"],
       loud: ["My cackle doesn't carry. When Berta does hers they can hear it at the station.", "It's my turn to shout down the thunderstorm, with my voice!"],
       eat: ["Is there any food that witches eat? They didn't touch my egg sandwiches.", "I'm starving, but you mustn't taste it while it's cooking."],
@@ -229,7 +229,7 @@ Object.assign(PLACE.night, {
       loud: ["I've called down to them all evening and my voice goes straight through the floor. What carries?", "They don't hear me clap. One used to ring a bell for the maid."],
       eat: ["It's a beautiful table they lay, and my hand goes through the bread. What could I have for supper?", "I've asked the lady from the stairs up to dine. What does one serve these days?"],
       pet: ["I had a canary, but it didn't come with me.", "There was a dog in the family. I do miss having him lie on my train."],
-      travel: ["I've got no further than the garden gate since that evening. What would take me out to the road?", "I've never been to see my sister, who lies on the far side of the woods."]
+      travel: ["I've been no further than the garden gate since that evening. I should so like to go for a drive.", "I've never been to see my sister, who lies on the far side of the woods."]
     },
     jorunn: {
       scary: ["We can't do the play without a monster now that the wolf's asleep as well.", "There are people swimming in my soup. I want them to be frightened of me."],
@@ -257,7 +257,7 @@ Object.assign(PLACE.night, {
       heal: ["I'm due out with a cinder in my eye.", "The delay's due to my back! I bent down for a button at the bridge."],
       light: ["I can't see the rails!", "It's so dark on the platform that I have to listen for them landing when they step out."],
       warm: ["My gloves have frozen to the brake!", "The only heating in the last carriage is a stout gentleman who gets off at the bridge!"],
-      safe: ["I don't like the sound of that bridge with a school class on board.", "I walk home along the line every night with my back to the dark. Could you cover it?"],
+      safe: ["I don't like the sound of that bridge with a school class on board.", "I walk home along the line with the dark right behind me! Is there a man who could walk last?"],
       trouble: ["See to it that the man who draws up the timetable misses his train.", "I want the dinner burnt for whoever wrote in to say that I'm late!"],
       wake: ["We're over the bridge already, but I can't remember crossing it!", "I've carried out every passenger who's slept past his stop, so keep them awake for me!"],
       shelter: ["The rain's travelling without a ticket because the cab's got no back wall.", "My engine shed's been let to a man with goats. What can I put the engine in?"],
@@ -280,7 +280,7 @@ Object.assign(PLACE.night, {
         "He's thrown that on the floor.", "He let go! Yuck.", "Ebba's blanket is drying by the stove."],
       ["The door I've drawn on the wall won't open.", ["Skeleton key", "Keyhole", "Door ajar", "Spell", "Knock", "Magic lamp", "Fairy", "Poltergeist", "Phantom", "Crone", "Hole in the floor", "Silent wish", "Once upon a time", "Falling star"],
         "That made a hole in the wallpaper.", "It moved! I'm going to put my shoes on.", "Ebba's got a cold because there's a draught from the door she drew."],
-      ["The baby's crying so loud they can hear it downstairs because I told him about the wolf.", ["Warm milk", "Cradle", "Teddy bear", "Mother", "Father", "Hold music", "Goodnight kiss", "Rocking chair", "Bedtime story", "Night light", "Grandfather", "Pillow", "Cocoa", "Good dog"],
+      ["The baby's crying so loud they can hear it downstairs because I told him about the wolf.", ["Warm milk", "Cradle", "Teddy bear", "Mother", "Father", "Hold music", "Goodnight kiss", "Rocking chair", "Bedtime story", "Night light", "Grandfather", "Pillow", "Cocoa", "Good dog", "Silence", "Sleep", "Deep sleep", "Sandman"],
         "Now he's gone purple.", "He's stopped. I'll do the rest of it tomorrow.", "The baby's first word was wolf. His mother has been across the street to talk to Gunnhild about it."],
       ["The moon went behind the roof before I'd finished looking at it.", ["Man in the moon", "Full moon", "Moonlight", "Stairs", "Attic", "Hill", "Broomstick", "Giant", "The dome", "Real rocket", "Astronomer", "UFO"],
         "Now there's a chimney in front.", "I can see it! It's got a mark on it.", "Linnea let Ebba look through the big tube. The moon's quite ordinary when you get up close, according to Ebba."],
@@ -300,7 +300,7 @@ Object.assign(PLACE.night, {
         "I can't shout that, because people want to know if it's early or late.", "Quarter to four! Oh, that's good. Quarter to four!", "People opened their windows to hear Arvid call out quarter to four."],
       ["A lady on the top floor has seen a face at her window and wants company. Who could I send up, instead of me?", ["Bodyguard", "Good dog", "Black dog", "Black cat", "Night watchman", "Grandfather", "Father", "Mother", "Teddy bear", "Night nurse", "Imaginary friend", "Trainee", "Baker", "Giant"],
         "She wouldn't undo the chain for that.", "If you'd go on ahead and knock, I'll be right down here.", "Arvid went up himself in the end because he could smell coffee."],
-      ["There's a gap in last night that I've got to account for in my report before I can hand it in.", ["Missing hour", "Small hours", "Hour of the wolf", "Witching hour", "Darkest hour", "Nap", "Sleep", "Deep sleep", "Snooze", "Nightmare", "Overtime", "Shift book", "Ghost story", "Sleepwalker", "Prowler", "Blackout"],
+      ["There's a gap in last night that I've got to account for in my report before I can hand it in.", ["Missing hour", "Small hours", "Hour of the wolf", "Witching hour", "Darkest hour", "Nap", "Sleep", "Deep sleep", "Snooze", "Nightmare", "Overtime", "Shift book", "Ghost story", "Sleepwalker", "Prowler", "Blackout", "Diary"],
         "That takes me up to ten past. What about after that?", "That fits. I'll copy it in.", "According to Mads, Arvid spent that part of the night in the bakery and had to be sent home with a bag of buns."],
       ["There's a light in the churchyard that shouldn't be there. Would you know how one puts it out from a distance?", ["Glass of water", "Draught", "Blackout curtain", "Cold breath", "Dark", "Pitch dark", "Eclipse", "Blackout", "Mist", "Gravedigger", "Duvet", "Night watchman", "Sigh"],
         "That made it so bright that I've now seen the whole churchyard.", "Thank you, that did it. It's very dark, isn't it?", "Arvid has written in the book that the light in the churchyard went out by itself."],
@@ -308,31 +308,31 @@ Object.assign(PLACE.night, {
         "He's walked out of that one twice.", "What do I owe you? He's offered to pay half.", "The man Arvid arrested had to help him look for the key afterwards."],
       ["One isn't supposed to wake Jorunn, but she's walking out along the quay with her eyes shut and there's only so much quay.", ["Hold music", "Whisper", "Good dog", "Black cat", "Bed", "Mother", "Cottage", "Night light", "Lantern", "Will-o'-the-wisp", "Door ajar", "Slippers", "Bodyguard", "Night watchman", "Night nurse", "Father"],
         "She walked round it and wished it good evening.", "She's turning. This way, Jorunn. Yes, I'm your aunt.", "Jorunn came home dry. She's told Rolf about the nice aunt she met down at the harbour."],
-      ["My cap's blown into the churchyard, and since it belongs to the watch one of us will have to go in after it.", ["Good dog", "Black dog", "Raven", "Gravedigger", "Broomstick", "Phantom", "Poltergeist", "Draught", "Blackbird", "Long fingers", "Zombie", "Skeleton", "Torch", "Lantern"],
+      ["My cap's blown into the churchyard, and since it belongs to the watch one of us will have to go in after it.", ["Good dog", "Black dog", "Raven", "Gravedigger", "Broomstick", "Phantom", "Poltergeist", "Draught", "Blackbird", "Long fingers", "Zombie", "Skeleton", "Torch", "Lantern", "Bodyguard", "Trainee", "Little brother", "Night watchman"],
         "It came back without the cap.", "That's the one, though there's earth in it.", "There was a flower in the band when Arvid got his cap back."]
     ],
     gunnhild: [
-      ["The princess has to lie there for a hundred years, but this one can't do it while I turn the page.", ["Sleeping beauty", "Old doll", "Sleep", "Deep sleep", "Spinning wheel", "Sandman", "Spell", "Pillow", "Bed", "Warm milk", "White lady", "Nap", "Coffin"],
+      ["The girl who's my princess has to sleep for a hundred years, but she can't lie still while I turn the page.", ["Sleeping beauty", "Old doll", "Sleep", "Deep sleep", "Spinning wheel", "Sandman", "Spell", "Pillow", "Bed", "Warm milk", "White lady", "Nap", "Coffin"],
         "That had her giggling so much that the prince went home.", "Lovely. Not one finger until the prince comes.", "Gunnhild had to do the wedding without a bride because the prince didn't like to wake her."],
-      ["The door's supposed to open by itself when I say 'and there stood'. Ask, who pulls the string, has gone out.", ["Draught", "Poltergeist", "Phantom", "Skeleton key", "Black cat", "Long fingers", "Door ajar", "Spell", "Knock", "Cold breath", "Good dog", "White lady", "Monster"],
+      ["The door's supposed to open when I say 'and there stood', but it's Ask who pulls the string and he's gone out.", ["Draught", "Poltergeist", "Phantom", "Skeleton key", "Black cat", "Long fingers", "Door ajar", "Spell", "Knock", "Cold breath", "Good dog", "White lady", "Monster"],
         "And there stood. And there stood. Nothing.", "Do it again, and wait for me this time.", "The door opened on the word and there stood Ask, who'd come back for his gloves. He got the best scream of the evening."],
       ["The witch's pot has to look as if it's cooking, all by itself, with the stove cold.", ["Mist", "Crone", "Fairy lights", "Will-o'-the-wisp", "Spell", "Bonfire", "Magic lamp", "Grave candle", "Lantern", "Matchbox", "Cold breath", "Marshmallow"],
         "That looks like dinner. It isn't meant to look like dinner.", "Stand back a little. No, further, that's where the witch goes.", "The children tasted the pea soup from the witch's pot in the interval. A few of them ran home to say goodbye to their mothers."],
       ["He falls down a well in the last part, and I'm too old to do it off the sofa. What could he fall down instead?", ["Hole in the floor", "Cellar", "Stairs", "Extra step", "Black hole", "Grave", "Scream", "Echo", "Giant's bowl", "Loose floorboard"],
         "They saw him land. I don't want them to see him land.", "Shout help down it, please. You sound far too nice.", "The children wouldn't go home until the man in the well had answered them."],
-      ["I can't play to a front row with a gap in it now that the boy with the glasses is ill.", ["Child", "Lost child", "Little brother", "Old doll", "Teddy bear", "Imaginary friend", "Dark figure", "Phantom", "White lady", "Skeleton", "Trainee", "Grandfather", "The one at the back", "Monster"],
+      ["The boy with the glasses is ill, and I can't play to a gap in the front row. Who could I put in his seat?", ["Child", "Lost child", "Little brother", "Old doll", "Teddy bear", "Imaginary friend", "Dark figure", "Phantom", "White lady", "Skeleton", "Trainee", "Grandfather", "The one at the back", "Monster"],
         "That's facing the wrong way for a front row.", "Good evening. Sit up straight and keep your hands to yourself.", "The boy with the glasses is well again and has to sit at the end of the row."],
       ["What can I use for a beard, now that the giant's has been in the candle?", ["Cobweb", "Dust bunny", "Sheep number 412", "Mist", "Marshmallow", "Veil", "Werewolf", "Grandfather", "Baker", "Pile of clothes", "Broomstick", "Duvet"],
         "On me that looks like a scarf. He's supposed to be as tall as a church.", "Hold it up to my chin and look frightened.", "The giant's beard came off in the last scene. A girl in the front row held it for him while he roared."],
-      ["She opens the wardrobe, and I stop, because I don't know what's in it either. What could be in there?", ["Wardrobe monster", "Man in the corner", "Skeleton", "Long fingers", "Black cat", "Old doll", "Doll that blinked", "Eyes in the dark", "White lady", "The other you", "Dark figure", "Phantom", "Hall mirror", "Woods"],
+      ["She opens the wardrobe, and I stop, because I don't know what's in it either. What could be in there?", ["Wardrobe monster", "Man in the corner", "Skeleton", "Long fingers", "Black cat", "Old doll", "Doll that blinked", "Eyes in the dark", "White lady", "The other you", "Dark figure", "Phantom", "Hall mirror", "Woods", "Monster", "Werewolf", "Zombie", "Crone", "Black hole", "Hole in the floor"],
         "She's not afraid of that because she's got one at home.", "Oh, no. Oh, I can't tell them that.", "There's been a chair against the wardrobe at Gunnhild's daughter's since that evening."],
       ["My daughter's coming tonight to hear if I'm suitable, so it'll have to be a nice story for as long as she's here.", ["Good book", "Bedtime story", "Once upon a time", "Fairy", "Sleeping beauty", "Teddy bear", "Cottage", "Good dog", "Baby", "Goodnight kiss", "Moonlight", "Blackbird"],
         "She went to get the children's coats when I was on the second line of that.", "How dull! I'll read her all of that.", "Gunnhild's daughter went home quite satisfied. The children got the one with the axe as soon as she was round the corner."],
-      ["The children say they can see my slippers under the ghost.", ["White lady", "Phantom", "Mist", "Veil", "Moonlight", "Cold breath", "Seance", "Long fingers", "Footsteps", "Poltergeist", "Zombie", "Skeleton", "Face at the window"],
+      ["The children can see my slippers under the ghost. Who could you send in who's more like the real thing?", ["White lady", "Phantom", "Mist", "Veil", "Moonlight", "Cold breath", "Seance", "Long fingers", "Footsteps", "Poltergeist", "Zombie", "Skeleton", "Face at the window", "Dark figure", "The one at the back"],
         "They've pulled that off me as well.", "Oh, very good. You've done this before.", "After Gunnhild's ghost the grandchildren wanted to keep their shoes on in bed."]
     ],
     grom: [
-      ["The lamp she's been kind enough to put on the floor for me shines right in.", ["Blackout curtain", "Duvet", "Clean sheets", "Pillow", "Dark", "Pitch dark", "Pile of clothes", "Cobweb", "Coat on a chair", "Shadow", "Toy chest", "Eclipse", "Draught", "Veil"],
+      ["The lamp she's been kind enough to put on the floor for me shines straight in my eyes.", ["Blackout curtain", "Duvet", "Clean sheets", "Pillow", "Dark", "Pitch dark", "Pile of clothes", "Cobweb", "Coat on a chair", "Shadow", "Toy chest", "Eclipse", "Draught", "Veil"],
         "That does for the left eyes.", "That's better, but don't tell her.", "Grom has told Ebba that the lamp's a great help."],
       ["My feet stick out at the end of the bed and her mother's hung a towel on one. Can they be hidden?", ["Slippers", "Duvet", "Pile of clothes", "Clean sheets", "Toy chest", "Shadow", "Dust bunny", "Pillow", "Dark", "Coat on a chair", "Cobweb", "Blanket fort", "Blackout curtain"],
         "That covers one foot.", "It's nice to be able to stretch my legs.", "Grom lies very still when Ebba's mother rests her feet on his."],
@@ -360,19 +360,19 @@ Object.assign(PLACE.night, {
         "He slid off that.", "Thank you, he's asleep already, boots and all.", "The man who was fine standing slept for two nights and asked for eggs."],
       ["I've got a child who's swallowed my watch, and pulses to count all down the ward.", ["Alarm clock", "Grandfather clock", "Time clock", "The beep", "Twelve strokes", "Countdown", "Heartbeat", "Hold music", "Satellite", "Night watchman", "Snooze"],
         "By that one they're all dead.", "That'll do. Arm, please.", "Tove's watch came back the usual way and has been boiled twice."],
-      ["What can I hide the end bed's drops in so that he doesn't taste boots and spit them out at me?", ["Cocoa", "Warm milk", "Marshmallow", "Midnight snack", "First batch", "Glass of water", "Thermos", "Ninth coffee", "Lunch box"],
+      ["The end bed says his drops taste of boots and spits them out at me. What can I hide them in?", ["Cocoa", "Warm milk", "Marshmallow", "Midnight snack", "First batch", "Glass of water", "Thermos", "Ninth coffee", "Lunch box"],
         "He spat that out as well. He's got a good aim for an ill man.", "Thank you, he's asked for seconds.", "The end bed's asked for his drops to be put up to twice a night."],
       ["Rolf's come with the cart for a man who's sitting up eating porridge, so I'd better offer Rolf something as well.", ["Cocoa", "Thermos", "Midnight snack", "Lunch box", "Warm milk", "First batch", "Armchair", "Glass of water", "Ninth coffee", "Marshmallow", "Good book", "Crossword", "Slippers"],
         "He's put that on the cart, out of habit.", "Sit down, Rolf. You needn't look at him like that.", "Rolf and the patient finished the porridge between them and picked out a nice spot by the wall for later on."],
       ["What do I show a big strong man so he doesn't see the needle?", ["Shadow puppet", "Falling star", "UFO", "Fairy", "White lady", "Moth", "Knock", "Hold music", "Fairy lights", "Old photograph", "Wolf on the wall", "Good dog", "Mother", "Blackout"],
         "He'd seen enough of that before I'd filled the syringe.", "Over there by the door, do you see? That's it, all done.", "The big strong man's told the whole ward what he saw over by the door. He still hasn't noticed the plaster."],
-      ["The rest of the ward would like to hit the new one, who sings at night in a very fine voice.", ["Warm milk", "Sleep", "Sandman", "Do not wake", "Silence", "Whisper", "Pillow", "Marshmallow", "Cocoa", "Spell", "Nap", "Deep sleep", "Bedtime story", "Goodnight kiss"],
+      ["The rest of the ward would like to hit the new one, who sings at night in a very fine voice.", ["Warm milk", "Sleep", "Sandman", "Do not wake", "Silence", "Whisper", "Pillow", "Marshmallow", "Cocoa", "Spell", "Nap", "Deep sleep", "Bedtime story", "Goodnight kiss", "Dead silence"],
         "He's got a song about that, it turns out.", "Swallow that and lie back, lovely.", "The singer went home well. You can hear him from the bridge."],
       ["One of mine gets up at night and goes home with no trousers on. I can't lock him in or sit there.", ["Pyjamas", "Good dog", "Black dog", "Bodyguard", "Night watchman", "Loose floorboard", "Creak", "Fire alarm", "The beep", "Alarm clock", "Uniform", "Midnight snack", "Trainee"],
         "He stepped over that.", "Lovely. Now let him try.", "The man with no trousers was sent home well, in a pair of the doctor's."]
     ],
     sverre: [
-      ["I can't do the bottom row without a seat in my chair.", ["Armchair", "Empty chair", "Rocking chair", "Bed", "Bunk bed", "Pillow", "Stairs", "Toy chest", "Coffin", "Duvet", "Pile of clothes", "Gravestone", "Cradle", "Good book"],
+      ["I can't check the bottom row of lamps without a seat in my chair.", ["Armchair", "Empty chair", "Rocking chair", "Bed", "Bunk bed", "Pillow", "Stairs", "Toy chest", "Coffin", "Duvet", "Pile of clothes", "Gravestone", "Cradle", "Good book"],
         "I tried sitting on it. The one my mother gave me did have a seat at the time.", "Yes. Bottom row, all out. That's as it should be.", "Sverre has something to sit on again. He's been over the whole wall from the left and then, to be fair, from the right."],
       ["My pencil keeps rolling off the desk, always to the left. I've measured it, and one of the desk's legs is short.", ["Good book", "Diary", "Shift book", "Matchbox", "Bone", "Slippers", "Crossword", "Lunch box", "Gravestone", "Loose floorboard", "Extra step", "Bedtime story", "Thermos", "Pillow"],
         "It rolls more slowly since I put that under the short leg, or what I took for the short leg.", "It's staying where it is. I'll watch it for a bit longer.", "Sverre's desk is level for the first time since his mother had it."],
@@ -386,7 +386,7 @@ Object.assign(PLACE.night, {
         "She's written that down as out.", "It's more or less like that. We'll put it away now.", "Sverre only had to correct the spelling when the trainee reported a lamp that was on."],
       ["My eyes come out shut every time they take my picture for long service.", ["Ninth coffee", "Alarm clock", "Scream", "Knock", "Face at the window", "Thermos", "Cold breath", "Mosquito", "Monster", "Twelve strokes", "Little brother", "Fire alarm", "Growl", "Phantom"],
         "That came after he'd pressed, so they're shut on this one too.", "Was that both of them? Could he write on the back that it was both?", "Sverre has hung the picture by the time clock, where he can see that his eyes are open."],
-      ["The cloth for the lamps has gone in the middle, which is a pity, because the edges are good.", ["Clean sheets", "Pyjamas", "Slippers", "Pillow", "Veil", "Pile of clothes", "Blackout curtain", "Coat on a chair", "Uniform", "Duvet", "Dust bunny", "Glass of water", "Broomstick", "Teddy bear"],
+      ["The cloth I do the lamps with has gone in the middle, which is a pity, because the edges are good.", ["Clean sheets", "Pyjamas", "Slippers", "Pillow", "Veil", "Pile of clothes", "Blackout curtain", "Coat on a chair", "Uniform", "Duvet", "Dust bunny", "Glass of water", "Broomstick", "Teddy bear"],
         "That only moved the dust along to the next one. What I had before was a soft old vest.", "It's a pleasure to see how that gets into the corners.", "Sverre's lamps are so clean that Linnea can see them glint from the dome."],
       ["The clock's behind me and I'm not to take my eyes off the wall. How can I tell what time it is?", ["Alarm clock", "Grandfather clock", "Twelve strokes", "Hall mirror", "Time clock", "The beep", "Hoot", "Countdown", "Last train", "Night watchman", "Trainee", "Echo", "Dawn chorus", "Knock"],
         "I'd have to turn round for that.", "Ten past. I didn't move my head.", "Sverre can tell you what time it is without turning round if you go in to borrow a pencil."]
@@ -394,15 +394,15 @@ Object.assign(PLACE.night, {
     mads: [
       ["The oven door's come off its hinges with a batch in. What can I put in front of the hole?", ["Gravestone", "Wardrobe", "Coffin", "Loose floorboard", "Giant's bowl", "Grandfather clock", "Toy chest", "Giant", "Ogre", "Monster", "Space suit", "Armchair", "Bed", "The dome"],
         "That caught fire!", "It's holding! I'll pay you in buns!", "Mads sold the batch that came out done on one side as a new kind of bread."],
-      ["I've got a wedding cake for the top floor and their bell's broken! How do I let them know I'm down here?", ["Knock", "Howl", "Scream", "Fire alarm", "Alarm clock", "Hoot", "Raven", "Blackbird", "Echo", "Real rocket", "Big Bang", "Giant", "Time clock", "Little brother", "Father", "Twelve strokes"],
+      ["I've got a wedding cake for the top floor and their bell's broken! How do I let them know I'm down here?", ["Knock", "Howl", "Scream", "Fire alarm", "Alarm clock", "Hoot", "Raven", "Blackbird", "Echo", "Real rocket", "Big Bang", "Giant", "Time clock", "Little brother", "Father", "Twelve strokes", "Grandfather clock", "Dawn chorus", "Growl"],
         "They didn't hear that! The cream's going soft!", "They're coming down! Hold the other side!", "So many came down to the door for the wedding cake that the couple had one slice between them."],
       ["They can smell the bread and they're queuing already, and it won't be out until four. What can I give them to do?", ["Ghost story", "Bedtime story", "Once upon a time", "Good book", "Shadow puppet", "Crossword", "Hold music", "Falling star", "Starry sky", "UFO", "Full moon", "Pillow fight", "Dawn chorus", "Fairy lights", "Black cat", "Good dog"],
         "They're knocking on the window because they got bored of that.", "That's got them! I'll shout when it's out!", "Mads had to come round to the front and buy the first loaf himself because the queue hadn't noticed that the bread was out."],
-      ["The cream won't stand up! It's as hot as an oven in here! Well, it is an oven. What have you got that's cold?", ["Fridge", "Cellar", "Cold breath", "Cold feet", "Draught", "Grave", "Cave", "Outer space", "Phantom", "White lady", "Door ajar", "Coffin", "Mist", "Space suit"],
+      ["The cream won't stand up in this heat, and I can't let the oven go out! What have you got that's cold?", ["Fridge", "Cellar", "Cold breath", "Cold feet", "Draught", "Grave", "Cave", "Outer space", "Phantom", "White lady", "Door ajar", "Coffin", "Mist", "Space suit"],
         "It's gone flatter than before, that's not cold.", "Look at that! You could stand a spoon in it!", "Mads whipped the cream in his scarf and mittens."],
       ["Who can spell anniversary? I'm standing here with the icing in my hand for a golden wedding cake.", ["Crossword", "Good book", "Diary", "Astronomer", "Spell", "Raven", "Shift book", "Star chart", "Night nurse", "Mother", "Grandfather", "Bedtime story", "Word in the dust", "Father"],
         "There's a q in it now!", "Two n's, in the same word!", "There wasn't a letter wrong on the golden wedding cake. They read it aloud to each other before they cut it."],
-      ["The dough's out of the trough and on its way up the stairs, and I've only got two fists. What can I put on top of it?", ["Giant", "Ogre", "Gravestone", "Coffin", "Grandfather clock", "Wardrobe", "Armchair", "Good book", "Zombie", "Father", "Little brother", "Toy chest", "Bed", "Pillow fight"],
+      ["The dough's out of the trough and on its way up the stairs, and I've only got two fists. What can I put on top of it?", ["Giant", "Ogre", "Gravestone", "Coffin", "Grandfather clock", "Wardrobe", "Armchair", "Good book", "Zombie", "Father", "Little brother", "Toy chest", "Bed", "Pillow fight", "Duvet", "Clean sheets"],
         "It went round that!", "Thanks, that's flattened it!", "The dough got to the third step. Einar had flat bread with him out along the line that night."],
       ["I've whistled the same tune since I was so high, and now they throw slippers at me. Where can I learn a new one?", ["Blackbird", "Dawn chorus", "Hold music", "Mother", "Grandfather", "Father", "Howl", "Hoot", "Raven", "Cradle", "Last train", "Echo", "White lady", "Skeleton"],
         "I can't whistle that, I've got flour all over the wall from trying.", "I've got it! I'll do it outside!", "People in the street have kept their slippers on since Mads got a new tune."],
@@ -444,7 +444,7 @@ Object.assign(PLACE.night, {
         "That's frozen to the lens too.", "I can breathe again, it's clear right out to the edge.", "Linnea hasn't fallen off her chair since."],
       ["A man writes that he's seen a light in the sky and it moved. What could it have been?", ["Moth", "Falling star", "Satellite", "Full moon", "Lantern", "Planet", "Morning star", "Will-o'-the-wisp", "Torch", "Broomstick", "Man in the moon", "Moonlight", "Real rocket", "Space junk", "UFO", "Fairy"],
         "That doesn't shine, so he'd write again.", "I'll write that it was one of those.", "The man was so relieved by Linnea's letter that he's let the cows out again."],
-      ["I've dropped a small silver star out of my hair somewhere on the floor, but I won't have a lamp in there.", ["Black cat", "Good dog", "Mouse", "Raven", "Child", "Long fingers", "Black dog", "Broomstick", "Little brother", "Eyes in the dark", "Moonlight", "Fairy", "Spider", "Monster"],
+      ["I've dropped a small silver star out of my hair, and I won't have a lamp lit. What could find it in the dark?", ["Black cat", "Good dog", "Mouse", "Raven", "Child", "Long fingers", "Black dog", "Broomstick", "Little brother", "Eyes in the dark", "Moonlight", "Fairy", "Spider", "Monster"],
         "That found the drawing pin I lost last time. So did my foot.", "Thank you, it goes on the left.", "Linnea has all her stars back in her plait."],
       ["The one cloud we've got tonight is over the dome, so it'll have to be moved.", ["Draught", "Cold breath", "Howl", "Scream", "Broomstick", "Giant", "Real rocket", "Big Bang", "Sigh", "Bonfire", "UFO", "Spell", "Crone", "Fire alarm"],
         "It takes more than that to move a cloud.", "Thank you, it's Einar's cloud now.", "The cloud went and rained on the station, where Einar announced it as a delay."],
@@ -454,7 +454,7 @@ Object.assign(PLACE.night, {
     rolf: [
       ["The ground's frozen, and I've got one coming at six. The spade rings when I put it in.", ["Bonfire", "Lantern", "Matchbox", "Grave candle", "Thermos", "Giant", "Monster", "Real rocket", "Hole in the floor", "Ogre", "Werewolf", "Good dog", "Black dog", "Zombie", "Cocoa"],
         "It rings just the same.", "It's giving. I'll go carefully, there's a neighbour.", "Rolf got the grave done in time to go home and change his shirt."],
-      ["Peder and Jens are lying side by side with their backs to each other. What gets two old men talking?", ["Cocoa", "Goodnight kiss", "Old photograph", "First batch", "Hold music", "Bonfire", "Marshmallow", "Mother", "Bedtime story", "Hope", "Good dog", "Midnight snack", "Whisper", "Seance"],
+      ["Peder and Jens are lying side by side with their backs to each other. What gets two old men talking?", ["Cocoa", "Goodnight kiss", "Old photograph", "First batch", "Hold music", "Bonfire", "Marshmallow", "Mother", "Bedtime story", "Hope", "Good dog", "Midnight snack", "Whisper", "Seance", "Crossword", "Warm milk"],
         "Jens said thank you, but Peder pretended to be asleep.", "Give them a moment, we'll look the other way.", "Rolf had to ask Peder and Jens to keep it down when they'd been at it all night."],
       ["The names have got moss over them, and people can't find their own. Dagny's been given roses that were for Ingeborg.", ["Broomstick", "Sheep number 412", "Glass of water", "Long fingers", "Bone", "Grave candle", "Lantern", "Torch", "Star chart", "Shift book", "Mouse", "Spell", "Child", "Clean sheets"],
         "I can read the middle of him.", "There you are, Ingeborg. I knew it was you.", "A man who'd been coming with flowers for years has had to move down a row now that the names can be read."],
@@ -506,7 +506,7 @@ Object.assign(PLACE.night, {
         "That's charming, my dear, but I'm afraid it isn't one of ours.", "Do sit down. We play for buttons.", "The new player at Selma's lost all his buttons and says that he hasn't had a better evening since he died."],
       ["My room's been papered in brown, very beautifully, and I can't bear to look at it. What could one hang there?", ["Blackout curtain", "Clean sheets", "Veil", "Star chart", "Old photograph", "Hall mirror", "Cobweb", "Fairy lights", "Ceiling stars", "Duvet", "Shadow puppet", "Starry sky"],
         "It's still brown on both sides of that.", "Oh, much better. One hardly notices that there's a wall.", "The family can't remember hanging that over the brown wallpaper."],
-      ["However hard I breathe on them the whole family sleeps on, with a man in the pantry filling a sack.", ["Alarm clock", "Scream", "Baby", "Fire alarm", "Knock", "Howl", "Twelve strokes", "Night watchman", "Good dog", "Black dog", "Bodyguard", "Grandfather clock", "Echo", "Growl", "Little brother", "Snoring"],
+      ["However hard I breathe on them the whole family sleeps on, with a man in the pantry filling a sack.", ["Alarm clock", "Scream", "Baby", "Fire alarm", "Knock", "Howl", "Twelve strokes", "Night watchman", "Good dog", "Black dog", "Bodyguard", "Grandfather clock", "Echo", "Growl", "Little brother", "Snoring", "Poltergeist", "Big Bang", "Real rocket"],
         "They turned over. He's at the spoons.", "The lamps are lit. Thank you, my dear.", "The family got every spoon back. The man with the sack was in such a hurry that he left the sack as well."],
       ["The family gave me a very handsome cup and it went straight through my hand. What would I be able to hold, my dear?", ["Shadow", "Mist", "Moonlight", "Whisper", "Cold breath", "Draught", "Echo", "Sigh", "Silent wish", "Hope", "Phantom", "Lamplight", "Dark", "Shadow puppet", "Silence", "Cobweb"],
         "That's on the carpet as well, I'm afraid.", "It weighs nothing at all. How did you know?", "Selma walked about with it all evening and showed it to the guests."]
@@ -526,7 +526,7 @@ Object.assign(PLACE.night, {
         "They've rung the bell twice. That's facing the wrong way.", "Wait for me, I'm the one with the tickets!", "Jorunn came home with sand in her boot."],
       ["The teapot won't stop crying. I've rocked it and sung to it and held it up against my shoulder.", ["Cradle", "Warm milk", "Mother", "Night nurse", "Teddy bear", "Goodnight kiss", "Pillow", "Bedtime story", "Hold music", "Rocking chair", "Clean sheets", "Duvet", "Night light"],
         "It's still at it, with its lid off.", "It's smiling. It's got your nose.", "Jorunn carried a teapot about on the whole of her round and told people not to raise their voices."],
-      ["I can't tell which door I live behind when all of them in the street are mine tonight.", ["Skeleton key", "Door ajar", "Lit window", "Night light", "Lantern", "Good dog", "Black dog", "Fairy lights", "Lamplight", "Word in the dust", "Do not wake", "Keyhole", "Torch"],
+      ["All the doors in the street are mine tonight. How do I tell which one I live behind?", ["Skeleton key", "Door ajar", "Lit window", "Night light", "Lantern", "Good dog", "Black dog", "Fairy lights", "Lamplight", "Word in the dust", "Do not wake", "Keyhole", "Torch"],
         "Yes, but they've all got one of those.", "That's the one. I can smell my own soup.", "Jorunn found the right door at the first try. Sverre hadn't liked to mention that she'd been going to bed at his."],
       ["The king's coming to tea in the cottage, and all I've got in the house is moss.", ["Midnight snack", "Cocoa", "First batch", "Marshmallow", "Warm milk", "Thermos", "Lunch box", "Baker", "Fridge", "Ninth coffee", "Crumbs in bed"],
         "He can't get that down, he's got a very small mouth.", "He says it's the best moss he's ever had.", "The king's coming again, if you ask Jorunn."]
@@ -548,7 +548,7 @@ Object.assign(PLACE.night, {
         "That lasted until the first \"are we there yet\"!", "It's gone green, but they don't want to go!", "Einar let the signal go green twice because the children hadn't finished."],
       ["I've lost my voice, so I'm whispering this. What could call out the stations for me?", ["Echo", "Raven", "Scream", "Little brother", "Howl", "Ogre", "Giant", "Blackbird", "Father", "Hoot", "Baby", "Alarm clock", "The beep", "Network", "Night watchman"],
         "They couldn't hear that past the first seat!", "Thank you. I said THANK YOU!", "For as long as Einar's voice was gone the passengers got off at the right stations."],
-      ["There's frost on the hill and her wheels are spinning on the rails. What can I put under them?", ["Sandman", "Crumbs in bed", "Bonfire", "Matchbox", "Lantern", "Grave candle", "Pile of clothes", "Coat on a chair", "Blackout curtain", "Duvet", "Pyjamas", "Cobweb", "Clean sheets", "Loose floorboard"],
+      ["There's frost on the hill and her wheels are spinning on the rails. What can I put under them?", ["Sandman", "Crumbs in bed", "Bonfire", "Matchbox", "Lantern", "Grave candle", "Pile of clothes", "Coat on a chair", "Blackout curtain", "Duvet", "Pyjamas", "Cobweb", "Clean sheets", "Loose floorboard", "Pillow"],
         "She's polished that quite flat without moving.", "She's got hold! Get in, get in!", "The last train got up the hill in the frost with all its passengers walking behind it."]
     ]
   },
@@ -557,7 +557,7 @@ Object.assign(PLACE.night, {
       "Could I have a bang like that all to myself? I was in the bath when it went up.",
       "What else makes a noise like that?",
       "My boy wants a rocket for the back yard. It needn't go anywhere as long as it roars.",
-      "I'm the only one in the house who slept through it.",
+      "I'm the only one in the house who slept through it. Could you make me the noise it made?",
       "You couldn't hear us shouting hurrah. We'll have to be louder for the next one.",
       "Is there a drum?",
       "I'm a bit deaf. Which is the loudest you've got?"
@@ -567,15 +567,15 @@ Object.assign(PLACE.night, {
       "What does Linnea take to stay awake?",
       "My wife says it blinked at her. I'm staying up until I've seen it for myself.",
       "I've carried a chair up on the roof, but I'll need something to prop my eyes open with.",
-      "They've given me the job of waking the others when it comes. How's that supposed to work?",
+      "They've given me the job of waking the others when it comes, and I'm the worst of us at staying awake.",
       "I'd set an alarm for every time it goes over if I had one that rang.",
-      "I'm not going to bed before it's been over."
+      "I'm not going to bed before I've seen it go over."
     ],
     "Everybody is on the line": [
       "They've got the church clock minding my oven, but I'd feel safer with a person in the kitchen.",
       "If the whole street's being looked after, who's looking after me?",
       "What do I hold on to if it lets go?",
-      "I'd still rather have a big dog by the door than a voice in the wall.",
+      "The voice in the wall's kind enough, but it can't put the chain on. What would keep me safe?",
       "Who sits with me while I'm asleep?",
       "I was perfectly all right until a voice in the wall asked me if I was, and now I'd like somebody in front of my door.",
       "My mother won't talk to a wire. She wants a night watchman, like the one she had as a girl."
@@ -630,7 +630,7 @@ Object.assign(PLACE.night, {
       "Would you walk up with me? I can hear it breathing from down here.",
       "What can I put in front of a door?",
       "My husband's been out to look, and now he'd like a bolt on the door.",
-      "It's probably the cat, but could I borrow a big dog until we know?",
+      "It's probably the cat, but I'd feel a lot safer up there with company until we know.",
       "Who'll go in front of me when I need to get down to the yard?",
       "Would you send a grown-up round to sit with us? There's only me and my husband."
     ],
@@ -645,7 +645,7 @@ Object.assign(PLACE.night, {
     ],
     "Comet tonight at four": [
       "I only saw the tail last time. What'll keep me up until four?",
-      "What can you throw at my window at four to get me out of bed?",
+      "What can you throw at my window at four that'll be sure to wake me?",
       "I'll have the strongest coffee you've got, and something to eat on the roof.",
       "I was carried out to see it when I was small, but they tell me I slept the whole time.",
       "Who's going to wake me, when I've promised to wake the children for it?",
@@ -671,7 +671,7 @@ Object.assign(PLACE.night, {
       "Do you have a spell for a wart? It has to be done while the moon's up."
     ],
     "The pencil has gone missing": [
-      "I'd only got as far as the weather in my letter to my sister when it went.",
+      "I'd only got as far as the weather in my letter to my sister when the pencil went. What else can I write with?",
       "There aren't any reports to read tonight. I'll take anything else with writing in it.",
       "I'd rather have a book than my husband telling me what he'd have written down.",
       "I was in the middle of a letter. Do you have one that's been written already?",
@@ -689,12 +689,12 @@ Object.assign(PLACE.night, {
       "The sacks we've got in the window won't do if the relief's coming. What's prettier than a sack?"
     ],
     "The rooster has a cold": [
-      "He opens his beak as wide as it'll go, but only air comes out.",
+      "He opens his beak as wide as it'll go and only air comes out. What'll make a noise for him while he's ill?",
       "I'm standing in for the rooster tonight, but they can't hear me any further away than the bakery.",
       "The rooster's in bed with a scarf on. What else can you wake a street with?",
       "My hens won't get up for anything less than a racket.",
       "Can you do a cock-a-doodle-doo?",
-      "He's had honey and a hot water bottle, but all we get out of him is a squeak.",
+      "He's had honey and a hot water bottle, and we only get a squeak out of him. What could crow louder than that?",
       "Which one's loud enough to be heard up on the hill?"
     ],
     "Dinner was at four": [
@@ -718,7 +718,7 @@ Object.assign(PLACE.night, {
     "The last train has gone": [
       "I ran! I could see the red lamp going round the bend.",
       "How do I get home now?",
-      "I'm getting married at six on the other side of the woods.",
+      "I've got the rings for a wedding at six on the other side of the woods.",
       "Does anything else go out tonight?",
       "What goes faster than a train? My wife's on that one with my shoes.",
       "Whatever's got wheels on, please. I have to be at my sister's by breakfast with a suitcase and a hen.",
@@ -734,7 +734,7 @@ Object.assign(PLACE.night, {
       "She's sitting with her mittens on so she won't scratch. Is there anything you can put on it?"
     ],
     "Two o'clock came twice": [
-      "I'd only just got to sleep after the first one.",
+      "I'd only just dropped off after the first two o'clock when the second one woke me, and now I can't get off again.",
       "I was nearly off when it struck two again. It'll take something strong to put me out now.",
       "I've had my two o'clock. Couldn't I sleep through this one?",
       "When am I supposed to sleep if it's going to be two all night? That's when the baby wakes up.",
@@ -750,15 +750,15 @@ Object.assign(PLACE.night, {
     heal: [["travel", "Now that the {x} has got me on my feet, Tove says that I ought to go away somewhere for the air.", "got a man on his feet"], ["trouble", "By the time the {x} had got me up my brother had sold my boots. What would you put in his?", "got a man up before he was expected"], ["pretty", "Which flowers do you give a nurse? The {x} worked.", "earned Tove some flowers"], ["eat", "The {x} did me so much good that I could eat a whole loaf.", "brought back an appetite"]],
     light: [["sleep", "I've been up reading by the {x} since yesterday, and now my eyes won't shut any more.", "got a whole novel read"], ["scary", "There wasn't a thing in the corners when I'd got the {x}. Could you put something nasty back?", "emptied every corner in the house"], ["pretty", "I'd never seen my own kitchen before I got the {x}. What's nice enough to hang over the worst of it?", "showed a man his own kitchen"], ["wake", "The neighbours come in every night to sit by the {x}, and I'm not allowed to go to bed until they've gone home.", "kept the neighbours late"]],
     warm: [["sleep", "I'm too hot to sleep with the {x} in the bed.", "was put out on the landing"], ["eat", "The butter ran off the table because of the {x}. That was my supper.", "melted a supper"], ["wake", "I dozed off beside the {x} with my gloves on. How do I keep my eyes open tonight?", "held a man back from his shift"], ["trouble", "My sister won't give me back the {x}. What can I do to her?", "was never given back"]],
-    safe: [["pet", "The {x} doesn't say much. I'd feel just as safe with a dog, and it could have its head on my knee.", "turned out not to say much"], ["wake", "I'm supposed to be the guard, but I doze off as soon as the {x} is in the room.", "guarded a guard while he slept"], ["light", "I was so brave with the {x} that I went down into the cellar without a lamp.", "got a man all the way down to the cellar"], ["scary", "Could you give the children a bit of a fright? They won't go in at night now that they've got the {x}.", "gave some children too much courage"]],
+    safe: [["pet", "The {x} doesn't say much. I'd feel just as safe with a dog, and it could have its head on my knee.", "turned out not to say much"], ["wake", "I'm supposed to be the guard, but I doze off as soon as the {x} is in the room.", "guarded a guard while he slept"], ["light", "I was so brave with the {x} that I went down into the cellar without a lamp, and now I can't see the way up.", "got a man all the way down to the cellar"], ["scary", "Could you give the children a bit of a fright? They won't go in at night now that they've got the {x}.", "gave some children too much courage"]],
     trouble: [["heal", "Do you have any ointment? I was standing too close to the {x}.", "went off a little early"], ["sleep", "I lie awake thinking about what I did with the {x}.", "weighed on a conscience"], ["pretty", "What sort of flowers do you give to someone who's been crying over the {x}?", "hit harder than it was meant to"], ["travel", "My mother's found out who it was that had the {x}. How far can a person get before dinner?", "got its owner out of town"]],
     wake: [["sleep", "It does work, the {x}, but I can't get it to stop now that I want to sleep.", "couldn't be turned off"], ["eat", "I didn't know how hungry you get in the course of a night before I had the {x}.", "led to a great many sandwiches"], ["write", "I've read all the books in the house since the {x}. Do you have a long one?", "got a bookcase read from end to end"], ["quiet", "My family's sent me back with the {x} because they'd rather have something that doesn't make a sound.", "kept a whole house up"]],
-    shelter: [["warm", "It's dry in the {x}, but I can see my breath.", "was dry and very cold"], ["pretty", "What do you hang up in the {x} when your mother's coming to see how you live?", "had to be tidied for a mother"], ["pet", "There's room for a dog in the {x}.", "had room for one more"], ["sleep", "I haven't slept for the rain on the {x}. It's like lying in a drum.", "drummed all night"]],
+    shelter: [["warm", "It's dry in the {x}, but I can see my breath.", "was dry and very cold"], ["pretty", "What do you hang up in the {x} when your mother's coming to see how you live?", "had to be tidied for a mother"], ["pet", "There's room for a dog in the {x}.", "had room for one more"], ["sleep", "It's like lying in a drum when it rains on the {x}. What do you take to sleep through that?", "drummed all night"]],
     magic: [["heal", "My ears went pointed after the {x}. Is there an ointment for that?", "did something to a pair of ears"], ["loud", "People keep sitting on me since the {x} made me invisible. I could do with a bell.", "got a man sat on"], ["shelter", "Where do we live now that our house is a pond? My son's been playing with the {x}.", "turned a house into a pond"], ["quiet", "My kettle's been talking since I used the {x}. How do I get it to be quiet?", "taught a kettle to talk"]],
     write: [["sleep", "I lie there half the night wondering how the {x} is going to end.", "couldn't be put down"], ["eat", "The porridge burned while I was busy with the {x}.", "let the porridge burn"], ["light", "I can't make out the small letters on the {x}, not by the lamp I've got.", "had very small letters"], ["trouble", "My sister's read the {x} out loud to the whole street. What's the worst thing you've got for a sister?", "was read aloud by a sister"]],
     pretty: [["light", "What's the use of having the {x} when I can't see it? I need a lamp.", "looked like everything else in the dark"], ["safe", "Who could look after the {x} for me? I daren't leave the house.", "had to be guarded"], ["eat", "I gave my lunch box for the {x}, with everything in it.", "went for a lunch box"], ["quiet", "Everybody has to come in and look at the {x}, but they needn't talk so loudly while they do it.", "brought half the street in for coffee"]],
     loud: [["quiet", "That's quite enough of the {x}. Do you have the opposite?", "was very soon put away in a cupboard"], ["sleep", "My brother tried out the {x} just as I'd dropped off. Could you help me get back to sleep?", "went off at bedtime"], ["pretty", "The {x} cracked the vase my wife had from her mother. I'll have to come home with something nicer.", "broke a vase that had been in the family"], ["safe", "Who can walk me home? I woke something up in the churchyard with the {x}.", "woke something up in the churchyard"]],
-    eat: [["heal", "The {x} is lying crossways in here. Is there a powder for that?", "lay a little crossways"], ["sleep", "I have to lie on my front to go to sleep, but there's no lying on my front after the {x}.", "kept a full man awake"], ["quiet", "I'm supposed to be hiding behind a curtain, but my stomach won't keep quiet after the {x}.", "gave a man away behind a curtain"], ["trouble", "My brother's eaten the {x}, which was mine. What's the worst thing you can find in a bed?", "went to the one who got there first"]],
+    eat: [["heal", "The {x} is lying crossways in here. Is there a powder for that?", "lay a little crossways"], ["sleep", "I'm too full after the {x} to lie the way I do when I go to sleep. Could you help me off some other way?", "kept a full man awake"], ["quiet", "I'm supposed to be hiding behind a curtain, but my stomach won't keep quiet after the {x}.", "gave a man away behind a curtain"], ["trouble", "My brother's eaten the {x}, which was mine. What's the worst thing you can find in a bed?", "went to the one who got there first"]],
     pet: [["sleep", "When am I supposed to sleep? The {x} wanted to play at three and again at four.", "wanted to play at three"], ["eat", "I got the small half of my own supper because of the {x}.", "took the big half of a supper"], ["shelter", "The landlord says that it's him or the {x}. Where can we move to?", "got its owner thrown out"], ["heal", "The {x} bit me in the thumb when I gave it a cuddle.", "didn't care for being cuddled"]],
     travel: [["warm", "It was freezing on the way with the {x}. Do you have a thick pair of socks?", "was colder than it looked"], ["write", "I got further than I'd meant with the {x}. Do you have a card I could send home?", "went a good deal too far"], ["heal", "I'm sore all over. It was a long way with the {x}.", "was hard on the seat"], ["sleep", "I've been there and back in one night with the {x}. Is there a bed?", "got there and back in a night"]],
     hot: [["heal", "I've had my fingers in the milk all night because of the {x}. What else is good for a burn?", "burned some fingers"], ["shelter", "I hung the washing over the {x}. Where do we live now?", "burned the washing, and then the house"], ["light", "The {x} was so nice to look at that I let it burn right down. Do you have a lamp?", "burned right down"], ["eat", "We've got no dinner, because I was talking to Rolf while it was over the {x}.", "took care of a dinner"]],
@@ -793,7 +793,7 @@ Object.entries({
   arvid: [[
     ["The burglar took the churchyard end tonight and he hasn't come back. I'm going in after him with the biggest light you've got.", ["Lantern", "Torch", "Lamplight", "Bonfire", "Full moon", "Moonlight", "Fairy lights", "Grave candle", "Night light", "Matchbox", "Will-o'-the-wisp"]],
     ["The burglar's down in one of Rolf's with a bad foot. How does one get a man up when the sides are that smooth?", ["Stairs", "Giant", "Ogre", "Monster", "Broomstick", "Long fingers", "Clean sheets", "Skeleton", "Zombie", "Gravedigger"]],
-    ["He's up, but he'll need something for the shock, because what he heard breathing all through the churchyard was me.", ["Cocoa", "Warm milk", "Thermos", "Glass of water", "Duvet", "Teddy bear", "Good dog", "Goodnight kiss", "Marshmallow", "Mother"]]
+    ["He's up, but he'll need something for the shock, because what he heard breathing all through the churchyard was me.", ["Cocoa", "Warm milk", "Thermos", "Glass of water", "Duvet", "Teddy bear", "Good dog", "Goodnight kiss", "Marshmallow", "Mother", "Night nurse"]]
   ], "It was the burglar who pointed out to Arvid that he'd come through the whole churchyard on his own. They took the long way round going home."],
   gunnhild: [[
     ["I've got the axe up, I stop, and it's the ones along the wall who scream. What do you give people like that for their nerves?", ["Warm milk", "Cocoa", "Night light", "Goodnight kiss", "Teddy bear", "Good dog", "Grave candle", "Hold music", "Mother", "Night nurse", "Hope", "Silence"]],
@@ -803,12 +803,12 @@ Object.entries({
   grom: [[
     ["There's a small one under the bed now. He's been shaking since I looked in at him. What do I take down to him?", ["Cocoa", "Warm milk", "Marshmallow", "Teddy bear", "Night light", "Duvet", "Pillow", "Slippers", "Goodnight kiss", "Good dog", "Hope", "Mother"]],
     ["She hung down and said hello to him, and he's run right to the back of the wardrobe. What would he come out for?", ["Marshmallow", "Cocoa", "Midnight snack", "Crumbs in bed", "Teddy bear", "Dust bunny", "Good dog", "Mouse", "Moth", "Fairy lights", "Hold music", "Night light", "Door ajar", "Warm milk"]],
-    ["He can lie there if I lie next to him. I'd forgotten how hard a floor is since I moved up and got a mattress.", ["Pillow", "Duvet", "Clean sheets", "Pile of clothes", "Blanket fort", "Bed", "Bunk bed", "Tent", "Armchair", "Slippers"]]
+    ["He'll sleep under the bed if I lie down next to him, but I've got used to a mattress and that floor's hard.", ["Pillow", "Duvet", "Clean sheets", "Pile of clothes", "Blanket fort", "Bed", "Bunk bed", "Tent", "Armchair", "Slippers"]]
   ], "Grom's moved back under the bed and the small one has the side by the wall. Ebba hangs down and says good night to both of them."],
   tove: [[
     ["I leaned back on the bell in room nine and Kjell came. He thinks I look worse than he does. What gets a bit of colour in a face?", ["Cocoa", "Ninth coffee", "Warm milk", "Thermos", "Bonfire", "Draught", "Goodnight kiss", "Morning", "First light", "Nap", "Sleep"]],
     ["They've put me to bed in room nine, with a chart, when I've got a ward to see to. How do I get out of here?", ["Skeleton key", "Keyhole", "Door ajar", "Hole in the floor", "Loose floorboard", "Broomstick", "Ghost train", "Last train", "Fire alarm", "Shadow", "Phantom", "Sleepwalker", "Uniform"]],
-    ["Kjell's doing my round, so I may as well stay in this bed and have whatever it is they ask me for at night.", ["Glass of water", "Warm milk", "Cocoa", "Good book", "Pillow", "Night light", "Goodnight kiss", "Duvet", "Slippers", "Crossword", "Clean sheets", "Hold music", "Bedtime story"]]
+    ["Kjell's doing my round, so I may as well stay in this bed and have whatever it is they ask me for at night.", ["Glass of water", "Warm milk", "Cocoa", "Good book", "Pillow", "Night light", "Goodnight kiss", "Duvet", "Slippers", "Crossword", "Clean sheets", "Hold music", "Bedtime story", "Just one more", "Midnight snack"]]
   ], "Kjell asked Tove how she was, because it's the first line on the chart, and she told him. He's had to go on over the page."],
   sverre: [[
     ["My mother had the chair before me and she still sits up at night, facing the wall. Could she have some lamps to look at?", ["Fairy lights", "Ceiling stars", "Night light", "Grave candle", "Lantern", "Lamplight", "Torch", "Magic lamp", "Wall of lamps", "Matchbox"]],
@@ -856,4 +856,74 @@ Object.entries({
     ["If his train waits for mine and mine waits for his, neither of us has to be last! How do I let him know that I'm coming?", ["Torch", "Lantern", "Echo", "Howl", "Hoot", "Fire alarm", "Alarm clock", "Twelve strokes", "Raven", "Network", "The beep", "Will-o'-the-wisp", "Whisper"]]
   ], "The two trains wait for each other at Halfway, so neither of them has to be the last. Einar rides home sitting down and waves to the people on the platform."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
+// Lines that anybody may say are not for everybody up here either: only one of them is dead, only one lives under a bed, and she is five and will not hear of sleep.
+// Read by may() in engine.js, for what they ask, what they come back with and the second half of a picky request, exactly as in asks.js.
+// They look for words in the lines, so whoever writes a line anew has to look here too. A full stop stands for any sign, also an apostrophe
+{
+  const no = (...l) => new RegExp(l.map(r => r.source).join('|'));
+  const wife = /[Mm]y wife/, husband = /husband/, landlord = /landlady|The landlord says/, propose = /asked my landlady/, bunk = /the top bunk/, granny = /Grandmother/;
+  const small = /sent to bed already|be all right on my own until she/; // for whoever is sent to bed and has a mother on duty
+  const sons = /My son|My boy|All mine have got it/, children = /hand the children to eat|got him off at last|The children slept right through|promised to wake the children/, baby = /We.ve got a baby/;
+  const shift = /given a short break|on anything on watch|on the gate until six|far end of the woods|missed a whole shift|badly wrong on duty|got the shift book tonight|one line into the shift book|only packed the one lunch|that I was late, and|off until ten|had these boots off|nothing on every line|hand in my report|been on since the lights|left to eat\? I was on duty/;
+  const guard = /guarding something tonight|meant to be on guard|supposed to be the guard|before I go on duty|where my round ends/;
+  const house = /minding my oven|my own washing line|[Mm]y hens/, cat = /My cat.s gone|in case mine|mine.s gone to live|used to having a cat|out for her, but|on my lap instead|out calling for her/;
+  PLACE.night.NOTBY = {
+    // she cannot read, she has a small brother and no sister, there is one of them under her bed already, and it is always for somebody else that she wants sleep
+    ebba: no(/[Mm]y (little )?sister|taken to playing in it|won.t go in at night now/, /I.ve lain awake so long|How do I get the sleep|now that I want to sleep|wash the curtains twice|for sleeping\?|What else sends you to sleep|be asleep by now|I was nearly off|sleep through this one|When am I supposed to sleep if|Put me to sleep|keep me asleep|on page one|keeps me up\.|help me drop off/,
+      /already know better|to read soon|reading the matchbox|longer to read than|read the shift book|up reading by|read all the books|any reports to read|middle of a chapter|to read while I wait|my diary in the butter|middle of a letter|read aloud/, /My matches are|wind the church clock|breaks on a gravestone|I live alone|with my father tonight|a lady who.s never seen it|worked nights all|with the guitar|Oil.s gone up|I hung the washing|while it was over|had sold my boots|joins up any more|a bit deaf|under our bed that|growled at her myself|strongest coffee|when I was small|promised a child|my back as well|stiff neck|a head like this/,
+      wife, husband, landlord, bunk, sons, children, shift, house),
+    // he is the night watchman, he lives alone, and he does not sit down in the churchyard
+    arvid: no(/and got Arvid|see Arvid run|She wants a night watchman|breaks on a gravestone|where my round ends/, wife, husband, small, sons, children, baby),
+    // the only animal in the house is herself, and she is the grandmother
+    gunnhild: no(/with my father tonight|My mother.s found out|your mother.s coming|My mother won.t/, wife, husband, propose, bunk, granny, small, sons),
+    // he has no family and no clothes, the bed is hers, and what ought to be under it is him
+    grom: no(/[Mm]y (little )?(brother|sister|cousin|mother|father)|your mother.s coming|Aunt Inger|Grandfather/, /cracks in my ceiling|party under my bed|by the sink|the church clock|breaks on a gravestone|I live alone|grave next to ours|with my boots on|foot of my bed|nobody answers me|with the guitar|on the gate until|far end of the woods|had these boots off|where my round ends/,
+      /I hung the washing|while it was over|in my nightshirt|shared out my clothes|fell out of bed|beating on my window|my own kitchen|wash the curtains|in the bath|my own front door|Ours hasn.t turned up|under our bed that|coat and boots on|no trousers on|out with the rubbish|the kitchen table|in this nightshirt/, wife, husband, landlord, bunk, granny, small, sons, children, baby, house, cat),
+    // she is the nurse they talk about
+    tove: no(/What does Tove use|Tove says that|you give a nurse/, wife, propose, small),
+    // he has just counted four hundred and eleven of them
+    sverre: no(/before I get to thirty/, husband, small),
+    mads: no(/and he whistles/, husband, propose, small, sons, children),
+    // sixteen, and lives with his mother
+    ask: no(/I live alone|worked nights all|sister-in-law/, wife, husband, landlord, sons, children, baby, house),
+    // she lives with a telescope, does not like animals, will not have a lamp in there, and likes it black
+    linnea: no(/What does Linnea|rubbed every lamp|so black out there|where the dog used to lie/, wife, husband, propose, bunk, granny, small, sons, children, baby, house, cat),
+    // it is him they talk to, he knows what they eat, and all of them by their first names
+    rolf: no(/talking to Rolf|What do the dead eat|I woke something up/, husband, small),
+    // cats make her sneeze, and there is a husband at home
+    hjordis: no(/Which of your cats|a dog, or a cat|I live alone|nobody answers me/, wife, landlord, bunk, small, baby, cat),
+    // everybody she knew is dead and so is she: she goes through doors, tables and bread, has no shift and has got no further than the garden gate
+    selma: no(/[Mm]y (little )?(brother|sister|cousin|mother|father)|your mother.s coming|Grandfather.s sitting/, /dead people afraid|What do the dead eat|a dead man|in your queue|froze to the bucket|wind the church clock|by the sink|breaks on a gravestone|I live alone|cold water in the face|ghost says|climbed into has had|worked nights all|white lady who.s|with my boots on|when the bell went|brushed my teeth|down for a glass|woken up just before/,
+      /nothing hot since|fingers in the milk|while it was over|a shadow that ran|in my nightshirt|Is it bleeding|haven.t eaten since|hear myself chew|eat a whole loaf|too hot to sleep|all the way through the woods|how hungry you get|keep sitting on me|porridge burned|my lunch box|bit me in the thumb|a head like this/,
+      /in the bath|house who slept|walk into the pond|frozen to it|coat and boots on|spots in places|only just dropped off|I ran!|with a bucket while they|out on the quay|How do I get home now|out of her ears|no trousers on|out with the rubbish|rent a shed|stay in your shop|the kitchen table|in this nightshirt/, wife, husband, landlord, bunk, granny, small, sons, shift, guard, house, cat),
+    // she talks in her sleep and may say nearly anything, but everybody can see that her eyes are shut
+    jorunn: no(/eyes won.t shut/, wife, propose),
+    // he drives it
+    einar: no(/red lamp going round|goes faster than a train/, husband, small)
+  };
+  // And some have a time: from which step to which step of whose story nobody hears them. Small jobs too.
+  // The step is how many parts of the story have been told: 3 is the first ending, 6 the second
+  PLACE.night.NOTNOW = {
+    // she goes on duty at 3. She cried over Grom at 2, and at 3 he is up in the bed with her
+    ebba: [['ebba', 0, 2, guard], ['grom', 2, 3, /under my bed is nice/], ['grom', 0, 1, /looked underneath it/], ['grom', 3, 9, /looked underneath it/]],
+    // he asks for a burglar at 1, and from 3 they do the rounds together
+    arvid: [['arvid', 1, 9, /put a burglar off/], ['arvid', 3, 9, /walk with me past the churchyard/]],
+    // he can do it at 2, sleeps up in the bed from 3, and is on the floor again when he has a small one to lie next to
+    grom: [['grom', 2, 9, /got what it takes/], ['grom', 0, 2, /looked underneath it/], ['grom', 6, 9, /looked underneath it/], ['grom', 3, 4, /badly on boards|down here ticking|cold down here|boxes under the bed|come down when they sit|at bed slats|washing the floor|Her hand hangs down|a spider down here/]],
+    // his mother is asleep, and her lamps are on
+    sverre: [['sverre', 6, 9, /My mother.s found out|your mother.s coming|My mother won.t|what a lamp looks like when it.s on/]],
+    // the girl in the window is his wife from 3, and the baby comes at 5
+    mads: [['mads', 0, 2, wife], ['mads', 3, 9, /a girl who sits alone|a girl on the late shift|given her bread every night|never been past the corner|Where can I move in|a girl I.ve got to walk past|I live alone|a place of my own/], ['mads', 0, 5, /We.ve got a baby|Ours wakes the one|when the baby wakes up/]],
+    // he has moved out
+    ask: [['ask', 1, 2, /no lock on my room|under the door|think I.m in bed|locked myself out/]],
+    // the grass has told, and people stay away
+    rolf: [['rolf', 2, 2, /if a twig snaps|with people all night|hungry from listening|so much to tell me/]],
+    // she comes by bicycle until she gets something to fly on, the choir can sing from 4, and in the end he has known all along
+    hjordis: [['hjordis', 0, 1, /My broom creaks|dozed off on the broom|coming down too fast|freezing above the church|only hat up there|come down like a wardrobe/], ['hjordis', 2, 9, /lamp on my handlebars|on a bicycle with/], ['hjordis', 4, 9, /to come and hear the choir|a ticket for our concert/], ['hjordis', 6, 9, /a light sleeper|listening for the front door|cauldron in the bedroom|My spell for rain/]],
+    // the little girl is born at 2 and walks at 3, and the stairs are back at 5
+    selma: [['selma', 0, 0, /got so used to me|blaming me for the wind|a very handsome cup/], ['selma', 0, 2, /The little girl/], ['selma', 5, 9, /stairs have been moved/], ['selma', 6, 9, /lamp.s gone from the landing/]],
+    jorunn: [['jorunn', 3, 9, /lamp went out in the cottage/]], // whichever of them goes home first leaves it lit
+    einar: [['einar', 6, 9, /I walk home along the line|How do I get home now|anything else go out tonight/]] // he rides home sitting down
+  };
+}
 if (typeof module !== 'undefined') module.exports = {};

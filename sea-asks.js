@@ -17,7 +17,7 @@ Object.assign(PLACE.sea, {
       trouble: ["The foreman's bought a stopwatch. It's to end up in the brine.", "I want that new girl to have a bad day, the one who says she's quicker than me."],
       sleep: ["Is there anything that'll stop me gutting fish in my sleep?", "I've got to be asleep before the early boat's in, which is at four."],
       sharp: ["This knife won't go through a herring any more.", "I'll want a longer knife for that halibut, it's as big as the table."],
-      shiny: ["I want something that shines and isn't a fish.", "What can I give a bride when the others are all giving silver?"],
+      shiny: ["I want something that shines and isn't a fish.", "What can I give a bride that'll shine when it's lying next to all that silver?"],
       drink: ["Quick, a drink, they're unloading.", "I'm thirsty, there's salt in everything here, even the coffee."],
       shelter: ["The fish have a roof and I haven't.", "It's raining in the salt! What can I throw over those barrels?"],
       luck: ["No herring for days. I don't hold with luck, but the others want some on the table.", "People round here hang something on the door to get the boats home. Do you sell that sort of thing?"],
@@ -46,14 +46,14 @@ Object.assign(PLACE.sea, {
       shelter: ["Wind north, and nothing here to stand behind.", "I stand in the garden counting in all weathers, so a bit of a roof would do."],
       luck: ["One boat fewer this morning than went out. I want something in my pocket while I recount.", "The new man whistles on watch. I'd better send him something before anything comes of it."],
       music: ["Have you got something to put on when the wind's dropped and it's as quiet as this?", "The house came with a gramophone and nothing to put on it."],
-      pet: ["What sort of animal stays awake at night?", "A gull used to sit up with me. It needn't be a gull."],
+      pet: ["What sort of animal stays awake at night?", "I'm used to a gull sitting up with me at night, but any other animal would do."],
       float: ["One man a week misjudges those rocks and I've nothing to throw to him.", "My boat's full of rain, so it had better be a different one."],
       magic: ["Is it magic you do in here? The light stopped at your window last night.", "There's no column in the book for a boat that goes by upside down. Can you do that as well?"],
       write: ["The logbook's full, so I've nowhere to put tonight.", "I want to write to the office again, in case it was the paper they didn't care for."]
     },
     petra: {
       clean: ["How do you get your neck clean without having a bath, if your mum's going to look?", "You're not allowed to go anywhere until you've swabbed the deck. What do you swab it with?"],
-      travel: ["What could we sail in if we're going all the way past the second buoy tonight?", "You have to be at sea for seven years before you can be captain, so I've got to get going."],
+      travel: ["We're going all the way past the second buoy tonight. How do pirates get that far?", "You have to be at sea for seven years before you can be captain, so I've got to get going."],
       build: ["We've got a prisoner but there isn't a plank for him to walk off.", "What do you build a fort with, if it has to be there tomorrow as well?"],
       warm: ["You're not supposed to wear a coat over your cutlass, only I was really cold.", "I can't feel my ears because I've been on night watch."],
       light: ["You can't read a map under a blanket without a light.", "I want a lamp for the beach, because then the ships come in wrong, I've read about it."],
@@ -67,7 +67,7 @@ Object.assign(PLACE.sea, {
       sharp: ["You can't hold up a ship with scissors that have got round ends.", "What can you cut a rope with if you've boarded the ferry and can't get loose?"],
       shiny: ["Could I have some gold? The crew thinks we've got lots.", "What do you make a gold tooth out of? I've got the gap ready."],
       drink: ["What is there to drink that looks like rum, if you're ten?", "We've been marooned for hours without any squash."],
-      shelter: ["It's me who said that dens don't have roofs, so the whole crew's sitting in the rain.", "The big boys have found our hideout. The next one's got to have a way out at the back."],
+      shelter: ["It's me who said that dens don't have roofs, so the whole crew's sitting in the rain.", "The big boys have found our hideout. We need a new one with a way out at the back."],
       luck: ["There's a pirate test. Have you got a four-leaf clover, or whatever they use at sea?", "We're sailing on a Friday, which you're not supposed to. What do we have to touch first?"],
       music: ["Pirates do dance, there's a picture. I just don't know what to.", "What else can you row to if the only song you all know is the alphabet?"],
       pet: ["I'd rather have a monkey in my crew than my little brother.", "I still need the animal you're allowed to have on a ship."],
@@ -90,13 +90,13 @@ Object.assign(PLACE.sea, {
       sleep: ["I haven't slept at all because of the clog dancing lesson on the deck above.", "I had such a good lie-down this afternoon that I can't get to sleep."],
       sharp: ["My pencil's gone blunt halfway through a puffin.", "I'd hate to send back a steak that's described as tender, if you could find me a better knife."],
       shiny: ["I've been using string for cufflinks, where the other gentlemen have gold.", "There turned out not to be a cup for the egg and spoon race. What else could one polish?"],
-      drink: ["I've been lying in the sun with the bar shut until five.", "I've had my glass ready for a while, as the steward brings round iced water at three."],
+      drink: ["I've got quite thirsty in the sun, and the bar doesn't open until five.", "I've had my glass ready for a while, as the steward brings round iced water at three."],
       shelter: ["It's raining on those of us who came up too late for a parasol.", "It drips on my bunk. The steward's given me a very good bucket."],
       luck: ["What do people keep in their pocket for luck?", "I'd love my bingo card to come up, I've had the same one since I was a boy."],
       music: ["The band's sheet music has gone soft in the damp. I'd so like to hear them tonight.", "There used to be a little music at lunch. I expect the pianist has been given the day off."],
       pet: ["I'm quite a way down the list for stroking the ship's cat.", "There's a spare cushion in my cabin that would just fit something small with a tail."],
       float: ["What does one hold on to in the pool, now that it's got a deep end?", "A gentleman's gone in after my book. He'd be glad of something to lie on while he looks."],
-      magic: ["Our magician has only got the one trick, which I'd love him to be able to do properly.", "Where does one go to make a wish when the well on Deck Six is out of order?"],
+      magic: ["Our magician has only got the one trick, which I'd love him to be able to do properly.", "The wishing well on Deck Six is out of order. Could I have one wish here instead?"],
       write: ["I've filled all my postcards without getting to the food.", "The guest book's run out of pages, just as I'd thought of something nice."]
     },
     sigge: {
@@ -110,13 +110,13 @@ Object.assign(PLACE.sea, {
       scary: ["There's an eel in the wreck who isn't afraid of me. What would he be afraid of?", "The boys knock on my helmet when I come up. I'd like to frighten them for once."],
       eat: ["You can't eat with a helmet on, however long you've been down.", "I want a thing I can chew."],
       heal: ["My ears? There's nothing wrong with my ears. It's the neck, from that helmet.", "What do you take when you've come up too fast and everything's going round?"],
-      trouble: ["Can you get a pair of flippers to come off a man? It's that new one, off the point.", "They've sent down a machine to do the bottom for me. I hope it gets stuck."],
+      trouble: ["There's a new man diving off the point with flippers on. Could one of them happen to fall off?", "They've sent down a machine to do the bottom for me. I hope it gets stuck."],
       sleep: ["I can't sleep unless there's a rope round me for them to pull.", "What'll send me off if I've got to be down there at first light?"],
       sharp: ["This knife only tickles the old nets I get caught in down there.", "Do you have a knife that opens oysters and doesn't go through to the hand?"],
       shiny: ["It's mostly tins that glitter down there. I'd like to have the other kind, once.", "The helmet's gone dull. I like a thing you can see your face in."],
       drink: ["All that water, and you come up so dry.", "I was sent out for the key. Or it was tea. I'll take something to drink."],
       shelter: ["The helmet keeps my head dry when it rains. What do you have for the rest of me?", "They've put me out on the jetty in the rain until I'm dry."],
-      luck: ["They've raised the old anchor I used to touch for luck on the way down.", "I'm not going down without something in my pocket after that black fish went past me twice."],
+      luck: ["They've raised the old anchor I used to touch for luck on the way down.", "That black fish has gone past me twice. I'm not going down again without a bit of luck in my pocket."],
       music: ["Is there any music that you can feel in the floor?", "The band was very quiet last time. Do you have any music that's got more to it?"],
       pet: ["I'd like an animal that'll come ashore. The one I know best is a catfish.", "I was to bring home a log, or a dog. I'd sooner have the dog."],
       float: ["They want me to have something on me that floats, in case. I don't see in case of what.", "What do I tie to the end of my rope, so I don't have to go down and fetch it?"],
@@ -154,7 +154,7 @@ Object.assign(PLACE.sea, {
       warm: ["After a day in that galley my bunk's like climbing into the ice house.", "The passengers are eating with their coats on."],
       light: ["I need a lamp over the stove. I put something in just now and couldn't see what it was.", "They will have candles on the tables, though I've told them there's no need to see it."],
       pretty: ["They'll need something to look at while they eat, because it's all gone grey, what I've made.", "The mate's going to propose at table four tonight. I'd like it to look less like table four."],
-      loud: ["They can't hear me up on deck since the bell went over the side.", "You'd think a man my size could shout. This is me shouting."],
+      loud: ["They can't hear me up on deck since the bell went over the side.", "People think a man my size ought to be able to shout, but I can't get any louder than this."],
       scary: ["The next one who lifts the lid off my pot has got to scream so they hear it on deck.", "What's the mate afraid of? He keeps sneaking into my galley at night."],
       eat: ["Have you got any dinner for a man who's just served it to the whole boat?", "You haven't had a thing today, I can see it on you. What've you got? We'll share it."],
       heal: ["I've had to taste everything I've made today, so I'm not well.", "Is there an ointment for feet that are like loaves by the evening?"],
@@ -180,19 +180,19 @@ Object.assign(PLACE.sea, {
       pretty: ["I need new flowers for my bathing cap.", "Find me something for the wall of the bathing hut that the girls can look at."],
       loud: ["The boats will have to hear me if they can't see me.", "The girls can't hear me counting out there when it blows."],
       scary: ["Frighten me, would you? The water doesn't do it any longer.", "What are pilots afraid of? There's a whole row of them sitting on my rock."],
-      eat: ["I'm having something before the porridge today.", "Twenty minutes in the water! Feed me, and no biscuits."],
+      eat: ["I'm too hungry to wait for the porridge today.", "Twenty minutes in the water! Feed me, and no biscuits."],
       heal: ["I haven't been ill since I was a girl. What do you take to keep it like that?", "One of my girls has cut her foot on the rocks. Be quick, she's missing the best of the tide."],
       trouble: ["There's a heater in the bathing hut. Break it for me.", "That doctor's told a healthy man to stay in bed. I hope he has a bad day."],
       sleep: ["What'll put me out when I only lie there wanting another swim?", "How do people stay asleep until it gets light?"],
       sharp: ["What do you cut the ice with when you only need a hole for one?", "I broke the scissors on my toenails."],
       shiny: ["Sixty years in that water without a medal! I'm buying one.", "I like the way ice glitters. What do you have like that for indoors?"],
       drink: ["Give me a drink without salt in it, I've swallowed half the bay.", "The girls went in to the neck, all of them! Pour us a glass."],
-      shelter: ["I don't mind the rain. My towel does.", "What stops the wind, so that the girls can do up their buttons?"],
+      shelter: ["My towel's lying out in the rain. Put something over it while I swim, would you?", "What stops the wind, so that the girls can do up their buttons?"],
       luck: ["If it's pure luck that I'm still alive, as the doctor says, I'd better have some more.", "The girls are jumping off the high rock today. A charm each, please."],
       music: ["Give me a tune to swim to, I'm tired of counting.", "What do you sing to a man who won't let go of the ladder?"],
       pet: ["An animal would stay in longer than people do.", "A dog could sit on my towel while I'm in."],
       float: ["The girls want to come in with me. They sink!", "Is there something I can sit on halfway across that won't go under?"],
-      magic: ["They tell me that water has powers. I've been in it since I was a girl without seeing any.", "All I've got is a walrus for some girls who were promised a mermaid."],
+      magic: ["They tell me that water has powers. I've been in it since I was a girl without seeing any.", "The girls were promised a mermaid and I've only got a walrus. Put a spell on him for me."],
       write: ["All I want on the jetty is a sign that says IN.", "I'm out of paper. I keep a list of the ones who said they'd come at six and didn't."]
     },
     bull: {
@@ -223,9 +223,9 @@ Object.assign(PLACE.sea, {
       clean: ["There was no black mark on my doorstep yesterday. I want it scrubbed off before dark.", "I was reading the coffee grounds and they've gone all down my shawl. Does that wash out?"],
       travel: ["How do we get after the gulls, now that they've all gone the same way?", "I'd be gone by Friday if I were you. How were you thinking of getting away from here?"],
       build: ["Something's going to fall down. I don't know what yet. I want planks to prop up all of it.", "The house has to be a yard higher before the spring."],
-      warm: ["The sheep are standing very close together. Do you have anything in wool?", "My left foot's gone numb. They're both to be wrapped up by tonight."],
+      warm: ["The sheep are standing very close together. Do you have anything in wool?", "My left foot's gone numb, so there's a frost coming. I'll want them both wrapped up by tonight."],
       light: ["That lamp went out by itself, so there had better be another one lit before dark.", "How am I supposed to read the signs when it's as black as this?"],
-      pretty: ["People go pale when I come to the door. Is there anything to be done about that?", "I've done the left-hand side of the door. What would look nice on the right?"],
+      pretty: ["People go pale when I come to the door with the weather. I'd like to look nicer the next time.", "I've done the left-hand side of the door. What would look nice on the right?"],
       loud: ["I need a louder warning, they slept through the last one.", "You're supposed to make a noise in fog like this so that it goes round you."],
       scary: ["Nothing I say frightens them. I need a thing to hold up while I say it.", "Something has to stand in my door that's worse than what's on its way here."],
       eat: ["There's nothing in my larder but the coffee grounds, which I've read.", "I've been fasting so as to see better, but all I can see is bread."],
@@ -237,7 +237,7 @@ Object.assign(PLACE.sea, {
       drink: ["The milk's turned. What else is there to drink?", "There's a face in my well. It's quite a friendly one but I'd sooner drink something else."],
       shelter: ["It'll come from the west, and sideways. What can I get in under?", "I dreamt that a roof very like mine blew over the bay."],
       luck: ["I've broken a mirror. What do you have against seven years?", "I walked under a mast with a cat on it. Give me the strongest you've got."],
-      music: ["I'd like to choose a song myself, because it's a warning when one comes into your head on its own.", "What do you do when you have to sing to row across there, and can't?"],
+      music: ["I'd like to choose a song myself, because it's a warning when one comes into your head on its own.", "You have to sing when you row across there, and I can't. I'd better bring a tune along."],
       pet: ["A black cat's bad luck and a white one's good. What do you have in grey?", "Animals know before I do. There should be one in the kitchen."],
       float: ["I dreamt that my boat went down. There'd better be another one lying ready.", "The water's coming in over the table tonight. What'll float off with me on it?"],
       magic: ["People want magic from me as well, when all I do is look.", "The same card came up three times in a row. Was that you? I'd like to know how."],
@@ -302,16 +302,16 @@ Object.assign(PLACE.sea, {
       scary: ["I hung his coat on a pole at the end of the jetty to scare ships off, but it only looks like him.", "What would make a sailor think twice about landing?"],
       eat: ["Tonight I'm cooking before they come round with theirs.", "I've got seven hungry women coming straight from work to sit with me."],
       heal: ["I've had my arm patted until it's gone blue. Is there a cream for that?", "Do you have anything for a cold, before they hear me sniff and think it's because of him?"],
-      trouble: ["How do I get it called off, the prayer for him that the vicar wants to say on the quay?", "If he's whistling like that on some other jetty I hope he falls in. Could you see to it?"],
+      trouble: ["The vicar wants to say a prayer for him on the quay. Could something go a bit wrong before that?", "If he's whistling like that on some other jetty I hope he falls in. Could you see to it?"],
       sleep: ["My mother-in-law lies there listening for him. What would get her off to sleep?", "I've lain awake all night. It was the coffee, but don't tell them."],
       sharp: ["What would cut through a padlock? I need the room in his sea chest for my jumpers.", "What do I cut his trousers down with, if the boy next door's to have them?"],
       shiny: ["I've sold the ring. The next thing on that finger's going to be one I've picked for myself.", "I want to come down the jetty glittering, just to see what they'd do with their hands."],
       drink: ["They bring me tea for my nerves. Have you got anything else?", "We're drinking to his health tonight, so that he'll stay well where he is."],
       shelter: ["Do you have an umbrella for two? There's always one who sits down beside me.", "What could I put up over the bench, as the women won't go home when it rains?"],
-      luck: ["It's blowing straight in from where he went. I've crossed all the fingers I've got.", "There's a new girl waiting for hers. What do you give a girl to cross her fingers round?"],
+      luck: ["It's blowing straight in from where he went. I've crossed all the fingers I've got.", "There's a new girl waiting for hers, and she wants to know what the rest of us use for luck."],
       music: ["It's been hymns out on the bench since dark. We've sung everything else.", "He only cared for his own songs. Could I hear some of the others?"],
       pet: ["I'd like an animal, one that stays at home.", "My sister says it's time I found someone else. I thought, well, perhaps a cat."],
-      float: ["His boots have stood in the hall for six years. Now they're going to sea on their own.", "I want something lying ready to throw to the girl who leans right out to look."],
+      float: ["His boots are going to sea after six years in my hall. What can I put them on so they don't sink?", "I want something lying ready to throw to the girl who leans right out to look."],
       magic: ["Can you look in a glass ball and see where a man is? I only want to know that he's still there.", "I said aloud that I hoped he wouldn't come and the wind turned. How do I do that again?"],
       write: ["I'm going to write and tell him that he needn't hurry.", "I want a sign on the bench that says I'm quite all right."]
     },
@@ -337,7 +337,7 @@ Object.assign(PLACE.sea, {
       pet: ["A boat's good company until they come and fetch it. What do other people have?", "There are mice in the sails."],
       float: ["Do you have a thing that floats by itself? I'd like to look at how it's done.", "I'd feel better if my bed could float."],
       magic: ["Could you magic a boat across with me standing here on the quay?", "There's nothing under a boat to hold it up. I've looked. What sort of trickery is it?"],
-      write: ["I used the plank that I'd written all the measurements on.", "I've eaten most of this pencil. What else do you have that writes?"]
+      write: ["I'd written the measurements on a plank and then I built it in. What else can I write them on?", "I've eaten most of this pencil. What else do you have that writes?"]
     }
   },
   JOBS: {
@@ -356,7 +356,7 @@ Object.assign(PLACE.sea, {
         "That won't pick up a knife. It's lying at the foot of the ladder.", "That's mine. You can see where the thumb goes.", "Borghild had her knife back in time for the afternoon boat."],
       ["The buyer says my crates are a fish short and he wants them counted again by somebody he believes.", ["Calculating machine", "Logbook", "Customs officer", "Lighthouse keeper", "Captain", "Pilot", "Log line", "Tide table", "Knot", "Cabin boy"],
         "He won't take that one's word for it. He wants figures.", "Good, then we'll go through the whole lot. I'll be done when he's had his coffee.", "The buyer had to pay for one more fish after they'd counted Borghild's crates again."],
-      ["What can I look at so I don't pick the knife up while Konrad's painting me?", ["Sea glitter", "Sunset", "Whale song", "Tall ship", "Sea anemone", "Ferry", "Postcard", "Jellyfish", "Midnight sun", "Sunshine", "The horizon", "Sea turtle", "Iceberg", "Starfish", "Tide", "Dead calm"],
+      ["What can I look at so I don't pick the knife up while Konrad's painting me?", ["Sea glitter", "Sunset", "Whale song", "Tall ship", "Sea anemone", "Ferry", "Postcard", "Jellyfish", "Midnight sun", "Sunshine", "The horizon", "Sea turtle", "Iceberg", "Starfish", "Tide", "Dead calm", "Sailing boat", "Coral", "Fjord", "Archipelago", "Tide pool", "Sandcastle"],
         "My hands went on without me. I'll have to look at a thing that's slower than they are.", "All right. He's got until the bell.", "You can see that it's Borghild in Konrad's picture, although the hands are a blur."],
       ["The quay's one sheet of ice. I went the whole length of it on my back with a crate on top.", ["Sea salt", "Grit", "Sandbank", "Beach", "Net", "Beach towel", "Seaweed", "Pebble", "Barnacle", "Warm rock", "Beach fire", "Driftwood", "Sunshine", "Deck mop"],
         "I'd be down again on that. I want it rough under my boots.", "I'll do it now, before the next boat.", "Borghild's done the whole quay and ruined the best slide the children have ever had."]
@@ -374,9 +374,9 @@ Object.assign(PLACE.sea, {
         "That went under when the tide came in.", "I'll row it out at low water.", "Not one boat has touched bottom on Aslak's shallow since he marked it."],
       ["There's a moth in my lamp and it's as big as an eagle on the chapel wall. How do I get it out without hurting it?", ["Breeze", "Storm lantern", "Beach fire", "Midnight sun", "Net", "Sunshine", "Gale", "St Elmo's fire", "Light on the rock", "Sea mist", "Anglerfish", "Puffin", "Bucket and spade"],
         "It likes the lamp better. I think it'd come away for a stronger one.", "Out through the door, heading south-west.", "The vicar had already preached on the big bird by the time Aslak got the moth out of his lamp."],
-      ["Petra's to count the lamps after me one day. What would keep her sitting until I've shown her the second one?", ["Treasure map", "Spyglass", "Buccaneer", "Parrot", "Cutlass", "Ghost ship", "Doubloon", "Hammock", "Deckchair", "Fish story", "Ginger beer", "Logbook", "Pineapple", "Compass"],
+      ["Petra's to count the lamps after me one day. What would keep her sitting until I've shown her the second one?", ["Treasure map", "Spyglass", "Buccaneer", "Parrot", "Cutlass", "Ghost ship", "Doubloon", "Hammock", "Deckchair", "Fish story", "Ginger beer", "Logbook", "Pineapple", "Compass", "Ship's biscuit", "Packed lunch"],
         "She was off down the path before I'd said which way to look.", "She's sitting. I'll do the near ones first.", "All the lamps along the coast are down as enemy ships since Petra counted them for Aslak."],
-      ["How would I know what goes on out at sea during the sermon, when you sit with your back to it?", ["Spyglass", "Pilot", "Sea glass", "Diving helmet", "Sonar", "Wireless", "Lighthouse keeper", "Cabin boy", "Foghorn", "Buoy", "Fisherman", "Seagull", "Signal flag", "Weather forecast"],
+      ["The pews face away from the sea. How do I find out what goes on out there during the sermon?", ["Spyglass", "Pilot", "Sea glass", "Diving helmet", "Sonar", "Wireless", "Lighthouse keeper", "Cabin boy", "Foghorn", "Buoy", "Fisherman", "Seagull", "Signal flag", "Weather forecast"],
         "I'd have to turn round for that. The vicar doesn't care for it.", "I'll take the end of the pew, then.", "In the middle of the sermon the vicar went out to look at a sail that Aslak had reported."],
       ["Konrad's coming to dinner. He's used to a menu and I've got a tin.", ["Lobster", "Shrimp sandwich", "Fish soup", "Salmon", "Oyster", "Pineapple", "Fish and chips", "Umbrella drink", "Shoal", "Ship's cook", "Pickled herring", "Coconut", "Swordfish", "Flounder", "Cod", "Shrimp"],
         "That's only a start. He'll sit there waiting for the rest of it.", "I'll go home and warm a plate.", "Konrad sent his compliments to the kitchen, so Aslak had to get up and go in there to receive them."]
@@ -406,7 +406,7 @@ Object.assign(PLACE.sea, {
         "That's flat now, I'm afraid.", "I'll put it along the wall and say nothing about it.", "Konrad has his whole cabin back and a bit of the one next door."],
       ["The only photograph of my grandfather is from behind. I'm painting him, so I need a face to go on the front.", ["Passenger", "Walrus", "Captain", "Sailor", "Fisherman", "Emigrant", "Figurehead", "Castaway", "Pilot", "Lighthouse keeper", "Rower", "Polar explorer", "Buccaneer", "Seal", "Customs officer", "Ship's cook"],
         "He did have a nose, I'm nearly sure.", "Would you mind looking as though you'd only come for a fortnight?", "The man who sat for Konrad's grandfather has asked if he can buy the portrait."],
-      ["Who would know where the feet go? I've been asked to dance at the gala evening.", ["Jig", "Sailor", "Shanty", "Concertina", "Sweetheart", "Buccaneer", "Fiddler crab", "Dolphin", "Siren", "Fishwife", "Captain", "Cabin boy", "Seal"],
+      ["I've been asked to dance at the gala evening. Who could show me where the feet go?", ["Jig", "Sailor", "Shanty", "Concertina", "Sweetheart", "Buccaneer", "Fiddler crab", "Dolphin", "Siren", "Fishwife", "Captain", "Cabin boy", "Seal"],
         "It doesn't seem to have any feet.", "One, two, and then the other one.", "The band had packed up long before Konrad brought his partner back to her table."],
       ["There's a little girl who keeps digging me up. I'm lying on the X, she says. What would she rather have?", ["Treasure map", "Sandcastle", "Bucket and spade", "Sea chest", "Doubloon", "Desert island", "Sandbank", "Beach", "Parrot", "Cutlass", "Wreck", "Buccaneer", "Wooden leg", "Spyglass", "Pineapple", "Amber"],
         "She had that dug up in no time and threw it back. It ought to look more like treasure.", "I'll just leave it over by the jetty, then.", "Konrad's the same colour on both sides now that Petra does her digging by the jetty."],
@@ -414,7 +414,7 @@ Object.assign(PLACE.sea, {
         "That went straight to the bottom of the pool with me on top of it.", "It's a little tight over the stomach, but so was the other.", "They found Konrad over by the white rock after the safety drill, still floating."],
       ["How does one thank the whole staff at once, when they're all over the ship?", ["Foghorn", "Signal flag", "Postcard", "Wireless", "Shanty", "Concertina", "Pineapple", "Holiday", "Jig", "Sunshine", "Fish and chips", "Umbrella drink", "Parrot", "Medal", "Shrimp sandwich", "Seashell"],
         "Only the young lady at the end of the corridor saw it.", "It's from the whole of my corridor.", "Konrad got all of the staff up on deck to be thanked, including a stoker who'd never seen it before."],
-      ["What should be on the tray when I take my steward his breakfast in bed? I've only ever seen it from the other end.", ["Shrimp sandwich", "Fish soup", "Pickled herring", "Ginger beer", "Salmon", "Pineapple", "Ship's biscuit", "Fish and chips", "Packed lunch", "Oyster", "Postcard", "Coconut", "Lime", "Cod liver oil", "Seaweed", "Shrimp"],
+      ["What should be on the tray when I take my steward his breakfast in bed? I've only ever seen it from the other end.", ["Shrimp sandwich", "Fish soup", "Pickled herring", "Ginger beer", "Salmon", "Pineapple", "Ship's biscuit", "Fish and chips", "Packed lunch", "Oyster", "Postcard", "Coconut", "Lime", "Cod liver oil", "Seaweed", "Shrimp", "Herring", "Lobster", "Mussel", "Cod", "Flounder", "Eel", "Flying fish", "Stockfish", "Lutefisk", "Swordfish", "Umbrella drink"],
         "He couldn't get it down, poor man. It has to be a thing one can eat.", "Does one knock, or just say good morning?", "The steward's on his feet again, a day sooner than Konrad had hoped."],
       ["There are whales on the programme at three and they haven't come. What brings them? I'd hate it to be awkward for the staff.", ["Whale song", "Humpback", "Shoal", "Plankton", "Herring", "Foghorn", "Sonar", "Concertina", "Shanty", "Shrimp", "Siren", "Narwhal", "The deep"],
         "Nothing came up for that. Perhaps if they could hear it down there?", "I'll stand to one side, so they can say it was them.", "Konrad was the only one who'd stayed to look when the whale came up a little late."],
@@ -452,11 +452,11 @@ Object.assign(PLACE.sea, {
         "That got wet too. He's got his feet up on the chair.", "I'll take it in to him. The price is the same.", "The room where the sea comes in has been let for the rest of the summer to a man who fishes from his bed."],
       ["My new girl's gone off with a man from the trawler. I've every bed in the house to make before the boat's in.", ["Cabin boy", "Sailor", "Octopus", "Ship's cook", "Castaway", "Passenger", "Swimmer", "Fishwife", "Rower", "Lighthouse keeper", "Fisherman", "Diver"],
         "It doesn't do corners. I need a pair of hands.", "Let me see the hands first. Yes. Start in room one.", "All the beds were made at Dagny's when the boat came in, with the corners tucked in as they do it at sea."],
-      ["Where do I put a man who's upstairs with a lady, when his wife's coming on the next boat? I don't hold with it, but he pays.", ["Barrel", "Sea chest", "Dinghy", "Sea mist", "Motorboat", "Sail", "Oilskins", "Lifeboat", "Raft", "Headwind", "Dead calm", "Sandbank", "Submarine", "Diving helmet", "Foghorn"],
+      ["Where do I put a man who's upstairs with a lady, when his wife's coming on the next boat? I don't hold with it, but he pays.", ["Barrel", "Sea chest", "Dinghy", "Sea mist", "Motorboat", "Sail", "Oilskins", "Lifeboat", "Raft", "Headwind", "Dead calm", "Sandbank", "Submarine", "Diving helmet", "Foghorn", "Sea cave", "Ferry"],
         "She'd have seen him straight away with that. I want him out of sight before she's off the boat.", "Out through the kitchen, please, both of you.", "The wife liked the room at Dagny's, though it surprised her that the bed was warm."],
       ["Something eats the soap in my washroom at night. I'd like to know what it is and have it by the ear.", ["Lobster pot", "Net", "Ship's cat", "Bait", "Fishing rod", "Storm lantern", "Spyglass", "Lighthouse keeper", "Twine", "Customs officer", "Sea urchin", "Cod liver oil"],
         "It ate that as well.", "I'll set it by the washstand and leave the door open a crack.", "The soap at Dagny's was being eaten by the new boy from the ferry, who'd thought it was cheese."],
-      ["What can the old lady in the front room look at, now that they've put a boatshed in front of her view?", ["Postcard", "Sunset", "Sea glitter", "Fjord", "Archipelago", "Midnight sun", "Tide pool", "Sandcastle", "Sea chart", "Dolphin", "Sea anemone", "Tall ship", "The horizon", "Skerry"],
+      ["What can the old lady in the front room look at, now that they've put a boatshed in front of her view?", ["Postcard", "Sunset", "Sea glitter", "Fjord", "Archipelago", "Midnight sun", "Tide pool", "Sandcastle", "Sea chart", "Dolphin", "Sea anemone", "Tall ship", "The horizon", "Skerry", "Sailing boat", "Beach", "Ocean", "Reef", "Coral"],
         "She can't sit and look at that for a fortnight. She likes a bit of sea.", "I'll have it up before she's unpacked.", "The old lady in Dagny's front room is staying a week longer with her chair turned round."],
       ["What can I put on the doorstep, so that the whole beach doesn't come in on their boots?", ["Beach towel", "Tide pool", "Bucket and spade", "Deck mop", "Seaweed", "Net", "Barnacle", "Foam", "Wave", "Spray", "Barrel", "Sail", "Sea salt"],
         "They stepped over it.", "Wipe them. You as well.", "A few of Dagny's guests have seen their own feet for the first time since they landed."]
@@ -472,7 +472,7 @@ Object.assign(PLACE.sea, {
         "You can't see that when the lamps are down. It ought to light up a bit.", "Turn the lamps down when I come in with it.", "The old lady won't tell them what she wished for when she cut the cake."],
       ["What do I give a passenger who hangs over the rail at every meal?", ["Ship's biscuit", "Ginger beer", "Lime", "Jetty", "Skerry", "Dead calm", "Hammock", "Aquavit", "Warm rock", "Cod liver oil", "Breeze", "The horizon", "Sea salt", "Fish soup"],
         "That came straight up again.", "He's getting a bit of colour. That green's an improvement.", "Isak's seasick passenger has been down for his dinner, and for the ones that he'd missed."],
-      ["That pot needs scrubbing. They built the galley round it, so it won't go out through the door.", ["Deck mop", "Cabin boy", "Sea salt", "Grit", "Octopus", "Diver", "Foam", "Wave", "Swimmer", "Bucket and spade", "Cutlass", "Icebreaker", "Tugboat", "Hermit crab"],
+      ["That pot needs scrubbing. They built the galley round it, so it won't go out through the door.", ["Deck mop", "Cabin boy", "Sea salt", "Grit", "Octopus", "Diver", "Foam", "Wave", "Swimmer", "Bucket and spade", "Cutlass", "Icebreaker", "Tugboat", "Hermit crab", "Beach towel", "Sea urchin", "Spray"],
         "I can still write my name in it. It wants a rub from the inside, all the way down.", "Shout if you find a ladle.", "It turns out that Isak's black pot is copper."],
       ["I call out what's for dinner and by the far end of the saloon it's turned into another dinner.", ["Signal flag", "Logbook", "Postcard", "Foghorn", "Wireless", "Parrot", "Sea chart", "Fishwife", "Shanty", "Cabin boy", "Weather forecast", "Concertina", "Message in a bottle", "Spyglass"],
         "It was pancakes before it had got to the middle table. They can't all hear that.", "We'll try it with soup, that's an easy one.", "They had soup at every table on the ferry tonight."],
@@ -482,7 +482,7 @@ Object.assign(PLACE.sea, {
         "She only asked what I'd paid for it. It ought to be a treat.", "You go in first and smile at her.", "Isak's mother had two helpings of the soup and told him that he'd got thin."]
     ],
     edel: [
-      ["Get him in the water for me, would you? There's a strong man of thirty on my ladder who's been wet to the knees all morning.", ["Rogue wave", "Wave", "Lobster", "Fiddler crab", "Polar bear", "Walrus", "Foghorn", "Doubloon", "Pearl", "Sweetheart", "Siren", "Fishwife", "Captain", "Spray", "Grog", "Aquavit"],
+      ["Get him in the water for me, would you? There's a strong man of thirty on my ladder who's been wet to the knees all morning.", ["Rogue wave", "Wave", "Lobster", "Fiddler crab", "Polar bear", "Walrus", "Foghorn", "Doubloon", "Pearl", "Sweetheart", "Siren", "Fishwife", "Captain", "Spray", "Grog", "Aquavit", "Eel", "Seal", "Octopus", "Sea serpent", "Draugen"],
         "That doesn't shift him. Frighten him, or hold something nice out over the water.", "Elbows in! There he goes.", "The man on Edel's ladder went in head first."],
       ["How do I get my towel to stay on the rock when the tide comes for it?", ["Anchor", "Pebble", "Twine", "Knot", "Sea chest", "Barnacle", "Old boot", "Walrus", "Barrel", "Tide table", "Net", "Mussel", "Warm rock", "Harpoon"],
         "That went out with the towel.", "Good. That towel's been to the pilots and back.", "Edel's towel was lying where she'd left it when she came out."],
@@ -494,7 +494,7 @@ Object.assign(PLACE.sea, {
         "That was either two minutes or the whole morning.", "Right, in you go. Now!", "Edel's girls were in for exactly twenty minutes, which they say was quicker with the old watch."],
       ["My bathing costume's gone at the back and I'm expected in the water.", ["Twine", "Sail", "Seaweed", "Beach towel", "Net", "Starfish", "Barnacle", "Swimming trunks", "Oilskins", "Barrel", "Fishing rod", "Foam", "Oil slick", "Signal flag"],
         "That came off when I dived.", "Hold still? I'm eighty, I haven't time. Just put it on.", "Edel's bathing costume held all the way round the skerry."],
-      ["How do I shift a walrus that's gone to sleep on my ladder?", ["Herring", "Shoal", "Cod", "Bait", "Foghorn", "Polar bear", "Raft", "Ice floe", "Mussel", "Concertina", "Tugboat", "Fishwife", "Boat engine", "Eel"],
+      ["How do I shift a walrus that's gone to sleep on my ladder?", ["Herring", "Shoal", "Cod", "Bait", "Foghorn", "Polar bear", "Raft", "Ice floe", "Mussel", "Concertina", "Tugboat", "Fishwife", "Boat engine", "Eel", "Shrimp"],
         "He went on sleeping. He might move for food, or for something bigger than he is.", "Come along, up you get!", "Edel has her ladder to herself since the walrus moved out to the skerry."],
       ["You could boil an egg in that bay today, it's fifteen degrees! I've got a whole class coming to be toughened up.", ["Ice floe", "Iceberg", "Icicle", "Blizzard", "North Pole", "Polar bear", "Gale", "Sideways rain", "Headwind", "The deep", "Current", "Icebreaker", "Fjord"],
         "That's only made it sixteen.", "Put your hand in and feel that!", "You could hear it all the way up at the guest house when Edel's class went in."],
@@ -518,11 +518,11 @@ Object.assign(PLACE.sea, {
         "That's only got itself caught as well.", "Ow. That's it, I can stand up!", "Bull got loose from the anchor chain, which kept a good bit of the beard."],
       ["A boat asked me the way to the big ship and I said to keep left. That was a good while ago. How do I get them back?", ["Foghorn", "Signal flag", "Wireless", "Motorboat", "Rescue", "Lifeboat", "Storm lantern", "Pilot", "Buoy", "Spyglass", "Compass", "Message in a bottle", "Fishwife", "Sea chart"],
         "They're too far off to notice that.", "Be quick, they rowed very well!", "They found the boat behind the skerries. It was very quiet there, the crew said."],
-      ["There's a hole in the bottom of my boat about as big as a plate. I'd wondered about the wet feet.", ["Barnacle", "Mussel", "Old boot", "Driftwood", "Sail", "Twine", "Oil slick", "Flounder", "Starfish", "Seaweed", "Stockfish", "Beach towel", "Raft", "Barrel"],
+      ["There's a hole in the bottom of my boat about as big as a plate. I'd wondered about the wet feet.", ["Barnacle", "Mussel", "Old boot", "Driftwood", "Sail", "Twine", "Oil slick", "Flounder", "Starfish", "Seaweed", "Stockfish", "Beach towel", "Raft", "Barrel", "Oilskins"],
         "That went straight through.", "That'll keep the fish out.", "Bull's boat floats a good deal higher than it used to."]
     ],
     tordis: [
-      ["I told Odd there'd be a mishap with his new boat today. It's in the water and he's whistling. It needn't be a big one.", ["Barnacle", "Seagull", "Sandbank", "Dead calm", "Spray", "Oil slick", "Fiddler crab", "Knot", "Sideways rain", "Headwind", "Eel", "Jellyfish", "Octopus", "Wave"],
+      ["I told Odd there'd be a mishap with his new boat today. It's in the water and he's whistling. It needn't be a big one.", ["Barnacle", "Seagull", "Sandbank", "Dead calm", "Spray", "Oil slick", "Fiddler crab", "Knot", "Sideways rain", "Headwind", "Eel", "Jellyfish", "Octopus", "Wave", "Reef", "Current", "Net", "Ebb", "Old boot", "Bad omen"],
         "That only helped him. It ought to get in his way.", "It's small, but it'll do. Leave it by the slip.", "Odd had his mishap before noon, so Tordis could go in and have her coffee."],
       ["What could stand between my door and that figurehead they've put up on the quay? She's staring straight in.", ["Sail", "Parasol", "Sea mist", "Beach towel", "Oilskins", "Palm", "Net", "Raft", "Barrel", "Walrus", "Signal flag", "Diving helmet", "Tugboat", "Mast"],
         "She sees over that.", "That's better. Now she's looking at Dagny's.", "Tordis uses her own front door again."],
@@ -538,7 +538,7 @@ Object.assign(PLACE.sea, {
         "It came open with that in front of it.", "If it knocks now we'll know.", "Tordis's loft door has stayed shut. It was the wind, or it's moved."],
       ["Who else could I ask in, if we're thirteen at table tonight and I'm not allowed to send anybody home?", ["Passenger", "Castaway", "Sailor", "Swimmer", "Ship's cat", "Parrot", "Seal", "Captain", "Fisherman", "Sweetheart", "Rower", "Puffin", "Figurehead", "Skinny-dipper"],
         "You couldn't sit that up on a chair. I need somebody who'd eat with us.", "Sit there, and whatever you do, don't get up first.", "Tordis's guests sat there until midnight before the first of them dared to get up."],
-      ["I ought to bring something to the man I warned about the sea, who stayed at home and fell down his own stairs.", ["Fish soup", "Ginger beer", "Wooden leg", "Cod liver oil", "Grog", "Deckchair", "Packed lunch", "Pineapple", "Medal", "Wireless", "Aquavit", "Lime", "Eiderdown", "Umbrella drink"],
+      ["I ought to bring something to the man I warned about the sea, who stayed at home and fell down his own stairs.", ["Fish soup", "Ginger beer", "Wooden leg", "Cod liver oil", "Grog", "Deckchair", "Packed lunch", "Pineapple", "Medal", "Wireless", "Aquavit", "Lime", "Eiderdown", "Umbrella drink", "Fish and chips", "Shrimp sandwich"],
         "He might take that the wrong way.", "I'll leave it on the step. He needn't hear that it's from me.", "Tordis's man with the stairs is back at sea, where he says it's flatter."]
     ],
     ulrik: [
@@ -570,23 +570,23 @@ Object.assign(PLACE.sea, {
         "She tried, but you'd have to sit up for that and then it pulls across the tail.", "That's just the thing, she can have her arms out in front of her.", "The pilots have asked to see the tail once more, now that Gerd's on her feet again."],
       ["What do you give a pirate of ten? Petra wants a skull on her arm. I've said no, but she won't get out of the chair.", ["Parrot", "Treasure map", "Doubloon", "Cutlass", "Wooden leg", "Spyglass", "Medal", "Sea chest", "Buccaneer", "Ghost ship", "Seagull", "Ship's biscuit", "Tattoo", "Compass"],
         "She says that's for children.", "She's off home with it. She says I'm nice, for a grown-up.", "Baltasar had to say no to every one of Petra's crew in turn when she came back with them."],
-      ["I'm doing a bride's name at noon. What can I do about my hand? It's shaking so much that I can hardly hold the cup.", ["Warm rock", "Beach fire", "Fish soup", "Eiderdown", "Grog", "Dead calm", "Whale song", "Ginger beer", "Ship's cat", "Sunshine", "Hammock", "Fish and chips", "Aquavit", "Otter"],
+      ["I'm doing a bride's name at noon. What can I do about my hand? It's shaking so much that I can hardly hold the cup.", ["Warm rock", "Beach fire", "Fish soup", "Eiderdown", "Grog", "Dead calm", "Whale song", "Ginger beer", "Ship's cat", "Sunshine", "Hammock", "Fish and chips", "Aquavit", "Otter", "Cod liver oil"],
         "It's still going, look. I don't know if I'm cold or if I'm just nervous.", "There, that's steady as a table. Now I've only got to find out how she spells it.", "Baltasar got the bride's name as straight as a ruler and did the flourish for nothing."],
       ["The man in my chair's afraid of the needle and needs something to hold on to.", ["Ship's cat", "Seal", "Otter", "Rubber duck", "Anchor", "Sweetheart", "Pebble", "Lifebuoy", "Eider", "Oars", "Old boot", "Hermit crab", "Barrel", "Walrus"],
         "It slipped out of his hand when I started. He'd like a thing he can get a proper grip of.", "That's it, you hold on tight to that and tell me about the wind.", "The man got his anchor without a sound, though Baltasar has had to straighten out what he was holding."],
       ["Skipper Bull wants the whole of his voyage on his back, in the right order. Where can I see what it's supposed to look like?", ["Sea chart", "Treasure map", "Compass", "Logbook", "Postcard", "Log line", "Captain", "Pilot", "Polar explorer", "Albatross", "Edge of the world", "Long voyage", "Tide table"],
         "That isn't the way he went, he says. I need to see where everything lies.", "Then we'll start at the neck and see how far down we get.", "Skipper Bull's wife went over the voyage with her finger and found him going past his own house twice."],
-      ["I've put one letter too many in Dagny's sign, so it'll have to be covered up with something.", ["Starfish", "Lifebuoy", "Net", "Parasol", "Beach towel", "Anchor", "Sail", "Seagull", "Figurehead", "Seaweed", "Barnacle", "Coral", "Swordfish", "Oil slick", "Seashell", "Postcard"],
+      ["I've put one letter too many in Dagny's sign, so it'll have to be covered up with something.", ["Starfish", "Lifebuoy", "Net", "Parasol", "Beach towel", "Anchor", "Sail", "Seagull", "Figurehead", "Seaweed", "Barnacle", "Coral", "Swordfish", "Oil slick", "Seashell", "Postcard", "Signal flag"],
         "She says that only makes people ask what it's supposed to mean.", "That covers it, and it's prettier too. I'll hang it up while she's doing the beds.", "Dagny's sign looks lovely now that you can't read it."],
-      ["How do I get Torleif to keep her claws still while I'm drawing her for Ulrik's arm?", ["Shrimp", "Mussel", "Bait", "Old boot", "Sea cave", "Tide pool", "Herring", "Barrel", "Seaweed", "Whale song", "Lobster pot", "Diving helmet", "Lobster", "Sea chest", "Twine", "Net"],
+      ["How do I get Torleif to keep her claws still while I'm drawing her for Ulrik's arm?", ["Shrimp", "Mussel", "Bait", "Old boot", "Sea cave", "Tide pool", "Herring", "Barrel", "Seaweed", "Whale song", "Lobster pot", "Diving helmet", "Lobster", "Sea chest", "Twine", "Net", "Knot"],
         "She went backwards out of the door when she saw it. Ulrik thinks she hasn't had her supper.", "Now she's sitting for me like a lady. How many legs is it they have?", "Ulrik has counted Torleif's legs on the picture and they're all there."]
     ],
     maren: [
-      ["There's a new girl on the jetty who does nothing but cry. What helps? I've tried my handkerchief.", ["Otter", "Ship's cat", "Fish soup", "Eiderdown", "Grog", "Shanty", "Concertina", "Ginger beer", "Seal", "Sunset", "Packed lunch", "Beach towel", "Parrot", "Puffin"],
+      ["There's a new girl on the jetty who does nothing but cry. What helps? I've tried my handkerchief.", ["Otter", "Ship's cat", "Fish soup", "Eiderdown", "Grog", "Shanty", "Concertina", "Ginger beer", "Seal", "Sunset", "Packed lunch", "Beach towel", "Parrot", "Puffin", "A reply", "Word from land", "Umbrella drink", "Rubber duck"],
         "That only set her off again. She needs something nicer to think about.", "There, now she's blown her nose. Move up a bit, dear.", "The new girl turned out to be waiting for the same man as Maren, so they had a very nice evening."],
-      ["What can I hang over the great pale patch where his portrait was?", ["Sea chart", "Sail", "Swordfish", "Sunset", "Postcard", "Net", "Signal flag", "Oars", "Lifebuoy", "Anchor", "Figurehead", "Treasure map", "Parasol", "Spyglass", "Seashell", "Starfish"],
+      ["What can I hang over the great pale patch where his portrait was?", ["Sea chart", "Sail", "Swordfish", "Sunset", "Postcard", "Net", "Signal flag", "Oars", "Lifebuoy", "Anchor", "Figurehead", "Treasure map", "Parasol", "Spyglass", "Seashell", "Starfish", "Beach towel", "Coral", "Midnight sun"],
         "That doesn't cover it. You can still see where his hat was.", "That's much better, and it isn't winking at me.", "What's hanging over Maren's stove now is very like him, her visitors say."],
-      ["The choir's coming to sing for me because I'm so sad. How do I get my eyes to run? I've had such a lovely day.", ["Spray", "Sea salt", "Longing", "Farewell", "Sideways rain", "Seasickness", "Jellyfish", "Sea urchin", "Whale song", "Lutefisk", "Sunburn", "Pickled herring", "Gale", "Lime"],
+      ["The choir's coming to sing for me because I'm so sad. How do I get my eyes to run? I've had such a lovely day.", ["Spray", "Sea salt", "Longing", "Farewell", "Sideways rain", "Seasickness", "Jellyfish", "Sea urchin", "Whale song", "Lutefisk", "Sunburn", "Pickled herring", "Gale", "Lime", "Grit"],
         "That only made me laugh.", "That'll do it. Are they red?", "Maren cried so well that the choir has promised to come back on Thursday."],
       ["What would get a man talking who sits at the other end of my bench in the evenings without a word?", ["Grog", "Aquavit", "Parrot", "Fish story", "Sunset", "Umbrella drink", "Weather forecast", "Concertina", "Treasure map", "Packed lunch", "Driftwood", "Sailing boat", "Raft", "Shanty", "Fish soup", "Ship's cat"],
         "He only nodded. It ought to be something he'd have an opinion on.", "He said \"Well\". I think there's more coming.", "It was Odd. He's told Maren all there is to know about larch and does oak tomorrow."],
@@ -596,7 +596,7 @@ Object.assign(PLACE.sea, {
         "Baltasar held it up and said there'd be letters left over.", "That'll go right over him. Does it come with a bit more tail?", "Maren waited until Baltasar had covered up the name before she told him that he'd spelled it wrong."],
       ["What'll get my coat loose from the jetty, now that the tar's gone soft in the sun?", ["Icicle", "Lamp oil", "Cod liver oil", "Ice floe", "Deck mop", "Harpoon", "Oars", "Cutlass", "Spray", "Swordfish", "Tugboat", "Iceberg", "Blizzard"],
         "That stretched it. I don't want to come home with just the sleeves.", "It's off! It's brought a bit of the jetty with it.", "Three people had sat down by Maren's coat to comfort it before she got it loose."],
-      ["His mother wants to know if there's been any sign of life. What could I give her that looks as if he'd sent it from far away?", ["Postcard", "Pineapple", "Coconut", "Parrot", "Umbrella drink", "Message in a bottle", "Palm", "Sea turtle", "Coral", "Doubloon", "Medal", "Seashell", "Amber", "Pearl"],
+      ["His mother wants to know if there's been any sign of life. What could I give her that looks as if he'd sent it from far away?", ["Postcard", "Pineapple", "Coconut", "Parrot", "Umbrella drink", "Message in a bottle", "Palm", "Sea turtle", "Coral", "Doubloon", "Medal", "Seashell", "Amber", "Pearl", "A reply"],
         "That's from round here, she'd see it straight away.", "I'll put a bit of sand in the paper.", "His mother was very pleased with her present and sent the thank-you letter to Maren."],
       ["They're having a dance tonight. They told me so carefully, in case it upset me. What do I bring so that they'll let me in?", ["Concertina", "Grog", "Aquavit", "Shrimp sandwich", "Umbrella drink", "Jig", "Shanty", "Lobster", "Fish and chips", "Pickled herring", "Pineapple", "Fiddler crab", "Sweetheart", "Ginger beer"],
         "They thought that was for a grave. It ought to be something for the party.", "That'll get me in. You could come too, there's a chair next to mine.", "The ones who danced with Maren say that she's bearing up very well."]
@@ -604,7 +604,7 @@ Object.assign(PLACE.sea, {
     odd: [
       ["Something's knocking inside the hull that I've just closed up. I don't know what I've built in.", ["Ship's cat", "Storm lantern", "Otter", "Bait", "Herring", "Fiddler crab", "Cabin boy", "Eel", "Sonar", "Cutlass", "Packed lunch", "Swordfish", "Shrimp sandwich"],
         "It only knocked back. I'll have to tempt it out or cut it out.", "It's coming out. Stand clear, it's bigger than I thought.", "It was the boy who holds the lamp for Odd, who hadn't liked to interrupt."],
-      ["What could stand in the bow and wave for me when they launch her today?", ["Figurehead", "Walrus", "Passenger", "Mast", "Captain", "Parrot", "Barrel", "Polar explorer", "Diving helmet", "Oilskins", "Sailor", "Seal", "Cormorant", "Siren", "Signal flag"],
+      ["What could stand in the bow and wave for me when they launch her today?", ["Figurehead", "Walrus", "Passenger", "Mast", "Captain", "Parrot", "Barrel", "Polar explorer", "Diving helmet", "Oilskins", "Sailor", "Seal", "Cormorant", "Siren", "Signal flag", "Cabin boy"],
         "They could see from the quay that it wasn't me.", "Give it my cap. It won't need the life jacket.", "People have told Odd that they'd never seen him so calm on the water."],
       ["She's finished and she won't go out through the shed door. How do I get her out? I'd measured the boat but not the door.", ["Boat engine", "Rogue wave", "Hurricane", "Tugboat", "Walrus", "Harpoon", "Icebreaker", "Swordfish", "Cutlass", "Lamp oil", "Cod liver oil", "Gale", "Polar bear", "Barrel", "Narwhal"],
         "That went out through the door quite easily, but it's the boat I want out.", "Mind the wall! Never mind.", "Odd sits with his back to the view since the boat went out through the end of the shed."],
@@ -627,7 +627,7 @@ Object.assign(PLACE.sea, {
       "I've got off the ferry again with my suitcase because I'd like to get there today.",
       "What leaves before the ferry does?",
       "I should have been at my aunt's on the other side by now.",
-      "How would you get a wardrobe across without the ferry?",
+      "I've got a wardrobe to get across today and the ferry hasn't moved. What else goes over there?",
       "How do I get across, now that they've looked at my ticket on the ferry and said it was quite in order?",
       "I could swim it, but I'd rather you sold me something quicker.",
       "I think I'd sooner row than go on sitting on that ferry."
@@ -645,7 +645,7 @@ Object.assign(PLACE.sea, {
       "What gets scales off a piano?",
       "There's herring in my hair.",
       "We ran out of barrels and had to use the parlour, so I need to scrub a floor.",
-      "What do I give a husband who's got to wash down on the quay from now on?",
+      "What do I give a man who's got to wash down on the quay from now on?",
       "I can't get the smell of herring off my hands.",
       "My front step's so slippery with scales that the doctor's been over on it.",
       "Is there soap enough for a crew?"
@@ -661,7 +661,7 @@ Object.assign(PLACE.sea, {
     ],
     "They are waving from the big ship": [
       "They're waving at my washing. I'd better hang something nicer out.",
-      "All we've got to wave back with is a dishcloth.",
+      "We'd like a prettier thing to wave back with than this dishcloth.",
       "What looks nice from a long way off?",
       "I want flowers along the front of the house before they wave again.",
       "I've only painted the side of the house that they can see. What could I put in front of it?",
@@ -702,7 +702,7 @@ Object.assign(PLACE.sea, {
       "The children are behaving. I'm used to a bit more trouble than that.",
       "Something's got to happen.",
       "The cook's been in a good mood since the wind dropped, and I'd like something to put a stop to that.",
-      "Couldn't you arrange a small accident? I mend things for a living."
+      "Couldn't you arrange a small accident? I've run out of things to mend."
     ],
     "Everybody is seasick": [
       "My crew's too ill to stand up. What do you give people for that?",
@@ -718,7 +718,7 @@ Object.assign(PLACE.sea, {
       "I've been up since the day before yesterday because I was waiting for it to get dark.",
       "It's too light to sleep, even under the table.",
       "Is there anything for people who can't sleep?",
-      "I can't sleep because my husband's been hammering all night, now that he can see to do it.",
+      "I can't sleep because my neighbour's been hammering all night, now that he can see to do it.",
       "I hung a blanket over the window, but I still can't drop off.",
       "I only need to sleep until the ferry goes."
     ],
@@ -751,7 +751,7 @@ Object.assign(PLACE.sea, {
     ],
     "Somebody found a coin": [
       "Are there any more coins like that one?",
-      "My boy's digging up the beach. I'd like to hide a thing there that glitters when he gets to it.",
+      "The boys are digging up the beach. I'd like to hide a thing there that glitters when they get to it.",
       "What else shines when you dig it up?",
       "All I've raked up is a button. I'd like to see some real gold.",
       "My sister only bent down to tie her shoe, and there it was! I want a coin as well.",
@@ -799,7 +799,7 @@ Object.assign(PLACE.sea, {
     hot: [["build", "I need planks for a new boathouse, because I only put the {x} down for a moment.", "burned down a boathouse"], ["heal", "I sat down on the {x}. I'll stand, thank you.", "was sat on by mistake"], ["warm", "The stove went out when I threw a bucket of water at the {x}.", "led to a wet stove"], ["clean", "I dried my sails over the {x}. They used to be white.", "turned some white sails black"]],
     booze: [["travel", "I signed on with a trawler after the {x}, so I've got to get away before she sails.", "signed a man on with a trawler"], ["write", "I'd better write to the vicar. It's about the song I made up after the {x}.", "led to a song about the vicar"], ["pet", "I must have given my dog away after the {x}. Do you have another?", "gave away a dog"], ["sleep", "I had the night watch on top of the {x}, so I need somewhere to lie down.", "was drunk just before the night watch"]],
     clean: [["pretty", "The {x} took the paint off along with the dirt. I want the boat to look nice again.", "took the paint off a boat"], ["write", "I'll have to write the name on my boat again, because it came off when I washed her with the {x}.", "washed the name off a boat"], ["scary", "What scares gulls? They all want to sit on the jetty now that I've cleaned it with the {x}.", "got a jetty clean for the gulls"], ["heal", "What's good for a back? I slipped on the floor I'd washed with the {x}.", "made a floor slippery"]],
-    travel: [["sleep", "How much is a pillow? I went to see my sister with the {x}, and she talked all night.", "went to see a sister"], ["warm", "It was a fine trip with the {x}, only my feet are like ice.", "froze a traveller's feet"], ["write", "I'd better write home, because they don't know that I went further than I meant to with the {x}.", "went further than it was meant to"], ["luck", "I only just got here with the {x}. I'd like some luck for the way back.", "only just made it across"], ["shiny", "I promised to bring earrings home when I went off with the {x}. Do you have any?", "came home without a present"]],
+    travel: [["sleep", "How much is a pillow? I went to see my sister with the {x}, and she talked all night.", "went to see a sister"], ["warm", "It was a fine trip with the {x}, only my feet are like ice.", "froze a traveller's feet"], ["write", "I'd better write home, because they don't know that I went further than I meant to with the {x}.", "went further than it was meant to"], ["luck", "I only just got here with the {x}. I'd like some luck for the way back.", "only just made it across"], ["shiny", "I went off with the {x} and promised to bring home earrings that sparkle. Do you have any?", "came home without a present"]],
     build: [["sleep", "I need something to lie on, because the bunk I built with the {x} is very hard.", "became a very hard bunk"], ["light", "It's pitch dark in the kitchen since we put up that wall with the {x}.", "left a kitchen in the dark"], ["heal", "It's the shoulder. I came off the roof with the {x} on top of me.", "came down off a roof"], ["luck", "I've built a boat with the {x}. I take it out tomorrow, so I'll have anything that's lucky.", "became somebody's first boat"]],
     warm: [["eat", "There's a whole crew that's come in to dry off by the {x}, and I've got nothing for them to eat.", "dried off a hungry crew"], ["float", "The boat was standing on the ice when I came home with the {x}, so I'll need another boat.", "melted the ice under a boat"], ["shelter", "Could I come in under something? The snow took my roof with it when the {x} got it moving.", "brought the snow down off a roof"], ["pretty", "I'd like a nicer shirt, because the {x} gets so hot that I've had to take off my coat.", "got a man out of his coat"], ["music", "I can move my fingers again thanks to the {x}. What do you have that I could play on?", "thawed a fiddler's fingers"]],
     light: [["sleep", "I can't get any sleep with the {x} shining right in on my pillow.", "shone on a pillow"], ["trouble", "With the {x} I saw who's been taking my firewood. I'd like him to trip on the way home with it.", "caught a man at the woodpile"], ["scary", "What would scare people off? They see the {x} from the sea and come up and ask if I'm the guest house.", "was taken for a guest house"], ["eat", "We sat up and talked by the {x} until we'd eaten all there was in the house.", "kept a family up until the food was gone"]],
@@ -807,7 +807,7 @@ Object.assign(PLACE.sea, {
     loud: [["heal", "I dropped the anchor on my foot when I heard the {x}.", "made a man drop an anchor on his foot"], ["clean", "My kitchen's full of feathers. I was plucking a hen when I heard the {x}.", "filled a kitchen with feathers"], ["trouble", "I'd like to pay my neighbour back for what he shouted through the wall because of the {x}.", "got a man shouted at through a wall"], ["sharp", "There's a tree across my door. I'd only tried the {x} the once.", "brought down a tree"]],
     scary: [["warm", "I ran out in my nightshirt when I saw the {x}. I'm not going in again to get my coat.", "drove a man out in his nightshirt"], ["light", "I'm not going down in the cellar after the {x} without a lamp.", "got loose in a cellar"], ["clean", "What gets fish off a wall? My brother was carrying a bucket of herring when he met the {x}.", "put herring on a wall"], ["sharp", "The {x} is still out there. Do you have anything with a point?", "is still out there"]],
     eat: [["heal", "I ate all of the {x} by myself. Is there a cure for that?", "was too much for one man"], ["music", "We want to dance off the {x}.", "was danced off again"], ["scary", "What are gulls afraid of? They've followed me in here since they got a taste of the {x}.", "gave the gulls a taste for it"], ["travel", "When's the next boat out? I served the {x} to the pilots.", "was served to the pilots"], ["clean", "What gets the {x} out of a beard?", "got into a beard"]],
-    heal: [["loud", "I feel so well after the {x} that I want to make some noise.", "got a man well enough to make a noise"], ["drink", "It worked, the {x}, but I'd like something to wash down the taste with.", "left a taste behind"], ["build", "I got up so fast after the {x} that the bed came apart.", "broke a sickbed"], ["eat", "After the {x} I'm as hungry as I was before I got ill.", "gave somebody an appetite"], ["sleep", "I don't cough any more since I had the {x}. My lodger does, though, so I can't get to sleep.", "cured one cough out of two"]],
+    heal: [["loud", "I feel so well after the {x} that I want to make some noise.", "got a man well enough to make a noise"], ["drink", "It worked, the {x}, but I'd like something to wash down the taste with.", "left a taste behind"], ["build", "I got up so fast after the {x} that the bed came apart.", "broke a sickbed"], ["eat", "After the {x} I'm as hungry as I was before I got ill.", "gave somebody an appetite"], ["sleep", "The {x} cured my cough but not my lodger's. How do I sleep through it?", "cured one cough out of two"]],
     trouble: [["heal", "The {x} got me before it got him. Is there anything for the pain?", "got the buyer first"], ["clean", "They'll see that it was me. I've still got some of the {x} on my sleeves.", "left marks on the buyer"], ["shelter", "I've been locked out because of the {x}. Is there a roof I could get in under?", "got a man locked out"], ["luck", "I've never been as unlucky as I have since I tried the {x} on the skipper. What helps?", "brought bad luck on the buyer"]],
     sleep: [["heal", "I can't use my arm. I slept on it all night, thanks to the {x}.", "put an arm to sleep"], ["travel", "The boat went without me because I'd dropped off with the {x}.", "let a boat go without its man"], ["clean", "What gets paint off a face? The crew couldn't leave me alone while I slept with the {x}.", "got a sleeper's face painted"], ["drink", "My mouth's so dry after a night with the {x} that I can't whistle for the dog.", "left a mouth very dry"]],
     sharp: [["build", "I need a door. I only wanted to take a bit off the old one with the {x}.", "took a bit off a door"], ["shelter", "The {x} went right through the sail I was sleeping under.", "went through a sail"], ["warm", "My ears are freezing since I cut my own hair with the {x}.", "cut a man's hair"], ["pretty", "What could I wear that they'd look at instead of my chin? I shaved with the {x}.", "was used for a shave"]],
@@ -818,7 +818,7 @@ Object.assign(PLACE.sea, {
     music: [["float", "The boat wasn't built for all of us stamping to the {x}.", "stamped a hole in a boat"], ["write", "I've thought of some words to the {x}. I want to get them down before I forget them.", "got some words to it"], ["clean", "I've cried all down my shirt because of the {x}.", "made a grown man cry"], ["warm", "The tide took our coats while we were dancing to the {x}.", "cost some dancers their coats"]],
     pet: [["clean", "You can smell that the {x} sleeps at the foot of my bed.", "moved into a bedroom"], ["float", "I'll need a bigger boat, because there isn't room in this one for the {x} as well.", "needed a bigger boat"], ["music", "What could I play for the {x}? It wants singing to, which I can't do.", "wanted singing to"], ["heal", "I can't get my boot on since I fell over the {x} in the dark.", "got fallen over"]],
     float: [["warm", "You sit on the {x} with your legs in the water. Do you have any thick socks?", "floated with a man's legs in the water"], ["luck", "There's a hole in the {x}, so I'll need luck if I'm going out again tomorrow.", "went out with a hole in it"], ["eat", "I'm starving. I was out on the {x} until it got dark without a sandwich.", "was out without any sandwiches"], ["write", "A man on the quay says the {x} is his, so I want to put my name on it.", "needed a name on it"]],
-    magic: [["pet", "I can't find my husband since I tried the {x}. A dog would do.", "made a husband disappear"], ["write", "The instructions have vanished off the {x}. I'd better write down what I remember.", "lost its instructions"], ["sleep", "How do I get to sleep with this light round my head? It came with the {x}.", "left a light round a head"], ["clean", "We're all blue. The {x} went off in the kitchen.", "turned a family blue"]],
+    magic: [["pet", "I can't find my brother since I tried the {x}. A dog would do.", "made a husband disappear"], ["write", "The instructions have vanished off the {x}. I'd better write down what I remember.", "lost its instructions"], ["sleep", "How do I get to sleep with this light round my head? It came with the {x}.", "left a light round a head"], ["clean", "We're all blue. The {x} went off in the kitchen.", "turned a family blue"]],
     write: [["travel", "How do I get to the place it tells about in the {x}?", "made somebody want to go"], ["music", "She liked the verse I wrote with the {x}. Now she wants to know how the tune goes.", "led to a verse"], ["scary", "What would frighten thieves? It says in the {x} where I keep my money.", "told people where the money was"], ["heal", "My eyes hurt from all that small writing on the {x}.", "hurt a pair of eyes"]]
   },
   ALSOS: {
@@ -849,12 +849,12 @@ Object.assign(PLACE.sea, {
 Object.entries({
   borghild: [[
     ["The herring's in and I need both my hands back until the bell. What can I leave in the chair at home for company?", ["Ship's cat", "Wireless", "Concertina", "Eiderdown", "Rubber duck", "Parrot", "Seal", "Otter", "Hermit crab", "Puffin", "Eider"]],
-    ["What could my company from home do at the table? He wants to help but can't be trusted with a knife.", ["Deck mop", "Barrel", "Sea salt", "Net", "Twine", "Bucket and spade", "Shanty", "Concertina", "Oars"]],
-    ["Where do people go when they're through the lot by noon and don't want to see another fish?", ["Beach", "Warm rock", "Desert island", "Holiday", "Archipelago", "Fjord", "Tide pool", "Sea cave", "Jetty"]]
+    ["What could my company from home do at the table? He wants to help but can't be trusted with a knife.", ["Deck mop", "Barrel", "Sea salt", "Net", "Twine", "Bucket and spade", "Shanty", "Concertina", "Oars", "Logbook"]],
+    ["Where do people go when they're through the lot by noon and don't want to see another fish?", ["Beach", "Warm rock", "Desert island", "Holiday", "Archipelago", "Fjord", "Tide pool", "Sea cave", "Jetty", "Skerry", "Equator", "The horizon"]]
   ], "Borghild's put in for another week off, for the two of them. This time she's told the foreman that he's not to send her any fish."],
   aslak: [[
     ["The gull on the white rock keeps better hours with that lamp than I ever did. How do I tell it so from here?", ["Message in a bottle", "Postcard", "Signal flag", "Storm lantern", "Wireless", "Logbook"]],
-    ["There was a thank you in the bottle that came in on the tide. I'm rowing over to leave a present on the step.", ["Seashell", "Sea glass", "Amber", "Beach towel", "Parasol", "Pearl", "Deck mop", "Oilskins", "Coral", "Compass", "Fish soup", "Lamp oil", "Grog", "Eiderdown", "Fish and chips", "Storm lantern", "Ginger beer", "Postcard"]],
+    ["There was a thank you in the bottle that came in on the tide. I'm rowing over to leave a present on the step.", ["Seashell", "Sea glass", "Amber", "Beach towel", "Parasol", "Pearl", "Deck mop", "Oilskins", "Coral", "Compass", "Fish soup", "Lamp oil", "Grog", "Eiderdown", "Fish and chips", "Storm lantern", "Ginger beer", "Postcard", "Shrimp sandwich", "Pineapple", "Medal", "Umbrella drink"]],
     ["Light wind, lamp lit out there, present taken in. I could go to bed now, if I had a proper one.", ["Hammock", "Eiderdown", "Beach towel", "Eider", "Holiday", "Warm rock"]]
   ], "With the gull on watch Aslak slept right through. It's the first night in thirty years that he's got nothing written down for."],
   petra: [[
@@ -865,7 +865,7 @@ Object.entries({
   konrad: [[
     ["What does one put on a bed? I've taken a little house on the quay, and it seems I'm to make it myself.", ["Eiderdown", "Beach towel", "Eider", "Sail", "Hammock", "Seaweed"]],
     ["I waited for the dinner bell until nine before I remembered. What does a man cook who has a stove and no menu?", ["Cod", "Herring", "Fish soup", "Flounder", "Mussel", "Shrimp", "Salmon", "Lobster", "Shoal", "Lutefisk"]],
-    ["How do I make Dagny's breakfast room nice? My old corridor is coming over from the ship.", ["Seashell", "Starfish", "Sea glass", "Coral", "Palm", "Parasol", "Pearl", "Amber", "Pineapple", "Sea anemone", "Signal flag", "Shrimp sandwich"]]
+    ["How do I make Dagny's breakfast room nice? My old corridor is coming over from the ship.", ["Seashell", "Starfish", "Sea glass", "Coral", "Palm", "Parasol", "Pearl", "Amber", "Pineapple", "Sea anemone", "Signal flag", "Shrimp sandwich", "Postcard", "Figurehead", "Sunset", "Sea glitter", "Pebble", "Umbrella drink"]]
   ], "Konrad carries the breakfast round at Dagny's now. He used his ticket to write the menu on, as it was blank on the back."],
   sigge: [[
     ["I put the bins out at last and the tide took them. What gets them up again from nine fathoms?", ["Net", "Trawler", "Twine", "Octopus", "Tugboat", "Anchor", "Fishing rod", "Submarine", "Ebb", "Lobster pot", "Walrus", "Boat engine", "Diver", "Seal"]],
@@ -888,14 +888,14 @@ Object.entries({
     ["He's up again! He wants to go for a walk along the shore like other people and I haven't got a thing to walk in.", ["Oilskins", "Old boot", "Beach towel", "Parasol", "Sail", "Eider"]]
   ], "Edel and Gunnar were seen walking along the beach at sunrise with their coats on, saying good morning to the ones who were in the water."],
   bull: [[
-    ["It says potatoes on the back of my wife's shopping list. Who could I send? I'm not to go myself.", ["Sailor", "Fisherman", "Cabin boy", "Rower", "Pilot", "Captain", "Polar explorer", "Passenger", "Swimmer", "Emigrant"]],
-    ["I told him left at the point, the way I went, and he isn't back. How do we let him hear from us?", ["Foghorn", "Storm lantern", "Signal flag", "Beach fire", "Light on the rock", "Buoy", "Wireless", "Concertina", "Fishwife", "Boat engine", "Message in a bottle", "St Elmo's fire"]],
+    ["It says potatoes on the back of my wife's shopping list. Who could I send? I'm not to go myself.", ["Sailor", "Fisherman", "Cabin boy", "Rower", "Pilot", "Captain", "Polar explorer", "Passenger", "Swimmer", "Emigrant", "Ship's cook", "Fishwife", "Smuggler"]],
+    ["I told him left at the point, the way I went, and he isn't back. How do we let him hear from us?", ["Foghorn", "Storm lantern", "Signal flag", "Beach fire", "Light on the rock", "Buoy", "Wireless", "Concertina", "Fishwife", "Boat engine", "Message in a bottle", "St Elmo's fire", "Shanty", "Parrot", "Word from land"]],
     ["He's home, with a beard, and I can't get a word in at my own table. Give me something that he has to chew.", ["Stockfish", "Ship's biscuit", "Coconut", "Pineapple", "Lobster", "Octopus", "Fish and chips", "Packed lunch", "Shrimp sandwich", "Lutefisk", "Mussel", "Oyster"]]
   ], "He'd brought the potatoes, so dinner was at six, as Bull's wife had said all along."],
   tordis: [[
     ["They want longer notice the next time, so I'll need to see further ahead than I've been doing.", ["Spyglass", "Tide table", "Weather forecast", "Calculating machine", "Sonar", "Sea chart", "Light on the rock", "Wireless", "The horizon"]],
-    ["It looks like being an ordinary week. I can't tell them that, so I need something to happen in it.", ["Bad omen", "Storm warning", "Rogue wave", "Sea serpent", "Fish story", "Ghost ship", "Draugen", "Gale", "One that got away", "St Elmo's fire", "Waterspout", "Hurricane"]],
-    ["They're beside themselves since I told them the truth. How do I calm them down before Dagny's got all her beds up the hill?", ["Fine weather", "Fish soup", "Whale song", "Grog", "Concertina", "Sunshine", "Dead calm", "Shanty", "Weather forecast", "Aquavit", "Ginger beer", "Hammock"]]
+    ["It looks like being an ordinary week. I can't tell them that, so I need something to happen in it.", ["Bad omen", "Storm warning", "Rogue wave", "Sea serpent", "Fish story", "Ghost ship", "Draugen", "Gale", "One that got away", "St Elmo's fire", "Waterspout", "Hurricane", "Whirlpool", "Iceberg", "Blizzard", "Mutiny", "Wreck"]],
+    ["They're beside themselves since I told them the truth. How do I calm them down before Dagny's got all her beds up the hill?", ["Fine weather", "Fish soup", "Whale song", "Grog", "Concertina", "Sunshine", "Dead calm", "Shanty", "Weather forecast", "Aquavit", "Ginger beer", "Hammock", "Umbrella drink"]]
   ], "It was an ordinary week, as Tordis had told them. Dagny's had to carry the beds down again."],
   ulrik: [[
     ["I ought to write to a girl on the big ship. She used to read to Torleif, and she's cried ever since I took him, her.", ["Postcard", "Message in a bottle", "Signal flag", "A reply", "Logbook"]],
@@ -908,7 +908,7 @@ Object.entries({
     ["I got every letter in and Gerd had to sit down. The boy sails tonight and she wants him to have something that'll see him home.", ["Compass", "Lifebuoy", "Albatross", "Anchor", "Sea chart", "Lighthouse keeper", "Storm lantern", "Medal", "Seashell", "Pilot", "Lifeboat", "Return ticket"]]
   ], "Gerd's boy goes about on the trawler with his sleeves rolled up, so that you can read MOTOR on the one arm and MOTHER on the other."],
   maren: [[
-    ["There's a ship with two masts lying behind the point. How do I find out if it's his? I'm not going any nearer than this.", ["Spyglass", "Rower", "Pilot", "Fisherman", "Cabin boy", "Lighthouse keeper", "Parrot", "Diver", "Seagull", "Sailor"]],
+    ["There's a ship with two masts lying behind the point. How do I find out if it's his? I'm not going any nearer than this.", ["Spyglass", "Rower", "Pilot", "Fisherman", "Cabin boy", "Lighthouse keeper", "Parrot", "Diver", "Seagull", "Sailor", "Signal flag"]],
     ["He's been lying there for six years! He could see me on the jetty and didn't dare come in. I've a letter that wants rowing out.", ["Rower", "Fisherman", "Pilot", "Cabin boy", "Sailor", "Message in a bottle", "Dinghy", "Albatross", "Seagull", "Diver", "Swimmer", "Captain", "Oars", "Raft", "Motorboat", "Sailing boat"]],
     ["I've written that I'll be out on the evening he comes in. Where would you take a whole bench of women who've done their waiting?", ["Beach", "Desert island", "Archipelago", "Fjord", "Holiday", "Sailing boat", "Tall ship", "Beach fire", "Midnight sun", "Motorboat", "Ferry"]]
   ], "He came ashore while the jetty was empty. Maren had put out a deckchair for him, with his shirts on it, all of them ironed. They both say that it went very well."],
@@ -918,4 +918,72 @@ Object.entries({
     ["What do people take with them when they go out on top of the water? I've run out of reasons not to.", ["Lifebuoy", "Oars", "Rower", "Packed lunch", "Oilskins", "Compass", "Sail", "Sea chart", "Rubber duck", "Lifeboat", "Anchor", "Sweetheart"]]
   ], "Odd's been out to the rock in one of his own boats. He only let go of the edge to point out a nail to the man at the oars."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
+// Lines that anybody may say are not for everybody: the landlady is not looking for a room, and the boatbuilder has never been out in a boat.
+// Read by may() in engine.js, for what they ask, what they come back with and the second half of a picky request.
+// They look for words in the lines, so whoever writes a line anew has to look here too. A full stop stands for any sign, also an apostrophe
+{
+  const no = (...l) => new RegExp(l.map(r => r.source).join('|'));
+  const ring = /She said yes|turned up on the mate.s shelf|I need a ring|She.s promised me/, dress = /with this dress|need a frock/; // who has got whom, and who wears what
+  const man = /a man of my size|a man.s luck|instead of my chin/, beard = /instead of my chin/;
+  const old = /at my aunt.s|with my mother in it/, kids = /call the children in with|wrap the children in/;
+  const roofless = /guest house is full|room I took by the sea|I.ve seen my tent/, bunk = /the bunk above me|sail I was sleeping under|the boat I.ve got to sleep in/; // they all have a house and a bed
+  // only one at home. It is left out for those who share a house
+  const alone = /wrote down one at my house|only me to count|two of us live here|one name on my door|only the hens to put down|I live by myself/;
+  // no boat of their own
+  const boat = /in a boat of my own|that.s where the boat is|knocking on my hull|in my place at the quay|sold our boat|hanging on to my anchor|This one.s filling up|lying on the bottom\. Do you have one|boats have sunk so far|with my boat any more|let my boat to|the bottom of mine with us|dried my sails|boat to look nice again|the name on my boat|standing on the ice when I|at the other end\. Mine|old one sank under me|need a bigger boat|My boat was tied up|for my propeller|at the wheel|past my own jetty|boat with all of mine|The boat needs a roof|got the boat indoors/;
+  // never been out there, or not further than they can wade
+  const shout = /shouting for help the whole/, out = /the time we ran aground|the pilots that I was sinking|I rowed the whole way|a week alone in the boat|My first mate|rowed for two days|adrift on the|diving for gold|bit through my oar|pulling us backwards|skipper in the next boat/;
+  const watch = /day watch straight after|had the night watch on top|before my watch|My crew.s too ill/, lamp = /me and the lamp on watch/;
+  const fish = /washed off the bait|lobster pots at night|my nets well enough/;
+  PLACE.sea.NOTBY = {
+    // she stands at a table on the quay and has only seen what comes up out of the sea
+    borghild: no(/planks for half of it|whistled on deck|a song to haul to|Every compass on the boat|keeps it all in his head|be steering by it/, ring, man, kids, roofless, bunk, boat, out, shout, watch, lamp, fish),
+    // he has written down every boat that has gone by and never gone by in one, and he has nobody
+    aslak: no(/that guest of mine|plays the sea whatever|only ever been fish|keeps it all in his head|boats have sunk so far|for my propeller|at the wheel|dried my sails|been locked out|crew couldn.t leave|guests and glasses|a jetty that.s coming/, ring, dress, beard, old, kids, roofless, bunk, out, shout, watch, fish),
+    // ten: no house, no money, no lodger and no headache
+    petra: no(/on the Saturday to wave|house prettier|my boathouse|a new boathouse|a henhouse|children off my jetty|the bunk above me|room I took by|guest house is full|that guest of mine|time we ran aground|sold our boat|neighbour.s new boat|brother on the next|for my propeller|nearest beer|guests and glasses|a jetty that.s coming|week alone in the boat|who queue outside|for the new neighbours|brought their piano|Our lodgers|my own door|my lodger|family in my loft|call them in any more|my hayloft|let my boat to|magician lives with|chimney left of my house|every gull on the coast|tattoo that says|rowed for two days|see my sister with|The house holds|my house for miles|I.m the guest house|emptied my pantry|out of my garden|plucking a hen|off my guest|my lodger.s|children won.t leave|My sister.s family|adrift on the|see to milk|children have to row|painted the side|nicer apron|children are behaving|roof taken off my|children have eaten|I live by myself|one at my house|only me to count|one name on my door|only the hens to put|when they.ve counted you/, ring, dress, man, kids, fish),
+    // born on the big ship, like his father, and served three times a day
+    konrad: no(/on the Saturday to wave|children off my jetty|planks for half of it|out there all night in a coat|my boathouse|a new boathouse|brother on the next|except the bait|a lobster in it|shave the captain|a song to haul to|keeps it all in his head|who queue outside|Our lodgers|[Mm]y lodger|my hayloft|I was born here|My brother will launch|see to milk|use the parlour|sooner row than|put a cow on|hold of our net|cut the net open|my father.s net|cook.s been in|I.ve built a boat|be steering by it/, dress, old, kids, boat, out, watch, lamp, fish),
+    // he has a wife, and he does not hear much
+    sigge: no(/gulls on my roof|hums out on the rock|noises in the night|hear it all night|shouted through the wall|family in my loft|cough.*lodger|next boat hums|hear their teeth/, ring, dress, roofless, alone),
+    // it is her guest house. She has been as far as the jetty
+    dagny: no(/planks for half of it|whistled on deck|I need another boat\. This|a jetty that.s coming|keeps it all in his head|chimney left of my house|if I.m the guest house|for my propeller|at the wheel|hanging on to my anchor|knocking on my hull|sold our boat|in my place at the quay|in a boat of my own|boats have sunk so far|with my boat any more|dried my sails|old one sank under me|got the boat indoors|I.ve built a boat|Every compass on the boat|A wet man came|been locked out|crew couldn.t leave|be steering by it|my father.s net/, ring, man, roofless, bunk, alone, out, shout, watch, lamp, fish),
+    // cook on a ferry that has not left, and that is where his bunk is
+    isak: no(/on the Saturday to wave|prop up a boathouse|in my boathouse|house prettier|children off my jetty|that guest of mine|except the bait|so hungry that the gulls|gulls on my roof|rock.s his|a jetty that.s coming|my hayloft|boathouse to the|my own door|family in my loft|my house for miles|chimney left of my house|The house holds|took my roof with it|I.m the guest house|out of my garden|off my guest|[Mm]y lodger|[Mm]y dog\b|the dog\b|off the ferry again|my ticket on the ferry|sitting on that ferry|My front step|see to milk|front of the house|side of the house|roof taken off my|put the hens|put a cow on|cook.s been in|in the window!|family we.re getting/, dress, roofless, alone, boat, out, shout, watch, lamp, fish),
+    // she is never cold, never ill, eighty, and swims wherever she is going
+    edel: no(/I.m freezing|stand by your stove|haven.t thawed|clean.*(so cold|shivering)|feet are like ice|haven.t been warm|ears are freezing|any thick socks|see my breath|find me a blanket|next to something hot|need warming up|into that bed now|could it be warm|want to get warm|for a cold bed|cough drops|I swallowed all that|before I got ill|cough.*lodger|for seasickness|planks for half of it|with Edel this|crew couldn.t leave|keeps it all in his head/, ring, man, old, roofless, bunk, boat, out, shout, watch, lamp, fish),
+    // round the world and home again to his wife
+    bull: no(/on the Saturday to wave|island from the outside|keeps it all in his head|shave the captain|only ever been fish|a jetty that.s coming/, ring, dress, beard, old, roofless, alone),
+    // to her it is never only the wind
+    tordis: no(/only ever been fish|always the wind|the time we ran aground|for my propeller|at the wheel|diving for gold|keeps it all in his head|been locked out|crew couldn.t leave/, ring, man, old, kids, roofless, bunk, watch, fish),
+    // he fishes for nobody, he is on the side of the gulls, and he cannot shout
+    ulrik: no(/except the bait|a lobster in it|gulls on my roof|foghorn by mouth|shouting for help the whole|of my size up|hanging on to my anchor|a harpoon|[Ww]hat scares gulls|gulls afraid of|plucking a hen|gull.s gone off|anything with a point\?|sank under me|hold of our net|whatever that is|bit through my oar|pulling us backwards|of the cod today|caught today|only ever been fish|crew.s too ill|guest house is full/, dress, beard, kids, fish),
+    // he is bald, and he knows what a tattoo is
+    baltasar: no(/in my hair|cut my own hair|tattoo that says|crew.s too ill/, ring, dress, kids),
+    // every evening on the jetty for six years, and never alone on the bench
+    maren: no(/on the Saturday to wave|friend to wait with|keeps it all in his head|the time we ran aground|for my propeller|at the wheel|diving for gold|a week alone in the boat|My first mate|rowed for two days|adrift on the|boats have sunk so far/, ring, man, kids, roofless, bunk, alone, watch, fish),
+    // two hundred boats, and he cannot swim
+    odd: no(/thawed since that swim|treading water|swim the rest|I could swim it|went for a swim|with Edel this|dropped my glasses|in a boat of my own|lying on the bottom\. Do you|This one.s filling up|at the wheel|Do you sell boats|I.ve built a boat with|the bunk I built|sank under me|need a bigger boat|need another boat|boats have sunk so far|with my boat any more|past my own jetty|boat with all of mine|off the ferry again|my ticket on the ferry|sitting on that ferry|when the boat turned|never built a thing|to wade ashore|in the washtub|got no boat|after the crossing|in an open boat|I came by water|be steering by it|hanging on to my anchor|at the other end\. Mine/, dress, kids, bunk, out, shout, watch, lamp, fish)
+  };
+  // And some have a time: from which step to which step of whose story nobody hears them. Small jobs too. Without it Konrad complains about the shower on the ship from his own house.
+  // The step is how many parts of the story have been told: 3 is the first ending, 6 the second
+  PLACE.sea.NOTNOW = {
+    borghild: [['borghild', 3, 9, alone], ['borghild', 3, 9, /only get the fish to talk to/]], // one of her hands is being held
+    aslak: [['aslak', 0, 0, /moth in my lamp|chew at the wick/], ['aslak', 0, 1, /out of my garden, but/], ['aslak', 1, 9, /there.s no lamp here/], ['aslak', 6, 9, /What do people do to sleep/]],
+    // until the first ending he lives in a cabin, and then he has handed in the key
+    konrad: [
+      ['konrad', 0, 2, alone], ['konrad', 0, 2, /house prettier|row past our place|a henhouse|Our jetty needs|island from the outside|gulls on my roof|guest of mine|sat down in your kitchen|hear me on the big ship|jetty next to ours|neighbour.s new boat|from the big ship that|nearest beer|guests and glasses|roof.s gone out|room I took by|guest house is full|seen my tent|a jetty that.s coming|the rock.s (his|my neighbour)|for the new neighbours|my own door|magician lives|chimney left|cat.s moved in|to sit on the jetty|The house holds|landing on the landing|in the kitchen since|to dry off by|took my roof|my house for miles|taking my firewood|I.m the guest house|emptied my pantry|of my garden|plucking a hen|across my door|off my guest|down in the cellar|nothing for dinner because|out to the big ship. I.ve|off the ferry again|My front step|waving at my washing|wave back with|of the house (before|that they)|lady at the rail|[Mm]y dog\b|the dog\b|The dog.s|put the hens|roof taken off|hens to go to sleep|had in the ice house|of the cod today|last of the wood|get after my potatoes|down in the hall|in the window!|family we.re getting|only ever waved/],
+      ['konrad', 3, 9, /in the shower|the excursion again|round the deck|in the cabin|the sun deck|on deck today|behind a pillar|does my cabin|on the top deck|the lecturer|evening programme|second sitting|their place at table|the quoits|Deck (Four|Six)|clog dancing|steak that.s|the other gentlemen|egg and spoon|until five|iced water|for a parasol|drips on my bunk|music at lunch|in my cabin|in the pool|Our magician|guest book.s run|between our cabins|gala evening|safety drill|the whole staff|take my steward|on the programme at|round the ship|the bunk above me|down in the cabin/]
+    ],
+    sigge: [['odd', 3, 9, /He won.t come down and look/]], // by then he has been down there himself
+    isak: [['isak', 3, 9, /if I salted it|The stove went out/], ['isak', 6, 9, /over (the|that) stove|over the oven/]], // it has never worked, and the octopus does the salt
+    edel: [['edel', 3, 9, alone], ['edel', 3, 9, /a hole for one/]],
+    tordis: [['tordis', 1, 9, /Nothing I say frightens/]], // they sold their boats
+    baltasar: [['baltasar', 0, 2, /\bGerd/], ['baltasar', 3, 9, alone], ['baltasar', 6, 9, /has hidden my ink/], ['ulrik', 0, 2, /get Torleif to/]], // the boy has sailed. Torleif is a he until the third part
+    // no bench to begin with, then she knows where he is, and then he has been ashore
+    maren: [['maren', 0, 0, /\bbench\b/], ['maren', 4, 9, /where he was going|go and look for him|from where he went|see where a man is|on some other jetty|any sign of life/], ['maren', 6, 9, /him not to come|with two masts|his coat on a pole|prayer for him|listening for him|his sea chest|his trousers|well where he is|His boots|he wouldn.t come|that he needn.t hurry|because of him|because I.m so sad|in case it upset me|women who wait|arm patted|they.re comforting me|I.m quite all right/]],
+    // a cork that has learned to swim, and first at the very end he lets himself be rowed
+    odd: [['odd', 0, 1, /the end of the quay last night|swallowed all that|legs in the water/], ['odd', 0, 5, /island from the outside|on the first trip|out to the skerry|look at the horizon|going out tonight|going out again tomorrow|until it got dark without|sitting on it out there/], ['odd', 6, 9, /How do other people get out|take me out for a row|taking me out in that/]]
+  };
+}
 if (typeof module !== 'undefined') module.exports = {};

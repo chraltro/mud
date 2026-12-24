@@ -358,37 +358,37 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
       ['He\'s taking me out in that car if he has to push it himself. Where could we stop without my having to write us up?', ['Parking space', 'Car park', 'Free parking']]
     ], end: 'Berit and the man in the car were married in a bus lane, at an hour when it was free. The fine she wrote them is framed in the hall.' },
     osman: { steps: [
-      ['A young man\'s asleep in my back seat. What could I hold under his nose to wake him gently?', ['Coffee', 'Espresso', 'Cold coffee', 'Radio', 'Small talk', 'Lift music']],
+      ['A young man\'s asleep in my back seat. What could I hold under his nose to wake him gently?', ['Coffee', 'Espresso', 'Cold coffee', 'Radio', 'Small talk', 'Lift music', 'Hot dog', 'Kebab', 'Sausage', 'Barista']],
       ['He can\'t remember where he lives. It\'s high up, he says, and there\'s a drill going on the floor below. Where would that be?', ['Tower block', 'Stairwell', 'Flat', 'Skyscraper']],
-      ['He lives in my own building, right above me, and in all these years we\'d never met. We\'d like something to sit on.', ['Sofa', 'Bench']]
+      ['He lives in my own building, right above me, and in all these years we\'d never met. We\'d like something to sit on.', ['Sofa', 'Bench', 'Suitcase', 'Moving box']]
     ], end: 'On Sundays Osman and the neighbour sit there till one of them has to be driven home. It\'s one floor up, or one floor down.' },
     frida: { steps: [
-      ['A customer asked me what\'s good. He meant the cakes, but I\'ve got to get it down on paper.', ['Form', 'Pen on a chain', 'Paperwork', 'Printer']],
+      ['A customer asked me what\'s good. He meant the cakes, but I\'ve got to get it down on paper.', ['Form', 'Pen on a chain', 'Paperwork', 'Printer', 'Old magazine']],
       ['He read what I wrote and left his job. Now his whole office wants a copy, and I can\'t write it out that many times.', ['Printer', 'Headline', 'Loudspeaker', 'Journalist']],
       ['Hundreds of people have read my paper and left their jobs. What comes every month and frightens them back to work?', ['Rent', 'Electricity bill', 'Debt', 'Landlord', 'Invoice']]
     ], end: 'His colleagues went back to work. He still comes in every morning for the usual, and Frida, who questions everything, hasn\'t asked him what that is.' },
     stian: { steps: [
       ['My mother\'s coming to see where I work, which is a table in a café. We\'re looking for a door with my name on it.', ['Office', 'Bank', 'Skyscraper', 'Door']],
       ['My mother\'s so proud of the office that she wants to meet the people I work with. We\'d need some of those before lunch.', ['Colleague', 'Committee', 'Meeting', 'Boss', 'Consultant']],
-      ['She stayed on. She\'s head of department now, and she\'s booked a talk with me about what I do. I need to get out of it.', ['Excuse', 'Lie', 'Another meeting', 'Sick day', 'Loophole', 'Meeting']]
+      ['She stayed on. She\'s head of department now, and she\'s booked a talk with me about what I do. I need to get out of it.', ['Excuse', 'Lie', 'Another meeting', 'Sick day', 'Loophole', 'Meeting', 'Delay', 'Traffic jam', 'Strike', 'Accident', 'Power cut', 'Paper jam', 'Hangover', 'Burst pipe', 'Engaged']]
     ], end: 'Stian\'s mother had to let him go in the end. She did it on a Friday and had made him a packed lunch.' },
     fru_lie: { steps: [
       ['There\'s a form for complaints, isn\'t there? It\'s the saxophone on the fourth floor, every evening at seven.', ['Complaint', 'Form', 'Pen on a chain', 'Paperwork', 'Printer', 'Headline']],
-      ['She\'s stopped. Now I can hear the clock. Have you got anything with a tune in it for my bedside table?', ['Old record', 'Lift music', 'Jazz', 'Blues']],
+      ['She\'s stopped. Now I can hear the clock. Have you got anything with a tune in it for my bedside table?', ['Old record', 'Lift music', 'Jazz', 'Blues', 'Radio', 'Duet']],
       ['It isn\'t the same without her. I\'ll have to say sorry, and I\'ve had no practice. Do you sell one ready-made?', ['Apology', 'Potted plant', 'Dandelion']]
     ], end: 'Every evening at seven Mrs Lie sits on the top step with her glass, and if you ask, she\'s waiting for the lift.' },
     knut: { steps: [
-      ['There\'s been a pigeon on my hat since Easter. He takes me for a statue, and I\'d like to get him a real one.', ['Forgotten statue', 'Fountain']],
+      ['There\'s been a pigeon on my hat since Easter, because he takes me for a statue. I\'d like to get him a real statue.', ['Forgotten statue', 'Fountain']],
       ['He\'s brought a wife back, and she won\'t live on a hat. They\'d want something with a view and room for the pair of them.', ['Flat', 'Balcony', 'Tower block', 'Skyscraper']],
       ['There\'s an egg in the hat now, so I\'ll need official leave to keep it on at the funeral on Friday.', ['Permit', 'Loophole', 'Stamp', 'Town hall', 'Form', 'Contract']]
     ], end: 'The egg in Knut\'s hat hatched during the last hymn. The priest calls it the nicest funeral he\'s had.' },
     tariq: { steps: [
-      ['A man hugged me over the counter and asked me to his wedding, and then he was gone. Who\'d know who he was?', ['Neighbour', 'Gossip', 'Taxi driver', 'Journalist', 'Town hall']],
-      ["It's at the town hall, Saturday at two, and I've only got aprons. What do people wear to a wedding?", ['Suit', 'Laundry']],
+      ['A man hugged me over the counter and asked me to his wedding, and then he was gone. Who\'d know who he was?', ['Neighbour', 'Gossip', 'Taxi driver', 'Journalist', 'Town hall', 'Detective', 'Police officer', 'CCTV', 'Camera']],
+      ["It's at the town hall, Saturday at two, and I've only got aprons. What do people wear to a wedding?", ['Suit', 'Laundry', 'Lost property']],
       ['The groom looked me up and down and asked if I was with the band. What could I bring along that he\'d know me by?', ['Kebab', 'Takeaway', 'Food truck']]
     ], end: 'The groom took one bite and shouted Tariq\'s name across the whole town hall. Tariq\'s between the pair of them in all the pictures.' },
     milo: { steps: [
-      ['I sell places in queues and I\'m sold out. I need more people to stand in line.', ['Queue', 'Sale', 'Post office', 'Ticket machine', 'Crowd', 'Delay']],
+      ['I sell places in queues and I\'m sold out. I need more people to stand in line.', ['Queue', 'Sale', 'Post office', 'Ticket machine', 'Crowd', 'Delay', 'Commuter', 'Tourist', 'Student', 'Pensioner', 'Neighbour', 'Couple']],
       ['The people who work for me want more money. What do offices give you when they don\'t want to pay you more?', ['Promise', 'Meeting', 'Another meeting', 'Coffee machine', 'Free lunch', 'Apology']],
       ['The bank tells Gran, and Mum washes the sock it\'s in. Can you have an account without your name on it?', ['Numbered account', 'Suitcase', 'Basement']]
     ], end: 'Milo wrote the number on his hand so that he wouldn\'t forget it. His mother gave him his bath on Sunday.' },
@@ -398,12 +398,12 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
       ['I\'ve got it on film, the door opening and a cake of soap going in. Where in the paper do you put a thing you don\'t want read?', ['Small print', 'Paperwork', 'Old magazine', 'Contract', 'Manual']]
     ], end: 'It was printed at the very bottom in tiny letters. The morning after there was a black coin on Ingrid\'s doormat.' },
     bosse: { steps: [
-      ['The lift doesn\'t go, and I\'m waiting for a spring for the gate. I need something to hang on the door meanwhile.', ['Out of order', 'Excuse', 'Apology']],
+      ['The lift doesn\'t go, and I\'m waiting for a spring for the gate. I need something to hang on the door meanwhile.', ['Out of order', 'Excuse', 'Apology', 'Neon sign', 'Promise', 'Delay']],
       ['Two people have been stuck in that lift since June, and they\'ve never been introduced. What do strangers say to each other?', ['Small talk', 'Drizzle', 'Gossip', 'Headline', 'Old magazine', 'Weekend']],
       ['The two in the lift have put up curtains and don\'t want to come out. They\'ve asked me what it costs a month.', ['Rent', 'Contract', 'Invoice', 'Landlord']]
     ], end: 'Bosse has given them his word that the lift won\'t be mended. They rent it as one room with a view of every floor.' },
     nadia: { steps: [
-      ['My drummer\'s got a proper job, in an office. I need something in the next room that thumps all evening.', ['Neighbour', 'Drill', 'Washing machine', 'Roadworks', 'Loudspeaker', 'Engine']],
+      ['My drummer\'s got a proper job, in an office. I need something in the next room that thumps all evening.', ['Neighbour', 'Drill', 'Washing machine', 'Roadworks', 'Loudspeaker', 'Engine', 'Nightclub', 'Concert', 'Dance', 'Radio', 'Printer']],
       ['That\'s the best beat I\'ve ever had. Now we need to play somewhere that opens when the others close.', ['Bar', 'Nightclub']],
       ['A man in a suit bought my tune and he won\'t say what for. Where do they play the kind of music you don\'t notice?', ['Lift music', 'Lift', 'Helpline', 'Supermarket']]
     ], end: 'Nadia\'s tune plays in the lift in four hundred buildings, and she takes the stairs in all of them.' },
@@ -413,7 +413,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
       ['The dog got in and took the wheel. So I sentenced that man for telling the truth, and I have to find him. Who finds people?', ['Detective', 'Police officer', 'Journalist']]
     ], end: 'The man has been found and cleared of everything, and the dog is serving the sentence.' },
     thorvald: { steps: [
-      ['The sign has said two minutes since my father stood here. How does one ring about that, without making a fuss?', ['Helpline', 'Telephone', 'Wrong number', 'Electrician', 'Town hall']],
+      ['The sign has said two minutes since my father stood here. How does one ring about that, without making a fuss?', ['Helpline', 'Telephone', 'Wrong number', 'Electrician', 'Town hall', 'Phone', 'Switchboard']],
       ['It came yesterday, and I was so surprised that I let it go. People don\'t believe me. I\'d like some proof the next time.', ['Camera', 'Photo', 'CCTV', 'Journalist']],
       ['I took a picture of it. On the front it says where the tram goes, and it goes here. I\'ve arrived, so I\'ll need a room.', ['Hotel', 'Flat', 'Waiting room']]
     ], end: 'Thorvald thought it was very nice and stayed for a couple of nights, and now he\'s waiting for the tram home.' },
@@ -536,23 +536,23 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
     drink: ['I\'m thirsty and our water\'s brown this week.', 'I ate a whole bag of salted nuts on the bus. Water, anything!', 'I\'d like a cold drink before we try to get the sofa through that door.', 'Could I have something to drink before I read out the accounts?', 'What do you have that goes in a glass? I\'ve brought the glass.'],
     light: ['I need something to see the keyhole by.', 'Our kitchen gets the sun for a week in June. What do I do the rest of the year?', 'I was reading by my neighbour\'s candle and now he\'s gone to bed.', 'I went down to the cellar for my skis in the dark and came up with these. I\'d better have a light.', 'I shave in the dark. You can see that, can\'t you?'],
     clean: ['What would you wash a husband with?', 'Where can you wash around here if you\'ve sat under the pigeons?', 'The bin bag burst on the bus and I\'d like to wash everything I\'ve got on.', 'Can you get red wine out of a pale sofa? My mother-in-law always sits at that end.', 'Do I have something on my face? I fell asleep on the night bus.'],
-    scary: ['How do I frighten off a whole queue? They\'re all in there looking at my flat.', 'Could you frighten my nephew out of wanting to work for the council?', 'What would scare a grown man out of our spare room? He\'s our son.', 'I start as a doorman tonight. I\'ve practised a face, but I\'d like something worse.', 'Go on, frighten me. I take the night bus.'],
-    loud: ['What do you have that\'s louder than a man in clogs?', 'I sell strawberries on the square and you can\'t hear me. The potato man, you can hear.', 'My husband chews. What have you got that\'s louder?', 'It says in the minutes that I was absent. I was there! How do I make more noise?', 'I can\'t get a soul to look up at that counter without ringing a bell, and there isn\'t a bell.'],
+    scary: ['How do I frighten off a whole queue? They\'re all in there looking at my flat.', 'Could you frighten my nephew out of wanting to work for the council?', 'What would scare a grown man out of my spare room? He\'s my brother.', 'I start as a doorman tonight. I\'ve practised a face, but I\'d like something worse.', 'Go on, frighten me. I take the night bus.'],
+    loud: ['What do you have that\'s louder than a man in clogs?', 'I tried to sell my old lamps on the square and you couldn\'t hear me. The potato man, you could hear.', 'My husband chews. What have you got that\'s louder?', 'It says in the minutes that I was absent. I was there! How do I make more noise?', 'I can\'t get a soul to look up at that counter without ringing a bell, and there isn\'t a bell.'],
     pretty: ['I gave my wife an extension lead for our anniversary. What should I have got her?', 'My aunt thinks I live in a hole and she\'s on her way over. What can I put on the table that\'s nice to look at?', 'What would you hang on a grey wall?', 'I\'m meeting my daughter at the station and I\'d like to have flowers, or whatever you\'ve got that\'s like flowers.', 'What do you put on a windowsill? Mine\'s empty and there\'s only a wall behind it.'],
     travel: ['There\'s a map on the corner with a red dot on it and I don\'t want to be at the dot any more.', 'My father set out for the airport before I was born and I\'d like to get there now.', 'What goes all the way to the sea? I haven\'t seen it.', 'I owe money on every floor of that building. Have you got a back door, or something with wheels?', 'I\'ve been on the bus all day and this is where it stops. I live at the other end.'],
-    shelter: ['I\'m between flats. It\'s raining.', 'Is there a room to let in here that hasn\'t already gone to the man in front of me?', 'Is there anywhere with a ceiling I could stay while the builders have ours?', 'What does a roof cost here? Mine\'s gone up again.', 'My flatmate\'s met a very nice girl. Where can I live from tonight?'],
-    eat: ['We\'ve got a table at the restaurant on Friday. What do people eat on a Tuesday?', 'I\'m hungry. I sent my lunch in for approval.', 'What do you have to eat for a person who\'s sat next to a man with a hot dinner all the way from the park?', 'I\'d like some food to go with the jar in my fridge.', 'Is there food in here? Proper food, I mean, I\'ve had all the free samples.'],
-    pet: ['I know hundreds of people by sight and I\'d like to have one to talk to.', 'I\'ve got a doorbell. Do you know of anyone who\'d like to come round and press it?', 'The children come on Sundays. Have you got anything for the other days that wants feeding and talking to?', 'I\'ve laid the table for two again and there\'s only me. Who could I ask?', 'I said good morning to a man on the tram and he got off. Have you got one who says it back?'],
+    shelter: ['I\'m between flats at the moment and it\'s started raining.', 'Is there a room to let in here that hasn\'t already gone to the man in front of me?', 'Is there anywhere with a ceiling I could stay while the builders have ours?', 'What does a roof cost here? Mine\'s gone up again.', 'My flatmate\'s met a very nice girl. Where can I live from tonight?'],
+    eat: ['We\'ve got a table at the restaurant on Friday. What do people eat on a Tuesday?', 'My lunch has been sent in for approval, so I\'ll need something to eat till they\'ve got to it.', 'What do you have to eat for a person who\'s sat next to a man with a hot dinner all the way from the park?', 'I\'d like some food to go with the jar in my fridge.', 'Is there food in here? Proper food, I mean, I\'ve had all the free samples.'],
+    pet: ['I know hundreds of people by sight and I\'d like to have one to talk to.', 'I\'ve got a doorbell. Do you know of anyone who\'d like to come round and press it?', 'The children come on Sundays. Have you got anything for the other days that wants feeding and talking to?', 'I\'ve laid the table for two again and there\'s only me. Is there a neighbour I could ask down?', 'I said good morning to a man on the tram and he got off. Have you got one who says it back?'],
     sleep: ['There\'s dancing above me and a drill underneath me, and I\'ve got to be up at five.', 'I\'ve read the tax rules from beginning to end and I\'m still awake.', 'The queue for the first tram stands outside my bedroom and talks about how it slept.', 'I\'d like to sleep tonight, please.', 'I can\'t sleep. When I count sheep they get on at the wrong stop.'],
-    write: ['I want a notice up where the one who took my bicycle will read it.', 'I want to write back to the council, and win.', 'My boss has just promised me a raise. Quick, I need it on paper!', 'We\'ve all agreed that it never happened. I\'d like to get that written down before I forget it.', 'What would you write a long note with?'],
+    write: ['I want a notice up where the one who took my bicycle will read it.', 'I want to write back to the council, and win.', 'My boss has just promised me a raise. Quick, have you got a pen he can write it down with?', 'We\'ve agreed that it never happened, and I want a pen so I can note down what it was.', 'What would you write a long note with?'],
     heal: ['What do you have that\'ll keep me going until the doctor can see me in March?', 'My back\'s gone. It\'s the chair.', 'My shoulder was only sore until I sat in the waiting room with it. Is there anything you can rub on it?', 'It hurts just here. No, lower. I got it when I opened the letter from the bank.', 'I\'ve been breathing this city for thirty years. Is there anything I can take for my chest?'],
-    shiny: ['The Hansens have polished their letterbox. I want mine to dazzle the postman.', 'I need a gold watch or something like it for a school reunion where I\'ve said that I\'ve done well.', 'I\'m opening a car park on Friday and I want to sparkle all the way up to level D.', 'Could I have something that catches the light when I get on the tram?', 'The photo for my bus pass came out all grey. Do you have anything with a gleam to it?'],
+    shiny: ['The Hansens have polished their letterbox. I want mine to dazzle the postman.', 'I need a gold watch or something like it for a school reunion where I\'ve said that I\'ve done well.', 'They\'re opening a car park on Friday and I\'ve been asked. I want to sparkle all the way up to level D.', 'Could I have something that catches the light when I get on the tram?', 'The photo for my bus pass came out all grey. Do you have anything with a gleam to it?'],
     music: ['What can you play in a kitchen that\'s got room for one couple?', 'Do you know anybody who can play at a wedding at ten past ten?', 'I only know one song and I\'ve sung it.', 'Can you play anything? It\'s supposed to be a party.', 'I\'ve paid for the lessons and now I need something to dance to.'],
     trouble: ['I\'d like the man who\'s parked in my space to regret it.', 'My ex has opened a café and it\'s full. What would empty it?', 'Could something go wrong for Brekke, who got the job I wanted in the housing association?', 'My brother-in-law has bought a better car than mine. What do you have that he wouldn\'t like?', 'Could something be done about the couple above us, who haven\'t had a single quarrel?'],
-    money: ['I\'ve bought a flat and now I can\'t afford a chair to put in it.', 'It\'s the twentieth. My wages went on the twelfth.', 'How do people pay for a coffee here? My father bought a boat for that.', 'The bank wants its money back on Monday. Have you got any?', 'We were splitting the bill and the others all went to the toilet.'],
+    money: ['I\'ve bought a flat and now I can\'t afford a chair to put in it.', 'My wages went on the twelfth and it\'s only the twentieth.', 'How do people pay for a coffee here? My father bought a boat for that.', 'The bank wants its money back on Monday. Have you got any?', 'We were splitting the bill and the others all went to the toilet.'],
     official: ['They wouldn\'t accept my face. Do you have a paper that says it\'s me?', 'Could I get a permit for a window that I\'ve already opened, dated yesterday?', 'My neighbour\'s put up a sign that says private. What do I need if mine\'s going to count?', 'What do I hold up at the door so that they let me in at the town hall?', 'According to the council I\'m a garage. I need papers.'],
     excuse: ['I\'m late. What do I say?', 'What\'s a good reason not to have visited my mother in August?', 'I told her I had the flu and then we met at the swimming baths. What do I say now?', 'What are people saying these days when the report\'s due and they\'ve only got the title?', 'How do I get out of a committee that I said yes to at a party?', 'Give me a reason why we can\'t have the residents\' meeting at my place.'],
-    sweet: ['I gave up sugar yesterday and I\'d like it back now.', 'The firm was a hundred today. We got a raisin each. Do you have any sweets?', 'I promised her an ice cream if she walked the whole way. She\'s walked the whole way.', 'I could smell the bakery from the bus and I\'ve been thinking about buns ever since.', 'A dentist\'s moved in downstairs. Chocolate, please.']
+    sweet: ['I gave up sugar yesterday and I\'d like it back now.', 'The firm was a hundred today and we all got a raisin. Do you have any proper sweets?', 'I promised her an ice cream if she walked the whole way. She\'s walked the whole way.', 'I could smell the bakery from the bus and I\'ve been thinking about buns ever since.', 'A dentist\'s moved in downstairs. Chocolate, please.']
   },
 
   ALSO: {
@@ -567,7 +567,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
     hot: ['shelter', 'I left the {x} on when I went to work. Do you know of a flat?', 'burned down a flat'],
     booze: ['music', 'After the {x} I said I\'d play at a wedding. Which instrument is easiest?', 'booked a band that does not exist'],
     pet: ['official', 'My landlord wants to see a permit for the {x}.', 'was not mentioned in the lease'],
-    scary: ['shelter', 'He took one look at the {x} and ran off with my keys, and now I can\'t get in at home.', 'sent somebody running with the wrong keys'],
+    scary: ['shelter', 'He took one look at the {x} and ran off with my keys. I\'ll need a roof over me till he dares to come back.', 'sent somebody running with the wrong keys'],
     loud: ['build', 'The {x} brought my ceiling down. What do you mend one with?', 'brought down a ceiling'],
     shiny: ['clean', 'The pigeons have found the {x}. What takes pigeon off?', 'became popular with the pigeons'],
     travel: ['warm', 'Do you have a blanket for a man who went to the harbour with the {x} in nothing but his shirt?', 'left somebody without a coat'],
@@ -578,7 +578,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
     clean: ['write', 'Do you have a pencil? The {x} took the address off the back of my hand.', 'made an address disappear'],
     sleep: ['excuse', 'How do I explain to a room full of people that I fell asleep because of the {x} while I was giving the talk?', 'put somebody to sleep in their own speech'],
     heal: ['excuse', 'How do I put it to my boss that the {x} has made me well? I\'m on sick leave until August.', 'cured somebody on sick leave'],
-    write: ['trouble', 'I put up a polite note with the {x} and the pram\'s still in the hall. What comes after polite?', 'started a war in the laundry room'],
+    write: ['trouble', 'I put up a polite note with the {x} and the pram\'s still in the hall, so now I\'d like to be a nuisance.', 'started a war in the laundry room'],
     eat: ['scary', 'I\'ve had hiccups since the {x}. Could you jump out at me?', 'gave somebody the hiccups'],
     warm: ['excuse', 'What do I tell them at work if I stayed at home because the {x} was so warm?', 'kept somebody home from work'],
     drink: ['travel', 'I\'ve had the {x} and the nearest toilet\'s on the other side of town. Is that your bicycle?', 'sent somebody across town in a hurry'],
@@ -587,7 +587,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
     official: ['money', 'There\'s a fee when the {x} is in order, and I can\'t pay it.', 'came with a fee'],
     excuse: ['official', 'I blamed the {x} and now my teacher wants that in a letter from the council.', 'had to be documented'],
     music: ['pretty', 'I\'d like to buy flowers for the woman below me, who taps along to the {x} on the radiator.', 'made somebody stamp in time'],
-    sweet: ['money', 'I lost a filling in the {x} and the dentist\'s sent me the bill. Could I borrow a bit?', 'cost somebody a filling']
+    sweet: ['money', 'I lost a filling in the {x} and the dentist\'s sent me the bill. Could you lend me part of it?', 'cost somebody a filling']
   },
 
   AFTER2: {
@@ -612,7 +612,7 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
     trouble: ['travel', 'My name was on the {x}. What leaves first?', 'led straight back to somebody'],
     money: ['pretty', 'The {x} got me a flat in a nicer street, and now mine\'s the one with the ugly hall.', 'moved somebody to a nicer street'],
     official: ['loud', 'The {x} got me elected chairman. What do you bang on the table with?', 'made somebody chairman'],
-    excuse: ['heal', 'My boss believed the {x}. Now I\'ve got flowers, and I feel quite ill.', 'earned somebody flowers'],
+    excuse: ['heal', 'My boss believed the {x} and sent me flowers, and now I\'ve really come down with something.', 'earned somebody flowers'],
     music: ['excuse', 'What\'s a good excuse for humming the {x} all the way through a funeral?', 'got hummed at a funeral'],
     sweet: ['scary', 'Every child in the building knows about the {x}. What are children afraid of these days?', 'filled a staircase with children']
   },
