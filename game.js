@@ -399,7 +399,7 @@ const passage = () => S.cards >= POSTCARDS.length ? S.seen.steer ? '<p>He has be
 const pages = {
   boat() {
     const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = nextCrate(S), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place), sea = BOATS.captain(S), told = S.told && unmade(S, S.told) && S.told.split('+'), later = home(S) && !tow && S.tow.length === 1 && count(S) >= 60; // later: the other places are not painted yet, but he knows of them
-    return ['The boat', `<div class="cap"><span>${FACESHEET ? cell(FACESHEET, 14) : icon('Boat')}</span><p>${sea.cap || (next ? 'The captain sells sealed crates. You find out what you bought when it is yours.' : 'The hold is empty. He is only here for the company now.')}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
+    return ['The boat', `<div class="cap"><span>${skipper()}</span><p>${sea.cap || (next ? 'The captain sells sealed crates. You find out what you bought when it is yours.' : 'The hold is empty. He is only here for the company now.')}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
       (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${crateSays(S, next)}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < costOf(S, next) || crateWaits(S, next) ? 'disabled' : ''}>${COIN}${costOf(S, next)}</button></div>` : home(S) ? passage() : '') +
       (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
       (later ? `<h3>The rope</h3><div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>He has bought a rope that is long enough for the whole shop. Over there they are still painting the houses. He will say when it is dry.</small></div></div>` : '') +
@@ -467,9 +467,10 @@ function lookAround() {
   const v = $('body').querySelector('.view'), to = sight(S); viewStart(v); S.seen.grown = built(S).length; if (to[0] === '@') delete S.seen.look; if (to) save(); dots();
   const e = to && v && v.querySelector(`[data-v="${to}"]`); if (e) { const a = e.getBoundingClientRect(), b = v.getBoundingClientRect(); v.scrollLeft += a.left + a.width / 2 - b.left - b.width / 2; }
 }
+const skipper = () => FACESHEET ? cell(FACESHEET, 14) : icon('Boat');
 // The last thing there was to find in this place. Said once, by whoever is there to say it, when the book is opened
 function lastPage(then) {
-  const all = full(S) > 1, him = all && home(S) && G.S.end, pic = him ? G.pix('sundry', 'Sundry') : head('captain', 1); S.seen['full ' + S.place] = full(S); save();
+  const all = full(S) > 1, him = all && home(S) && G.S.end, pic = him ? G.pix('sundry', 'Sundry') : skipper(); S.seen['full ' + S.place] = full(S); save();
   G.scene([{ pic, text: `${him ? 'He' : 'The captain'} has your book open. He turns a page, and then another one.` }, { pic, text: him ? '"It is full," he says. "I never got past page four."' : all ? '"It is full," he says. "I have only ever seen the front half of one."' : '"It is full," he says. "Almost. There is one line left at the bottom, and somebody has already written five minutes on it."' },
     ...all ? [{ ...him ? { photo: 'finale', cam: null, cls: 'low' } : {}, text: `Everything there is here has been in your hands.${home(S) ? ' Most of it was mud.' : ''}` }] : []], then);
 }
