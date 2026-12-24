@@ -2,6 +2,8 @@
 
 Spoilers below. Undiscovered things, recipes, deeds and story endings are not named in conversation unless somebody asks for them.
 
+No file, commit or page says who the game is made for, or who or what has made it.
+
 ## What it is
 
 A discovery game for the phone in the family of Little Alchemy, with a shop around it. Three rules decide most design questions:
@@ -34,6 +36,8 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `works.js`, `works.css` | The page The works in the city: the manual, the wire, the exchange and the minutes. The page with a question (`page`) is used in all three places |
 | `paper.js`, `paper.css` | The paper at sea: the boats, the pencil line, the harbours, the wireless, the cable |
 | `street.js`, `street.css` | The street in the night: the windows, the wheel, what goes over the church, who minds whom, the shift book. Also the wheel at the lamp over the shelf (`G.dimWheel`) |
+| `helper.js` | The last hours: all the words and tables (`HELP`). The rules are `HELPER` in `engine.js` |
+| `cord.js`, `cord.css` | The last hours on the screen: the bulb and the cord, the page with four holes, the push, the fourteen seconds, the five minutes, the way down to the old shop, No, the lid |
 | `wide.css` | Everything that is wider than a phone held upright. Comes last of the stylesheets, and its rules begin with `#app` because the styles in the body of `index.html` come after it. See Look |
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new picture must be added to `FILES` in `sw.js`. Scripts and stylesheets are taken from `index.html` by `tools/stamp.js` |
@@ -51,7 +55,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
 
-The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, asks, engine, art, view, game, stage, roam, yard, works, street, paper. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
+The scripts are plain scripts that share globals and load in the order data, below, places, kin, city, sea, night, finds, asks, helper, engine, art, view, game, stage, roam, yard, works, street, paper, cord. The place files must come before `finds.js`, which takes in their errands and the pairs that only make you wonder. A name may only be used once across all of them: `check.js` says so if it is not. Everything up to engine also loads in Node (`require('./engine.js')` brings the rest).
 
 ## Commands
 
@@ -59,11 +63,14 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/stamp.js              after every change to a script or a stylesheet, before anything else
     node tools/check.js              content check, instant
     node tools/night.js              the rules of the street, one by one, instant
+    node tools/last.js               the last hours rule by rule, and six people who play them to both endings, half a minute
+    node tools/last.js --save two    prints a shop at that point of them, for `__game.load` in the browser. The names are in `STAGES`
     node tools/sim.js                a bot plays 12 full games, cellar and ending too, about a minute
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
     python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
+    python3 tests/play.py last       the last hours. The other parts of them are `tow`, `stones`, `chairs`, `push`, `taps`, `five`, `room` and `eyes`. Without a name none of them run
     node tools/sim.js 4 city         the bot in another place
     node tools/voice.js              measures the habits in VOICE.md: how many lines end on a short punch, and so on
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
@@ -162,7 +169,7 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 - **The trunk** carries four things. The first sale of a thing from another place pays four times as much. Some doorsteps need something from elsewhere.
 - **One-thing ways** (`ONE` in each place file, `ALONE` for the words, `#alone` on the screen): the city takes things apart, the sea has a net that is cast from a boat, and in the night you turn the lamp down with the wheel and tap the shadow that comes too late. It only nudges while it would work on what you hold.
 - **Closed shops** (`ACROSS` in `kin.js`): one in each place, opened in four or five steps, some of them things to leave on the doorstep (`LEAVE`), some of them to be done by hand (`wipe`, `signal`, `still` in `roam.js`). `S.sib[place]` is how far one is, `kin(S)` who has come out.
-- **After the ending and all three:** the captain offers one more thing (`TABLE`), then a step that was not there before (`STEP13`).
+- **After the ending and all three** comes the long table (`TABLE` in `kin.js`). It belongs to the last hours now, see there.
 - **The gate.** A place is only offered to the player when it is in `READY` in `places.js`, and it goes in there when its pictures are painted. `?everywhere` in the address opens all of them, for testing. Stand-in shapes are for testing only, the player never sees them.
 
 ### The city
@@ -208,6 +215,23 @@ Nobody in the street has slept for seventy years, because the relief never came.
 - **The captain's bucket** (`FETCH`) brings half of what is in the other tills, three for one.
 
 The bot's numbers in the night: about 540 mixes, the rocket after 240 to 280, the satellite after 280 to 340, the ring after 390 to 430, 12 lamps in about 60 breaths, and 9,000 to 17,000 coins left. The numbers for the thumb have never been tried on a real phone. They are at `FAST` in `engine.js` and `reach2` in `street.js`.
+
+### The last hours
+
+What comes when the ring in the night is closed. `STORY.md` has the story, `HELP` in `helper.js` the words, `HELPER` in `engine.js` the rules (`nextUp` says what the one next thing is, and only that has a dot), `cord.js` the screen. `index.html` loads neither `helper.js` nor `cord.js` yet. They go in when the night goes into `READY`: `helper.js` before `engine.js`, `cord.js` last of the scripts, `cord.css` before `wide.css`, and all three into `sw.js`. Without them `HELPER` is a stub, `G.cord` is undefined, and nothing on the screen may show that something is missing.
+
+- **A story that is owed.** `S.help.due` is what has happened and not been shown. `play` in `cord.js` shows it, clears it, and goes on with the next one.
+- **Holds.** `grip(element, begin, end)` in `cord.js` is every press: the bulb, No, the push, the hole, the lid. It answers with a function that lets go, and whatever stops by itself has to call it. With "A tap holds" in Settings (`G.holds`, kept on the phone and not in the save) the first tap holds, and the next one lets go wherever it lands (`gripped`). No takes the thumb off everything else, also with two fingers. The pit does the same in `yard.js`, where only Go up is left alone.
+- **On top of the shop** lies `#last`, with one state at a time: `stop` (the two of them), `run` (fourteen seconds), `wait` (five minutes), `lid`. What lies under it is inert.
+- **The five minutes** are counted from `S.wait` and never from a timer. A page that went away in the middle of the fourteen seconds comes back to the note. Settings can be opened, and the shop cannot be emptied meanwhile.
+- **He comes wherever the shop is** (`sit`). Away from home the first tap answers `ask` and he stays, the second answers `tow`: the captain takes the shop home (`G.on.go(to, then)` in `roam.js`), and then they sit down.
+- **What is waiting stays in the tray.** `G.on.still` puts the question of the two under everything `msg` says until it is answered, and what the shop says when it is opened (`G.greet`) comes first. When there is nothing else to say, every second tap on nothing says where the dot is (`HELP.NEXT`, by the `id` from `nextUp`).
+- **The bulb's work is not on offer.** What it has made goes to the shelf when somebody at the counter is tapped (`gift` in `game.js`).
+- **Money that is lent** for the hole comes out of the other tills, and each of them is named the first time only (`S.pit.lent`, by place).
+- **What they say as they pay** (`SIDE`): `after` is the third field of the line in `TELL` that has to have been read first, `crossed` is said instead when the shift book has been struck out.
+- **Two shops.** `S.other` is the one you are not standing in, and `HELPER.swap` changes them. Emptying in Settings empties the one you stand in.
+- **Pictures.** `stone`, `seat`, `lid`, `crate`, `quay`, `table` and `thirteenth` are not painted. Until they are in `SCENES`, `BARE` and `INSTEAD` in `cord.js` say what is shown: a plain colour, and people and things that are painted. The bulbs are one sheet, `icons/last.webp`, in the order of `HELP.CELL`. Until its name is in `SHEETOF.last` at the end of `helper.js`, `STANDIN` in `art.js` borrows from the finds.
+- None of the presses has been tried on a real phone.
 
 ### Opening a place
 
@@ -270,7 +294,7 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - `localStorage`, key `mud-and-sundry`, written after every action.
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
 - **Raise `EDITION` in `engine.js` whenever a save changes shape.** A save from another edition is copied word for word before it is touched (`-copy1`, `-copy2`, the two latest). A save that cannot be opened is never written over: the page `stuck` says so and lets the player copy it, and it is kept under `-wont` if they start again.
-- `EDITION` is 6. `S.heard` and `S.said` are the lines that have been said, `S.jobs` the small jobs that are done. An older shop gets the lines of the first version marked as heard.
+- `EDITION` is 7. `S.heard` and `S.said` are the lines that have been said, `S.jobs` the small jobs that are done. An older shop gets the lines of the first version marked as heard.
 - `S.how` says how each thing came and after how many sales, `m12` for mixed after twelve. The letters are at `enter()` in `engine.js`. Every new way of finding things goes through `enter`.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.

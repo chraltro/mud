@@ -1,6 +1,6 @@
 # Pictures to paint
 
-Copy a block into ChatGPT, attach what it asks for, and paste the picture back to Claude (or save it in `art/`). Until a picture exists the game borrows something it already has.
+Copy a block into ChatGPT, attach what it asks for, and save the picture in `art/`. Until a picture exists the game borrows something it already has.
 
 **1, 2 and 3 give nothing away. 4 to 7 are spoilers**: they show things you have not found yet. If you want to be surprised, paint 1, 2 and 3, play, and do the rest afterwards.
 

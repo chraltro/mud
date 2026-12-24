@@ -1,4 +1,4 @@
-// The shop on the move: the rope, the machine, the net and the lamp, the closed shops, the long table and the thirteenth step.
+// The shop on the move: the rope, the machine, the net and the lamp, and the closed shops.
 // Words are in kin.js and in the file of each place, rules in engine.js.
 {
 const G = window.__game, { $, app, calm, msg, tone, snd, box, scene, bar3: bar, hz, next, buzz, fx } = G, wait = ms => new Promise(r => setTimeout(r, ms));
@@ -11,7 +11,7 @@ G.on.floor = () => {
   const S = G.S, a = $('alone'), x = $('across'), P = here(S), w = NAMES[S.place], net = S.net, state = net ? net.left > 0 ? 'out' : 'ready' : '';
   a.hidden = !w || (S.place === 'sea' && !BOATS.open(S)); if (w && a.dataset.k !== S.place + state) { a.dataset.k = S.place + state; a.className = state; a.innerHTML = (pic2('alone-' + S.place + (state && has2('alone-' + S.place + '-' + state) ? '-' + state : '')) || `<b>${state === 'ready' ? 'Haul in' : w}</b>`); a.setAttribute('aria-label', w); }
   x.hidden = !P.ACROSS; if (P.ACROSS) { const n = kin(S).includes(S.place), k = S.place + n; if (x.dataset.k !== k) { x.dataset.k = k; x.className = (pic2('across-' + S.place + (n ? '-open' : '')) ? 'pic ' : 'plain ') + S.place + (n ? ' open' : ''); x.innerHTML = pic2('across-' + S.place + (n ? '-open' : '')) || `<b><s>${n ? P.ACROSS.name : ''}</s> &amp; Sundry</b><i></i>`; } }
-  const T = $('shopsign'); if (S.table && !T.dataset.all) { T.dataset.all = 1; T.innerHTML = '<span id="nMud">Mud</span><em>, Soot, Salt, Dust</em>&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span>'; } // the captain had it repainted
+  const T = $('shopsign'), all = S.table ? '1' : ''; if ((T.dataset.all || '') !== all) { if (all) T.dataset.all = 1; else delete T.dataset.all; T.innerHTML = `<span id="nMud">Mud</span>${all ? '<em>, Soot, Salt, Dust</em>' : ''}&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span>`; } // the captain had it repainted
 };
 const clunk = () => { for (let i = 0; i < 5; i++) tone(120 - i * 9, i * .11, .08, 'square', .09); tone(60, .6, .4, 'triangle', .28, 40); buzz([30, 40, 30, 40, 80]); };
 G.on.alone = async () => {
@@ -50,7 +50,7 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.extra');
 
 /* ---------- the rope ---------- */
 const placeTune = (p, n = 8, beat = .34, o = {}) => { let at = .2; for (let i = 0; i < n; i++) at = bar(i, at, beat, { tune: p, vol: .1, ...o }); };
-G.on.go = to => {
+G.on.go = (to, then) => { // then: what comes when the shop has got there
   const S = G.S, P = PLACE[to], first = !S.at[to]; lampUp(1); const sea = SCENES.tow ? { photo: 'tow', cls: 'low' } : { pic: icon('Boat'), move: 'sail' };
   const look = (x, y, z) => SCENES.tow ? { cam: [x, y, z] } : {}; // never a camera without its own picture: without one it shows the last picture of the village
   const box = first && P.BOX && S.tow.length === 2 ? P.BOX.map(dressUp) : [];
@@ -58,7 +58,7 @@ G.on.go = to => {
     { ...sea, ...look(.3, .5, 1.6), text: S.tow.length === 2 ? 'The captain ties a rope round the shop. You hold on to the shelves while two of the things on them hold on to you.' : 'You know where to hold by now when the captain ties on the rope.', hold: 900, go: () => { tone(98, 0, 1.8, 'sawtooth', .1); tone(74, .1, 1.8, 'sawtooth', .1); } }, ...box,
     { ...sea, ...look(.68, .36, 1.45), text: P.CROSSING, hold: 1200, go: () => placeTune(to) }, { title: P.name, text: P.ARRIVE, cls: 'at-' + to, hold: 1200 }
   ] : [{ ...sea, ...look(.5, .5, 1.3), title: P.name, text: next('back' + to, P.BACK), cls: SCENES.tow ? 'low' : 'at-' + to, hold: 500, go: () => placeTune(to, 4) }];
-  scene(list, () => { G.reset(); $('grid').textContent = ''; travel(S, to); document.documentElement.classList.add('moved'); G.save(); G.draw(); $('shelf').scrollTop = 0; G.fetchArt(); app.classList.remove('arrive'); void app.offsetWidth; app.classList.add('arrive'); if (first) msg(P.name, P.FIRSTTIP || 'There are four new things on the shelf.'); });
+  scene(list, () => { G.reset(); $('grid').textContent = ''; travel(S, to); document.documentElement.classList.add('moved'); G.save(); G.draw(); $('shelf').scrollTop = 0; G.fetchArt(); app.classList.remove('arrive'); void app.offsetWidth; app.classList.add('arrive'); if (first) msg(P.name, P.FIRSTTIP || 'There are four new things on the shelf.'); then && then(); });
 };
 
 /* ---------- the closed shop ---------- */
@@ -141,14 +141,9 @@ function still(step) { // hands off
   stop = () => { cancelAnimationFrame(raf); for (const ev of ['pointerdown', 'pointermove', 'keydown']) removeEventListener(ev, moved, true); $('dbtn') && ($('dbtn').style.visibility = ''); p.innerHTML = ''; p.classList.remove('live'); };
 }
 
-/* ---------- the long table, and what is below the twelfth step ---------- */
-G.on.table = () => { const S = G.S; scene(TABLE(S).map(dressUp), () => { S.table = Date.now(); G.save(); G.draw(); msg('', "You know whose cup it is that's always left over."); }); };
-G.on.deeper = () => {
-  const S = G.S, list = STEP13.scene.map(dressUp); scene(list, () => { D.dataset.place = 'deep'; D.className = 'bare'; D.innerHTML = `<div class="choose">${note('Back in<br>5 minutes<br>M.')}<div><button class="btn" data-n="1">${STEP13.leave}</button><button class="btn red" data-n="2">${STEP13.take}</button></div></div>`; D.hidden = false; void D.offsetWidth; D.classList.add('on'); G.breath(1);
-    D.querySelectorAll('[data-n]').forEach(b => b.onclick = e => { e.stopPropagation(); const n = +b.dataset.n; S.step13 = n; G.breath(0); D.classList.remove('on'); setTimeout(() => { D.hidden = true; D.innerHTML = ''; }, 350); G.save(); scene((n === 2 ? STEP13.taken : STEP13.left).map(dressUp), () => { G.up(); G.draw(); }); }); });
-};
+/* ---------- pictures in the book ---------- */
 const again = { kin_city: 'The black shop', kin_sea: 'The white shop', kin_night: 'The open shop', quay: 'The quay', table: 'The table' };
-G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><button class="hung" data-hung="${k}" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></button>`).join('') + (S.step13 === 2 ? `<h3>A note</h3><p class="hand card">Back in 5 minutes. M.</p>` : ''); };
+G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><button class="hung" data-hung="${k}" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></button>`).join(''); };
 
 G.draw(); G.on.begin(); G.fetchArt();
 }

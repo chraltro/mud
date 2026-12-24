@@ -94,10 +94,10 @@ const span = id => `<span>${icon(id)}</span>`;
 // something out of the ground that still has something to say, or that the bench has not settled
 const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf goes with it.' + (b ? ' You could try the bench out the back too.' : '') : b ? 'Nobody knows what it was for. Try the bench out the back.' : ''; };
 const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new to make with these, but they still sell.';
-function tile(id) {
-  if (tiles[id]) return tiles[id];
-  const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : ''); b.dataset.id = id;
-  b.innerHTML = span(id) + `<span>${id}</span>`; return tiles[id] = b;
+function tile(id, n = 0) { // n: the second of two that are alike has a tile of its own
+  if (tiles[id + (n || '')]) return tiles[id + (n || '')];
+  const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : ''); b.dataset.id = id; if (n) b.dataset.n = n;
+  b.innerHTML = (n ? `<span>${bulb('city')}</span>` : span(id)) + `<span>${id}</span>`; return tiles[id + (n || '')] = b;
 }
 // What lies under the line is only worked out when nobody is about to tap (sift). In between the shelf stands still: a thing that jumps would give the answer away, and lie under the wrong thumb.
 // mid: a mix is on its way and the tray has not said what came of it
@@ -108,17 +108,19 @@ function drawShelf(fresh) {
   if (!below) { below = new Set(shelf(S).filter(spent).map(i => i.id)); rule.textContent = kept ? `Already tried with ${kept}, or nothing new in them.` : 'Nothing new to make with these, but they still sell.'; }
   const g = $('grid'), at = fresh && !calm && shown === fam ? new Map([...g.children].map(b => [b, [b.offsetLeft, b.offsetTop]])) : null, own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
-  const on = [], off = []; own.forEach(i => (below.has(i.id) ? off : on).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own; shown = fam;
+  const on = [], off = []; own.forEach(i => (below.has(i.id) ? off : on).push(i)); if (HELPER.rings(S)) on.sort((a, b) => (b.id === 'Flat black stone') - (a.id === 'Flat black stone')); const all = off.length && on.length ? [...on, null, ...off] : off.length ? off : on; shown = fam;
+  HELPER.shelf(S).map((id, n) => ({ ...BY[id], two: n })).reverse().forEach(t => (!fam || fam === t.fam) && all.unshift(t)); // these two stand first, whatever else is there
   all.forEach((it, n) => {
     if (!it) { if (g.children[n] !== rule) g.insertBefore(rule, g.children[n] || null); return; }
-    const b = tile(it.id), c = S.clue[it.id], no = c && S.hint[it.id] !== it.id && wrong(S, it.id), mark = c ? c + (no || '') : '';
+    const b = tile(it.id, it.two), c = S.clue[it.id], no = c && S.hint[it.id] !== it.id && wrong(S, it.id), mark = c ? c + (no || '') : '';
     if (g.children[n] !== b) g.insertBefore(b, g.children[n] || null);
-    b.classList.toggle('on', sel === it.id);
+    if (it.two !== undefined) { b.classList.toggle('on', sel === it.id && twin === it.two); b.classList.add('pair', 'may'); b.classList.toggle('asks', !!HELPER.ask(S)); return; }
+    b.classList.toggle('on', sel === it.id); b.classList.toggle('lit', lit.includes(it.id)); b.classList.toggle('rings', it.id === 'Flat black stone' && HELPER.rings(S));
     b.classList.toggle('was', !!sel && (!!S.tried[key(sel, it.id)] || !!S.mixes[key(sel, it.id)]));
     if (!mid) b.classList.toggle('done', it.fam !== 'lost' && it.at === S.place && !left(S, it.id)[1] && !puzzle(it.id));
     b.classList.toggle('far', it.at !== S.place && !INVENT.includes(it.id)); b.classList.toggle('off', asleep(S, it.id)); b.classList.toggle('itch', S.place === 'night' && itches(S, it.id));
     b.classList.toggle('fresh', !!S.fresh[it.id]);
-    b.classList.toggle('may', !!sel && could(S, sel, it.id));
+    b.classList.toggle('may', !lit.length && !!sel && could(S, sel, it.id));
     if ((b._c || '') !== mark && !mid) { b._c = mark; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue${no ? ' no' : ''}">${famIcon(c)}</span>`); }
     if (fresh === it.id) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   });
@@ -140,7 +142,7 @@ function drawVisitor(i, come) {
   const v = S.vis[i], el = $('folk').children[i], mood = v.left <= 2 ? -1 : 0;
   el.className = 'v' + (come ? ' come' : '') + (v.any || v.want ? ' special' : ''); el.dataset.p = v.p + v.tag;
   el.innerHTML = `<div class="say">${v.back ? `<span class="back">${icon(v.back)}</span>` : ''}${v.text}</div><div class="face">${head(v.p, mood)}</div>`;
-  el.setAttribute('aria-label', PEOPLE.find(p => p.id === v.p).name + ': ' + v.text); snug(el); drawPips(i); unread(i);
+  el.setAttribute('aria-label', titled(v.p).name + ': ' + v.text); snug(el); drawPips(i); unread(i);
 }
 // what they say gets smaller letters when there is no room for it over the head it belongs to
 function snug(el) {
@@ -156,12 +158,12 @@ function drawPips(i) {
   [...p.querySelectorAll('i')].forEach((d, n) => d.classList.toggle('x', n >= v.left));
 }
 // 1: everything is written down but the one who is still down there. 2: everything there is in this place
-const full = S => { const l = ITEMS.filter(i => i.at === S.place && (!i.own || yardOpen()) && !S.got[i.id]); return !l.length ? 2 : home(S) && !S.end && l.every(i => i.id === 'Sundry') ? 1 : 0; }, turned = S => S.seen['full ' + S.place] || 0;
+const full = S => { const l = ITEMS.filter(i => i.at === S.place && (!i.own || i.own !== 'last' && yardOpen()) && !S.got[i.id]); return !l.length ? 2 : home(S) && !S.end && l.every(i => i.id === 'Sundry') ? 1 : 0; }, turned = S => S.seen['full ' + S.place] || 0;
 // somebody has something new to show in the village, or something new has been built there
 const built = S => home(S) ? GROWN.filter(q => q.when(S)) : [], sight = S => { const p = PEOPLE.find(p => p.id === S.seen.look), l = built(S); return p && (p.at === S.place || p.at === '*') ? '@' + p.id : l.length > (S.seen.grown || 0) ? '#' + (l.filter(q => !S.seen['up ' + q.id]).pop() || l[0]).id : ''; };
 function dots() { // which of the buttons at the bottom has something new behind it
-  G.on.dots?.(); const dot = (b, on) => b.classList.toggle('dot', !!on), c = nextCrate(S), t = nextTow(S);
-  dot($('nBoat'), c && S.coins >= costOf(S, c) && !crateWaits(S, c) || t && !t[3] && S.coins >= t[1] || BOATS.captain(S).coat); dot($('nBook'), Object.keys(S.deeds).length > S.seen.deeds || full(S) > turned(S));
+  G.on.dots?.(); const dot = (b, on) => b.classList.toggle('dot', !!on), c = nextCrate(S), t = nextTow(S), up = HELPER.nextUp(S); // up: the one next thing in the last hours
+  dot($('nBoat'), c && S.coins >= costOf(S, c) && !crateWaits(S, c) || t && !t[3] && S.coins >= t[1] || BOATS.captain(S).coat || up && up.dot && ['boat', 'crate'].includes(up.id)); dot($('nBook'), Object.keys(S.deeds).length > S.seen.deeds || full(S) > turned(S));
   dot($('nPlace'), sight(S)); dot(document.querySelector('nav [data-open=more]'), unsaved && !cloud);
 }
 function drawPurse() {
@@ -173,7 +175,7 @@ function drawPurse() {
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
 }
 function msg(h, p, tip) {
-  const m = $('msg'); m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '');
+  const m = $('msg'), q = G.on.still?.(p, tip) || ''; m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '') + q; // q: what somebody has asked and is still waiting to hear
   m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (tall()) c.add('tiny'); if (tall()) c.add('wee'); if (tall() && m.querySelector('.aha')) c.add('named'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
   void m.offsetWidth; m.classList.add('sw');
 }
@@ -191,7 +193,8 @@ function wells(a, b, g) { [a, b].forEach((x, n) => { const w = $('w' + n); w.inn
 let kept = null, seen = null, ghost = null; const FOLD = SAVE + '-fold', wide = matchMedia('(min-width:600px),(orientation:landscape) and (min-width:560px)'); let chosen = read(FOLD), folded = +chosen || 0; // wide: in two columns there is nothing to fold away, see wide.css
 const tucked = () => folded && !wide.matches, cramped = () => { if (chosen === null && !folded && innerHeight < 600 && shelf(S).length >= 24) folded = 1; }; // a long shelf on a short screen starts folded, until somebody has touched the arrow
 function hand() { // the small button under what you are holding
-  if (kept && kept !== sel) { kept = seen = null; if (mid) stale = 1; else { sift(); drawShelf(); } } const k = $('keep'), can = sel && !S.dim && BY[sel].at === S.place && BY[sel].fam !== 'lost' && (left(S, sel)[1] || stirs(S, sel));
+  G.on.hand?.(sel);
+  if (kept && kept !== sel) { kept = seen = null; if (mid) stale = 1; else { sift(); drawShelf(); } } const k = $('keep'), can = sel && !S.dim && BY[sel].at === S.place && BY[sel].fam !== 'lost' && BY[sel].own !== 'last' && (left(S, sel)[1] || stirs(S, sel));
   k.hidden = !can; k.textContent = kept ? 'Kept' : 'Keep'; k.setAttribute('aria-pressed', !!kept); $('wells').classList.toggle('kept', !!kept);
 }
 function keep() {
@@ -214,6 +217,7 @@ function foldKnob() {
 function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 const PROBLEMS = 'Your customers have problems, so pick something up and tap whoever should get it.';
 function idle() {
+  if (G.on.idle?.()) return;
   if (S.sales === 0 && count(S) > 4) return msg('', PROBLEMS);
   if (count(S) === 4) return msg(home(S) ? 'Your shop' : here(S).name, home(S) ? "You've got four things on the shelf. Tap two to mix them." : here(S).HELLO);
   if (S.sales >= 20) { // whoever has been here a while knows how it is done, and would rather hear what is waiting
@@ -252,7 +256,7 @@ function homeOf(id) {
 // what lies finished in the tray goes home when you go on. A discovery is seen going there, so that you know where it is
 function shelve() {
   if (born && born === result) { const to = homeOf(born); fly($('out'), to, icon(born), 44, 220, () => to.button && !calm && to.button.animate([{ transform: 'none' }, { transform: 'scale(1.13)' }, { transform: 'none' }], 300)); }
-  born = result = null; showOut(null);
+  born = result = gift = null; showOut(null);
 }
 function sparks(id, n) {
   if (calm) return; const it = BY[id];
@@ -277,6 +281,7 @@ $('reveal').addEventListener('click', () => { const now = performance.now(); if 
 /* ---------- playing ---------- */
 function describe(id, also) {
   const [now, all] = left(S, id), c = S.clue[id], P = here(S), tell = (h, p, tip) => msg(h, p, (tip || '') + dim('', also));
+  if (G.on.tell?.(id, tell)) return;
   if (along(S, id)) return tell(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return tell(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} in it all the same.</p>` : '');
   if (BY[id].at !== S.place) return tell(id, `From ${PLACE[BY[id].at].from}. It won't mix with anything here, but nobody has seen one before.`);
   if (S.dim) return tell(id, 'Tap it again in the dark.');
@@ -293,16 +298,18 @@ function flush() { mid = 0; if (stale) sift(); drawPurse(); G.on.floor?.(); if (
 const itchy = id => app.classList.toggle('itchy', S.place !== 'night' && BY[id].at === S.place && itches(S, id));
 function grab(id, el) {
   flush(); const from = where(el), made = passed(); if (result === id) born = null; shelve(); deed = 0; tale = null;
+  const t = el.closest?.('.t'); if (t) which = +t.dataset.n || 0; const k = lit.indexOf(id); lit = k < 0 ? [] : lit.filter((_, n) => n !== k);
   run++; sel = id; snd.pick(BY[id].fam); buzz(6); app.classList.add('held'); itchy(id);
   if (el === $('w0')) wells(id); else { wells(null); const r = run; fly(from, $('w0'), icon(id), 44, 130, () => { if (r === run) wells(id); }); }
-  describe(id, made === `You made: ${id}.` ? '' : made); drawShelf();
+  describe(id, made === `You made: ${id}.` ? '' : made); drawShelf(); if (lit.length) bring(lit[0]);
 }
 // The page about what there was to win comes when the hands are empty, and lies in the book afterwards
 let due = 0; const won = () => { if (due && performance.now() > due && !open && G.free()) { due = 0; show('win'); } }, winning = () => { due = performance.now() + 2000; setTimeout(won, 2100); };
-function drop() { setTimeout(won); run++; sel = tale = null; app.classList.remove('held'); wells(); drawShelf(); }
+function drop() { setTimeout(won); run++; sel = tale = null; lit = []; app.classList.remove('held'); wells(); drawShelf(); }
 function tap(id, el, at) { // at: where the finger let go of the first one
-  if (!sel) return grab(id, el);
-  flush(); if (result) shelve();
+  if (G.on.take?.(id, el)) return; if (!sel) return grab(id, el);
+  flush(); if (HELPER.pair(S, sel, id)) { const n = +el.closest?.('.t')?.dataset.n || 0; if (n !== which && G.on.last) return G.on.last(at || el, which); drop(); return idle(); } // the same one a second time puts it down, the other one is something else
+  if (result) shelve(); lit = [];
   const a = sel, res = mix(S, a, id); if (save()) return; const r = ++run; mid = 1; tale = null; if (kept !== a || !(left(S, a)[1] || stirs(S, a))) { sel = null; app.classList.remove('held'); } snd.pick(BY[id].fam); buzz(6);
   if (res.type === 'new') { pending = [res.item]; if (res.won) winning(); }
   if (at && !calm) { wells(null); fly(at, $('w0'), icon(a), 60, 110, () => { if (r === run) wells(a); }); } else wells(a);
@@ -330,7 +337,7 @@ function finish(r, a, b, res) {
     msg('', made || (res.type === 'again' ? 'You got nothing out of that last time either.' : res.text), res.clue ? tipFor(res.clue) + dim(note) : dim(res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : "There's nothing new on this shelf for either of them.", note));
     drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700);
   }
-  if (result && sel) setTimeout(() => { if (r === run) { shelve(); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
+  G.on.after?.(); if (result && sel) setTimeout(() => { if (r === run) { shelve(); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
 }
 const aha = id => { const t = twin(S, id); return t ? `<p class="aha">${t}</p>` : ''; };
 const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}.`;
@@ -350,11 +357,11 @@ function swap(i) {
 const going = (i, ms) => { busy[i] = 1; since[i] = performance.now(); clearTimeout(hold[i]); hold[i] = setTimeout(() => swap(i), ms); };
 function goodbye(i) { const t = unsaid(S, here(S).SAY.bye); going(i, dwell(t)); bubble(i, t, -1); snd.bye(); buzz(30); }
 function walkOff(i) { $('folk').children[i]._p = S.vis[i].p; leave(S, i); goodbye(i); save(); }
-let asked = null;
+let asked = null; const titled = id => { const p = PEOPLE.find(q => q.id === id); return id === 'stranger' && S.nob ? { ...p, name: 'Nobody' } : p; }; // he has the same name everywhere once he has said it
 function ask(i) {
-  const v = S.vis[i], p = PEOPLE.find(q => q.id === v.p); if (v.want === '@nothing') return G.on.nothing(i);
+  const v = S.vis[i], p = titled(v.p); if (v.want === '@nothing') return G.on.nothing(i); if (v.want === '@table') return G.on.cup?.(i);
   const fits = x => !v.also || BY[x].tags.includes(v.also), known = Object.keys(S.good[v.tag] || {}).filter(fits).length; snd.pick();
-  if (tucked() && asked !== v.text) { asked = v.text; heard.add(v.p + v.text); unread(i); return msg(p.name, v.text); } asked = null; // the bubbles are folded away, so the first tap reads it out
+  if (tucked() && asked !== v.text) { asked = v.text; heard.add(v.p + v.text); unread(i); return msg(p.name, v.text); } asked = null; if (!v.miss && !v.nisse && !v.odd && !v.nob && !v.want && G.on.mind?.(i)) return; // the bubbles are folded away, so the first tap reads it out
   if (v.nisse) return msg(p.name, 'He keeps looking from his bowl to you and back again.');
   if (v.odd) return msg(p.name, here(S).RARE.wait);
   if (v.nob) return msg('Nobody', "He's very good at waiting. What he wants stands next to the word nobody in your book.");
@@ -373,9 +380,10 @@ function give(i, at) { // at: where the finger let go of it
   if (busy[i] === 1) return swap(i); // whoever is on the way out can be hurried
   if (busy[i]) { clearTimeout(hold[i]); busy[i] = 0; drawVisitor(i); } // and after a no they listen again at once
   flush();
+  if (gift && result === gift && !sel) shelve(); // what the one on the cord has made was not meant for anybody
   const id = result || sel, el = $('folk').children[i];
   if (!id) return ask(i);
-  const from = at || where(result ? $('out') : $('w0')), who = S.vis[i].p, name = PEOPLE.find(p => p.id === who).name, face = el.querySelector('.face'); el._p = who;
+  const from = at || where(result ? $('out') : $('w0')), who = S.vis[i].p, name = titled(who).name, face = el.querySelector('.face'); el._p = who;
   const res = offer(S, i, id); if (save()) return; const note = more(); born = result = null; showOut(null);
   if (res.type === 'no') { // what they did not want is put back, so that the next thing you pick up is a new try and not a mix
     drop(); const n = since[i] = performance.now(), r = run; drawPips(i); busy[i] = 2; if (res.gone) { busy[i] = 1; leave(S, i); save(); }
@@ -385,7 +393,7 @@ function give(i, at) { // at: where the finger let go of it
       buzz([12, 40, 12]); bubble(i, res.text, -1); hold[i] = setTimeout(() => { busy[i] = 0; drawVisitor(i); }, dwell(res.text));
     });
   }
-  going(i, res.why === 'back' || res.why === 'nobody' || res.end ? 1700 : 230 + dwell(res.text)); if (famByClue) look(null); drop();
+  let side = ''; going(i, res.why === 'back' || res.why === 'nobody' || res.end ? 1700 : 230 + dwell(res.text)); if (famByClue) look(null); drop();
   fly(from, face, icon(id), 44, 230, () => {
     bubble(i, res.text, res.why === 'hate' ? -1 : 1); snd.coin(); buzz(10);
     for (let n = 0; n < Math.min(6, 2 + res.c / 12); n++) setTimeout(() => fly(face, $('purse'), COIN, 20, 420), n * 55);
@@ -394,21 +402,39 @@ function give(i, at) { // at: where the finger let go of it
   if (res.why === 'back') { msg('Given back', S.folk[who].news, dim('', note)); setTimeout(() => reveal({ face: who, title: res.item, name, line: res.text, mem: res.mem }), 1500); }
   else if (res.why === 'nobody') { msg('Nobody', res.line, dim('', note)); setTimeout(() => G.on.nobody(res), 1300); }
   else if (res.leaf) msg(name, here(S).HANDED, dim('', note));
+  else if (res.why !== 'errand' && (side = HELPER.side(S, who))) { save(); msg(name, side, dim('', note)); }
   else if (res.why !== 'errand' && aside(S, who)) { const a = aside(S, who); S.seen[a[0]] = 1; save(); msg(a[3], a[4], dim('', note)); }
   else msg('Sold for ' + res.c, tucked() && S.sales > 1 ? res.text : S.sales === 1 ? 'Things sell best the first time, before word gets around about what they do.' : S.folk[who].news, dim('', note));
-  if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name, line: res.line }), 1500); }
+  if (res.end) { snd.big(); setTimeout(() => reveal({ face: who, title: 'The end of the story', name, line: res.line }), 1500); } else G.on.after?.();
+}
+/* ---------- what the one on the cord does with the shelf. The words, and all the rest of it, are in cord.js ---------- */
+let gift = null, lit = [], which = 0; // lit: what it has pointed at. gift: what it has made, for as long as that lies in the tray. twin: which of two that are alike is in the hand
+function bring(id) { // up to where it can be reached
+  if (fam && BY[id].fam !== fam) look(null); const t = tiles[id], s = $('shelf'); if (!t || !t.isConnected) return; const a = t.getBoundingClientRect(), b = s.getBoundingClientRect(); if (a.top < b.top + 6 || a.bottom > b.bottom - 6) s.scrollTo({ top: s.scrollTop + a.top - b.top - (b.height - a.height) / 2, behavior: calm ? 'auto' : 'smooth' });
+}
+const point = l => { lit = [...l]; if (l.length && fam && l.some(x => BY[x].fam !== fam)) look(null); else drawShelf(); if (l.length) bring(l[l.length > 1 && l[0] === sel ? 1 : 0]); };
+// both of them are laid in the tray, and one tap puts them together. In the same way as when the captain has said something
+function laid(l) { flush(); shelve(); const had = sel === l[0]; sel = null; run++; lit = []; app.classList.remove('held'); const [a, b] = l, r = run; tale = l; wells(had ? a : null); drawShelf(); if (!had) fly(homeOf(a), $('w0'), icon(a), 44, 200, () => { if (r === run) wells(a, b && calm ? b : null); }); if (b) fly(homeOf(b), $('w1'), icon(b), 44, 260, () => { if (r === run) wells(a, b); }); }
+// it has made something: both of them go up to it, and the new thing lies in the tray
+function made(res, text, quick) { flush(); shelve(); sel = tale = null; lit = []; const r = ++run; app.classList.remove('held'); wells(...res.pair); drawFams(); drawShelf(res.item); setTimeout(() => { if (r !== run) return; result = gift = res.item; showOut(res.item); }, quick || calm ? 0 : 340); if (text !== undefined) msg(res.item, lineOf(S, res.item), dim('', text) + (typeof quick === 'string' ? quick : '')); drawPurse(); }
+// and it has served whoever could be served
+function helped(to) {
+  drop(); shelve(); to.forEach(({ i, p, id }, n) => setTimeout(() => { const el = $('folk').children[i], face = el.querySelector('.face'); if (busy[i] === 3) return; el._p = p; going(i, 1500); fly(homeOf(id), face, icon(id), 44, 260, () => { face.innerHTML = head(p, 1); el.classList.add('sent'); setTimeout(() => el.classList.remove('sent'), 1500); snd.coin(); for (let k = 0; k < 3; k++) setTimeout(() => fly(face, $('purse'), COIN, 20, 420), k * 55); }); }, n * 160)); setTimeout(drawPurse, 700); drawShelf();
+}
+// Another shop stands here now: the one under this one, or the one on top of it
+function turn(s) {
+  S = s; for (const x in tiles) delete tiles[x]; $('grid').textContent = ''; [0, 1, 2].forEach(i => { clearTimeout(hold[i]); busy[i] = 0; }); G.reset(); $('nMud').classList.remove('known'); app.classList.remove('held'); if (shelf(S).length < 16) unfold(); draw(); $('shelf').scrollTop = 0;
 }
 
 /* ---------- the pull-up pages ---------- */
 const passage = () => S.cards >= POSTCARDS.length ? S.seen.steer ? "<p>He's been everywhere with you.</p>" : `<p>He's been everywhere with you, and he asks if you'd like to steer for once.</p><p class="sheetrow"><button class="btn" data-steer>Take the wheel</button></p>` : `<div class="row"><span>${icon('Ship')}</span><div><b>One passage, anywhere</b><small>${S.end ? 'He looks at your boots and says any time you like.' : "He looks at your hands when he says he can't take you."}</small></div><button class="btn" data-passage ${!S.end || S.coins < PASSAGE ? 'disabled' : ''}>${COIN}${PASSAGE}</button></div>`;
 const pages = {
   boat() {
-    const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = nextCrate(S), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place), sea = BOATS.captain(S), told = S.told && unmade(S, S.told) && S.told.split('+'), later = home(S) && !tow && S.tow.length === 1 && count(S) >= 60; // later: the other places are not painted yet, but he knows of them
-    return ['The boat', `<div class="cap"><span>${skipper()}</span><p>${sea.cap || (next ? "The captain sells sealed crates. You'll see what's in one when you've paid for it." : "He's only here for the company now that the hold is empty.")}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
+    const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = nextCrate(S), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place), sea = BOATS.captain(S), told = S.told && unmade(S, S.told) && S.told.split('+'), later = home(S) && !tow && S.tow.length === 1 && count(S) >= 60, up = HELPER.nextUp(S); // later: the other places are not painted yet, but he knows of them
+    return ['The boat', `<div class="cap"><span>${skipper()}</span><p>${HELPER.have(S) || sea.cap || (next ? "The captain sells sealed crates. You'll see what's in one when you've paid for it." : "He's only here for the company now that the hold is empty.")}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (G.on.crate?.(S) || '') + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
       (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${crateSays(S, next)}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < costOf(S, next) || crateWaits(S, next) ? 'disabled' : ''}>${COIN}${costOf(S, next)}</button></div>` : home(S) ? passage() : '') +
-      (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
       (later ? `<h3>The rope</h3><div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>He's bought a rope that's long enough for the whole shop. They're still painting the houses over there. He'll say when it's dry.</small></div></div>` : '') +
-      (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop, with you inside it keeping dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn" data-pack="${x}">Go there</button></div>`).join('') +
+      (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop, with you inside it keeping dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn${up && up.dot && up.at === x ? ' dot' : ''}" data-pack="${x}">Go there</button></div>`).join('') +
       (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] || tow[3] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +
       (sea.cans ? `<p class="sheetrow"><button class="btn" data-cans ${S.coins < sea.cans[1] ? 'disabled' : ''}>${COIN}${sea.cans[1]} ${sea.cans[0].toLowerCase()}</button></p>` : '') +
       (had.length ? `<h3>Already yours</h3><div class="bk">${had.map(([x]) => `<button data-book="${x}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '') +
@@ -426,7 +452,7 @@ const pages = {
     newDeeds(S); const n = count(S), deed = d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`, fresh = Object.keys(S.deeds).slice(S.seen.deeds).map(x => DEEDS.find(d => d[0] === x)).filter(Boolean); let top = '';
     if (id) {
       const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
-      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways too.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'Dug up out of the ground.', r: 'Worked out on the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here before you were.' : PLACE[it.at].CRATES.some(c => c[0] === id) ? 'Came on the boat.' : 'Made so long ago that nobody wrote down how.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p>${id === here(S).WIN ? '<button class="btn" data-win>See what it has led to</button>' : ''}</div></div>`;
+      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways too.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'Dug up out of the ground.', r: 'Worked out on the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here before you were.' : PLACE[it.at].CRATES.some(c => c[0] === id) ? 'Came on the boat.' : 'Made so long ago that nobody wrote down how.'}${(S.how[id] || '')[0] === 'h' && !it.own ? ` ${HELP.CORD.rest.how}` : ''}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p>${id === here(S).WIN ? '<button class="btn" data-win>See what it has led to</button>' : ''}</div></div>`;
     }
     if (fresh.length) { S.seen.deeds = Object.keys(S.deeds).length; save(); drawPurse(); top += `<h3>Just written down</h3>${fresh.map(deed).join('')}<p class="dim">That put ${fresh.length * 25} coins in the till.</p>`; }
     return ['The book', top + `<p style="margin-top:8px">${full(S) > 1 ? `${n} things written down, and the book of this place is full.` : `${n} things written down so far.`}</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><button class="hung" data-hung="finale" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></button>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(deed).join('') : '')];
@@ -437,23 +463,23 @@ const pages = {
       const f = S.folk[p.id], st = STORIES[p.id];
       const mine = Object.keys(S.back).find(x => S.back[x] === p.id), nm = p.id === 'stranger' && S.nob ? (S.body ? 'Somebody' : 'Nobody') : p.name;
       return `<div class="home" id="home-${p.id}"><div class="plot">${!st ? '' : `<div class="hs">${house(PEOPLE.indexOf(p), f.home)}</div>`}<div class="who">${head(p.id, f.home === 'burnt' ? -1 : f.bag.length ? 1 : 0)}</div>${f.bag.map((x, k) => `<span style="left:${42 + k % 6 * 9.4}%;bottom:${k < 6 ? 6 : 40}px;z-index:${k < 6 ? 2 : 1}">${icon(x)}</span>`).join('')}</div>
-        <b>${nm}</b><p class="dim">${p.id === 'stranger' && S.nob ? 'made first' : p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${toldOf(p.id, f) || f.news || "Hasn't bought anything yet."}</p>${mine ? `<p class="mem">${LOST[mine][4]}</p>` : ''}</div>`;
+        <b>${nm}</b><p class="dim">${p.id === 'stranger' && S.nob ? 'made first' : p.job}${f.love ? `. Loves ${TAGNAME[p.love]}, pays double` : ''}${f.hate ? `. Hates ${TAGNAME[p.hate]}, pays half` : ''}.</p><p>${p.id === 'stranger' && HELPER.book(S) || toldOf(p.id, f) || f.news || "Hasn't bought anything yet."}</p>${mine ? `<p class="mem">${LOST[mine][4]}</p>` : ''}</div>`;
     }).join('')];
   },
   // the shop could not be read. Nothing has been written over it, and nothing will be
   stuck() { return ['The door is stuck', `<p>Your shop is in there and nothing is lost, but this version of the game couldn't open it. Close the page and try again later, or copy the shop and keep the text somewhere safe.</p><div class="sheetrow"><button class="btn" data-wont>Copy my shop</button><button class="btn red" data-fresh>${sure ? 'Tap again for a new shop' : 'Open a new shop'}</button></div><p id="movesay" class="dim" aria-live="polite">If you open a new shop, the old one is kept in Settings.</p>`]; },
   more() {
     return ['Settings', `${iphone && onHome && S.sales < 5 ? '<h3>Played before?</h3><p>The shop you had in Safari is still there, because an iPhone keeps the two apart. Open the game in Safari, go to Settings, tap Copy my shop, and paste it here.</p><div class="sheetrow"><button class="btn" data-import>Paste a shop</button></div>' : ''}<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>${iphone && !mute ? `<p class="dim" style="margin-top:8px">If you can't hear anything, check the switch on the side of the phone.</p>` : ''}
-      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. If you tap a customer with empty hands, you see what's worked for that problem before. A blue frame round what they say means that only the right thing will do.</p><p style="margin-top:8px">The dots under a customer are their patience. Each of the three loses one when a mix comes to nothing.</p><p style="margin-top:8px">When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there's something new behind that button.</p>
+      ${G.holds ? `<h3>${HELP.HOLDS[0]}</h3><p>${HELP.HOLDS[1]}</p><div class="sheetrow"><button class="btn" data-holds aria-pressed="${!!G.holds()}">${G.holds() ? 'Turn it off' : 'Turn it on'}</button></div>` : ''}<h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. If you tap a customer with empty hands, you see what's worked for that problem before. A blue frame round what they say means that only the right thing will do.</p><p style="margin-top:8px">The dots under a customer are their patience. Each of the three loses one when a mix comes to nothing.</p><p style="margin-top:8px">When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there's something new behind that button.</p>
       ${inside && !cloud ? '<h3>Keep your shop</h3><p>This window belongs to another app, which may not keep your shop. Open the game in Safari instead.</p>' : iphone && !onHome && !cloud ? `<h3>Keep your shop</h3><p>An iPhone clears out pages that haven't been opened for about a week, and your shop would go with them. It's safe on the home screen: copy your shop below, tap Share (behind the three dots in newer versions) and then Add to Home Screen, open the game from there, and paste the shop.</p>` : ''}<h3>Move your shop</h3><p>${unsaved && !cloud ? "<b>Your shop isn't being saved.</b> This browser won't let the game keep anything, so the shop is gone when you close the page. Copy it first, or open the game in an ordinary window." : `Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here to paste it on another phone.`}</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${before() ? '<button class="btn" data-old>Bring back the old shop</button>' : ''}${read(WONT) ? `<button class="btn" data-wont>Copy the shop that's stuck</button>` : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
-      <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
+      ${S.wait ? '' : `<h3>Start over</h3>${S.other ? `<p style="margin-bottom:8px">${HELP.EMPTY}</p>` : ''}<button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>`}
       ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>The icons are cut from painted sheets. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. The prompt and the picture show everything on the sheet, found or not.</p>` +
       SHEETS.map((_, n) => { const at = ITEMS[n * 32].at; return !S.tow.includes(at) || (ITEMS[n * 32].fam === 'lost' && !(at === S.place ? S.low : (S.at[at] || {}).low || {}).open) ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`; }).join('') +
       `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>` : ''}`];
   },
   win() {
     const N = { hot: 'Houses burned down', pet: 'Pantries emptied', scary: 'Guests scared off', booze: 'Headaches caused', travel: 'People sent abroad', pretty: 'Engagements started', loud: 'Nights ruined', excuse: 'Excuses found out', money: 'Fortunes lost', official: 'Forms filled in', luck: 'Luck used up', wake: 'People woken', quiet: 'Silences broken' };
-    const P = here(S), all = ITEMS.filter(i => i.at === S.place && (!i.own || yardOpen())).length;
+    const P = here(S), all = ITEMS.filter(i => i.at === S.place && (!i.own || i.own !== 'last' && yardOpen())).length;
     return [P.WIN, `<div id="win"><span>${icon(P.WIN)}</span><p style="margin:auto">${home(S) ? `It turns anything into gold, so the village will never need a shop again. ${S.end ? 'And that was you, Mud.' : 'And you did it with mud.'}` : P.WON}</p></div>` +
       [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
       `<p style="margin-top:14px">The shop stays open${count(S) < all ? ", because there are still things nobody has written down." : ", but the book of this place is full. That's everything there is here."}</p>`];
@@ -545,7 +571,7 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if 
   };
   $('grid').addEventListener('touchstart', e => {
     end(); const t = e.target.closest('.t'); if (!t || S.dim || e.touches.length > 1) return; id = t.dataset.id; el = t; [x0, y0] = [lx, ly] = [e.touches[0].clientX, e.touches[0].clientY];
-    timer = setTimeout(() => { flush(); up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held', 'lifting'); itchy(id); snd.pick(BY[id].fam); buzz(12); place(lx, ly); dir = 0; raf = requestAnimationFrame(edge); }, 210);
+    timer = setTimeout(() => { flush(); which = +el.dataset.n || 0; up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = which ? bulb('city') : icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held', 'lifting'); itchy(id); snd.pick(BY[id].fam); buzz(12); place(lx, ly); dir = 0; raf = requestAnimationFrame(edge); }, 210);
   }, { passive: true });
   $('grid').addEventListener('touchmove', e => { const c = e.touches[0]; lx = c.clientX; ly = c.clientY; if (up) { e.preventDefault(); return; } if (Math.hypot(lx - x0, ly - y0) > 9) clearTimeout(timer); }, { passive: false });
   $('grid').addEventListener('touchcancel', end);
@@ -597,7 +623,6 @@ $('body').addEventListener('click', async e => {
   else if (q.pack) show('pack', q.pack);
   else if (q.take) { const y = $('body').scrollTop, x = q.take, n = S.trunk.indexOf(x); if (n >= 0) S.trunk.splice(n, 1); else if (S.trunk.length < TRUNK) S.trunk.push(x); else return snd.no(); snd.pick(BY[x].fam); save(); const to = $('body').querySelector('[data-go]').dataset.go; $('body').innerHTML = pages.pack(to)[1]; $('body').scrollTop = y; }
   else if (q.go) { hide(); G.on.go(q.go); }
-  else if ('table' in q) { hide(); G.on.table(); }
   else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He won't say what comes out of it, though.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
   else if (q.book) show('book', q.book), $('body').scrollTop = 0;
   else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here, so select the text below instead.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
@@ -611,8 +636,9 @@ $('body').addEventListener('click', async e => {
   else if ('load' in q) { try { const t = $('pre').value.trim(), s = JSON.parse(decodeURIComponent(escape(atob(t.slice(3))))); if (t.slice(0, 3) !== 'MUD' || s.v !== 1 || !s.got || !s.vis) throw 0; if (s.ed > EDITION) throw 1; moveIn(s, 'Your shop has moved in.'); } catch (n) { $('movesay').insertAdjacentHTML('beforeend', `<p>${n === 1 ? 'That shop comes from a newer version of the game. Reload this page, and then paste it once more.' : "That isn't a whole shop. Copy all of it and try again."}</p>`); } }
   else if ('old' in q) { const s = before(); if (s) moveIn(s, 'The old shop is back.'); }
   else if ('win' in q) show('win');
+  else if ('holds' in q) { G.holds(!G.holds()); snd.pick(); show('more'); }
   else if ('mute' in q) { mute = !mute; try { localStorage.setItem(SAVE + '-mute', mute ? '1' : '0'); } catch (_) {} snd.pick(); show('more'); }
-  else if ('reset' in q) { if (!sure) { sure = performance.now(); show('more'); } else if (performance.now() - sure > 900) { G.on.reset?.(S); spare(JSON.stringify(S)); bin(WONT); unfold(); S = newGame(); S.t = Date.now(); sel = result = born = fam = null; wrote = read(SAVE); $('grid').textContent = ''; save(); hide(); draw(); G.on.begin?.(); } }
+  else if ('reset' in q) { if (!sure) { sure = performance.now(); show('more'); } else if (performance.now() - sure > 900) { if (!S.other) G.on.reset?.(S); spare(JSON.stringify(S)); bin(WONT); unfold(); S = HELPER.empty(S); S.t = Date.now(); sel = result = born = fam = null; wrote = read(SAVE); $('grid').textContent = ''; save(); hide(); draw(); G.on.begin?.(); } }
 });
 
 /* ---------- start ---------- */
@@ -629,6 +655,6 @@ const fetched = {}, queue = []; let loading = 0; const nextSheet = () => { const
 function fetchArt() { PLACE_SHEETS(S.place).forEach(n => { if (!fetched[n] && painted(n)) { fetched[n] = 1; queue.push(atlas(n)); } }); if (!loading) nextSheet(); }
 Object.defineProperty(G, 'S', { get: () => S });
 Object.defineProperties(G, Object.getOwnPropertyDescriptors({ reveal, cut, load(s) { S = fix(s); sel = result = born = fam = pending = null; draw(); }, show, hide, $, app, calm, save, draw, msg, tone, box, snd, fly, drawPurse, drawShelf, drawFams, tiles, drop, flush, span, buzz, backs,
-  gained, fetchArt, pages, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = born = fam = pending = null; mid = 0; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get locked() { return !!locked; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
+  gained, fetchArt, pages, grab, point, bring, shelve, laid, made, helped, turn, look, going, bubble, drawVisitor, where, homeOf, idle, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = born = fam = pending = null; mid = 0; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get locked() { return !!locked; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
 start();
 }

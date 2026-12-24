@@ -31,10 +31,13 @@ const FACES = ['gudrun', 'anton', 'ida', 'magnus', 'birte', 'agnes', 'viggo', 'o
 const cell = (url, c) => `<i class="ic" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 const fig = (name, instead) => FIGSHEET ? cell(FIGSHEET, FIGS.indexOf(name)) : instead ? icon(instead) : '';
 const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept up to date by the screen
+// The one on the cord, by the names of its cells in HELP.CELL. Until its own sheet is painted something that is painted already stands in for it
+const STANDIN = { on: 'Glass pear', off: 'Glass pear', city: 'Glass pear', rsi: 'Glass pear', stone: 'Hollow stone', stones: 'Hollow stone', drill: 'Spade with a twist', thumb: 'Mud' };
+const bulb = n => SHEETOF.last ? cell(SHEETOF.last, HELP.CELL[n]) : STANDIN[n] ? `<span class="bulb ${n}">${icon(STANDIN[n]).repeat(n === 'rsi' ? 3 : 1)}</span>` : '';
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
 const PAINTED = [1, 2, 3, 4, 5, 6, 7, 8], painted = n => PAINTED.includes(n + 1), atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
 const icon = id => {
-  const t = BY[id]; if (t.own) return SHEETOF[t.own] ? cell(SHEETOF[t.own], t.c) : shape(t.fam, t.a, t.b); if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
+  const t = BY[id]; if (t.own === 'last') return bulb(t.c ? 'rsi' : 'on'); if (t.own) return SHEETOF[t.own] ? cell(SHEETOF[t.own], t.c) : shape(t.fam, t.a, t.b); if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
   const s = t.i >> 5, c = t.i % 32; if (!painted(s)) return shape(t.fam, t.a, t.b);
   return `<i class="ic" style="background-image:url(${atlas(s)});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 };

@@ -71,7 +71,7 @@ addEventListener('keydown', e => { if (step && (e.key === 'Enter' || e.key === '
 const BEFORE = 'mud-and-sundry-before'; let before = null; try { before = JSON.parse(localStorage.getItem(BEFORE)); } catch (e) {}
 G.on.reset = S => { before = { n: ((before && before.n) || 0) + 1, end: S.end || (before && before.end) || 0 }; try { localStorage.setItem(BEFORE, JSON.stringify(before)); } catch (e) {} };
 G.on.begin = () => {
-  const S = G.S, el = $('shut'), first = document.documentElement.classList; if (G.locked) return first.remove('first'); if (S.seen.open) { first.remove('first'); return DUE[S.seen.due] ? DUE[S.seen.due]() : morning(); }
+  const S = G.S, el = $('shut'), first = document.documentElement.classList; if (HELPER.waiting(S) /* the note hangs there again: cord.js */) return; if (G.locked) return first.remove('first'); if (S.seen.open) { first.remove('first'); return DUE[S.seen.due] ? DUE[S.seen.due]() : morning(); }
   el.hidden = false; el.className = ''; app.classList.add('shutting'); first.remove('first');
   el.innerHTML = `<span class="front"><img src="${SCENES.shutter}" alt="" decoding="sync"><span class="note hand">Back in<br>5 minutes<br>S.</span><span class="openup">Open up</span></span>`;
   paper(el.querySelector('img')).then(n => el.classList.add(n));
@@ -83,7 +83,7 @@ const inApp = navigator.standalone && /iPhone|iPad|Mac/.test(navigator.userAgent
 const paper = img => Promise.all([img.decode().then(() => 'there', () => 'bare'), Promise.race([document.fonts.load('20px "Reenie Beanie"').catch(() => {}), wait(1500)])]).then(([n]) => n);
 // what was interrupted, when the phone threw the page away in the middle of it. It is played when the shop is opened again
 const DUE = { rain: () => outside(morning), hood: () => hood(morning), body: () => moved(morning) };
-function morning() { const street = !$('street').hidden, msg = (h, t) => street ? G.later = t : G.msg(h, t);
+function morning() { const street = !$('street').hidden, msg = (h, t) => { if (street) return G.later = t; G.greet = t; G.msg(h, t); }; // greet: read by whatever comes after this and wants to say something, too
   gone(G.S); const S = G.S, a = away(S), d = S.sales ? today(S) : null; // the first time, what to do is more important than the date
   G.save();
   if (a) { msg('', a.c ? `${a.text} There are ${a.c} coins in the till, counted twice.` : a.text); G.drawPurse(); }
@@ -97,7 +97,7 @@ const next = (k, list) => list[(said[k] = (said[k] ?? -1) + 1) % list.length];
 const turn = list => { const S = G.S, first = list.find(t => !S.heard[mark(t)]), t = unsaid(S, first ? [first] : list); G.save(); return t; }, lineFor = table => turn(table.find(([t]) => t(G.S))[1]);
 G.on.draw = () => {
   if (!$('shut').hidden && G.S.seen.open && !$('shut').classList.contains('up')) { $('shut').hidden = true; app.classList.remove('shutting'); $('have')?.remove(); } // somebody has moved in with a shop from somewhere else
-  const S = G.S, up = S.end && home(S), h = $('hatch'), p = $('parcel'), k = [up ? 'he' : S.low.open ? 'open' : 'shut', S.place, !!S.end].join(); G.on.floor?.(); if (h.dataset.k === k) return; h.dataset.k = k;
+  const S = G.S, up = S.end && home(S) && HELPER.stage(S) !== 'two', h = $('hatch'), p = $('parcel'), k = [!up && S.end && home(S) ? 'string' : up ? 'he' : S.low.open ? 'open' : 'shut', S.place, !!S.end].join(); G.on.floor?.(); if (h.dataset.k === k) return; h.dataset.k = k;
   h.className = up ? 'he' : FIGSHEET ? 'pic' : 'plain' + (S.low.open ? ' ajar' : ''); h.innerHTML = up ? pix('sundrysit', 'Sundry') || '<span class="hand">S.</span>' : FIGSHEET ? fig2((S.low.open ? 'hatchopen-' : 'hatch-') + S.place) || fig(S.low.open ? 'hatchopen' : 'hatch') : '';
   p.className = FIGSHEET ? 'pic' : 'plain'; p.innerHTML = FIGSHEET ? fig('parcel') : '<span class="hand">for</span>'; p.hidden = !!S.end || !home(S); app.classList.toggle('over', !!S.end);
 };
@@ -105,7 +105,7 @@ const knock = (n = 3, gap = .34) => { for (let i = 0; i < n; i++) { tone(92, i *
 let hits = 0;
 G.on.hatch = () => {
   const S = G.S, s = G.sel;
-  if (S.end && home(S)) { snd.pick(); return msg('Sundry', turn(SUNDRY), '<button class="tip" data-down>Go down to the cellar</button>'); }
+  if (S.end && home(S)) { const t = HELPER.hatch(S), out = HELPER.stage(S) === 'two'; snd.pick(); if (t) G.save(); return msg(out ? '' : 'Sundry', t || turn(SUNDRY), out ? '' : '<button class="tip" data-down>Go down to the cellar</button>'); }
   if (S.low.open) { if (s) G.drop(); return down(); }
   if (s === here(S).KEY) { G.drop(); return unlock(); }
   tone(110, 0, .08, 'triangle', .3, 70); $('hatch').classList.remove('knock'); void $('hatch').offsetWidth; $('hatch').classList.add('knock');
@@ -145,7 +145,7 @@ function down() {
   const S = G.S; if (!C.hidden) return; G.sky('cellar', '#020a1c'); G.backs?.(back); S.low.trips++; asks(S); G.save(); bait = lfam = null; busy = 0; dimmed = 0; const on = onward(S);
   C.innerHTML = `<div id="cave"><div class="bg" style="background-image:url(${SCENES['cellar_' + S.place] || SCENES.cellar})"></div><div id="eyes"><span class="stray">${fig('eyes2')}</span></div></div><div id="lamp"></div><div id="ltop"><button id="up">Up</button><p id="beam" class="hand">${here(S).DOWN.beam || "Where did you last see it?"}</p><b id="lcoin"></b></div><button id="hole" aria-label="Lower it into the hole"><span class="bait"></span></button><div id="voices"></div><div id="lsay" aria-live="polite"></div><div id="lbox"><div id="lfams"></div><div id="lgrid"></div></div>`;
   C.hidden = false; void C.offsetWidth; C.classList.add('on'); breath(1); voices(); shelfBelow(); rest();
-  lsay(ready(S) ? 'The others have all gone quiet.' : S.low.ask.length ? S.low.trips === 1 || !Object.keys(S.low.no).length && !found(S) ? here(S).DOWN.first : `${STEPS(S.low.trips)} ${on}` : still(S)); C.dataset.place = S.place; if (S.table && home(S) && !S.step13) lsay(STEP13.ask, `<button class="btn" data-deeper>${STEP13.button}</button>`);
+  lsay(ready(S) ? 'The others have all gone quiet.' : S.low.ask.length ? S.low.trips === 1 || !Object.keys(S.low.no).length && !found(S) ? here(S).DOWN.first : `${STEPS(S.low.trips)} ${on}` : still(S)); C.dataset.place = S.place;
 }
 function up() { G.backs?.(); G.sky('cellar', ''); breath(0); C.classList.remove('on'); setTimeout(() => { C.hidden = true; C.innerHTML = ''; }, calm ? 0 : 350); G.draw(); if (!G.S.end && home(G.S) && G.S.low.trips === 4) msg('', "It's twelve steps up too."); if (!G.S.end && G.S.low.trips % 5 === 3) { const t = [...document.querySelectorAll('.t')].slice(5, 20); t.length && t[G.S.low.trips * 7 % t.length].classList.add('turned'); } } // somebody has been at the shelf while you were down there
 const lsay = (t, b = '') => { $('lsay').innerHTML = `<p>${t}</p>${b}`; $('lcoin').innerHTML = COIN + G.S.coins; };
@@ -188,7 +188,7 @@ const melodyBit = () => { bar(found(G.S) % 8, .5, .2, { dark: 1, vol: .1 }); };
 // once in a while the light goes, and something has changed places
 // The light goes, and afterwards two of them sit in the wrong hole in the wall. In the list nobody moves, and the next tap puts them back
 function maybeDark() { const L = G.S.low; if (dimmed || L.trips < 2 || L.ask.length < 2 || Math.random() > .16) return; dimmed = 1; busy = 1; setTimeout(() => { if (C.hidden) return; C.classList.add('out'); breath(0); tone(500, 0, .12, 'sine', .08, 120); lsay("The light's gone out."); setTimeout(() => { if (!C.hidden) { const o = L.ask.filter(x => x !== L.on); voices(); const [a, b] = o.map(x => $('eyes').querySelector(`[data-v="${x}"]`)); if (a && b) [a.className, b.className] = [b.className, a.className]; } }, 700); setTimeout(() => { if (C.hidden) return; C.classList.remove('out'); breath(1); lsay("There we are. Everything's more or less where it was."); busy = 0; }, 2600); }, 700); }
-C.addEventListener('click', e => { const v = e.target.closest('[data-v]'); if (v) return listen(v.dataset.v); const t = e.target.closest('button'); if (!t) return; if ('deeper' in t.dataset) return G.on.deeper(); if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lbox').scrollTop = 0; } });
+C.addEventListener('click', e => { const v = e.target.closest('[data-v]'); if (v) return listen(v.dataset.v); const t = e.target.closest('button'); if (!t) return; if (t.id === 'up') { if (!busy) up(); } else if (t.id === 'hole' || 'go' in t.dataset) go(); else if (t.classList.contains('lt')) tie(t.dataset.id); else if ('f' in t.dataset) { lfam = t.dataset.f || null; shelfBelow(); $('lbox').scrollTop = 0; } });
 for (const ev of ['pointermove', 'pointerdown', 'touchmove']) C.addEventListener(ev, e => { const p = e.touches ? e.touches[0] : e, b = C.getBoundingClientRect(); light(p.clientX - b.left, p.clientY - b.top); }, { passive: true });
 
 /* ---------- Nobody ---------- */
@@ -252,7 +252,7 @@ G.on.tapped = v => { // on the Village page
   else if (v === 'Ghost' && !S.end) { fx('flicker'); tone(420, 0, .1, 'sine', .06, 90); $('viewsay').textContent = ODD.flicker[0]; }
 };
 $('grid').addEventListener('click', e => { const t = e.target.closest('.turned'); if (!t) return; t.classList.remove('turned'); e.stopPropagation(); tone(200, 0, .2, 'triangle', .14, 160); msg('', next('turned', ODD.turned)); }, true);
-document.addEventListener('visibilitychange', () => { document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) { if (G.S.seen.open && $('shut').hidden && Date.now() - G.S.t > 18e6) morning(); else gone(G.S); } if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
+document.addEventListener('visibilitychange', () => { if (HELPER.waiting(G.S)) return; document.title = document.hidden && G.S.low.open && !G.S.end ? 'Nobody is minding the shop' : 'Mud and Sundry'; if (!document.hidden) { if (G.S.seen.open && $('shut').hidden && Date.now() - G.S.t > 18e6) morning(); else gone(G.S); } if (document.hidden) breath(0); else if (!C.hidden) breath(1); });
 
 /* ---------- postcards ---------- */
 const PLACES_ = ['', 'City', 'Rain', 'Desert', '', 'Mountain', '', 'Lighthouse']; // what is on the card, when it stands on the shelf
@@ -278,7 +278,7 @@ $('stall').addEventListener('touchend', e => { if (WIDE.matches) e.stopImmediate
 document.body.addEventListener('touchstart', () => {}, { passive: true }); // without this no button gives under the finger in Safari
 $('body').addEventListener('click', e => { const h = e.target.closest('[data-hung]')?.dataset.hung; if (h && SCENES[h] && !step) { snd.pick(); scene([{ photo: h, cam: null, cls: h === 'finale' ? 'rainy end' : 'end', text: '' }]); } }); // a picture in the book can be looked at
 
-Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, camera, hz, TUNES }); G.scene = scene; G.up = up; G.finale = last; G.down = down;
+Object.assign(G, { pix, buzz, next, lineFor, unlock, melody, bar3: bar, breath, free, camera, hz, TUNES, cues: f => step && step(f) }); G.scene = scene; Object.defineProperty(G, 'staged', { get: () => !!step }); /* staged: a story is up */ G.up = up; G.finale = last; G.down = down;
 console.log('%cBack in 5 minutes. S.', 'font:28px cursive;color:#1e4aa8'); console.log("You're looking behind the shelf. Nobody ever comes here.");
 if ('serviceWorker' in navigator && location.protocol === 'https:') later(() => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }

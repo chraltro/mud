@@ -77,42 +77,35 @@ const ACROSS = {
   }
 };
 
-// The stranger, once somebody has come out. He says this before he asks his riddle
-const KINLINES = ['I see that you have been across the street. I would rather you did not tell me about it.', 'Was it angry? I believe I should have been, in its place.', 'I keep meaning to go over there. What does one bring?', 'How long would you say that five minutes is? I put the same question to all of them.', 'Is it at least warm in there?'];
+// The stranger, once somebody has come out. He says this before he asks his riddle. The first one is the first he says, always and to everybody, because the answer comes at the table
+const KINLINES = ['How long would you say that five minutes is? I put the same question to all of them.', 'I see that you have been across the street. I would rather you did not tell me about it.', 'Was it angry? I believe I should have been, in its place.', 'And what would you like, yourself? No, it can wait.', 'I keep meaning to go over there. What does one bring?', 'Is it at least warm in there?'];
 
 // All four on one quay
-const TOWALL = 'He has measured his rope. He says there is one thing he has always wanted to try.';
+const TOWALL = 'He\'s been out on the quay all morning measuring rope, and there\'s something he\'d like to try with it, if you\'ve got an evening to spare.';
+// Fourteen cards, and in the middle of them the one with clock: 1, where the player turns the hand (CLOCK in helper.js). quartet: the voices that hum, one more for each
 const TABLE = S => [
-  { text: 'The captain borrows rope from everybody he knows. It takes one evening. He knows a lot of people who own too much rope.' }, { text: 'He tows the black shop, and the white one, and the one that is hardly there. He tows them very slowly, because of the dust.', low: 1 },
-  { photo: 'quay', cam: [.2, .42, 2.2], text: 'Four shops on one quay.', hold: 1800 }, { photo: 'quay', cam: [.75, .42, 2.2], text: 'It says the same thing over all the doors.', hold: 1500 },
-  { fig: 'sundry', text: 'Sundry walks from one to the next and reads the signs. "I only painted one," he says.' }, { nobody: 1, text: 'Nobody stands at the back.', hold: 1200 },
-  { nobody: 1, text: '"That was me," says Nobody.' }, { nobody: 1, text: '"I could not hold the rope. So I went to find somebody who could. I breathed on everything I came across. And then they stood there and looked at me, and I did not know what you say."' },
-  { nobody: 1, text: '"So I said what you said."', hold: 1500 }, { fig: 'sundry', text: 'Sundry takes off his cap. It takes him a while to find somewhere to put it.', hold: 1200 },
-  { fig: 'soot', text: 'Soot says that five minutes is five minutes.' }, { fig: 'salt', text: `Salt says the exact number. It is ${big(minutes(S))}.` }, { fig: 'dust', text: 'Dust has forgotten that it was angry. Then it remembers. Then it goes over and sits down next to him.', hold: 1200 },
-  { nobody: 1, text: '"You came back," says Dust. "I was fetched," says Nobody. He looks at you.', hold: 1500 },
-  { photo: 'table', cam: [.5, .62, 1.9], text: 'Somebody puts out cups. Sundry pours. There are six of them, and he counts twice.', hold: 1500, quartet: 1 }, { photo: 'table', cam: [.24, .58, 2.2], text: 'Soot does not touch the tablecloth. Then it does. Nobody says a word about it.', hold: 3500, quartet: 2 },
-  { photo: 'table', cam: [.76, .58, 2.2], text: 'Salt laughs so much that it has to be swept up a little.', hold: 3500, quartet: 3 }, { photo: 'table', cam: [.5, .3, 2], text: 'It turns out that each of them has been humming its own part. For a hundred and thirty years they have all been a little annoyed that it did not sound like more.', hold: 5000, quartet: 4 },
-  { photo: 'table', cam: null, cls: 'end', text: 'It sounds like more.', hold: 6000 }
+  { photo: 'quay', cam: [.2, .42, 2.2], low: 1, text: 'The captain borrows some rope and tows the other three in, very slowly because of the dust. "But I only painted one," says Sundry when he sees the signs.', hold: 1800 },
+  { nobody: 1, text: '"That was me," says Nobody. "I went to find somebody who could hold the rope, and breathed on whatever I came across. Then I said what you said."', hold: 1500 },
+  { photo: 'table', cam: [.5, .62, 1.9], text: 'Sundry takes off his cap and can\'t find anywhere to put it. Then he pours the tea, and there are six cups, which he counts twice.', hold: 1500 },
+  { fig: 'salt', clock: 1, text: '"Five minutes is five minutes," says Soot. Salt has a list with it that says something else, and draws a clock on the tablecloth, in salt.', hold: 1200 },
+  { fig: 'string', text: 'Sundry takes the string out of his pocket and puts it on the table. It was round your boots once, and it\'s got two small teeth at one end.', hold: 2600 },
+  { fig: 'sundry', text: '"I gave it a pull and it went dark," he says, "and when I came up again that was what I had in my hand. I thought I was too late."', hold: 1500 },
+  { fig: 'salt', text: '"The note said five," says Salt. "You gave it four."', hold: 3000 },
+  { nobody: 1, text: 'It takes a while before Nobody says anything. "I talked to everybody, all day long, and I had nobody to talk to. I asked for one more, and that one asked too."', hold: 2200 },
+  { nobody: 1, text: '"Each of us asked the next one to mind the shop," he says. "I believed that one of us was doing it."', hold: 1800 },
+  { captain: 1, text: 'The captain puts a teaspoon straight. "So that\'s what they were waiting for," he says.', hold: 1800 },
+  { nobody: 1, text: '"Would you have been back?" says Sundry. Nobody looks into his cup. "I do not know," he says. "I said five because you always did."', hold: 3000 },
+  { photo: 'table', cam: [.76, .58, 2.2], text: 'Dust has forgotten that it was angry, and goes over and sits down next to him. "You came back," it says. "I was fetched," says Nobody, and looks at you.', hold: 2600, quartet: 1 },
+  { photo: 'table', cam: [.24, .58, 2.2], text: 'Soot won\'t touch the tablecloth, and then it does. Salt laughs so much at the sight of it that it has to be swept up a little.', hold: 3500, quartet: 2 },
+  { photo: 'table', cam: [.5, .3, 2], text: 'It turns out they\'ve each been humming one part of it all this time, and thought it sounded a bit thin.', hold: 5000, quartet: 3 },
+  { photo: 'table', cam: null, cls: 'end', text: 'It sounds like more.', hold: 6000, quartet: 4 }
 ];
-
-// The thirteenth step. In the night, after the table
-const STEP13 = {
-  ask: 'Thirteen steps. You have counted it before and turned round. The last one is wider than the others.', button: 'Stand on it',
-  scene: [
-    { cls: 'black', text: 'It holds.', hold: 1200, low: 1 }, { cls: 'black', text: 'It is as wide as a doorstep. Somebody has put a mat on it.', hold: 1200 }, { photo: 'thirteenth', cam: [.5, .3, 1.8], text: 'There is a shop down here. The awning has your stripes. Over the door there are two nails and no sign.', hold: 1800, low: 1 },
-    { photo: 'thirteenth', cam: [.5, .55, 2], text: 'The shutters are down. There is a light under them, and somebody walks through it, and stops.', hold: 1800 }, { note: 'Back in<br>5 minutes<br>M.', text: 'There is a note.', hold: 2200 },
-    { note: 'Back in<br>5 minutes<br>M.', text: 'You know the handwriting. You have a whole book of it.', hold: 2200, low: 1 }, { note: 'Back in<br>5 minutes<br>M.', text: 'The ink is wet.', hold: 2400 }
-  ],
-  leave: 'Leave it', take: 'Take it down',
-  left: [{ cls: 'black', text: 'You leave it where it is and go up. You count the steps, and you do not say the number.', hold: 1500 }],
-  taken: [{ cls: 'black', text: 'You take it down. You fold it twice and put it in the book.', hold: 1200 }, { cls: 'black', text: 'Nobody will have to read it.', hold: 1500 }, { cls: 'black', text: 'You go up. Twelve.', hold: 1500, steps: 1 }]
-};
-Object.assign(LINES, { 'Two cups': [[S => S.table, 'There are six now.'], ...(LINES['Two cups'] || [])] });
-SUNDRY.push('He\'s been down to the quay, and the black one\'s got a better till, he says.', 'He\'s sure he only asked for one helper. At night you can hear him counting how many of you there are.');
+Object.assign(LINES, { 'Two cups': [[S => S.table, 'Two out of six, and he\'s washed them himself.'], ...(LINES['Two cups'] || [])] });
+SUNDRY.push('He\'s been down to the quay, and the black one\'s got a better till, he says.', 'He\'s sure he only asked for one helper. At night you can hear him counting how many of you there are.', 'He\'s bought a new ball of string, and he looked at the end of it before he paid.');
 DEEDS.push(
   ['Somewhere else', 'You let the captain tow your house away to somewhere else while you were still in it.', S => S.tow.length > 1, '*'],
   ['Imported', 'You sold them a thing from so far away that they didn\'t have a word for it.', S => S.seen.far, '*'],
   ['Handshake', 'You shook hands with Soot. It doesn\'t show on you at all.', S => kin(S).includes('city'), '*'], ['Dry feet', 'You pulled out a chair for Salt, who hadn\'t been asked to sit down in all those years.', S => kin(S).includes('sea'), '*'], ['Bless you', 'You managed not to sneeze in there, for Dust\'s sake.', S => kin(S).includes('night'), '*'],
-  ['One too many', 'You put your hand on a shape on the shelf that shouldn\'t have been there.', S => S.seen.extra, '*'], ['Six cups', 'He put out a cup for each of them before he had to sit down and count them all again.', S => S.table, '*'], ['Two nails', 'You went down and came back up.', S => S.step13 === 1, '*'], ['Twelve', 'You took it down.', S => S.step13 === 2, '*']
+  ['One too many', 'You put your hand on a shape on the shelf that shouldn\'t have been there.', S => S.seen.extra, '*'], ['Six cups', 'He put out a cup for each of them before he had to sit down and count them all again.', S => S.table, '*'], ['Two nails', 'You dug all the way down to your own awning, and the sign over the door was gone.', S => !!S.other && S.dug >= 9, '*'], ['Twelve', 'Eleven of them were for it, and then there was you.', S => S.fate === 'no' || !!S.lid, '*']
 );
-if (typeof module !== 'undefined') module.exports = { ACROSS, KINLINES, TOWALL, TABLE, STEP13, kin };
+if (typeof module !== 'undefined') module.exports = { ACROSS, KINLINES, TOWALL, TABLE, kin };

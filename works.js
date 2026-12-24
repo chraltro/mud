@@ -8,7 +8,7 @@ let topic = null, put = [], where = null, through = null, told = ''; // what lie
 
 /* ---------- the sign beside the families: with something in your hand it takes it apart, with nothing it opens this page ---------- */
 const floor = G.on.floor, alone = G.on.alone, dark = S => !!here(S).QUARTERS && !S.got[Object.keys(here(S).DEAD)[0]];
-G.on.dots = () => { if (here(G.S).POSTS) return; const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
+G.on.dots = () => { if (here(G.S).POSTS || home(G.S)) return; const S = G.S, on = works(S), a = $('alone'); a.classList.toggle('dot', on && (waiting(S) || !S.seen.works)); if (on) a.setAttribute('aria-label', G.sel ? 'Take it apart' : 'The works'); };
 G.on.floor = () => { floor(); app.classList.toggle('unlit', dark(G.S)); G.on.dots(); };
 G.on.alone = () => {
   const S = G.S, id = G.sel; if (!works(S)) return alone();
@@ -80,7 +80,7 @@ const ring = (l, done) => scene(l.map((t, n) => ({ text: t, cls: 'black', hold: 
 /* ---------- the minutes ---------- */
 G.pages.leaves = () => {
   const S = G.S, P = here(S); delete S.works.unread; G.save(); G.on.dots();
-  return ['The minutes', P.MINUTES.slice(0, S.works.min).map(([h, l, k]) => `<div class="leaf ${k || ''}"><b>${h}</b>${l.map((t, n) => k === 'ring' && n === 1 ? `<p>${t}<i class="stain"></i>` : k === 'ring' && n === 2 ? ` ${t}</p>` : k === 'hands' && n === l.length - 1 ? [...Array(7)].map((_, i) => `<p class="h h${i}">${t}</p>`).join('') : `<p>${t}</p>`).join('')}</div>`).join('') + (S.works.min < P.MINUTES.length ? `<p class="dim">${P.MORELEAVES}</p>` : '')];
+  return ['The minutes', P.MINUTES.slice(0, S.works.min).map(([h, l, k]) => `<div class="leaf ${k || ''}"><b>${h}</b>${l.map((t, n) => k === 'ring' && n === 1 ? `<p>${t}<i class="stain"></i>` : k === 'ring' && n === 2 ? ` ${t}</p>` : k === 'hands' && n === l.length - 1 ? [...Array(7)].map((_, i) => `<p class="h h${i}">${t}</p>`).join('') : `<p>${t}</p>`).join('')}</div>`).join('') + (S.help && S.help.leaf ? `<div class="leaf"><b>${HELP.MEETING[0]}</b>${HELP.MEETING[1].map(t => `<p>${t}</p>`).join('')}<p class="hw">${HELP.MEETING[2]}</p></div>` : '') + (S.works.min < P.MINUTES.length ? `<p class="dim">${P.MORELEAVES}</p>` : '')]; // the last one comes when all of them have gone up the stairs
 };
 
 /* ---------- when something has been invented ---------- */

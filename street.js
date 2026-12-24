@@ -50,7 +50,7 @@ function paint(was) {
     const st = post(S, p.id), w = slot(S, p.id), on = all ? !!p.bad : p.bad && !['down', 'well'].includes(st), door = doors.includes(p), ask = ['open', 'lamp', 'wrong'].includes(st) || (door && wants >= owed(S, p));
     return `<button data-post="${p.id}" class="${on ? 'lit' : 'out'}${p.bad ? '' : ' dome'}${ask ? ' ask' : ''}${door ? ' door' : ''}" style="${at(p.at)}" aria-label="${person(p.who).name}${on ? '' : ', dark'}">${(on || !p.bad) && !all ? `<span>${head(p.who)}</span>` : ''}${w && w.id ? `<b>${icon(w.id)}</b>` : ''}${w && w.ok && w.ok !== w.id ? `<b class="two">${icon(w.ok)}</b>` : ''}</button>`;
   }).join('') + `<button data-own style="${at([80, 90])}" class="${S.works.tied && !S.lampOn ? 'ask last' : S.lampOn ? 'bead' : ''}" aria-label="Your own shop"></button>` + (arvidWaits(S) || S.works.street ? `<button data-arvid class="who${arvidWaits(S) ? ' ask' : ''}" style="${at([38, 86])}" aria-label="Arvid">${head('arvid')}</button>` : '')
-    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([62, 86])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
+    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) && !HELPER.slippers(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([62, 86])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
   if (was !== undefined && was !== n) void T.offsetWidth; show(n); threads();
 }
 function look(was) {
@@ -59,10 +59,11 @@ function look(was) {
 }
 function goes(S) {
   const q = onBench(S).find(x => knows(S, x)), e = earOpen(S), book = S.got['Shift book'];
-  return (q ? btn('ask', `<i class="bi">${icon(q)}</i>A question`, 1) : '') + (e ? btn('sky', `${money()}${passCost(S)} to listen`) : '') + (book ? btn('book', 'The shift book') : '') + btn('out', 'Go in');
+  return (HELPER.asks(S) ? btn('make', `<i class="bi">${bulb('off')}</i>${HELP.MAKE.row}`, 1) : '') + (q ? btn('ask', `<i class="bi">${icon(q)}</i>A question`, 1) : '') + (e ? btn('sky', `${money()}${passCost(S)} to listen`) : '') + (book ? btn('book', 'The shift book') : '') + btn('out', 'Go in');
 }
 function tap(id) {
   const S = G.S, p = spot(S, id), st = post(S, id), N = here(S).STREET; snd.pick();
+  const chair = p.who === 'tove' && !asking(S).includes(p) && HELPER.chair(S); if (chair) return speak(chair); // somebody is sitting in it
   if (st === 'up' && !asking(S).includes(p)) return speak(here(S).POSTS.some(o => post(S, o.id) === 'open') ? N.waits : fill(next('busy', N.busy), p.who));
   if (st === 'down' || st === 'well') return speak(st === 'well' && p.bad ? amiss(S, id)[2] : p.bad ? p.dark.replace('{N}', S.works.at || 'Four hundred and six') : say(p.on, slot(S, id).id)); visit(id);
 }
@@ -241,8 +242,10 @@ function answered(n) {
 function arvidDone() { const S = G.S, L = here(S).LAMP; S.works.street = 1; const back = S.works.cap; if (back) { S.coins -= Math.min(S.coins, CAP); delete S.works.cap; } G.save(); scene([...back ? [{ text: L.oil, hold: 700 }] : [], ...L.after.map(t => ({ text: t, hold: 700 }))], () => { if (!T.hidden) { look(0); purse(); } }); }
 
 /* ---------- the captain and the others on the quay ---------- */
+let wished = 0;
 function quay() {
-  const S = G.S, F = here(S).FETCH, N = here(S).NETWORK; snd.pick(); if (sundry(S)) return scene([...N.sundry, ...N.chair].map((t, n) => ({ text: t, pic: n < N.sundry.length ? G.pix('sundry', 'Sundry') : head('tove'), hold: 700 })), () => { S.works.sundry = 1; G.save(); look(6); });
+  const S = G.S, F = here(S).FETCH, N = here(S).NETWORK; snd.pick(); const slip = sundry(S) && HELPER.slippers(S); if (slip && !wished) { wished = 1; return speak(slip, goes(S)); } if (sundry(S) && !slip) return scene([ // he is still behind his hatch
+    ...N.sundry, ...N.chair].map((t, n) => ({ text: t, pic: n < N.sundry.length ? G.pix('sundry', 'Sundry') : head('tove'), hold: 700 })), () => { S.works.sundry = 1; G.save(); look(6); });
   const b = bucket(S); if (b) { G.save(); snd.coin(); purse(); paint(); return speak(F.back.replace('{n}', b.c), goes(S)); }
   if (S.works.bucket) return speak(F.away); speak(F.ask, btn('fetch', F.go, 1) + btn('street', 'Not now'));
 }
@@ -262,7 +265,7 @@ T.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const S = G.S;
   if (b.dataset.post && mode === 'look') return tap(b.dataset.post); if ('own' in b.dataset && mode === 'look') return own(); if ('quay' in b.dataset && mode === 'look') return quay(); if (mode === 'ring' && (b.dataset.post || 'arvid' in b.dataset)) { if (e.detail) return; const x = b.dataset.post || 'street'; if (!from) { from = x; return snd.pick(); } const a = from; from = null; bind(a, x); return; } if (b.dataset.there && mode === 'look') { snd.pick(); if (b.dataset.there === '*gap') return speak(here(S).STREET.later); if (b.dataset.there === "Giant's bowl" && S.got.Satellite) { b.turn_ = (b.turn_ || 0) + 8; b.firstChild.style.rotate = b.turn_ + 'deg'; } return speak(lineOf(S, b.dataset.there)); }
   if ('arvid' in b.dataset && mode === 'look') return arvidWaits(S) ? asks2() : speak(here(S).STREET.arvid); if (!b.dataset.s) return; const [k, id] = b.dataset.s.split(':');
-  if (k === 'out') goIn(); else if (k === 'street') look(id === undefined ? undefined : +id);
+  if (k === 'out') goIn(); else if (k === 'make') G.show('make'); else if (k === 'street') look(id === undefined ? undefined : +id);
   else if (k === 'settle') { const other = asking(S).find(p => p.id !== id && p.bad), r = settle(S, id); if (!r || r.type === 'poor') { snd.no(); return speak(here(S).STREET.poor); } snd.coin(); G.save(); purse(); visit(id); if (other) speak(`${fill(here(S).STREET.left, other.who)} ${r.p.ask}`); }
   else if (k === 'give') G.show('watch', id); else if (k === 'ask') { const x = onBench(S).find(x => knows(S, x)); if (x) G.show('page', x); } else if (k === 'sky') sky(); else if (k === 'book') G.show('shift');
   else if (k === 'round') goRound(); else if (k === 'lamp') { goIn(); alone(); } else if (k === 'fetch') { sendFor(S); G.save(); paint(); speak(here(S).FETCH.away, goes(S)); }

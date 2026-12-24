@@ -2,8 +2,9 @@
 Covers: the shutters, an old save, tapping, dragging, selling, opening a crate, every page, 500 fast random taps, and the cellar to the end.
 `play.py thumb` and `small` keep an eye on what has been wrong once, at sea and in the night.
 `play.py shop`, `shelf`, `cellar`, `yard` and `calm` run one part each, so they can run side by side.
+`play.py last`, `stones`, `chairs`, `push`, `taps`, `five`, `room` and `eyes` are the last hours, with a shop from tools/last.js for each step of the way.
 Set CHROMIUM to a browser binary if Playwright has none of its own."""
-import time, functools, http.server, os, sys, threading
+import time, functools, http.server, json, math, os, subprocess, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 AWAY = {'city': 'city', 'sea': 'sea', 'paper': 'sea', 'cable': 'sea', 'night': 'night', 'street': 'night', 'sky': 'night', 'ring': 'night', 'thumb': 'sea', 'small': 'night'}
 PART = (sys.argv + [''])[1] # shop, shelf, cellar, yard, calm, all five, or one of the other places: city, sea, night
@@ -29,8 +30,176 @@ MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.r
   await W(p([0,15,60,100]))}
  await W(4500);if($('#reveal').className)$('#reveal').click();$('#fams button').click();const S=__game.S;
  return{things:count(S),tiles:document.querySelectorAll('.t').length,coins:S.coins,shown:+$('#purse span').textContent,left:document.querySelectorAll('.fly,.spark').length,scrolled:$('#app').scrollTop+document.scrollingElement.scrollTop,people:[...document.querySelectorAll('.v')].every((v,i)=>v.dataset.p===S.vis[i].p+S.vis[i].tag),sales:S.sales}}"""
+# ---------- the last hours. Eight parts: `last` goes as far as the call, `stones` as far as the two of them, `chairs` is No, `push` is the fourteen seconds, `taps` is the same without a press, `five` is the five minutes and what is under them, `room` is about small screens, `eyes` about reading. They need helper.js and cord.js as well, so they have pages of their own
+HOUR = ('last', 'tow', 'stones', 'chairs', 'push', 'taps', 'five', 'room', 'eyes'); url = f'http://127.0.0.1:{srv.server_port}/'
+def with_all():
+    page = open(os.path.join(ROOT, 'index.html')).read(); has = lambda f: f'"{f}' in page
+    if not has('city.js'): page = page.replace('<script src="finds.js', '<script src="city.js"></script><script src="sea.js"></script><script src="night.js"></script><script src="finds.js')
+    if not has('city-asks.js'): page = page.replace('<script src="engine.js', '<script src="city-asks.js"></script><script src="sea-asks.js"></script><script src="night-asks.js"></script><script src="engine.js')
+    if not has('helper.js'): page = page.replace('<script src="engine.js', '<script src="helper.js"></script><script src="engine.js')
+    if not has('cord.js'): i = page.index('</script>', page.index('<script src="paper.js')) + 9; page = page[:i] + '<script src="cord.js"></script>' + page[i:]
+    return page if has('cord.css') else page.replace('<link rel="stylesheet" href="wide.css', '<link rel="stylesheet" href="cord.css"><link rel="stylesheet" href="wide.css')
+def hour(b, part):
+    bad = []; page = with_all(); saves = {}
+    def save(n): saves[n] = saves.get(n) or subprocess.run(['node', os.path.join(ROOT, 'tools', 'last.js'), '--save', n], capture_output=True, text=True, check=True).stdout.strip(); return saves[n]
+    def fresh(stage, w=390, h=760, back=0, **how):
+        c = b.new_context(viewport={'width': w, 'height': h}, has_touch=True, is_mobile=True, service_workers='block', **how); g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: bad.append(str(e)))
+        g.route(lambda u: u.split('?')[0] == url, lambda r: r.fulfill(body=page, content_type='text/html')); s = json.loads(save(stage))
+        if back: s['wait'] = int(time.time() * 1000) - back
+        g.goto(url); g.evaluate("s=>localStorage.setItem('mud-and-sundry',s)", json.dumps(s)); g.goto(url); g.wait_for_timeout(600); return g
+    def ok(name, v, g=None): print('ok  ' if v else 'FAIL', name, '' if v else bad); g and not v and g.screenshot(path=os.path.join(tempfile.gettempdir(), 'fail.png')); assert v, name
+    step = lambda g: g.evaluate("HELPER.stage(__game.S)"); tray = lambda g: g.evaluate("document.querySelector('#msg').innerText"); mode = lambda g: g.evaluate("__game.cord.mode"); staged = lambda g: g.evaluate("__game.staged")
+    tile = lambda g, x, n=0: g.evaluate("([x,n])=>[...document.querySelectorAll('.t')].filter(t=>t.dataset.id===x)[n].click()", [x, n])
+    def finger(g, sel, at=(.5, .5)):
+        cd = getattr(g, 'cd', None) or g.context.new_cdp_session(g); g.cd = cd; r = g.locator(sel).first.bounding_box(); p = [{'x': r['x'] + r['width'] * at[0], 'y': r['y'] + r['height'] * at[1]}]
+        cd.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': p}); return lambda: cd.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []})
+    def hold(g, sel, ms, at=(.5, .5)): up = finger(g, sel, at); g.wait_for_timeout(ms); up()
+    def tell(g, most=200): # taps a story through, and gives back all it said
+        said = []
+        for _ in range(most):
+            if not staged(g): break
+            t = g.evaluate("document.querySelector('#scene').innerText"); t in said or said.append(t); g.evaluate("document.querySelector('.salt')?0:document.querySelector('#scene').click()"); g.wait_for_timeout(230)
+            if g.evaluate("!!document.querySelector('.salt')"): break
+        g.wait_for_timeout(560) # it fades, and until it has gone it is in the way of the thumb
+        return ' | '.join(said)
+    looks_away = "h=>{Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>h?'hidden':'visible'});document.dispatchEvent(new Event('visibilitychange'));if(h)dispatchEvent(new Event('blur'))}"
+    later = lambda g, ms: g.evaluate("ms=>{const S=__game.S;S.wait-=ms;__game.save()}", ms) # as if that much more time had gone by on the phone
+    clean = lambda: ok('no script errors', not bad)
+
+    def story():
+        # one chair left. A right thing stays, and it costs once
+        g = fresh('chair'); g.evaluate("()=>{__game.S.trunk=[HELP.MAKE.holes[0].any[0],HELP.MAKE.holes[1].any[0]];__game.S.coins=3000;__game.save()}"); g.tap('#alone'); g.wait_for_timeout(500); g.locator('#sgo button', has_text='chair').tap(); g.wait_for_timeout(400); ok('four holes', g.locator('[data-hole]').count() == 4)
+        put = "l=>{for(const i of l){const x=HELP.MAKE.holes[i].any[0],h=document.querySelector(`[data-hole=\"${i}\"]`);h.disabled||h.click();document.querySelector(`[data-hold=\"${x}\"]`).click()}document.querySelector('[data-chair]').click()}"
+        g.evaluate(put, [0, 1]); g.wait_for_timeout(300); ok('two are right and stay, and nothing is paid', g.locator('.holes .got').count() == 2 and g.evaluate("__game.S.coins") >= 3000); g.evaluate("()=>{__game.S.trunk=[HELP.MAKE.holes[2].any[0]];__game.S.got[HELP.MAKE.holes[3].any[0]]=1;__game.show('make')}"); g.wait_for_timeout(200); g.evaluate(put, [2, 3]); g.wait_for_timeout(500)
+        said = tell(g); ok('it wakes and says hello', '"Hello," it says' in said and 'Relief here' in said and 1800 <= g.evaluate("__game.S.coins") < 2100); ok('the bulb and its cord hang in the shop', g.evaluate("!document.querySelector('#bulb').hidden&&!document.querySelector('#cord').hidden")); g.context.close()
+        # what it does: points, hands over, does. Held it does the rest
+        g = fresh('on'); streak = g.evaluate("__game.S.run||0"); g.tap('#bulb'); g.wait_for_timeout(400); ok('first it points', g.locator('.t.lit').count() > 0); g.evaluate("()=>{__game.S.help.did=5;__game.drop()}"); g.tap('#bulb'); g.wait_for_timeout(300); ok('then it hands them over', g.locator('[data-try]').count() == 1)
+        g.evaluate("()=>{__game.S.help.did=8;__game.drop()}"); n = g.evaluate("count(__game.S)"); g.tap('#bulb'); g.wait_for_timeout(500); ok('then it does it', g.evaluate("count(__game.S)") == n + 1); hold(g, '#bulb', 700); g.wait_for_timeout(200); ok('held for the first time it asks', g.locator('[data-c=go]').count() == 1); g.tap('[data-c=go]'); g.wait_for_timeout(150); n = g.evaluate("count(__game.S)"); hold(g, '#bulb', 2800); g.wait_for_timeout(100); m = g.evaluate("count(__game.S)"); ok('then it goes on for as long as it is held', 3 <= m - n <= 8); g.wait_for_timeout(1200); ok('and stops when it is let go', g.evaluate("count(__game.S)") == m)
+        i = g.evaluate("__game.S.vis.findIndex(v=>v&&!v.want&&v.tag)"); c = g.evaluate("__game.S.coins"); g.locator('.v').nth(i).tap(); g.wait_for_timeout(500); ok('a customer is seen to', g.evaluate("__game.S.coins") > c); g.wait_for_timeout(2600)
+        g.evaluate("()=>{__game.S.help.did=9;__game.S.help.n=30;__game.save();__game.draw()}"); ok('it has something to say', 'dot' in g.evaluate("document.querySelector('#cord').className")); g.tap('#cord'); g.wait_for_timeout(400); g.tap('[data-c=pull]'); g.wait_for_timeout(2600); ok('and goes dark', g.evaluate("!HELPER.on(__game.S)") and g.locator('#bulb.off').count() == 1); clean(); g.context.close()
+        # the table. Salt's clock with a finger
+        g = fresh('cup', color_scheme='dark'); g.evaluate("()=>{travel(__game.S,'home',[]);const S=__game.S;for(let i=0;i<300&&!S.vis.some(v=>v&&v.want==='@table');i++){S.vis[i%3]=null;S.vis[i%3]=visitor(S)}__game.load(S)}"); g.wait_for_timeout(500); at = lambda: g.evaluate("__game.S.vis.findIndex(v=>v&&v.want==='@table')")
+        for _ in range(2): g.locator('.v').nth(at()).tap(); g.wait_for_timeout(450)
+        ok('he asks, and then they sit down', staged(g)); tell(g); ok('there is a clock on the cloth', g.locator('.salt').count() == 1); r = g.locator('.salt').bounding_box(); mark = lambda n: (r['x'] + r['width'] * (.06 + .7 * math.sin(math.radians(n * 6))), r['y'] + r['height'] * (.94 - .7 * math.cos(math.radians(n * 6))))
+        g.touchscreen.tap(*mark(7)); g.wait_for_timeout(300); p = "document.querySelector('#scene p').textContent"; ok('seven is wrong', g.evaluate(p) == g.evaluate("HELP.CLOCK.marks[7]")); r = g.locator('.salt').bounding_box(); g.touchscreen.tap(*mark(4)); g.wait_for_timeout(300); ok('four is right', g.evaluate(p) == g.evaluate("HELP.CLOCK.marks[4]")); g.wait_for_timeout(5600); g.touchscreen.tap(200, 700); g.wait_for_timeout(500); said = tell(g); ok('and it goes on to the end', 'It sounds like more.' in said and step(g) == 'ring'); ok('all their names are on the sign', 'Soot, Salt, Dust' in g.evaluate("document.querySelector('#shopsign').textContent")); g.context.close()
+        # somebody rings
+        g = fresh('ring')
+        for _ in range(8):
+            if g.evaluate("HELPER.rings(__game.S)"): break
+            tile(g, 'Fire'); tile(g, 'Fire'); g.wait_for_timeout(1100)
+        g.wait_for_timeout(500); ok('it rings, and says so', g.evaluate("HELP.CALL.rings") in tray(g) and g.evaluate("document.querySelector('#grid .t').dataset.id") == 'Flat black stone'); tile(g, 'Flat black stone'); g.wait_for_timeout(500); tell(g); ok('and is answered', step(g) == 'talk'); g.tap('#cord'); g.wait_for_timeout(400); g.tap('[data-c=put]'); g.wait_for_timeout(500); ok('did anybody ring', 'Did anybody ring' in tell(g)); g.context.close(); clean()
+
+    def thumb():
+        # the drill: it falls through the old hole, digs on, and stops by itself. The stone is there when the thumb is lifted
+        g = fresh('stones'); g.evaluate("()=>{__game.S.coins=5000;__game.S.pit.at=176;__game.save()}"); g.tap('#alone'); g.wait_for_timeout(400); g.tap('[data-pit]'); g.wait_for_timeout(900); up = finger(g, '#phold'); g.wait_for_timeout(1900); ok('it stops by itself', g.evaluate("!document.querySelector('#pit').classList.contains('digging')&&__game.S.pit.at===178") and not staged(g)); up(); g.wait_for_timeout(700); ok('and there is a stone', 'AGI' in tell(g)); hold(g, '#phold', 1300); g.wait_for_timeout(700); ok('and another one', 'touching' in tell(g) and step(g) == 'crate'); g.tap('#pup'); g.wait_for_timeout(400)
+        g.tap('#nBoat'); g.wait_for_timeout(400); g.tap('[data-blank]'); g.wait_for_timeout(500); ok('the crate that costs nothing', 'just like it' in tell(g) and step(g) == 'two'); ok('two of them on the shelf', g.locator('.t[data-id=AGI]').count() == 2)
+        # No is stiff
+        tile(g, 'AGI'); g.wait_for_timeout(200); hold(g, '#nolast', 120); g.wait_for_timeout(100); ok('it is stiff', tray(g).strip() == g.evaluate("HELP.CORD.stiff[0]") and step(g) == 'two'); tile(g, 'AGI'); g.wait_for_timeout(200); ok('the same one twice is put down', g.evaluate("__game.sel") is None and not mode(g))
+        # they stop by themselves the first time
+        tile(g, 'AGI'); tile(g, 'AGI', 1); g.wait_for_timeout(2100); ok('they stop half way', staged(g) and 'You should probably not do that' in tell(g) and mode(g) == 'stop'); gap = lambda: g.evaluate("__game.cord.gap"); say = lambda: g.evaluate("document.querySelector('#stsay').textContent")
+        for ms in (1000, 2700): hold(g, '#last .yours', ms); k = gap(); g.wait_for_timeout(900); ok(f'let go after {ms / 1000:g} seconds it slides back', .2 < k < 1 and gap() == 0 and mode(g) == 'stop' and say())
+        # two fingers, and a page that goes away in the middle
+        up = finger(g, '#last .yours'); g.wait_for_timeout(500); r = g.locator('#last .yours').bounding_box(); g.cd.send('Input.dispatchTouchEvent', {'type': 'touchStart', 'touchPoints': [{'x': r['x'] + 50, 'y': r['y'] + 50, 'id': 0}, {'x': 60, 'y': 300, 'id': 1}]}); g.wait_for_timeout(200); g.cd.send('Input.dispatchTouchEvent', {'type': 'touchEnd', 'touchPoints': []}); g.wait_for_timeout(900); ok('two fingers do no harm', gap() == 0 and mode(g) == 'stop')
+        up = finger(g, '#last .yours'); g.wait_for_timeout(1200); g.evaluate(looks_away, True); g.wait_for_timeout(2600); ok('nobody pushes while the page is away', gap() == 0 and mode(g) == 'stop' and step(g) == 'two'); g.evaluate(looks_away, False); up(); g.wait_for_timeout(300)
+        t0 = time.time(); r = g.locator('#last .yours').bounding_box()
+        for _ in range(200):
+            g.touchscreen.tap(r['x'] + 56, r['y'] + 56)
+            if time.time() - t0 > 30: break
+        g.wait_for_timeout(900); ok('two hundred taps are not a push', gap() == 0 and mode(g) == 'stop' and not bad); g.touchscreen.tap(20, 200); g.wait_for_timeout(500); ok('a tap beside them puts them back', not mode(g) and g.evaluate("__game.sel") is None)
+        g.context.close(); clean()
+
+    def chairs():
+        # the other way: No, three questions, and the lid
+        g = fresh('two')
+        tile(g, 'AGI'); g.wait_for_timeout(150); hold(g, '#nolast', 3300); g.wait_for_timeout(600); ok('No stays in after three seconds', step(g) == 'seat' and 'They are told about a Saturday' in tell(g)); tile(g, 'Fire'); tile(g, 'AGI'); g.wait_for_timeout(200); ok('a wrong thing: why', 'Why' in tray(g))
+        for i in range(3): x = g.evaluate("i=>HELP.ASK.list[i].any.find(x=>__game.S.got[x])", i); tile(g, x); g.wait_for_timeout(120); tile(g, 'AGI', i % 2); g.wait_for_timeout(300); ok(f'question {i + 1}', g.evaluate("__game.S.help.q") == i + 1)
+        tile(g, 'AGI'); g.wait_for_timeout(500); ok('Nobody was minding the shop', '"Yes," says Nobody' in tell(g)); g.wait_for_timeout(500); ok('there is a lid', mode(g) == 'lid'); r = g.locator('.board').bounding_box(); n = lambda: g.locator('.board i.on').count(); up = finger(g, '.board', (.1, .4))
+        for i in range(12): g.cd.send('Input.dispatchTouchEvent', {'type': 'touchMove', 'touchPoints': [{'x': r['x'] + 35 + i * 14, 'y': r['y'] + 90}]}); g.wait_for_timeout(16)
+        up(); k = n(); ok('a finger writes', 8 < k < 20); g.wait_for_timeout(100)
+        for _ in range(9): g.touchscreen.tap(r['x'] + 90, r['y'] + 90); g.wait_for_timeout(260)
+        ok('and a tap writes a word', n() == g.locator('.board i').count()); g.wait_for_timeout(1000); hold(g, '.board', 2300); g.wait_for_timeout(2700); said = tell(g); today = g.evaluate("(()=>{const d=new Date();return HELP.LID.day(d)})()"); ok('it is to whoever is minding the shop, today', today in said and 'It has not happened yet' in said and step(g) == 'after')
+        g.reload(); g.wait_for_timeout(600); tile(g, 'Water'); tile(g, 'AGI'); g.wait_for_timeout(200); a = tray(g); tile(g, 'Earth'); tile(g, 'AGI'); g.wait_for_timeout(200); ok('one thing a day', a.strip() and g.evaluate("HELP.SHOWN.again") in tray(g)); g.context.close(); clean()
+
+    def small():
+        # No can be seen and pressed beside the longest clue on the smallest phone, on its side, and in the dark
+        for w, h, how in ((320, 568, {}), (667, 375, {'color_scheme': 'dark'}), (780, 360, {}), (390, 760, {'color_scheme': 'dark'}), (820, 1180, {})):
+            g = fresh('two', w, h, **how); tile(g, 'AGI'); g.wait_for_timeout(300)
+            r = g.evaluate("""()=>{const N=document.querySelector('#nolast'),b=N.getBoundingClientRect(),m=document.querySelector('#msg'),q=m.getBoundingClientRect(),t=document.querySelector('#tray').getBoundingClientRect(),hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2),all=[...m.children].every(e=>{const r=e.getBoundingClientRect();return !r.height||r.top>=t.top-1&&r.bottom<=t.bottom+1&&r.left>=b.right-2||r.top>=b.bottom-2});return [N.contains(hit),b.width>=44&&b.height>=40,all]}"""); ok(f'No beside the longest clue at {w} by {h}', all(r)); t = g.evaluate(READ); ok('and it can be read', not t) if not t else (print('      ', t), ok('and it can be read', False))
+            tile(g, 'AGI', 1); g.wait_for_timeout(1900); tell(g); g.wait_for_timeout(400); r = g.evaluate("""()=>{const a=document.querySelector('#last .still').getBoundingClientRect(),b=document.querySelector('#last .yours').getBoundingClientRect(),n=document.querySelector('#stno').getBoundingClientRect(),o=(p,q)=>p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom;return !o(a,b)&&!o(b,n)&&!o(a,n)&&n.bottom<=innerHeight&&a.top>=0&&n.right<=innerWidth}"""); ok('and there is room for both of them', r); g.context.close()
+        clean()
+
+    def eyes():
+        # every new page, in light and dark, on the smallest phone. A story covers what lies under it, so only what is on top is read
+        for col in ('light', 'dark'):
+            for stage, way in (('chair', ['#alone', '.chair']), ('on', ['#cord']), ('drill', ['#cord']), ('drill', ['#alone']), ('crate', ['#nBoat']), ('two', ['nav [data-open=more]']), ('wait', []), ('new', ['#alone', '[data-under]']), ('lid', []), ('old', ['#nBook']), ('after', [])):
+                g = fresh(stage, 320, 568, color_scheme=col); tell(g)
+                for w in way: (g.locator('#sgo button', has_text='chair') if w == '.chair' else g.locator(w)).first.tap(); g.wait_for_timeout(450)
+                t = g.evaluate(READ); r = g.evaluate("[...document.querySelectorAll('#body')].filter(e=>e.offsetWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.id)"); (t or r) and print('      ', t, r); ok(f'{stage}: {way[-1] if way else "as it opens"}, {col}', not t and not r); g.context.close()
+        clean()
+
+    def push():
+        # the push itself, reduced motion and nothing but keys; reload in the middle of the fourteen seconds
+        g = fresh('two', reduced_motion='reduce'); g.evaluate("()=>{HELPER.tried(__game.S);__game.save();document.querySelectorAll('.t[data-id=AGI]')[0].focus()}"); g.keyboard.press('Enter'); g.wait_for_timeout(200); g.evaluate("document.querySelectorAll('.t[data-id=AGI]')[1].focus()"); g.keyboard.press('Enter'); g.wait_for_timeout(700)
+        ok('Push can be seen', mode(g) == 'stop' and g.locator('#stpush').is_visible()); g.keyboard.press('Escape'); g.wait_for_timeout(400); ok('Escape puts them back', not mode(g)); g.evaluate("document.querySelectorAll('.t[data-id=AGI]')[0].focus()"); g.keyboard.press('Enter'); g.wait_for_timeout(150); g.evaluate("document.querySelectorAll('.t[data-id=AGI]')[1].focus()"); g.keyboard.press('Enter'); g.wait_for_timeout(700)
+        g.locator('#stpush').focus(); g.keyboard.down(' '); g.wait_for_timeout(1500); g.keyboard.up(' '); g.wait_for_timeout(800); ok('a key that is let go slides back too', mode(g) == 'stop'); g.keyboard.down(' '); g.wait_for_timeout(3300); g.keyboard.up(' '); ok('and three seconds are enough', mode(g) == 'run' and g.evaluate("__game.S.fate") == 'rsi'); g.wait_for_timeout(7200); ok('the shop is minded', g.locator('.copy .t.small, .copy .t.sign').count() > 0)
+        got = g.evaluate("JSON.stringify([count(__game.S),__game.S.coins])"); g.touchscreen.tap(60, 480); g.wait_for_timeout(60); ok('you come too late', g.evaluate("HELP.RUN.taps.includes(document.querySelector('.cm').innerText.trim())")); g.reload(); g.wait_for_timeout(700); ok('a page that goes away in the middle comes back to the note', mode(g) == 'wait' and 'M.' in g.evaluate("document.querySelector('#last').innerText")); ok('and nothing has been touched', g.evaluate("JSON.stringify([count(__game.S),__game.S.coins])") == got); g.context.close()
+        # and the whole of it, with a thumb
+        g = fresh('two'); g.evaluate("()=>{HELPER.tried(__game.S);__game.save()}"); tile(g, 'AGI'); tile(g, 'AGI', 1); g.wait_for_timeout(1000); up = finger(g, '#last .yours'); g.wait_for_timeout(3250); up(); lights = g.evaluate("""async()=>{const t0=performance.now(),l=[];let was='';while(performance.now()-t0<14500){const w=document.querySelector('.word'),k=[document.querySelector('#app').className.replace(/ ?(open|corded|fold)/g,''),w?w.className:'',document.querySelector('#last').className].join();if(k!==was){was=k;l.push(performance.now()-t0)}await new Promise(r=>setTimeout(r,16))}return l}"""); ok('no more than three changes of light in a second', all(sum(1 for y in lights if x <= y < x + 1000) <= 3 for x in lights))
+        g.wait_for_timeout(1000); ok('and then the shutters are down', mode(g) == 'wait'); g.wait_for_timeout(6500); ok('with a clock on them', g.evaluate("document.title") == '14:00' and g.evaluate("HELP.SHUT.first") in g.evaluate("document.querySelector('#wtsay').textContent")); g.context.close(); clean()
+
+    def tow():
+        # he comes while the shop is somewhere else. One tap and he says it again, one more and the captain has a rope
+        g = fresh('cup'); g.evaluate("()=>{const S=__game.S;for(let i=0;i<300&&!S.vis.some(v=>v&&v.want==='@table');i++){S.vis[i%3]=null;S.vis[i%3]=visitor(S)}__game.load(S)}"); g.wait_for_timeout(600); at = g.evaluate("__game.S.vis.findIndex(v=>v&&v.want==='@table')"); ok('the shop is not at home', at >= 0 and g.evaluate("__game.S.place") != 'home')
+        g.locator('.v').nth(at).tap(); g.wait_for_timeout(500); ok('the first tap is enough, and he stays', g.evaluate("HELP.CUP.second") in tray(g) and tray(g).startswith('Nobody') and g.evaluate("i=>__game.S.vis[i].want", at) == '@table'); g.locator('.v').nth(at).tap(); g.wait_for_timeout(500); said = tell(g); ok('the captain tows it home, and they sit down', g.evaluate("__game.S.place") == 'home' and 'other three in' in ' '.join(said.split()) and g.locator('.salt').count() == 1); g.context.close()
+        # a till with too little in it: the button can be pressed and says so
+        g = fresh('chair'); g.evaluate("()=>{const S=__game.S;S.coins=10;S.trunk=['Robot','Idea','A reply'];__game.load(S)}"); g.wait_for_timeout(300); g.tap('#alone'); g.wait_for_timeout(500); g.locator('#sgo button', has_text='chair').first.tap(); g.wait_for_timeout(450); n = g.evaluate("HELPER.holes(__game.S).filter(h=>!h.got).length")
+        for x in ('Robot', 'Idea', 'A reply', 'Imaginary friend'): g.evaluate("x=>document.querySelector(`#body [data-hold=\"${x}\"]`)?.click()", x); g.wait_for_timeout(120)
+        g.locator('[data-chair]').tap(); g.wait_for_timeout(300); ok('it says what is missing', n and g.evaluate("HELP.MAKE.poor") in g.evaluate("document.querySelector('#mksay').textContent") and g.evaluate("__game.S.coins") == 10 and not staged(g)); g.context.close()
+        # a shop that is opened with a question waiting says good morning and asks again
+        s = json.loads(save('seat')); s['t'] -= 20 * 36e5; saves['seat'] = json.dumps(s); g = fresh('seat'); q = g.evaluate("HELPER.ask(__game.S).text"); t = tray(g); ok('the greeting and the question', q in t and len(t) > len(q) + 20 and not staged(g)); tile(g, 'Mountain'); g.wait_for_timeout(200); ok('and the question does not go away', q in tray(g) and g.evaluate("HELP.ASK.hold") in tray(g)); del saves['seat']; g.context.close()
+        # what the bulb has made is not held out to anybody
+        g = fresh('on'); g.evaluate("__game.S.help.did=8"); g.tap('#bulb'); g.wait_for_timeout(1000); g.evaluate("document.querySelector('#reveal').className&&document.querySelector('#reveal').click()"); g.wait_for_timeout(700); ok('it has made something', g.evaluate("HELP.CORD.does[0]") in tray(g)); left = g.evaluate("__game.S.vis[0].left"); g.locator('.v').first.tap(); g.wait_for_timeout(500); ok('and nobody has to say no to it', g.evaluate("__game.S.vis[0]?.left??9") >= left); g.context.close()
+        # the four names, the red sign and the five minutes on the smallest phone on its side
+        g = fresh('after', 568, 320); r = g.evaluate("()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),s=document.querySelector('#sign');document.querySelector('#stall').classList.add('ev');s.style.transition='none';return EVENTS.every(e=>{s.innerHTML=`<b>${e[0]}</b> Double for ${TAGNAME[e[1]]}`;const a=R('#sign');return a.left>R('#shopsign').right&&a.right<R('#purse').left})}"); ok('no sign hangs over another', r); g.context.close()
+        for w, h in ((568, 320), (320, 568), (375, 667), (844, 390)):
+            g = fresh('wait', w, h, back=70000); g.touchscreen.tap(w * .5, h * .35); g.wait_for_timeout(400); r = g.evaluate("()=>{const R=s=>document.querySelector(s).getBoundingClientRect(),a=R('.wsay p');return [R('.front .note').bottom<a.top,R('.dial').bottom<a.top,a.right<R('#wset').left||a.bottom<=R('#wset').top+2]}"); ok(f'the clock and the M. can be seen, {w} by {h}', all(r)); g.context.close()
+        clean()
+
+    def taps():
+        # A tap holds, for whoever cannot keep a thumb down. Nothing here is pressed for longer than a tap, and what ends by itself has let go
+        def on(g): g.evaluate("__game.holds(true)"); return g
+        spot = lambda g, sel: (lambda r: (r['x'] + min(56, r['width'] / 2), r['y'] + min(56, r['height'] / 2)))(g.locator(sel).first.bounding_box()); press = lambda g, sel: g.touchscreen.tap(*spot(g, sel))
+        g = on(fresh('stones')); g.evaluate("()=>{__game.S.coins=5000;__game.S.pit.at=176;__game.save()}"); g.tap('#alone'); g.wait_for_timeout(400); g.tap('[data-pit]'); g.wait_for_timeout(900); press(g, '#phold'); g.wait_for_timeout(1900); ok('one tap digs until it stops', g.evaluate("__game.S.pit.at") == 178 and not staged(g)); press(g, '#phold'); g.wait_for_timeout(700); ok('and the next one lets go', 'AGI' in tell(g)); press(g, '#phold'); g.wait_for_timeout(1300); press(g, '#phold'); g.wait_for_timeout(700); ok('twice', 'touching' in tell(g) and step(g) == 'crate'); g.context.close()
+        g = on(fresh('two')); tile(g, 'AGI'); g.wait_for_timeout(200); press(g, '#nolast'); g.wait_for_timeout(700); press(g, '#nolast'); g.wait_for_timeout(700); ok('a second tap lets go of No', step(g) == 'two' and tray(g).strip() == g.evaluate("HELP.CORD.stiff[0]") or step(g) == 'two' and not staged(g)); g.evaluate("()=>{HELPER.tried(__game.S);__game.drop();__game.save()}"); tile(g, 'AGI'); tile(g, 'AGI', 1); g.wait_for_timeout(1000); ok('they stand there', mode(g) == 'stop')
+        press(g, '#last .yours'); g.wait_for_timeout(1000); k = g.evaluate("__game.cord.gap"); press(g, '#last .yours'); g.wait_for_timeout(900); ok('a second tap lets go of the push', .15 < k < .8 and g.evaluate("__game.cord.gap") == 0 and mode(g) == 'stop'); press(g, '#last .yours'); g.wait_for_timeout(3400); ok('and one tap is enough for all of it', mode(g) == 'run'); g.context.close()
+        g = on(fresh('two')); g.evaluate("()=>{HELPER.tried(__game.S);__game.save()}"); tile(g, 'AGI'); tile(g, 'AGI', 1); g.wait_for_timeout(1000)
+        for name, sel in (('a tap beside it', None), ('No', '#stno')):
+            press(g, '#last .yours'); g.wait_for_timeout(1000); k = g.evaluate("__game.cord.gap"); r = g.locator('#stno').bounding_box(); g.touchscreen.tap(r['x'] + r['width'] / 2, r['y'] + r['height'] / 2) if sel else g.touchscreen.tap(20, 120); g.wait_for_timeout(1000); ok(f'{name} lets go of it too', .15 < k < .8 and mode(g) == 'stop' and g.evaluate("__game.cord.gap") == 0 and not g.evaluate("__game.S.fate")); sel and press(g, '#stno'); g.wait_for_timeout(300)
+        g.context.close()
+        g = on(fresh('two')); tile(g, 'AGI'); g.wait_for_timeout(200); press(g, '#nolast'); g.wait_for_timeout(3700); ok('No goes in after one tap', step(g) == 'seat'); g.context.close()
+        g = on(fresh('new')); g.tap('#alone'); g.wait_for_timeout(400); g.tap('[data-under]'); g.wait_for_timeout(500); press(g, '#uhold'); g.wait_for_timeout(3900); ok('and the hole is dug', g.evaluate("HELPER.under(__game.S).open")); press(g, '#uhold'); g.wait_for_timeout(600); ok('the next tap goes in', 'The ink is wet.' in tell(g)); g.context.close(); clean()
+
+    def five():
+        words = lambda g: g.evaluate("document.querySelector('#wtsay').textContent"); title = lambda g: g.evaluate("document.title")
+        # the page goes away at 0:20, 2:10 and 4:59, for a minute and for three days
+        for at in (20, 130, 299):
+            g = fresh('wait', back=at * 1000); ok(f'{at // 60}:{at % 60:02} is on the clock', title(g) in (f'14:0{at // 60}', f'14:0{(at + 2) // 60}') and mode(g) == 'wait'); g.evaluate(looks_away, True); later(g, 60000); g.wait_for_timeout(500); g.evaluate(looks_away, False); g.wait_for_timeout(300); ok('a minute later', title(g) == f'14:0{min(5, (at + 60) // 60)}'); g.reload(); g.wait_for_timeout(600); ok('and after opening it again', title(g) == f'14:0{min(5, (at + 60) // 60)}' and mode(g) == 'wait')
+            later(g, 3 * 864e5); g.reload(); g.wait_for_timeout(600); ok('and after three days', title(g) == '14:05' and mode(g) == 'wait' and not staged(g)); g.context.close()
+        # nothing but waiting. The answers come at once, and the clock goes back when the phone's does
+        g = fresh('wait', back=61000); r = g.evaluate("""async()=>{const f=document.querySelector('#last .front'),out=[];let slow=0;for(let i=0;i<200;i++){const a=performance.now();f.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:100,clientY:300}));slow=Math.max(slow,performance.now()-a);out.push(document.querySelector('#wtsay').textContent);await new Promise(r=>setTimeout(r,20))}return [slow,out.filter(x=>!x).length,new Set(out).size]}"""); ok('two hundred taps, and there is always an answer', r[0] < 100 and r[1] == 0 and r[2] >= 3); g.evaluate("()=>{__game.S.wait+=864e5}"); g.wait_for_timeout(400); ok('a clock that is turned back costs nothing', title(g) == '14:01')
+        g.tap('#wset'); g.wait_for_timeout(400); ok('Settings can be reached, and there is no emptying it now', g.locator('[data-mute]').count() == 1 and g.locator('[data-reset]').count() == 0); g.tap('#x'); g.wait_for_timeout(400); g.keyboard.press('Tab'); g.evaluate("document.activeElement.blur()"); ok('nothing under the shutters can be reached', g.evaluate("document.querySelector('#shelf').inert&&document.querySelector('nav').inert"))
+        g.evaluate("()=>{__game.S.wait=Date.now()-301000;__game.save()}"); g.wait_for_timeout(500); g.touchscreen.tap(200, 300); g.wait_for_timeout(200); ok('ten seconds of nothing', not words(g) and mode(g) == 'wait'); later(g, 11000); g.wait_for_timeout(300); g.touchscreen.tap(200, 300); g.wait_for_timeout(300); ok('this is the next one', words(g) == g.evaluate("HELP.SHUT.next")); g.touchscreen.tap(200, 300); g.wait_for_timeout(500); said = tell(g); ok('Nobody comes', 'Nobody comes.' in said and 'Sundry will want to know' in said); g.wait_for_timeout(700)
+        ok('four things, no coins, and a spade with a dot', step(g) == 'new' and g.locator('.t').count() == 4 and g.evaluate("__game.S.coins") == 0 and g.evaluate("(()=>{const a=document.querySelector('#alone');return !a.hidden&&a.classList.contains('dot')})()")); g.reload(); g.wait_for_timeout(600); ok('the next morning it says so', 'spade' in tray(g).lower())
+        # it can be played, it can be emptied, and the old one is still down there
+        tile(g, 'Earth'); g.wait_for_timeout(100); tile(g, 'Water'); g.wait_for_timeout(900); g.evaluate("document.querySelector('#reveal').className&&document.querySelector('#reveal').click()"); g.wait_for_timeout(500); g.tap('nav [data-open=more]'); g.wait_for_timeout(400); ok('Settings says which one it empties', g.evaluate("HELP.EMPTY") in g.evaluate("document.querySelector('#body').textContent")); g.locator('[data-reset]').tap(); g.wait_for_timeout(1100); g.locator('[data-reset]').tap(); g.wait_for_timeout(900); ok('and never the other', g.evaluate("count(__game.S)===4&&!!__game.S.other&&count(__game.S.other)>200"))
+        g.evaluate("document.querySelector('#shut').hidden||document.querySelector('#shut').click()"); g.wait_for_timeout(1200); g.tap('#alone'); g.wait_for_timeout(400); g.tap('[data-under]'); g.wait_for_timeout(500); ok('it does not say what is down there', g.evaluate("getComputedStyle(document.querySelector('.awn')).opacity") == '0'); hold(g, '#uhold', 1200); g.wait_for_timeout(200); k = g.evaluate("__game.S.dug"); ok('three seconds with the thumb down', 2 <= k <= 5); hold(g, '#uhold', 2400); g.wait_for_timeout(500); ok('and there it is', g.evaluate("HELPER.under(__game.S).open")); g.tap('#uhold'); g.wait_for_timeout(600); said = tell(g); g.wait_for_timeout(400)
+        ok('the old shop, as it was left', 'The ink is wet.' in said and step(g) == 'old' and g.evaluate("count(__game.S)") > 200); g.tap('#nBook'); g.wait_for_timeout(400); ok('the note is in the book', 'Back in 5 minutes. M.' in g.evaluate("document.querySelector('#body').innerText")); g.tap('#x'); g.wait_for_timeout(300); g.tap('#alone'); g.wait_for_timeout(300); g.tap('[data-under]'); g.wait_for_timeout(700); ok('and there is a way up again', step(g) == 'new' and g.evaluate("count(__game.S)") == 4); g.context.close(); clean()
+
+    {'last': story, 'tow': tow, 'stones': thumb, 'chairs': chairs, 'push': push, 'taps': taps, 'five': five, 'room': small, 'eyes': eyes}[part]()
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM')); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(6000)
+    b = p.chromium.launch(executable_path=os.environ.get('CHROMIUM'))
+    if PART in HOUR: hour(b, PART); b.close(); sys.exit()
+    c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True); g = c.new_page(); g.set_default_timeout(6000)
     errs = []; g.on('pageerror', lambda e: errs.append(str(e))); url = f'http://127.0.0.1:{srv.server_port}/'
     if PART in AWAY: # the other places are not in index.html yet, so they are put in on the way
         page = open(os.path.join(ROOT, 'index.html')).read(); page = page if 'src="city.js' in page else page.replace('<script src="finds.js', '<script src="city.js"></script><script src="sea.js"></script><script src="night.js"></script><script src="finds.js').replace('<script src="engine.js', ''.join(f'<script src="{p}-asks.js"></script>' for p in ('city', 'sea', 'night') if os.path.exists(os.path.join(ROOT, p + '-asks.js'))) + '<script src="engine.js')

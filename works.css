@@ -1,5 +1,5 @@
 /* The works: the dark city, the wire, the exchange, the minutes */
-#alone.dot::before{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#ffc928;box-shadow:0 0 0 2px var(--wall)}
+#alone.dot::before{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#ffc928;box-shadow:0 0 0 2.5px #14284f}
 /* nothing works before you have invented what it needs */
 .t>span:first-child{transition:filter .5s,opacity .5s}.t.off>span:first-child{filter:grayscale(1) brightness(.78);opacity:.55}.t.off{background:#dfe4ea}
 .t.wake{animation:wake .7s cubic-bezier(.3,1.6,.5,1) var(--n,0s) backwards}.t.wake>span:first-child{animation:wakepic .6s var(--n,0s) backwards}
