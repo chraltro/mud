@@ -13,8 +13,9 @@ from PIL import Image
 from scipy import ndimage as N
 
 ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int, nargs='?'); ap.add_argument('--purple', default='')
+ap.add_argument('--keep', default='', help='cells where ground colour that is shut in by the drawing belongs to it, such as a light in a doorway'); ap.add_argument('--plain', default='', help='cells with nothing pink in them: what pink there is has come from the ground, and turns grey')
 ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
-o = ap.parse_args(); purple = [int(x) for x in o.purple.split(',') if x]
+o = ap.parse_args(); purple, keep, plain = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain))
 if o.number is None and not o.out: ap.error('give a sheet number or --out')
 cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
 out_path = o.out or f'icons/sheet{o.number}.webp'
@@ -22,6 +23,11 @@ im = np.asarray(Image.open(o.png).convert('RGB')).astype(float); H, W, _ = im.sh
 ground = np.median(np.concatenate([im[:6].reshape(-1, 3), im[-6:].reshape(-1, 3)]), 0)
 pinkness = lambda a: np.minimum(a[..., 0], a[..., 2]) - a[..., 1]
 bg = np.linalg.norm(im - ground, axis=2) < 60
+
+square = lambda c: (slice(c // cols * H // rows, (c // cols + 1) * H // rows), slice(c % cols * W // cols, (c % cols + 1) * W // cols))
+lab, n = N.label(bg); around = 1 + int(np.argmax(N.sum(bg, lab, range(1, n + 1)))); inside = np.zeros_like(bg)
+for c in keep: inside[square(c)] = (bg & (lab != around))[square(c)]
+bg &= ~inside
 
 # tiny holes of ground colour inside an icon are damage: fill them from the nearest good colour
 lab, n = N.label(bg); area = N.sum(bg, lab, range(1, n + 1))
@@ -39,8 +45,11 @@ alpha = np.where(bg, 0, np.where(band, mix, 1)); out = im.copy(); out[band] = ne
 
 # crumbs of ground colour left in tight gaps become outline navy
 crumb = (pinkness(out) > 55) & (alpha > 0)
-for c in purple: crumb[c // cols * H // rows:(c // cols + 1) * H // rows, c % cols * W // cols:(c % cols + 1) * W // cols] = False
-out[crumb] = (20, 40, 79)
+for c in purple + plain: crumb[square(c)] = False
+thin = crumb & ~N.binary_dilation(N.binary_erosion(~bg, iterations=4), iterations=5)   # a ray or a drop has no outline to speak of, so there it takes the colour of the stroke instead
+if thin.any(): j = N.distance_transform_edt(bg | crumb, return_distances=False, return_indices=True); out[thin] = out[j[0], j[1]][thin]
+out[crumb & ~thin] = (20, 40, 79)
+for c in plain: a = out[square(c)]; a[..., 1] = np.maximum(a[..., 1], np.minimum(a[..., 0], a[..., 2]) - 4)
 
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
 lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}; home = np.zeros(n + 1, int) - 1

@@ -75,6 +75,10 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/voice.js              measures the habits in VOICE.md: how many lines end on a short punch, and so on
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
+    python3 tools/icons.py art/sheet9.png 9 --plain 0,8,24,31          the four of the city, as they were cut
+    python3 tools/icons.py art/sheet10.png 10 --plain 2,14,24,25,31
+    python3 tools/icons.py art/sheet11.png 11 --purple 22 --keep 22
+    python3 tools/icons.py art/sheet12.png 12 --purple 24 --plain 0,15,20,25
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
     python3 tools/scene.py land art/land.png    cut the land. Any other name shrinks a full picture into scenes/
     python3 tools/scene.py ground art/ground.png      the five bands of earth
@@ -286,6 +290,8 @@ When a new sheet is added, write its name in `PAINTED` in `art.js`.
 **What you pick up has its picture at once.** A browser throws unpacked pictures away when it likes, and then has to unpack 32 icons to show one. So `fetchArt` in `game.js` keeps the sheets of the place unpacked (`INK`), and `ink(element)` draws the icons in it from there. Call it after putting an icon where somebody is waiting for it. Before the sheets are in, the picture comes the ordinary way.
 
 `figures.webp` had hand repairs too: the rope is taken out because it reads as a noose (never use `fig('rope')`), and pink crumbs by the first figure were recoloured.
+
+Soot is painted in `art/soot.png` and laid over the first one afterwards: cells 3 and 4 of `figures2.webp`, 14 and 30 of `faces-city.webp`. Cutting those two sheets again brings the old one back.
 
 `finds.webp` was cut with `--purple 7`, and the station clock, the trolley and the fluff had the pink in them turned brown and grey afterwards. Cutting it again loses that.
 
