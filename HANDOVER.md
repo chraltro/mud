@@ -22,6 +22,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `city.js`, `sea.js`, `night.js` | One place each: things, recipes, people, stories, riddles, texts, lost things, where things stand on the land |
 | `finds.js` | What cannot be mixed: things out of the ground, things people bring home, what the bench makes of them, and all the words and prices for it |
 | `asks.js` | What the people of the village come and ask for besides what is in `data.js`: in their own words, about what goes on that week, small jobs, and the second half of every story |
+| `city-asks.js`, `sea-asks.js`, `night-asks.js` | The same for the other three places. They come after `asks.js`, and are only loaded together with their place |
 | `engine.js` | All rules. No drawing. Every action changes the save `S` and returns what happened |
 | `below.js` | All content of the hidden half: cellar, lost things, Nobody, small secrets, dates, special miss lines, greetings after the ending |
 | `art.js` | Icon lookup, painted faces and figures, houses, stand-in shapes, the list of pictures (`SCENES`, `FIGSHEET`, `FACESHEET`) |
@@ -153,7 +154,7 @@ The bot spends about 4,400 coins on the pit, 7,000 on the bench and 1,700 on the
 
 ## The other places
 
-The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and open the game with `?everywhere`. The browser tests put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
+The rules, the screen and the three place files are in, but `index.html` does not load the place files yet: most of their pictures are missing. To try them, put `<script src="city.js"></script>` and the same for `sea.js` and `night.js` right before `finds.js` in `index.html`, and `city-asks.js`, `sea-asks.js` and `night-asks.js` right before `engine.js`, and open the game with `?everywhere`. The browser tests put them in by themselves. Leave them out of what is pushed until the first place goes into `READY`, and add them to `sw.js` at the same time.
 
 There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely. The city needs 60 things and something that pulls, and **not** the ending: when it did, a player was stuck in the village with 140 things. What only happens after the ending still asks for `S.end`.
 
@@ -239,6 +240,8 @@ A thing is one line in `RAW`:
 **A big moment that has been paid for is owed.** `S.seen.due` is set when the hood, the body or the ending begins, and deleted when it is over (`over` in `stage.js`). A shop that is opened with something in it plays that first. The next moment that must not get lost goes the same way.
 
 The jokes are told straight. How to write them is in `VOICE.md`. In short: a line is what a certain person would say, and the joke sits inside the sentence and not in a short one after it. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
+
+**An event can wait.** A third field in a row of `EVENTS` names the invention that starts it, and a fourth is a rule for when it may come: no full tram before there is an Engine.
 
 **Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them. `WHILE` (when, words) holds back what is only true for a time in that place, and `MORE` (when, lines for each tag) is what strangers say from then on. The engine reads all four in `may` and `anybody`, for every request, small job and aftermath, and `check.js` fails when somebody has nothing left to say or a rule hits nothing.
 
