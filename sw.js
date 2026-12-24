@@ -1,9 +1,9 @@
 // Offline support. Online you always get the newest files; offline you get the last ones seen.
 const CACHE = 'mud-v5';
-const CODE = ['view.css?v=b10d6df5', 'stage.css?v=43c211fc', 'places.css?v=f43a5033', 'yard.css?v=3b41ff3d', 'works.css?v=2184ba50', 'street.css?v=f1039d0a', 'paper.css?v=337e769a', 'wide.css?v=e8aba61b', 'data.js?v=1390f7e0', 'below.js?v=bbdf4a78', 'places.js?v=c206415e', 'kin.js?v=110593d9', 'finds.js?v=838a6b31', 'asks.js?v=85351bec', 'engine.js?v=a2e5467f', 'art.js?v=06526e78', 'view.js?v=ba5a4a17', 'game.js?v=ab1ecd49', 'stage.js?v=704d990f', 'roam.js?v=cf4bea21', 'yard.js?v=9ac4067f', 'works.js?v=5a667d88', 'street.js?v=1ce2e738', 'paper.js?v=5c4a643c']; // written by tools/stamp.js
+const CODE = ['view.css?v=b10d6df5', 'stage.css?v=43c211fc', 'places.css?v=f43a5033', 'yard.css?v=889efaca', 'works.css?v=2184ba50', 'street.css?v=f1039d0a', 'paper.css?v=337e769a', 'wide.css?v=0b925b74', 'data.js?v=1390f7e0', 'below.js?v=bbdf4a78', 'places.js?v=c206415e', 'kin.js?v=110593d9', 'finds.js?v=c88bb880', 'asks.js?v=85351bec', 'engine.js?v=a2e5467f', 'art.js?v=372ebcff', 'view.js?v=34017893', 'game.js?v=2e730f52', 'stage.js?v=19b6f6d5', 'roam.js?v=cf4bea21', 'yard.js?v=9ac4067f', 'works.js?v=5a667d88', 'street.js?v=1ce2e738', 'paper.js?v=5c4a643c']; // written by tools/stamp.js
 const FILES = ['manifest.webmanifest',
-  ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),
-  'icons/faces.webp', 'icons/figures.webp', 'icons/finds.webp', 'icons/grown.webp', 'scenes/bench.webp', 'scenes/ground.webp', 'scenes/ruins.webp', 'scenes/shutter.webp', 'scenes/cellar.webp', 'scenes/finale.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
+  'icons/sheet1.webp?v=22eeff2f', 'icons/sheet2.webp?v=d5603441', 'icons/sheet3.webp?v=b6c783ea', 'icons/sheet4.webp?v=7a62cf2a', 'icons/sheet5.webp?v=c6fa2f8b', 'icons/sheet6.webp?v=8cf5b908', 'icons/sheet7.webp?v=8c931c56', 'icons/sheet8.webp?v=83cf756c',
+  'icons/faces.webp?v=1167950d', 'icons/figures.webp?v=e956a943', 'icons/finds.webp?v=066ff9eb', 'icons/grown.webp?v=6864d5b8', 'scenes/bench.webp?v=e4eb34ad', 'scenes/ground.webp?v=36e77e73', 'scenes/ruins.webp?v=c18b1d68', 'scenes/shutter.webp?v=c1c0143e', 'scenes/cellar.webp?v=0bf3632c', 'scenes/finale.webp?v=843fd569', 'scenes/land.webp?v=246b9c7c', 'scenes/shore.webp?v=f1209fc6', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
 const FONTS = ['bowlby-one', 'familjen-grotesk-500', 'familjen-grotesk-700', 'familjen-grotesk-ext-500', 'familjen-grotesk-ext-700', 'reenie-beanie'].map(n => `fonts/${n}.woff2`);
 const WAIT = 3000; // ms before a slow network gives way to the cache
 
@@ -20,7 +20,8 @@ self.addEventListener('install', e => {
   }));
 });
 
-const lapsed = req => { const u = new URL(req.url); return u.origin !== location.origin || /\.(js|css)$/.test(u.pathname) && !CODE.some(f => u.pathname + u.search === new URL(f, location.href).pathname + new URL(f, location.href).search); };
+// what is kept and no longer asked for: old code, a picture from before it was painted anew, and every picture without a mark
+const lapsed = req => { const u = new URL(req.url), now = FILES.map(f => new URL(f, location.href)).find(f => f.pathname === u.pathname); if (/\.webp$/.test(u.pathname)) return !u.search || !!now && now.search !== u.search; return u.origin !== location.origin || /\.(js|css)$/.test(u.pathname) && !CODE.some(f => u.pathname + u.search === new URL(f, location.href).pathname + new URL(f, location.href).search); };
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('mud-') && k !== CACHE).map(k => caches.delete(k))))
@@ -57,7 +58,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(saved(req).then(hit => hit || fresh(req)));
     return;
   }
-  if (url.searchParams.has('v')) { // a script or a stylesheet: the mark changes when the file does, so a copy is always the right one
+  if (url.searchParams.has('v')) { // a script, a stylesheet or a picture: the mark changes when the file does, so a copy is always the right one
     e.respondWith(saved(req).then(async hit => {
       if (hit) return hit;
       for (let n = 0; n < 2; n++) { const res = await fresh(req, { cache: 'no-cache' }).catch(() => null); if (res && res.status < 500) return res; await new Promise(done => setTimeout(done, 700)); }

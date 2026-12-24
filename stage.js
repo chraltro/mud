@@ -170,7 +170,7 @@ function shelfBelow() { // what it could have been comes first, with a yellow ed
 const untie = () => { bait = null; const h = $('hole').firstChild; h.className = 'bait'; h.innerHTML = ''; };
 function tie(id) {
   if (busy) return; if (bait === id) return go();
-  bait = id; snd.pick(BY[id].fam); const h = $('hole').firstChild; h.className = 'bait'; h.innerHTML = icon(id); void h.offsetWidth; h.className = 'bait tied';
+  bait = id; snd.pick(BY[id].fam); const h = $('hole').firstChild; h.className = 'bait'; h.innerHTML = icon(id); G.ink(h); void h.offsetWidth; h.className = 'bait tied';
   C.querySelectorAll('.lt').forEach(t => t.classList.toggle('on', t.dataset.id === id));
   const c = ropeCost(G.S); if (listening(G.S) && wasDown(G.S, listening(G.S), id)) return lsay(`<b>${id}?</b> You've already sent that one down and it wasn't right.`); lsay(`<b>${id}?</b> If you're right, it'll hold on.`, `<button class="btn" data-go ${G.S.coins < c ? 'disabled' : ''}>Send it down ${COIN}${c}</button>`);
 }

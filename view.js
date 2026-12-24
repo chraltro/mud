@@ -112,7 +112,7 @@ const VIEW = [
   ['Shark', 1318, 22, 36, 'swim', 'Round and round. It makes you dizzy to watch.', { sea: 1, wet: 1, d: 40, t: 19 }],
   ['Pirate', 1376, 18, 28, 'bob', 'The others sailed off without him. He says he\'d been meaning to stay ashore anyway.', { sea: 1, wet: 1 }]
 ];
-/* What the village has built because of you, icons/grown.webp in this order. when it is there, what the first tap says, what the next ones say.
+/* What the village has built because of you, icons/grown.webp?v=6864d5b8 in this order. when it is there, what the first tap says, what the next ones say.
    hill: middle, foot and size on the hills behind the customers, in the painting's own 2400 by 800. land: x, bottom, size on the Village page, where there is more in the way */
 const GROWN = [
   { id: 'workshop', when: S => S.got['Printing press'], news: 'Solveig\'s built a workshop up on the hill, the one with the chimney. She goes there when she wants to think.', tap: 'There\'s always a light on up there. She says she\'s nearly done.', hill: [501, 494, 197], land: [112, 70, 58] },
@@ -122,7 +122,7 @@ const GROWN = [
   { id: 'houses', when: S => S.sales >= 150, news: 'There are new houses at the end of the road. I\'ve asked about and it wasn\'t anyone here who built them.', tap: 'I wouldn\'t lean on either of them until the paint\'s dry.', land: [330, 74, 62] },
   { id: 'rail', when: S => S.got.Train, news: 'We\'ve got a railway in the village now. It goes as far as the money did.', tap: 'It goes from here to just over there, but you do get to sit down all the way.', land: [420, 92, 56] }
 ];
-const grownPic = n => cell('icons/grown.webp', n);
+const grownPic = n => cell('icons/grown.webp?v=6864d5b8', n);
 const VLINE = Object.fromEntries(VIEW.map(v => [v[0], v[5]]));
 // Houses fill the street from the shop outwards, in the order of PEOPLE: x, bottom, size
 const VPLOTS = [[798, 62, 54], [644, 62, 54], [848, 62, 54], [620, 92, 42], [823, 92, 42], [594, 62, 54], [898, 62, 54], [873, 92, 42], [544, 62, 54], [774, 92, 42], [570, 92, 42], [948, 62, 54], [923, 92, 42], [972, 92, 42]];

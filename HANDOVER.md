@@ -80,7 +80,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/scene.py ground art/ground.png      the five bands of earth
     python3 tools/scene.py grown art/land-home.png    cut out what differs from art/land.png, into icons/grown.webp
 
-**Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched.
+**Stamps.** Every script and stylesheet has a mark in its address (`paper.js?v=1a2b3c4d`), made from what is in it. `tools/stamp.js` writes the marks into `index.html` and `sw.js`, and `check.js` fails if it was forgotten. Without them a phone on a slow line can run a new page with an old engine after an update: that happened once, with a dead sign and a crate that opened without showing what was in it. The save was never touched. The pictures have the same marks, wherever they are named: with one, `hosting/nginx.conf` and the worker let the browser keep a picture without asking about it again. So write a new picture down by its plain name (`icons/sheet9.webp`), run `stamp.js`, and never put a name together in code.
 
 **Half an update.** The worker in `sw.js` fetches all of the code before it takes the page that asks for it, and gives out a page only when every script it names is in the copy. So a line that goes in the middle leaves the old shop, whole, and never a new page with old rules (`update` in `play.py thumb`). `check.js` fails when a file that `sw.js` or the page names is missing, is not in the `Dockerfile`, or comes from somebody else.
 
@@ -235,7 +235,7 @@ What comes when the ring in the night is closed. `STORY.md` has the story, `HELP
 
 ### Opening a place
 
-What a place needs before it goes into `READY`: eight icon sheets (add the numbers to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
+What a place needs before it goes into `READY`: eight icon sheets (add their names to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
 
 The orders are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before.
 
@@ -281,7 +281,9 @@ The first five of the sea are cut and fitted: the crossing (`tow`, used for ever
 
 Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies them. That part of Settings only shows with `?everywhere`: it names ChatGPT and shows what has not been found. ChatGPT paints them on flat magenta. `tools/icons.py` cuts them.
 
-When a new sheet is added, raise `SHEETN` in `art.js`.
+When a new sheet is added, write its name in `PAINTED` in `art.js`.
+
+**What you pick up has its picture at once.** A browser throws unpacked pictures away when it likes, and then has to unpack 32 icons to show one. So `fetchArt` in `game.js` keeps the sheets of the place unpacked (`INK`), and `ink(element)` draws the icons in it from there. Call it after putting an icon where somebody is waiting for it. Before the sheets are in, the picture comes the ordinary way.
 
 `figures.webp` had hand repairs too: the rope is taken out because it reads as a noose (never use `fig('rope')`), and pink crumbs by the first figure were recoloured.
 

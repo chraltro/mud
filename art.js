@@ -19,27 +19,27 @@ const shape = (f, a, b, off, fam = like(f)) => `<svg viewBox="0 0 64 64" aria-hi
 const FCOL = { earth: ['#8a5a34', '#5f3a1f'], water: ['#3f9fe0', '#1f6fb5'], fire: ['#f4772a', '#ffc93c'], air: ['#cfe6f2', '#8fb9d1'], sky: ['#ffc928', '#f28c1a'], plant: ['#62b34a', '#3a7f2e'], beast: ['#c98a4a', '#9a6331'], folk: ['#e9b48f', '#3b6fb0'], food: ['#f6ead6', '#d98f3e'], craft: ['#d8463a', '#a42f25'], metal: ['#c3ced8', '#8b98a5'], spirit: ['#b78fe0', '#8a63b8'], lost: ['#cfd8e0', '#8b98a5'], old: ['#c3ced8', '#5c6773'] };
 SH.lost = SH.spirit;
 // Painted sheets and scenes. Set a name to its file once it exists; until then something already painted stands in.
-const SCENES = { shutter: 'scenes/shutter.webp', land: 'scenes/land.webp', shore: 'scenes/shore.webp', cellar: 'scenes/cellar.webp', finale: 'scenes/finale.webp', bench: 'scenes/bench.webp', ground: 'scenes/ground.webp', ruins: 'scenes/ruins.webp',
-  land_city: 'scenes/land_city.webp', shore_city: 'scenes/shore_city.webp', door_city: 'scenes/door_city.webp', cellar_city: 'scenes/cellar_city.webp',
-  tow: 'scenes/tow.webp', land_sea: 'scenes/land_sea.webp', shore_sea: 'scenes/shore_sea.webp', door_sea: 'scenes/door_sea.webp', cellar_sea: 'scenes/cellar_sea.webp',
-  lit: 'scenes/lit.webp', earrings: 'scenes/earrings.webp', box: 'scenes/box.webp', poster: 'scenes/poster.webp', meeting: 'scenes/meeting.webp' }, FIGSHEET = 'icons/figures.webp', FACESHEET = 'icons/faces.webp';
+const SCENES = { shutter: 'scenes/shutter.webp?v=c1c0143e', land: 'scenes/land.webp?v=246b9c7c', shore: 'scenes/shore.webp?v=f1209fc6', cellar: 'scenes/cellar.webp?v=0bf3632c', finale: 'scenes/finale.webp?v=843fd569', bench: 'scenes/bench.webp?v=e4eb34ad', ground: 'scenes/ground.webp?v=36e77e73', ruins: 'scenes/ruins.webp?v=c18b1d68',
+  land_city: 'scenes/land_city.webp?v=25aed1ca', shore_city: 'scenes/shore_city.webp?v=f77c5b04', door_city: 'scenes/door_city.webp?v=3592301f', cellar_city: 'scenes/cellar_city.webp?v=fb8011c0',
+  tow: 'scenes/tow.webp?v=dc2e5eb7', land_sea: 'scenes/land_sea.webp?v=6983802d', shore_sea: 'scenes/shore_sea.webp?v=4ae57a10', door_sea: 'scenes/door_sea.webp?v=1c3bfea0', cellar_sea: 'scenes/cellar_sea.webp?v=1f5f3e62',
+  lit: 'scenes/lit.webp?v=262feaa6', earrings: 'scenes/earrings.webp?v=a3009695', box: 'scenes/box.webp?v=55a0634b', poster: 'scenes/poster.webp?v=b843bed5', meeting: 'scenes/meeting.webp?v=4d634524' }, FIGSHEET = 'icons/figures.webp?v=e956a943', FACESHEET = 'icons/faces.webp?v=1167950d';
 const FIGS = ['mud', 'mudwave', 'mudwalk', 'mudback', 'sundry', 'sundrylamp', 'sundrysit', 'nisse', 'hood0', 'hood', 'hoodhappy', 'cloak', 'hatch', 'hatchopen', 'parcel', 'parceltied', 'boots', 'rope', 'lamp', 'lampout', 'eyes0', 'eyes1', 'eyes2', 'eyes3', 'shop', 'grave', 'bunting', 'chair', 'postcard', 'note', 'string', 'hole'];
-const FACESOF = { home: FACESHEET, city: 'icons/faces-city.webp', sea: 'icons/faces-sea.webp' }; // one sheet of faces for each place, 16 calm and the same 16 cross, in the order of its PEOPLE
-const FIGSHEET2 = 'icons/figures2.webp', FIGS2 = ['money-city', 'money-sea', 'money-night', 'soot', 'sootsmile', 'salt', 'saltsmile', 'dust', 'dustsmile', 'across-city', 'across-city-open', 'across-sea', 'across-sea-open', 'across-night', 'across-night-open', 'blackhand', 'alone-city', 'alone-sea', 'alone-sea-out', 'alone-sea-ready', 'alone-night', 'trunk', 'hatch-city', 'hatchopen-city', 'hatch-sea', 'hatchopen-sea', 'hatch-night', 'hatchopen-night', 'house-city', 'house-sea', 'house-night', 'towrope'];
+const FACESOF = { home: FACESHEET, city: 'icons/faces-city.webp?v=6ad66773', sea: 'icons/faces-sea.webp?v=a28f4b09' }; // one sheet of faces for each place, 16 calm and the same 16 cross, in the order of its PEOPLE
+const FIGSHEET2 = 'icons/figures2.webp?v=d9814993', FIGS2 = ['money-city', 'money-sea', 'money-night', 'soot', 'sootsmile', 'salt', 'saltsmile', 'dust', 'dustsmile', 'across-city', 'across-city-open', 'across-sea', 'across-sea-open', 'across-night', 'across-night-open', 'blackhand', 'alone-city', 'alone-sea', 'alone-sea-out', 'alone-sea-ready', 'alone-night', 'trunk', 'hatch-city', 'hatchopen-city', 'hatch-sea', 'hatchopen-sea', 'hatch-night', 'hatchopen-night', 'house-city', 'house-sea', 'house-night', 'towrope'];
 const fig2 = n => FIGSHEET2 && FIGS2.includes(n) ? cell(FIGSHEET2, FIGS2.indexOf(n)) : '';
 const FACES = ['gudrun', 'anton', 'ida', 'magnus', 'birte', 'agnes', 'viggo', 'old', 'holm', 'solveig', 'ragnar', 'lund', 'jonas', 'kaja', 'captain', 'stranger'];
-const cell = (url, c) => `<i class="ic" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
+const cell = (url, c) => `<i class="ic" data-u="${url}" data-c="${c}" style="background-image:url(${url});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
 const fig = (name, instead) => FIGSHEET ? cell(FIGSHEET, FIGS.indexOf(name)) : instead ? icon(instead) : '';
 const LOOK = { nob: 0, body: null, end: 0 }; // how the stranger is drawn; kept up to date by the screen
 // The one on the cord, by the names of its cells in HELP.CELL. Until its own sheet is painted something that is painted already stands in for it
 const STANDIN = { on: 'Glass pear', off: 'Glass pear', city: 'Glass pear', rsi: 'Glass pear', stone: 'Hollow stone', stones: 'Hollow stone', drill: 'Spade with a twist', thumb: 'Mud' };
 const bulb = n => SHEETOF.last ? cell(SHEETOF.last, HELP.CELL[n]) : STANDIN[n] ? `<span class="bulb ${n}">${icon(STANDIN[n]).repeat(n === 'rsi' ? 3 : 1)}</span>` : '';
 const PIC = {}; // pictures loaded by hand on the Settings page, by number; they win over the built-in sheets
-const PAINTED = [1, 2, 3, 4, 5, 6, 7, 8], painted = n => PAINTED.includes(n + 1), atlas = n => `icons/sheet${n + 1}.webp`; // 8 by 4 icons each, in the order of the list in data.js
+const PAINTED = Object.fromEntries(['icons/sheet1.webp?v=22eeff2f', 'icons/sheet2.webp?v=d5603441', 'icons/sheet3.webp?v=b6c783ea', 'icons/sheet4.webp?v=7a62cf2a', 'icons/sheet5.webp?v=c6fa2f8b', 'icons/sheet6.webp?v=8cf5b908', 'icons/sheet7.webp?v=8c931c56', 'icons/sheet8.webp?v=83cf756c'].map(u => [u.match(/\d+/)[0], u])), painted = n => !!PAINTED[n + 1], atlas = n => PAINTED[n + 1]; // 8 by 4 icons each, in the order of the list in data.js. The marks behind the names come from tools/stamp.js
 const icon = id => {
   const t = BY[id]; if (t.own === 'last') return bulb(t.c ? 'rsi' : 'on'); if (t.own) return SHEETOF[t.own] ? cell(SHEETOF[t.own], t.c) : shape(t.fam, t.a, t.b); if (PIC[t.i]) return `<img src="${PIC[t.i]}" alt="" draggable="false">`;
   const s = t.i >> 5, c = t.i % 32; if (!painted(s)) return shape(t.fam, t.a, t.b);
-  return `<i class="ic" style="background-image:url(${atlas(s)});background-position:${c % 8 / 7 * 100}% ${(c >> 3) / 3 * 100}%"></i>`;
+  return cell(atlas(s), c);
 };
 // A family is shown by the first thing you found in it, so its button never gives anything away.
 let repOf = () => null;

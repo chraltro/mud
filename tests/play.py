@@ -28,7 +28,7 @@ MONKEY = """async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),p=a=>a[Math.r
   else if(q<.94){$('#nBoat').click();const c=$('[data-buy]:not([disabled])')||$('[data-rumour]:not([disabled])');(c||$('#x')).click()}
   else{const o=$('#out');if(!o.hidden)o.click();$('#fams button').click()}
   await W(p([0,15,60,100]))}
- await W(4500);if($('#reveal').className)$('#reveal').click();$('#fams button').click();const S=__game.S;
+ await W(5400);if($('#reveal').className)$('#reveal').click();$('#fams button').click();const S=__game.S;
  return{things:count(S),tiles:document.querySelectorAll('.t').length,coins:S.coins,shown:+$('#purse span').textContent,left:document.querySelectorAll('.fly,.spark').length,scrolled:$('#app').scrollTop+document.scrollingElement.scrollTop,people:[...document.querySelectorAll('.v')].every((v,i)=>v.dataset.p===S.vis[i].p+S.vis[i].tag),sales:S.sales}}"""
 # ---------- the last hours. Eight parts: `last` goes as far as the call, `stones` as far as the two of them, `chairs` is No, `push` is the fourteen seconds, `taps` is the same without a press, `five` is the five minutes and what is under them, `room` is about small screens, `eyes` about reading. They need helper.js and cord.js as well, so they have pages of their own
 HOUR = ('last', 'tow', 'stones', 'chairs', 'push', 'taps', 'five', 'room', 'eyes'); url = f'http://127.0.0.1:{srv.server_port}/'
@@ -793,10 +793,30 @@ with sync_playwright() as p:
         whole = lambda: q.evaluate("!!(window.__game&&__game.S&&__game.scene&&__game.pit)&&document.querySelectorAll('.t').length>3"); st['cut'] = lambda p: True; q.reload(); q.wait_for_timeout(700); ok('without a line the shop opens', whole())
         ok('and the letters are there', q.evaluate("document.fonts.load('16px \"Bowlby One\"').then(l=>l.length>0,()=>false)")); st.update(two=1, cut=lambda p: p not in ('/', '/index.html')); q.reload(); q.wait_for_timeout(3600); ok('half a new version is not used', whole())
         st['cut'] = lambda p: True; q.reload(); q.wait_for_timeout(700); ok('and not the next time either', whole()); st['cut'] = None; q.reload(); q.wait_for_timeout(1500); ok('when the line is back the whole of it comes', whole() and q.evaluate("[...document.scripts].some(s=>s.src.endsWith('engine.js?v=two'))")); c.close(); sv.shutdown()
+    def pictures():
+        # what is taken in the hand has its picture at once, and no picture is asked for twice
+        log = []
+        class Line(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def do_GET(self):
+                log.append(self.path)
+                try: super().do_GET()
+                except OSError: pass
+            def end_headers(self): self.send_header('Cache-Control', 'public, max-age=604800' if '.webp?v=' in self.path else 'no-cache'); super().end_headers() # as in hosting/nginx.conf
+        sv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Line, directory=ROOT)); threading.Thread(target=sv.serve_forever, daemon=True).start(); u = f'http://127.0.0.1:{sv.server_port}/'
+        c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, device_scale_factor=2); q = c.new_page(); q.set_default_timeout(9000); errs = []; q.on('pageerror', lambda e: errs.append(str(e))); q.goto(u); q.wait_for_timeout(500); q.tap('#shut'); q.wait_for_timeout(1000)
+        q.evaluate("caches.open('mud-v5').then(c=>Promise.all(['icons/sheet1.webp','icons/sheet2.webp?v=0ld'].map(f=>c.put(f,new Response('old')))))")
+        q.evaluate("navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>1)"); q.wait_for_function("caches.open('mud-v5').then(async c=>{const l=(await c.keys()).map(r=>r.url);return l.filter(u=>/webp/.test(u)).length>15&&!l.some(u=>/sheet1\\.webp$|0ld/.test(u))&&!!navigator.serviceWorker.controller})"); ok('the offline copy lets go of pictures that have been painted anew', True)
+        q.reload(); q.wait_for_function("Object.values(__game.INK).length>8&&Object.values(__game.INK).every(Boolean)"); q.wait_for_timeout(400); log.clear(); q.evaluate("performance.clearResourceTimings()")
+        lit = "const lit=c=>{if(!c||c.tagName!=='CANVAS')return 0;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>200;return n/d.length>.03};"
+        got = [q.evaluate("async id=>{" + lit + "const t=document.querySelector('.t[data-id=\"'+id+'\"]');t.click();const a=lit(document.querySelector('.fly .ic'));await new Promise(r=>setTimeout(r,350));const b=lit(document.querySelector('#w0 .ic'));document.querySelector('#w0').click();await new Promise(r=>setTimeout(r,120));return a&&b}", x) for x in ('Earth', 'Water', 'Fire', 'Air')]
+        ok('what you pick up has its picture at once', all(got))
+        q.evaluate("['Fire','Water'].forEach(x=>document.querySelector('.t[data-id='+x+']').click())"); q.wait_for_function("__game.result"); ok('and so has what comes out of it', q.evaluate("(()=>{" + lit + "return lit(document.querySelector('#out .ic'))})()"))
+        q.wait_for_timeout(500); ok('and nothing is asked for again', not [x for x in log if '.webp' in x] and q.evaluate("performance.getEntriesByType('resource').filter(e=>/webp/.test(e.name)).length") == 0); ok('pictures: no errors', not errs); c.close(); sv.shutdown()
     if PART in AWAY: away(AWAY[PART])
     if PART in ('', 'small'): looks()
     if PART in ('', 'twice'): twice()
-    if PART in ('', 'thumb'): update(); wide()
+    if PART in ('', 'thumb'): update(); pictures(); wide()
     if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs(); page_()
     if PART in ('', 'read'): readable()

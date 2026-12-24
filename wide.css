@@ -33,7 +33,7 @@ html #app{--tile:66px;--face:50px;--ground:58px;--post:0px;--l:env(safe-area-ins
 
 /* where the counter goes along the whole front there is room for the other half of the land as well */
 @media (orientation:portrait) and (min-width:600px),(orientation:landscape) and (min-width:560px) and (max-height:500px),(orientation:landscape) and (min-width:560px) and (max-width:819.9px){
-#app:not([data-place=night]) #hills{right:auto;width:calc(2400px*var(--k))}#app:not([data-place=night]) #hills::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:calc(2400px*var(--k));background:var(--shore,url(scenes/shore.webp)) 0 100%/auto calc(800px*var(--k)) no-repeat}#app[data-place=city] #hills::after,#app[data-place=sea] #hills::after{background-image:var(--shore,none)}
+#app:not([data-place=night]) #hills{right:auto;width:calc(2400px*var(--k))}#app:not([data-place=night]) #hills::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:calc(2400px*var(--k));background:var(--shore,url(scenes/shore.webp?v=f1209fc6)) 0 100%/auto calc(800px*var(--k)) no-repeat}#app[data-place=city] #hills::after,#app[data-place=sea] #hills::after{background-image:var(--shore,none)}
 }
 
 /* broad */

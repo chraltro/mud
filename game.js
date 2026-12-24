@@ -91,6 +91,8 @@ const snd = {
 
 /* ---------- drawing ---------- */
 const span = id => `<span>${icon(id)}</span>`;
+// What you take in your hand has its picture at once. The browser throws an unpacked sheet away when it likes, and then unpacks all 32 icons again to show one of them. So the sheets of this place are kept unpacked here (fetchArt), and the one icon is drawn from there. Until they are in, the picture comes the ordinary way
+const INK = {}, ink = el => { el.querySelectorAll('i.ic[data-u]').forEach(i => { const s = INK[i.dataset.u]; if (!s) return; const c = document.createElement('canvas'), n = +i.dataset.c, z = s.width / 8, w = Math.min(z, Math.round(i.clientWidth * devicePixelRatio)) || z, x = c.getContext('2d'); c.className = 'ic'; c.width = c.height = w; x.imageSmoothingQuality = 'high'; x.drawImage(s, n % 8 * z, (n >> 3) * z, z, z, 0, 0, w, w); i.replaceWith(c); }); return el; };
 // something out of the ground that still has something to say, or that the bench has not settled
 const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf goes with it.' + (b ? ' You could try the bench out the back too.' : '') : b ? 'Nobody knows what it was for. Try the bench out the back.' : ''; };
 const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new to make with these, but they still sell.';
@@ -175,7 +177,7 @@ function drawPurse() {
   step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
 }
 function msg(h, p, tip) {
-  const m = $('msg'), q = G.on.still?.(p, tip) || ''; m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '') + q; // q: what somebody has asked and is still waiting to hear
+  const m = $('msg'), q = G.on.still?.(p, tip) || ''; m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '') + q; ink(m); // q: what somebody has asked and is still waiting to hear
   m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : 'terse'); if (tall()) c.add('tiny'); if (tall()) c.add('wee'); if (tall() && m.querySelector('.aha')) c.add('named'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted
   void m.offsetWidth; m.classList.add('sw');
 }
@@ -185,7 +187,7 @@ const tipFor = ([x, f, y], short) => {
   if (h === x) return `<button class="tip" data-clue="${x}"><span>${icon(x)}</span>${w} another one just like it</button>`;
   return `<button class="tip" data-clue="${x}"><span class="${no ? 'no' : ''}">${famIcon(f)}</span><em>${w} something ${FAM[f][1]}${h ? `, starting with ${h[0]}` : ''}.${used.length ? ` You've already used ${used.join(' and ')}.` : ''}${dud.length ? ` ${dud.join(' and ')} won't do.` : ''}</em></button>`;
 };
-function wells(a, b, g) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; w.classList.toggle('on', !!x && !g); }); ghost = g ? [a, b] : null; $('wells').classList.toggle('ghost', !!g); hand(); }
+function wells(a, b, g) { [a, b].forEach((x, n) => { const w = $('w' + n); w.innerHTML = x ? span(x) : ''; ink(w); w.classList.toggle('on', !!x && !g); }); ghost = g ? [a, b] : null; $('wells').classList.toggle('ghost', !!g); hand(); }
 /* ---------- less scrolling ----------
    Keep: the thing in the tray stays there, and every tap on the shelf tries another one with it.
    ghost: what was just mixed for nothing stays visible for as long as the tray is empty, and can be picked up again there.
@@ -214,7 +216,7 @@ const unfold = () => { if (folded) fold(0); chosen = null; bin(FOLD); }; // for 
 function foldKnob() {
   const n = shelf(S).length, k = $('fold'); k.hidden = n < 16 && !folded; k.setAttribute('aria-pressed', !!folded); k.setAttribute('aria-label', folded ? 'Show the whole shop' : 'Show more of the shelf');
 }
-function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
+function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); ink(o); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
 const PROBLEMS = 'Your customers have problems, so pick something up and tap whoever should get it.';
 function idle() {
   if (G.on.idle?.()) return;
@@ -242,7 +244,7 @@ function draw() {
 function fly(from, to, html, size, ms, then) {
   if (calm || !from || !to) return then && then();
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('div');
-  e.className = 'fly'; e.style.width = e.style.height = size + 'px'; e.innerHTML = html; document.body.append(e);
+  e.className = 'fly'; e.style.width = e.style.height = size + 'px'; e.innerHTML = html; document.body.append(e); ink(e);
   const at = r => `translate(${r.left + r.width / 2 - size / 2}px,${r.top + r.height / 2 - size / 2}px)`;
   const an = e.animate([{ transform: at(a) }, { transform: at(b) }], { duration: ms, easing: 'cubic-bezier(.3,.7,.3,1)' });
   an.onfinish = an.oncancel = () => { e.remove(); then && then(); };
@@ -273,7 +275,7 @@ function reveal(o) {
   if ($('reveal').className) return line.push(o);
   const pic = o.face ? head(o.face, 1) : icon(o.id); after = o.then || null; shut = performance.now() + (calm ? 400 : o.crate ? 1300 : 700);
   $('reveal').innerHTML = `<div class="rays"></div>${o.crate ? `<div class="crate">${CRATE}</div>` : ''}<div class="pic">${pic}</div><p>${o.title}</p><h2>${o.name}</h2><p class="ln">${o.line}</p>${o.mem ? `<p class="mem">${o.mem}</p>` : ''}`;
-  $('reveal').className = o.crate ? 'on box' : 'on'; if (o.crate) { [0, .16, .32].forEach(t => tone(140, t, .09, 'square', .07)); setTimeout(() => snd.hit(4), 620); buzz([18, 140, 18, 140, 18, 180, 40]); } else if (!o.face) snd.hit(3);
+  ink($('reveal')); $('reveal').className = o.crate ? 'on box' : 'on'; if (o.crate) { [0, .16, .32].forEach(t => tone(140, t, .09, 'square', .07)); setTimeout(() => snd.hit(4), 620); buzz([18, 140, 18, 140, 18, 180, 40]); } else if (!o.face) snd.hit(3);
 }
 const unveil = () => { $('reveal').className = ''; const f = after; after = null; f && f(); if (line.length) reveal(line.shift()); else won(); };
 $('reveal').addEventListener('click', () => { const now = performance.now(); if (now < shut) shut = Math.max(shut, now + 300); else unveil(); }); // whoever is still tapping the shelf has to stop for a moment first
@@ -571,7 +573,7 @@ $('grid').addEventListener('click', e => { const t = e.target.closest('.t'); if 
   };
   $('grid').addEventListener('touchstart', e => {
     end(); const t = e.target.closest('.t'); if (!t || S.dim || e.touches.length > 1) return; id = t.dataset.id; el = t; [x0, y0] = [lx, ly] = [e.touches[0].clientX, e.touches[0].clientY];
-    timer = setTimeout(() => { flush(); which = +el.dataset.n || 0; up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = which ? bulb('city') : icon(id); document.body.append(up); el.classList.add('lifted'); app.classList.add('held', 'lifting'); itchy(id); snd.pick(BY[id].fam); buzz(12); place(lx, ly); dir = 0; raf = requestAnimationFrame(edge); }, 210);
+    timer = setTimeout(() => { flush(); which = +el.dataset.n || 0; up = document.createElement('div'); up.className = 'fly lift'; up.innerHTML = which ? bulb('city') : icon(id); document.body.append(up); ink(up); el.classList.add('lifted'); app.classList.add('held', 'lifting'); itchy(id); snd.pick(BY[id].fam); buzz(12); place(lx, ly); dir = 0; raf = requestAnimationFrame(edge); }, 210);
   }, { passive: true });
   $('grid').addEventListener('touchmove', e => { const c = e.touches[0]; lx = c.clientX; ly = c.clientY; if (up) { e.preventDefault(); return; } if (Math.hypot(lx - x0, ly - y0) > 9) clearTimeout(timer); }, { passive: false });
   $('grid').addEventListener('touchcancel', end);
@@ -651,10 +653,17 @@ function start() {
   SHEETS.forEach((_, n) => store('readonly', s => s.get(n)).then(r => r && useSheet(n, r)).catch(() => {}));
 }
 // so a discovery never pops in empty. One sheet at a time, and after everything that can be seen
-const fetched = {}, queue = []; let loading = 0; const nextSheet = () => { const u = queue.shift(); loading = !!u; if (!u) return; const i = new Image(); i.onload = i.onerror = nextSheet; i.fetchPriority = 'low'; i.src = u; };
-function fetchArt() { PLACE_SHEETS(S.place).forEach(n => { if (!fetched[n] && painted(n)) { fetched[n] = 1; queue.push(atlas(n)); } }); if (!loading) nextSheet(); }
+const queue = []; let loading = 0; const nextSheet = () => {
+  const u = queue.shift(); loading = !!u; if (!u) return; const i = new Image(); i.fetchPriority = 'low'; i.src = u;
+  i.decode().then(() => createImageBitmap(i)).then(b => { if (u in INK) INK[u] = b; else b.close(); }, () => delete INK[u]).then(nextSheet);
+};
+function fetchArt() {
+  const l = PLACE_SHEETS(S.place).filter(painted).map(atlas); if (home(S) && SHEETOF.finds) l.push(SHEETOF.finds);
+  for (const u in INK) if (!l.includes(u)) { INK[u]?.close(); delete INK[u]; } // what belongs to another place is let go of when the shop leaves it
+  l.forEach(u => { if (!(u in INK)) { INK[u] = null; queue.push(u); } }); if (!loading) nextSheet();
+}
 Object.defineProperty(G, 'S', { get: () => S });
 Object.defineProperties(G, Object.getOwnPropertyDescriptors({ reveal, cut, load(s) { S = fix(s); sel = result = born = fam = pending = null; draw(); }, show, hide, $, app, calm, save, draw, msg, tone, box, snd, fly, drawPurse, drawShelf, drawFams, tiles, drop, flush, span, buzz, backs,
-  gained, fetchArt, pages, grab, point, bring, shelve, laid, made, helped, turn, look, going, bubble, drawVisitor, where, homeOf, idle, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = born = fam = pending = null; mid = 0; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get locked() { return !!locked; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
+  gained, fetchArt, ink, INK, pages, grab, point, bring, shelve, laid, made, helped, turn, look, going, bubble, drawVisitor, where, homeOf, idle, set result(x) { result = x; }, get result() { return result; }, reset() { sel = result = born = fam = pending = null; mid = 0; famByClue = false; famKey = null; shownCoins = -1; run++; }, wells, showOut, get sel() { return sel; }, get open() { return open; }, get mute() { return mute; }, get locked() { return !!locked; }, get ac() { return ac; }, wake() { tone(1, 0, .01, 'sine', .0001); }, toast(h, p) { toasts.push([h, p, 1]); toast(); } }));
 start();
 }

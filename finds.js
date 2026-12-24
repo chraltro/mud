@@ -4,9 +4,9 @@ if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.j
 { const last = FAMS.pop(); FAM.old = ['Old things', 'that nobody understands', 'metal']; FAMS.push('old', last); }
 
 // Sheets of their own, not in the row of eight for each place. An empty name keeps all of it closed to players
-const SHEETOF = { finds: 'icons/finds.webp' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
+const SHEETOF = { finds: 'icons/finds.webp?v=066ff9eb' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
 
-// One line each, the same way as in data.js. Their icons are a sheet of their own, icons/finds.webp, in this order
+// One line each, the same way as in data.js. Their icons are a sheet of their own, icons/finds.webp?v=066ff9eb, in this order
 const FINDS = plant(`
 Spade|metal|#9aa7b4|#8a5a34|build,sharp|Earth+Iron,Mud+Iron,Sand+Iron,Iron+Garden,Iron+Farm,Farmer+Iron|Ash shaft, good blade, and it's up to the customer to know when to stop.|a spade with a worn wooden handle and a clean iron blade with a little soil on the tip
 Glass pear|old|#e8f1f4|#c9a24a|pretty,shiny||Pear of thin glass with a thread in it, far from ripe.|an old clear glass light bulb with a brass screw cap and one thin curled wire inside, not lit
