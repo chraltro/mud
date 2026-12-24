@@ -23,3 +23,8 @@ The list everything is held up against. Nothing is handed over before somebody w
 19. A lot of different requests in the village. The same person does not come back with the same sentence.
 20. Nobody is stuck in the first village. The way on opens long before everything has been found.
 21. A wrong guess to a customer clears what you are holding.
+22. Every text can be read against what lies behind it, in light and in dark.
+23. The cellar can be followed by somebody who has never seen it.
+24. Nothing in the game may sound as if a machine wrote it. The short deadpan sentence after another sentence is the clearest sign, and `VOICE.md` has the rest. It goes for everything: labels, customers, stories, buttons, big moments.
+25. All pictures are painted from prompts. No art in code.
+26. A finished, polished product: no flicker, no jumps, and it works on a small phone.
