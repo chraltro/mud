@@ -45,6 +45,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `fonts/` | The three typefaces, cut down to latin letters, with their licences. Bowlby One has no ext file because it has no such letters. A new typeface needs a file here, an `@font-face` in `index.html` and a name in `FONTS` in `sw.js` |
 | `scenes/` | Big pictures: the closed shop, the cellar, the last picture, the two strips of land, the five bands of earth, the workbench and the ruins |
 | `art/` | The painted originals, and `PROMPTS.md` with the prompts they were painted from |
+| `VOICE.md` | How the game talks. Four lists of habits that give a machine away, measured in this very game, and what to do instead. It rules over every older note about the voice. Read it before writing a single line |
 | `BRIEF.md` | What has been ordered, line by line. Nothing is handed over before somebody who has not made it has ticked every line |
 | `STORY.md` | The plan for the rest of the story and the ways to find what cannot be mixed. Gives away everything. Nothing in it is built before it has been approved |
 | `tools/`, `tests/` | See Commands |
@@ -61,8 +62,9 @@ The scripts are plain scripts that share globals and load in the order data, bel
     node tools/sim.js 4              the same with 4 games. Run three at once to finish sooner
     node tools/sim.js blind          the same, plus a bot that ignores clues. Slow, minutes
     python3 tests/play.py            browser test with touch, needs Playwright. CHROMIUM=path picks the browser
-    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb` and `small`. Run four at once
+    python3 tests/play.py shop       one part of it. The others are `asks`, `read`, `shelf`, `cellar`, `yard`, `calm`, `city`, `sea`, `paper`, `cable`, `night`, `street`, `sky`, `ring`, `thumb`, `small` and `twice`. Run four at once, but `ring` alone: it takes a minute and a half
     node tools/sim.js 4 city         the bot in another place
+    node tools/voice.js              measures the habits in VOICE.md: how many lines end on a short punch, and so on
     node tools/bulk.js               writes the picture orders, five pictures each, to art/bulk/. With a name (`sea-1`, `night-2`) only that one
     python3 tools/icons.py art/sheet9.png 9     cut a new sheet
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
@@ -76,7 +78,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
 
 `check.js` also fails when a customer asks for something in more than 128 letters, when a person lacks a line for a tag, when a small job names a thing that is not in the village, when a voice in the cellar needs more than 130, when `street.js` or `paper.js` reads a line that is not in the tables, and when a name is used twice.
 
-`play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too. `play.py read` opens every page in light and dark and fails when a text cannot be told from what lies behind it. `play.py asks` is about the requests, and also holds every one of them up in a bubble on the smallest phone.
+`play.py thumb` and `play.py small` hold everything that has been wrong once at sea and in the night: small screens, two fingers at once, and a page that goes away in the middle of a big moment. Put the next one there too. `play.py read` opens every page in light and dark and fails when a text cannot be told from what lies behind it. `play.py twice` is about people who tap too fast, come back later or have two shops. `play.py asks` is about the requests, and also holds every one of them up in a bubble on the smallest phone.
 
 Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, prices or clues, and `play.py` after touching anything on screen.
 
@@ -84,7 +86,7 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 
 - **Mixing.** Tap two things, or hold one for 210 ms and drag it. A hit gives coins that grow with the streak. A miss costs each customer one point of patience and gives a clue.
 - **Clues.** First the family the thing reacts with (`S.clue`). After two misses inside that family, also the first letter (`S.hint`). When the answer is the thing itself the clue says "another one just like it" instead of a letter. A clue shows the family's picture, which is the first thing found in it, and players take the picture for the answer. So when that thing is wrong (`wrong`) the picture is struck out and the clue says "Air will not do". While a thing is held, everything its clue could mean is yellow on the shelf (`could`), and a mix that follows a clue is answered about that clue. This is what keeps 224 things playable.
-- **Less scrolling.** The arrow beside the families folds the shop away (`fold` in `game.js`, class `fold`): the shelf gets the screen, the customers look in at the top, a white bubble means a request nobody has read, and the first tap on them reads it out in the tray. Keep, under the thing you hold, leaves it in the tray so that every tap tries another thing with it, and what was tried with it already sinks below the line. After a miss both things stay faintly in the tray and can be picked up there. Nothing on the shelf moves between two taps, only when Keep is pressed.
+- **Less scrolling.** The arrow beside the families folds the shop away (`fold` in `game.js`, class `fold`): the shelf gets the screen, the customers look in at the top, a white bubble means a request nobody has read, and the first tap on them reads it out in the tray. Keep, under the thing you hold, leaves it in the tray so that every tap tries another thing with it, and what was tried with it already sinks below the line. After a miss both things stay faintly in the tray and can be picked up there. Nothing on the shelf moves between two taps, only when Keep is pressed. A screen under 600 px in height starts folded once there are 24 things, until somebody has touched the arrow.
 - **How hard a request is.** Counted in exact mixes from the shelf (`reach`): 0, 1 or 2, never more. The first three sales ask only for what is on the shelf, then up to one mix away, and up to two once there are 24 things. At most one or two of the three customers need something that is not on the shelf. From the twentieth sale some ask for two tags at once (`v.also`, `ALSO`) and pay double.
 - **Customers.** Three at a time. Each has a tag such as `warm`, and any thing with that tag works. First sale of a thing pays double, repeats pay less. Each villager loves one tag (double) and hates one (half). The game reveals that only after a sale that shows it.
 - **A wrong thing is put back.** Offer somebody something they do not want, and your hand is empty again, also when you had pressed Keep or it had just been mixed. What they answered stays in the tray. Before, the next thing you picked up was mixed with the wrong one.
@@ -96,12 +98,14 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 - **Whoever has just been in stays away for a while** (`rest`), and an errand that cannot be done yet waits 14 sales and then says it another way (`more` in `ERRANDS`). One person used to come back 31 times in 200 customers with the same sentence.
 - **The stranger.** Riddles with one answer, from the ninth sale.
 - **Village events.** From the twelfth sale, one tag fetches double for seven sales (`EVENTS`).
-- **Crates.** Nine, always in the order of `CRATES`. Rumours give one working pair for coins, so nobody can get stuck.
+- **Crates.** Nine, always in the order of `CRATES`. Rumours give one working pair for coins, so nobody can get stuck. Every rumour makes the next one dearer, up to four times the price, and a discovery of your own brings it down again (`S.rum`, `S.told`).
+- **The counter can always be served.** One of the three at least wants something that is on the shelf (`must`). The bot counts how long nobody can be helped, and it is 0.
+- **A fourth value in a row of `AFTER`** and the table `EITHER` say which other tag will do as well, for a line where a sensible person hesitates between two.
 - **Ending.** The Philosopher's stone. The shop stays open afterwards.
 
-New lines are tested on somebody who has not seen them. Which of the 21 tags does this line want: 909 of 913 on the first guess. What would you hand over: 155 of 168. Everything that was missed has been rewritten since, or what the reader said has been put on the list.
+New lines are tested on somebody who has not seen them. Which of the 21 tags does this line want: 1,142 of 1,145 on the first guess. What would you hand over: 204 of 210. What was missed has been rewritten since.
 
-The bot's numbers, for comparison after a change: about 540 to 620 mixes for a full run, a hit rate that falls from about 53 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
+The bot's numbers, for comparison after a change: about 540 to 620 mixes for a full run, a hit rate that falls from about 55 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
 
 ## The hidden half (the biggest spoiler here)
 
@@ -136,7 +140,7 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - **An old shop** carries on. Whoever already has the telescope, the newspaper, the train or the robot keeps them. A nearly full shop from the version before still finds all 32, and nobody has to start again.
 - **The first look at the ruins** plays when Ragnar comes home with something (`ruins` in `yard.js`), and hangs in the book afterwards.
 - **The pit** (Spade). Hold to dig, let go when it rings. It is counted in spades, about a hand each, so that a road can lie two metres down. Every spade costs. Within `NEAR` it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), two of them behind a better tool. The hole stays as it was when you leave.
-- **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, which pays the first time. Otherwise it says how many belong and names a family.
+- **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, and each one pays once (`thought`). Otherwise it says how many belong and names a family.
 - **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
 - **The chain** (`BEHIND`). When the gate is open the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
 - **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience. A thing is not called finished while one of these is left (`stirs`) or the bench has not settled it (`puzzle` in `game.js`).
@@ -145,7 +149,7 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
 - `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
 
-The bot spends about 4,300 coins on the pit, 5,900 on the bench and 1,700 on the road, and has between 2,000 and 4,700 left at the end now that there are small jobs that pay. Before there was anything to spend it on it had 11,000. The spade turns up after 130 to 240 mixes.
+The bot spends about 4,400 coins on the pit, 7,000 on the bench and 1,700 on the road, and has between 2,500 and 9,000 left at the end. Before there was anything to spend it on it had 11,000. The spade turns up after 90 to 130 mixes.
 
 ## The other places
 
@@ -230,9 +234,13 @@ A thing is one line in `RAW`:
 
 **Nothing shows up by itself.** No timers that put anything on the screen, no notes over the shelf, no visitors walking through. What the game wants to say it says as an answer to a tap: in the tray, on a page, or as a yellow dot on a button at the bottom. Deeds are read at the top of the book (`S.seen.deeds` is how many have been read). The full screen is only for a crate, something dug up, worked out or carried home, something given back, and the end of a story. The only note left over the shelf says that the shop cannot be saved. `play.py calm` leaves a grown shop alone for half an hour and fails if anything moves.
 
+**Big moments queue** (`line` in `game.js`). While one of them is up it is deaf for 0.7 seconds, and for as long as somebody keeps tapping.
+
 **A big moment that has been paid for is owed.** `S.seen.due` is set when the hood, the body or the ending begins, and deleted when it is over (`over` in `stage.js`). A shop that is opened with something in it plays that first. The next moment that must not get lost goes the same way.
 
-The jokes are dry, short and told straight. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
+The jokes are told straight. How to write them is in `VOICE.md`. In short: a line is what a certain person would say, and the joke sits inside the sentence and not in a short one after it. No contrast lines of the "not X but Y" kind, no em dashes, no italics, no emoji.
+
+**Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them.
 
 ## Pictures
 
@@ -259,12 +267,14 @@ Sheets 3, 6 and 7 had hand repairs after cutting (a spark on the firework, gaps 
 - `localStorage`, key `mud-and-sundry`, written after every action.
 - Inside claude.ai it also saves to the artifact's database through `window.claude.use('db')`. Outside claude.ai that is undefined and is skipped.
 - **Raise `EDITION` in `engine.js` whenever a save changes shape.** A save from another edition is copied word for word before it is touched (`-copy1`, `-copy2`, the two latest). A save that cannot be opened is never written over: the page `stuck` says so and lets the player copy it, and it is kept under `-wont` if they start again.
-- `EDITION` is 5. `S.heard` and `S.said` are the lines that have been said, `S.jobs` the small jobs that are done. An older shop gets the lines of the first version marked as heard.
+- `EDITION` is 6. `S.heard` and `S.said` are the lines that have been said, `S.jobs` the small jobs that are done. An older shop gets the lines of the first version marked as heard.
 - `S.how` says how each thing came and after how many sales, `m12` for mixed after twelve. The letters are at `enter()` in `engine.js`. Every new way of finding things goes through `enter`.
 - `fix(S)` in `engine.js` upgrades old saves. Give every new field a default there. It also clears "already tried" marks for pairs that have become recipes.
 - Loaded icon sheets live in IndexedDB.
 - iPhones clear what a page has saved after about a week without a visit, unless it is on the home screen. Settings says so on an iPhone, and the game asks the browser to keep the data (`persist`).
 - Settings, Move your shop, copies a save as text and pastes it on another device.
+- An emptied shop is kept in `-copy1` and can be had back in Settings (`before`, `moveIn`). Emptying takes two taps with nearly a second between them. `save()` answers true when another window has a newer shop.
+- `S.seen.look`, `S.seen.grown`, `S.seen['full ' + place]` and `S.seen['idea ' + thing + n]` are small things that have been shown or paid.
 - `S.gone.log` remembers when the shop was left alone for more than five hours: from, to, and what was in the till.
 - `S.low`, `S.back`, `S.seen`, `S.nob`, `S.body`, `S.end`, `S.goose`, `S.cards` belong to the hidden half. `mud-and-sundry-before` remembers that a shop was emptied.
 

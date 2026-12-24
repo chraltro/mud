@@ -78,7 +78,7 @@ const ACROSS = {
 };
 
 // The stranger, once somebody has come out. He says this before he asks his riddle
-const KINLINES = ['You have been across the street. No. Do not tell me.', 'Was it angry? I would have been.', 'I keep meaning to go over. What does one bring?', 'How long is five minutes, would you say? I ask them all.', 'Is it warm in there, at least?'];
+const KINLINES = ['I see that you have been across the street. I would rather you did not tell me about it.', 'Was it angry? I believe I should have been, in its place.', 'I keep meaning to go over there. What does one bring?', 'How long would you say that five minutes is? I put the same question to all of them.', 'Is it at least warm in there?'];
 
 // All four on one quay
 const TOWALL = 'He has measured his rope. He says there is one thing he has always wanted to try.';
@@ -108,11 +108,11 @@ const STEP13 = {
   taken: [{ cls: 'black', text: 'You take it down. You fold it twice and put it in the book.', hold: 1200 }, { cls: 'black', text: 'Nobody will have to read it.', hold: 1500 }, { cls: 'black', text: 'You go up. Twelve.', hold: 1500, steps: 1 }]
 };
 Object.assign(LINES, { 'Two cups': [[S => S.table, 'There are six now.'], ...(LINES['Two cups'] || [])] });
-SUNDRY.push('He has been down to the quay. He says the black one has a better till than you.', 'He says he asked for one helper and somehow there are five. He counts them at night.');
+SUNDRY.push('He\'s been down to the quay, and the black one\'s got a better till, he says.', 'He\'s sure he only asked for one helper. At night you can hear him counting how many of you there are.');
 DEEDS.push(
-  ['Somewhere else', 'You let somebody tow your house away with you in it.', S => S.tow.length > 1, '*'],
-  ['Imported', 'You sold somebody a thing they had no word for.', S => S.seen.far, '*'],
-  ['Handshake', 'It does not show.', S => kin(S).includes('city'), '*'], ['Dry feet', 'You offered somebody a chair.', S => kin(S).includes('sea'), '*'], ['Bless you', 'You did not sneeze.', S => kin(S).includes('night'), '*'],
-  ['One too many', 'There was one more shape on the shelf than there should be. You touched it.', S => S.seen.extra, '*'], ['Six cups', 'He counted twice.', S => S.table, '*'], ['Two nails', 'You went down and came back up.', S => S.step13 === 1, '*'], ['Twelve', 'You took it down.', S => S.step13 === 2, '*']
+  ['Somewhere else', 'You let the captain tow your house away to somewhere else while you were still in it.', S => S.tow.length > 1, '*'],
+  ['Imported', 'You sold them a thing from so far away that they didn\'t have a word for it.', S => S.seen.far, '*'],
+  ['Handshake', 'You shook hands with Soot. It doesn\'t show on you at all.', S => kin(S).includes('city'), '*'], ['Dry feet', 'You pulled out a chair for Salt, who hadn\'t been asked to sit down in all those years.', S => kin(S).includes('sea'), '*'], ['Bless you', 'You managed not to sneeze in there, for Dust\'s sake.', S => kin(S).includes('night'), '*'],
+  ['One too many', 'You put your hand on a shape on the shelf that shouldn\'t have been there.', S => S.seen.extra, '*'], ['Six cups', 'He put out a cup for each of them before he had to sit down and count them all again.', S => S.table, '*'], ['Two nails', 'You went down and came back up.', S => S.step13 === 1, '*'], ['Twelve', 'You took it down.', S => S.step13 === 2, '*']
 );
 if (typeof module !== 'undefined') module.exports = { ACROSS, KINLINES, TOWALL, TABLE, STEP13, kin };
