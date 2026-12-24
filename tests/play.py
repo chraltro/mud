@@ -37,7 +37,7 @@ with sync_playwright() as p:
         c.close(); c = b.new_context(viewport={'width': 390, 'height': 760}, has_touch=True, is_mobile=True, service_workers='block'); g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.route(lambda u: u.split('?')[0] == url, lambda r: r.fulfill(body=page, content_type='text/html'))
     g.goto(url); g.wait_for_timeout(400)
     def ok(name, v): print('ok  ' if v else 'FAIL', name, '' if v else (errs, g.evaluate("[document.querySelector('#psay2')&&document.querySelector('#psay2').textContent,document.querySelector('#wsay')&&document.querySelector('#wsay').textContent,window.__game&&__game.S.paper&&JSON.stringify([__game.S.paper.b,__game.S.paper.h]).slice(0,600)]"))); assert v, name
-    def gone(): g.evaluate("async()=>{const r=document.querySelector('#reveal');for(let i=0;i<40&&r.className;i++){r.click();await new Promise(k=>setTimeout(k,60))}}") # a big page does not close on a tap that was meant for the shop
+    def gone(): g.evaluate("async()=>{const r=document.querySelector('#reveal');for(let i=0;i<12&&r.className;i++){r.click();if(r.className)await new Promise(k=>setTimeout(k,320))}}") # a big page does not close on a tap that was meant for the shop
     ok('shutters are down', g.evaluate("!document.querySelector('#shut').hidden")); g.tap('#shut'); g.wait_for_timeout(1300); ok('shop opens', g.evaluate("document.querySelector('#shut').hidden&&!!__game.S.seen.open"))
     def requests():
         # a small job: what they say with empty hands, after a wrong thing, and when they get it. And a story that goes on after it has ended
@@ -569,6 +569,31 @@ with sync_playwright() as p:
             ev("__game.pit.down()"); wait(400); r += [x + ' in the hole' for x in ev(IN, ['#phold', '#pup', '#deep', '#pcoin', '#psay'])]; ev("__game.pit.up()"); wait(350); ev("__game.show('boat')"); wait(400); r += [x + ' on a page' for x in ev(IN, ['#x', '#st'])]; ev('__game.hide()'); wait(350)
             ev("__game.scene([{cam:[.46,.61,3.3],text:'Nothing comes off.'}])"); wait(300); r += [x + ' in a scene' for x in ev(IN, ['#scene p'])]; wait(300); ev(SKIP, ''); print('       ', r) if r else None; ok(f'everything in its place, {w} by {h}', not r)
         size(844, 390); ev("localStorage.removeItem('mud-and-sundry')"); q.goto('about:blank'); q.goto(url); wait(900); ok('the shutters can be opened on their side', not ev(IN, ['#shut .openup', '#shut .note'])); c.close()
+    def twice():
+        # what went wrong when somebody tapped twice, had the game open for a long time, or went back on what they had done
+        ev = g.evaluate; wait = g.wait_for_timeout; body = lambda: ev("document.querySelector('#body').textContent")
+        def shop(n, js=''): ev("([n,js])=>{const s=newGame();s.seen.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').slice(0,n).forEach(i=>s.got[i.id]=1);s.sales=30;s.coins=3000;new Function('S',js)(s);fix(s);newDeeds(s);s.seen.deeds=Object.keys(s.deeds).length;document.querySelector('#grid').textContent='';__game.reset();__game.load(s);__game.save()}", [n, js]); wait(250)
+        kinds = "Object.keys(__game.S.got).length"
+        shop(140); n = ev(kinds); g.tap('nav [data-open=more]'); wait(300); r = ev("(()=>{const b=document.querySelector('[data-reset]');b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]})()")
+        g.touchscreen.tap(*r); wait(80); ev("document.querySelector('[data-reset]').click()"); wait(200); ok('a double tap does not empty the shop', ev(kinds) == n and 'Tap again' in body())
+        if ev("!!document.querySelector('#fold,#knob')||1"): ev("localStorage.setItem('mud-and-sundry-fold','1')")
+        wait(1000); ev("document.querySelector('[data-reset]').click()"); wait(400); ok('two taps do', ev(kinds) == 4); ok('and the new shop is not folded away', ev("!document.querySelector('#app').classList.contains('fold')"))
+        if ev("!document.querySelector('#shut').hidden"): g.tap('#shut'); wait(1500)
+        g.tap('nav [data-open=more]'); wait(300); ok('the old one can be had back', ev("!!document.querySelector('[data-old]')")); ev("document.querySelector('[data-old]').click()"); wait(500); ok('with everything in it', ev(kinds) == n and ev("Object.keys(JSON.parse(localStorage.getItem('mud-and-sundry')).got).length") == n)
+        g.tap('nav [data-open=more]'); wait(300); ev("document.querySelector('[data-import]').click();document.querySelector('#pre').value='MUD'+btoa(JSON.stringify({...JSON.parse(JSON.stringify(__game.S)),ed:99}))"); ev("document.querySelector('[data-load]').click()"); wait(300); ok('a shop from a newer game says so', 'newer version' in body() and ev(kinds) == n)
+        ev("document.querySelector('#pre').value='MUD'+btoa(JSON.stringify({...newGame(),vis:[{},null,null]}))"); ev("document.querySelector('[data-load]').click()"); wait(300); ok('a broken one changes nothing', ev(kinds) == n and ev("Object.keys(JSON.parse(localStorage.getItem('mud-and-sundry')).got).length") == n); ev("document.querySelector('#x').click()"); wait(300)
+        # two big moments at once, with a hand that goes on tapping
+        ev("()=>{for(const n of ['Mud','Dust'])__game.reveal({id:n,title:'x',name:n,line:'y'})}"); name = "(document.querySelector('#reveal.on h2')||{}).textContent"
+        for _ in range(8): ev("document.querySelector('#reveal').click()"); wait(200)
+        ok('a hand that is still tapping closes nothing', ev(name) == 'Mud'); wait(800); ev("document.querySelector('#reveal').click()"); wait(100); ok('the second one waits its turn', ev(name) == 'Dust'); wait(800); ev("document.querySelector('#reveal').click()"); wait(100); ok('and then it is over', not ev(name))
+        # the road, the stranger, the last lost thing, the bench
+        r = ev("""()=>{const S=__game.S,go=Object.keys(TRIPS)[0],bad={road:0,two:0};S.got.Map=S.got.Spade=S.got.Museum=1;S.sales=60;S.folk[go].met=1;S.vis=[null,null,null];S.vis=[{p:go,tag:'warm',text:'x',back:'',left:9},null,null];S.vis[1]=visitor(S);S.vis[2]=visitor(S);const b=Object.keys(S.got).find(x=>!BY[x].tags.includes(PEOPLE.find(p=>p.id===go).hate));S.trip=null;const t=send(S,go,b);
+          for(let n=0;n<900;n++){if(S.vis.some(v=>v&&v.p===go))bad.road++;const i=n%3;S.vis[i]=null;S.last='';S.vis[i]=visitor(S);if(S.vis.filter(v=>v&&v.p==='stranger').length>1)bad.two++;}S.trip=null;return [t.type,bad.road,bad.two]}"""); ok('whoever is on the road is not in the shop as well', r[0] == 'gone' and r[1] == 0); ok('one stranger at a time', r[2] == 0)
+        shop(60, "const x=lostHere(S).find(x=>LOST[x][2]);S.got[x]=1;S.low.open=1;S.seen.x=x"); ev("document.querySelector('#fams [data-f=lost]').click()"); wait(200); a = ev("document.querySelectorAll('#grid .t').length"); ev("()=>{const S=__game.S;delete S.got[S.seen.x];__game.drawShelf()}"); wait(100); ok('no empty shelf when the last of a kind goes home', a == 1 and ev("document.querySelectorAll('#grid .t').length") == 60)
+        r = ev("""()=>{const S=__game.S;S.coins=5000;const x=Object.keys(BENCH).find(x=>BENCH[x].else&&BENCH[x].else.length>1&&BENCH[x].cost),B=BENCH[x];S.got[x]=1;S.got.Museum=1;if(B.needs)S.got[B.needs]=1;const l=B.else.map(e=>e[0].slice(0,3));l.flat().forEach(y=>S.got[y]=1);if(B.after)Object.keys(BENCH).forEach(y=>{if(y!==x)S.bench[y]=1});const c=[];for(const n of [0,1,0,1]){const a=S.coins,r=study(S,x,l[n]);c.push(r.type==='belief'?a-S.coins:r.type)}return [B.cost,c]}"""); ok('a wrong idea is worth something once', r[1] == [0, 0, r[0], r[0]])
+        # the page about the last thing
+        shop(60); ev("()=>{const W=PLACE.home.WIN;for(const k of BY[W].rec)k.split('+').forEach(x=>__game.S.got[x]=1);__game.drawShelf();window.__w=BY[W].rec[0].split('+')}"); wait(100); ev("()=>__w.forEach(x=>document.querySelector('.t[data-id=\"'+x+'\"]').click())"); wait(300); g.tap('nav [data-open=more]'); wait(2500); ok('the last page does not push in over another one', 'Settings' in ev("document.querySelector('#st').textContent")); g.tap('#x'); wait(900); ok('it comes when you are free', ev("!!document.querySelector('#win')")); g.tap('#x'); wait(300)
+        ev("__game.show('book',PLACE.home.WIN)"); wait(200); g.locator('[data-win]').tap(); wait(200); ok('and can be opened again', ev("!!document.querySelector('#win')")); g.tap('#x'); wait(300)
     def update():
         # a new version is out, and the line goes when half of it has come. Whoever plays keeps a whole shop, the old one or the new
         st = {'two': 0, 'cut': None}; here_ = os.path.abspath(ROOT)
@@ -590,6 +615,7 @@ with sync_playwright() as p:
         st['cut'] = lambda p: True; q.reload(); q.wait_for_timeout(700); ok('and not the next time either', whole()); st['cut'] = None; q.reload(); q.wait_for_timeout(1500); ok('when the line is back the whole of it comes', whole() and q.evaluate("[...document.scripts].some(s=>s.src.endsWith('engine.js?v=two'))")); c.close(); sv.shutdown()
     if PART in AWAY: away(AWAY[PART])
     if PART in ('', 'small'): looks()
+    if PART in ('', 'twice'): twice()
     if PART in ('', 'thumb'): update(); wide()
     if PART in ('', 'calm'): calm()
     if PART in ('', 'shop'): upstairs(); page_()

@@ -57,12 +57,12 @@ $('body').addEventListener('click', e => {
     const x = lay, r = study(S, x, put); G.drawPurse(); if (r.type === 'poor') return snd.no(); G.save();
     if (r.type === 'new') { lay = null; put = []; G.hide(); G.drawFams(); G.drawShelf(r.item); G.reveal({ id: r.item, title: r.text, name: r.item, line: BY[r.item].line, then: () => { G.on.floor(); G.drawShelf(r.item); } }); return; }
     if (r.type === 'settled') { lay = null; put = []; G.hide(); G.reveal({ id: x, title: 'That is settled, then', name: x, line: r.text }); return; }
-    if (r.type === 'belief') { put = []; redraw('bench'); say2(r.text + (r.c ? ' People pay to come and see it.' : '')); r.c ? (snd.coin(), G.drawPurse()) : snd.no(); return; }
+    if (r.type === 'belief') { put = []; redraw('bench'); say2(r.text + (r.c ? ' Enough people come to look at it to pay for the table.' : '')); r.c ? (snd.coin(), G.drawPurse()) : snd.no(); return; }
     snd.miss(); redraw('bench'); say2(r.text + (r.fam ? ` You think of something ${FAM[r.fam][1]}.` : ''));
   }
   else if (q.send) { snd.pick('folk'); G.show('road', q.send); }
   else if (q.bag) {
-    const r = send(S, who, q.bag); if (r.type === 'hate') { snd.no(); G.save(); return say2(r.text); } if (r.type !== 'gone') return snd.no(); G.save(); snd.coin(); G.drawPurse(); G.hide(); G.on.floor(); G.msg(person(who).name, `${r.text} ${say('The {x} is in the bag.', q.bag)}`);
+    const r = send(S, who, q.bag); if (r.type === 'hate') { snd.no(); G.save(); return say2(r.text); } if (r.type !== 'gone') return snd.no(); G.save(); snd.coin(); G.draw(); G.hide(); G.on.floor(); G.msg(person(who).name, `${r.text} ${say('The {x} is in the bag.', q.bag)}`);
   }
   else if ('back' in q) {
     const r = back(S); if (!r) return; G.save(); G.hide(); G.on.floor(); if (r.type === 'new' && r.who === 'ragnar') return ruins(() => brought({ ...r, text: 'He brought half a door. The other half would not come.' })); if (r.type === 'none') { snd.miss(); return G.reveal({ face: r.who, title: person(r.who).name, name: 'Came home with nothing', line: r.text }); }
@@ -106,7 +106,7 @@ function ends() { if (digging(G.S)) return; const b = $('phold'); if (nextGround
 function again() { if (hole(G.S)) { G.save(); P.classList.remove('on'); setTimeout(down, calm ? 0 : 260, true); } }
 function release() {
   if (!held) return; stop(); const S = G.S, r0 = ring(S), r = letGo(S); G.save(); draw();
-  if (r.type === 'new') { busy = 1; G.drawPurse(); buzz([20, 30, 60]); return setTimeout(() => { busy = 0; G.reveal({ id: r.item, title: PIT.got, name: r.item, line: BY[r.item].line, then: () => { draw(); psay(digging(S) ? 'It goes on further down.' : nextGround(S) ? 'That was all there was in this one.' : dry(S)); ends(); } }); }, calm ? 0 : 260); }
+  if (r.type === 'new') { busy = 1; G.drawPurse(); buzz([20, 30, 60]); return setTimeout(() => { busy = 0; G.reveal({ id: r.item, title: PIT.got, name: r.item, line: BY[r.item].line, then: () => { if (P.hidden) return G.drawShelf(r.item); draw(); psay(digging(S) ? 'It goes on further down.' : nextGround(S) ? 'That was all there was in this one.' : dry(S)); ends(); } }); }, calm ? 0 : 260); }
   psay(r0 > 0 ? next('near', PIT.near) : next('stop', PIT.stop));
 }
 P.addEventListener('pointerdown', e => { if (e.target.closest('#pup') || (e.target.closest('#pbox') && !e.target.closest('#phold'))) return; e.preventDefault(); press(); });

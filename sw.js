@@ -1,6 +1,6 @@
 // Offline support. Online you always get the newest files; offline you get the last ones seen.
 const CACHE = 'mud-v5';
-const CODE = ['view.css?v=b10d6df5', 'stage.css?v=43c211fc', 'places.css?v=65c50584', 'yard.css?v=baa7d219', 'works.css?v=b5fac217', 'street.css?v=f1039d0a', 'paper.css?v=337e769a', 'wide.css?v=e8aba61b', 'data.js?v=aa2a1dba', 'below.js?v=25ade860', 'places.js?v=dfbc6dd4', 'kin.js?v=92675c79', 'finds.js?v=ed382ec7', 'asks.js?v=17e7bff3', 'engine.js?v=ef35e843', 'art.js?v=2510a90f', 'view.js?v=a8c46eff', 'game.js?v=490caa94', 'stage.js?v=85e1c872', 'roam.js?v=d6d40742', 'yard.js?v=00cffe7a', 'works.js?v=906b3d5e', 'street.js?v=d4e5fa77', 'paper.js?v=b91cf1ab']; // written by tools/stamp.js
+const CODE = ['view.css?v=b10d6df5', 'stage.css?v=43c211fc', 'places.css?v=65c50584', 'yard.css?v=baa7d219', 'works.css?v=b5fac217', 'street.css?v=f1039d0a', 'paper.css?v=337e769a', 'wide.css?v=e8aba61b', 'data.js?v=aa2a1dba', 'below.js?v=25ade860', 'places.js?v=dfbc6dd4', 'kin.js?v=92675c79', 'finds.js?v=ed382ec7', 'asks.js?v=17e7bff3', 'engine.js?v=7b14b55d', 'art.js?v=2510a90f', 'view.js?v=a8c46eff', 'game.js?v=eb2528a1', 'stage.js?v=85e1c872', 'roam.js?v=d6d40742', 'yard.js?v=0da84322', 'works.js?v=906b3d5e', 'street.js?v=d4e5fa77', 'paper.js?v=b91cf1ab']; // written by tools/stamp.js
 const FILES = ['manifest.webmanifest',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),
   'icons/faces.webp', 'icons/figures.webp', 'icons/finds.webp', 'icons/grown.webp', 'scenes/bench.webp', 'scenes/ground.webp', 'scenes/ruins.webp', 'scenes/shutter.webp', 'scenes/cellar.webp', 'scenes/finale.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
@@ -77,7 +77,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const slow = new Promise(done => setTimeout(done, WAIT));
     const res = await Promise.race([net.catch(() => null), slow]);
-    if (res && res.status < 500) return res;
+    if (res && (res.ok || res.type === 'opaqueredirect')) return res; // a server that is just being changed answers 404 for a moment
     return (await saved(req)) || net;
   })());
 });

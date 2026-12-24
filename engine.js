@@ -106,7 +106,7 @@ function visitor(S, who, tag) {
   const most = S.sales < 3 ? 0 : count(S) < 24 ? 1 : 2, ok = t => WANTS[t] && (must ? own : most > 1 ? near : one)[t]; // easy at first: what is on the shelf, then one mix away, then two
   const abed = (P.POSTS || []).filter(q => q.bad && post(S, q.id) === 'down').map(q => q.who); // their lamp is out and nothing has gone wrong yet
   const busy = inn.some(v => v.any && !v.job); // somebody already wants one particular thing
-  const free = PEOPLE.filter(p => p.at === S.place && (p.from || 0) <= S.sales && !abed.includes(p.id) && !inn.some(v => v.p === p.id) && S.last !== p.id && !BOATS.lying(S).includes(p.id));
+  const free = PEOPLE.filter(p => p.at === S.place && (p.from || 0) <= S.sales && !abed.includes(p.id) && !inn.some(v => v.p === p.id) && S.last !== p.id && !(S.trip && S.trip.who === p.id) && !BOATS.lying(S).includes(p.id));
   let text, back, or;
   if (!who && S.last !== 'stranger' && !inn.some(v => v.p === 'stranger')) {
     const w = wish(S); if (w && Math.random() < .3) { S.folk.stranger.met = 1; return { p: 'stranger', tag: '', back: '', left: FULL + 9, ...w }; }
@@ -122,7 +122,7 @@ function visitor(S, who, tag) {
   }
   // somebody who needs exactly what opens the pit, the bench or the road, as soon as it is one mix away
   if (!who && (yardOpen() || !home(S)) && !busy && !must) {
-    const n = ERRANDS.findIndex((e, i) => !S.seen['errand' + i] && !(S.seen['later' + i] > S.turn) && PEOPLE.some(p => p.id === e.p && p.at === S.place) && far[e.want] < (home(S) ? 2 : 3) && !S.got[e.want] && e.when(S) && S.last !== e.p && !abed.includes(e.p) && !inn.some(v => v.p === e.p)); if (n >= 0 && Math.random() < .5) { S.folk[ERRANDS[n].p].met = 1; return { p: ERRANDS[n].p, tag: '', any: [ERRANDS[n].want], errand: n, text: unsaid(S, [ERRANDS[n].text, ...ERRANDS[n].more || []]), back: '', left: FULL + 5 }; }
+    const n = ERRANDS.findIndex((e, i) => !S.seen['errand' + i] && !(S.seen['later' + i] > S.turn) && PEOPLE.some(p => p.id === e.p && p.at === S.place) && far[e.want] < (home(S) ? 2 : 3) && !S.got[e.want] && e.when(S) && S.last !== e.p && !abed.includes(e.p) && !(S.trip && S.trip.who === e.p) && !inn.some(v => v.p === e.p)); if (n >= 0 && Math.random() < .5) { S.folk[ERRANDS[n].p].met = 1; return { p: ERRANDS[n].p, tag: '', any: [ERRANDS[n].want], errand: n, text: unsaid(S, [ERRANDS[n].text, ...ERRANDS[n].more || []]), back: '', left: FULL + 5 }; }
   }
   // somebody who comes seldom, and is not quite like the others
   const Q = P.RARE; if (!who && Q && S.sales >= Q.from && (S.rare || 0) <= S.sales && !busy && Q.any.some(x => S.got[x]) && Math.random() < .12) {
@@ -133,7 +133,7 @@ function visitor(S, who, tag) {
     const g = P.GUESTS.filter(([p, t]) => S.folk[p] && S.folk[p].met && ok(t) && S.last !== p && !inn.some(v => v.p === p || v.tag === t)); if (g.length) { const [p, t, x] = pick(g); return { p, tag: t, text: x, back: '', left: FULL + 3 }; }
   }
   // now and then the stranger, with a riddle about something on the shelf or one mix away
-  if (!who && S.sales >= 9 && S.last !== 'stranger' && !inn.some(v => v.want) && Math.random() < .16) {
+  if (!who && S.sales >= 9 && S.last !== 'stranger' && !inn.some(v => v.want || v.p === 'stranger') && Math.random() < .16) {
     const one = {}; openMixes(S).forEach(k => one[R[k]] = 1);
     const q = Object.keys(RIDDLES).filter(x => BY[x].at === S.place && !S.asked[x] && (S.got[x] || one[x] && !must));
     if (q.length) { const x = pick(q); S.asked[x] = 1; S.folk.stranger.met = 1; return { p: 'stranger', tag: '', want: x, text: (kin(S).length && !S.table && Math.random() < .4 ? pick(KINLINES) + ' ' : '') + RIDDLES[x], back: '', left: FULL + 5 }; }
@@ -424,10 +424,11 @@ function letGo(S) { const P = S.pit, h = P.hole.find(h => !h.gone && Math.abs(h.
 // In the city the bench is a page out of the manual, and it wants one thing out of each of three groups
 const topics = S => here(S).BENCH || (home(S) ? BENCH : {}), onBench = S => Object.keys(topics(S)).filter(x => S.got[x] && S.bench[x] !== 1), knows = (S, x) => { const B = topics(S)[x]; return (!B.needs || !!S.got[B.needs]) && (!B.after || B.after(S)); };
 const benchOpen = S => home(S) ? yard(S) && !!S.got.Museum : !!here(S).BENCH;
+const thought = (S, x, n) => { const k = 'idea ' + x + n, had = S.seen[k] || S.bench[x] === 'e' + n; S.seen[k] = 1; return had; }; // each wrong idea is worth something once, also when you go back to it
 function page(S, x, three) { // three things against a page with holes in it
   const B = topics(S)[x], P = here(S); S.t = Date.now(); if (!knows(S, x)) return { type: 'wait', text: B.wait && S.got[B.needs] ? B.wait : pick(P.NOTYET) }; if (S.coins < B.cost) return { type: 'poor' }; S.coins -= B.cost;
   const ok = B.groups.map(g => three.findIndex(y => g.includes(y))), hits = ok.filter(n => n >= 0).length; if (hits === 3) { S.bench[x] = 1; return { type: 'new', item: B.make, text: B.done, ...gain(S, B.make, 'r') }; }
-  const n = B.else.findIndex(e => e[0].every(g => ok[g] >= 0) && three.some((y, i) => !ok.includes(i) && e[1].includes(y))); if (n >= 0) { const again = S.bench[x] === 'e' + n; S.bench[x] = 'e' + n; if (!again) S.coins += B.cost; return { type: 'belief', text: B.else[n][2], c: again ? 0 : B.cost, ok }; }
+  const n = B.else.findIndex(e => e[0].every(g => ok[g] >= 0) && three.some((y, i) => !ok.includes(i) && e[1].includes(y))); if (n >= 0) { const again = thought(S, x, n); S.bench[x] = 'e' + n; if (!again) S.coins += B.cost; return { type: 'belief', text: B.else[n][2], c: again ? 0 : B.cost, ok }; }
   const g = B.groups.find((g, i) => ok[i] < 0), t = g.find(y => S.got[y]) || g[0]; return { type: 'no', hits, text: P.HITS[hits], fam: BY[t].fam, ok };
 }
 // three: what you put beside it
@@ -435,7 +436,7 @@ function study(S, x, three) {
   if (!home(S)) return page(S, x, three); const B = BENCH[x]; S.t = Date.now(); if (!knows(S, x)) return { type: 'wait', text: pick(NOTYET) }; if (S.coins < B.cost) return { type: 'poor' }; S.coins -= B.cost;
   if (B.settle) { S.bench[x] = 1; const glow = three.filter(y => B.shine.includes(y)).length >= 2; if (glow) S.seen.glow = 1; return { type: 'settled', text: glow ? B.glow : B.settle }; }
   const hits = three.filter(y => B.right.includes(y)); if (hits.length === 3) { S.bench[x] = 1; return { type: 'new', item: B.make, text: B.done, ...gain(S, B.make, 'r') }; }
-  const n = B.else.findIndex(e => three.every(y => e[0].includes(y))); if (n >= 0) { const again = S.bench[x] === 'e' + n; S.bench[x] = 'e' + n; S.seen.wrong = 1; if (!again) S.coins += B.cost; return { type: 'belief', text: B.else[n][1], c: again ? 0 : B.cost }; } // people pay to see it
+  const n = B.else.findIndex(e => three.every(y => e[0].includes(y))); if (n >= 0) { const again = thought(S, x, n); S.bench[x] = 'e' + n; S.seen.wrong = 1; if (!again) S.coins += B.cost; return { type: 'belief', text: B.else[n][1], c: again ? 0 : B.cost }; } // people pay to see it
   const more = B.right.find(y => S.got[y] && !three.includes(y)); return { type: 'no', hits: hits.length, text: HITS[hits.length], fam: more && BY[more].fam };
 }
 
@@ -443,7 +444,7 @@ const goers = S => Object.keys(TRIPS).filter(p => S.folk[p].met && !S.got[TRIPS[
 function send(S, who, id) {
   const T = TRIPS[who], p = PEOPLE.find(q => q.id === who), t = BY[id].tags; S.t = Date.now(); if (S.trip) return { type: 'out' };
   if (t.includes(p.hate)) { S.folk[who].hate = 1; return { type: 'hate', text: ROAD.hate.replace('{who}', p.name) }; } if (S.coins < T.cost) return { type: 'poor' };
-  S.coins -= T.cost; const love = t.includes(p.love); if (love) S.folk[who].love = 1; S.trip = { who, id, left: love ? LONG / 2 : LONG }; return { type: 'gone', text: T.go };
+  S.coins -= T.cost; const love = t.includes(p.love); if (love) S.folk[who].love = 1; S.trip = { who, id, left: love ? LONG / 2 : LONG }; S.vis.forEach((v, i) => { if (v && v.p === who) { S.vis[i] = null; S.vis[i] = visitor(S); } }); return { type: 'gone', text: T.go }; // nobody is in two places at once
 }
 function back(S) {
   const t = S.trip; if (!t || t.left > 0) return null; const T = TRIPS[t.who]; S.trip = null; S.t = Date.now();
