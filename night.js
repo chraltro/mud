@@ -20,7 +20,7 @@ FAM: {
 },
 CRATES: [
   ["Night shift",30,"Came aboard by itself with a lunch box, and asked where it was to sit."],
-  ["Child",90,"Kicks. Has asked eleven times if we are there yet."],
+  ["Child",90,"Kicks. Has asked the captain eleven times if he is the relief."],
   ["Woods",190,"Bigger inside. Something in there has just stepped on a twig."],
   ["Once upon a time",330,"The captain sat down to look inside. He has asked not to be disturbed."],
   ["Fridge",480,"From the city. It came unplugged in the hold and has not noticed. The captain keeps opening it to see if the light goes off."],
@@ -96,13 +96,13 @@ Monster|n_fright|#4f8a5a|#2c4a3a|scary,trouble|Under the bed+Dark,Under the bed+
 Torch|n_light|#d8443a|#ffe08a|light,safe|Lamplight+Pitch dark,Lamplight+Blackout,Blackout+Father,Blackout+Night watchman|The batteries are in the other torch.|a red metal pocket torch with a wide yellow beam
 Bedtime story|n_sleep|#c9452f|#f3e6c0|sleep,write,safe|Bed+Once upon a time,Child+Once upon a time,Father+Once upon a time,Child+Good book,Father+Good book,Mother+Good book,Father+Child,Grandfather+Child,Not tired+Once upon a time,Grandfather+Once upon a time,Once upon a time+Rocking chair|You may not skip a page. It is noticed.|a red picture book lying open on a small blue cushion
 Just one more|n_sleep|#e8a23a|#c9452f|sleep,wake|Bedtime story+Bedtime story,Child+Bedtime story,Little brother+Bedtime story,Bedtime story+Not tired,Bedtime story+Insomnia,Good book+Good book,Good book+Bed,Once upon a time+Once upon a time,Midnight snack+Midnight snack,Good book+Night light,Insomnia+Once upon a time,Good book+Insomnia,Good book+Not tired,Good book+Torch|It has never once been one.|a wobbly tower of nine picture books in red, blue and yellow with a tiny hand on top
-Insomnia|n_sleep|#5d6b8f|#f3ecdc|wake,trouble|Bed+Creak,Bed+Heartbeat,Bed+Worry,Sleep+Worry,Bed+Moonlight,Sleep+Mosquito,Bed+Not tired,Bed+Snoring,Bed+Howl,Sleep+Creak,Sleep+Big secret,Creak+Nightmare,Mother+Baby,Sleep+Not tired|If you fall asleep now you get four hours. Now three.|a man lying flat in bed with huge round open eyes, blanket up to his chin
+Insomnia|n_sleep|#5d6b8f|#f3ecdc|wake,trouble|Bed+Creak,Bed+Heartbeat,Bed+Worry,Sleep+Worry,Bed+Moonlight,Sleep+Mosquito,Bed+Not tired,Bed+Snoring,Bed+Howl,Sleep+Creak,Sleep+Big secret,Creak+Nightmare,Mother+Baby,Sleep+Not tired|If you fall asleep now you get four hours. The relief may be here in three.|a man lying flat in bed with huge round open eyes, blanket up to his chin
 Nightmare|n_fright|#4a3a78|#e0543a|scary,wake,trouble|Dark+Sleep,Sleep+Monster,Sleep+Shadow,Sleep+Dark figure,Sleep+Ghost story,Sleep+Scream,Deep sleep+Scream,Child+Ghost story,Fear of the dark+Sleep,Scream+Bed|You ran as fast as you could. The floor was porridge.|a white pillow with a purple thundercloud above it and two orange eyes in the cloud
 Bunk bed|n_sleep|#c9853f|#3f6fb0|sleep|Bed+Bed,Bed+Little brother,Bed+Stairs|Whoever is on top is right.|a wooden bunk bed with a ladder and two blue blankets
 Extra step|n_fright|#a9703f|#2b2f45|trouble,scary|Stairs+Nightmare,Stairs+Blackout,Fuse+Stairs|There are fourteen. You have counted. There are fourteen.|a wooden staircase whose bottom step hangs loose in black air with a foot reaching for it
 Fridge|n_food|#eef2f4|#7fa9c0|eat,light||The only light in the house that waits for you.|a rounded white old refrigerator with the door open and yellow light coming out
 Growl|n_sound|#5a4a5a|#c9452f|scary,loud|Monster+Dark,Snoring+Monster,Black dog+Footsteps,Black dog+Prowler,Good dog+Prowler,Woods+Eyes in the dark|Either it is hungry or you are.|a dark open muzzle with white teeth and three rumbling red noise lines
-Ghost story|n_fright|#5a6a9a|#c9452f|scary,write|Dark+Bedtime story,Torch+Bedtime story,Bedtime story+Graveyard,Bedtime story+Phantom,Bedtime story+Bonfire,Bedtime story+Midnight,Once upon a time+Dark,Once upon a time+Graveyard,Good book+Phantom,Dark+Good book,Bedtime story+Nightmare,Bedtime story+Fear of the dark,Grandfather+Blackout|It happened to a friend of somebody's cousin.|an open dark blue book with a small white ghost rising out of its pages
+Ghost story|n_fright|#5a6a9a|#c9452f|scary,write|Dark+Bedtime story,Torch+Bedtime story,Bedtime story+Graveyard,Bedtime story+Phantom,Bedtime story+Bonfire,Bedtime story+Midnight,Once upon a time+Dark,Once upon a time+Graveyard,Good book+Phantom,Dark+Good book,Bedtime story+Nightmare,Bedtime story+Fear of the dark,Grandfather+Blackout|It begins with somebody who is only going down to the cellar for a moment.|an open dark blue book with a small white ghost rising out of its pages
 Shadow puppet|n_sleep|#ffcf5a|#2b2f55|pretty,quiet|Lamplight+Shadow,Shadow+Torch,Night light+Shadow,Shadow+Lantern,Lamplight+Tent,Lamplight+Blanket fort,Torch+Child,Wolf on the wall+Lamplight|A bird. A rabbit. That one you did not make.|two hands crossed at the thumbs casting a black bird shadow on a yellow circle
 Not tired|n_sleep|#f28c3a|#5d86c4|wake,loud,trouble|Child+Bed,Child+Insomnia,Child+Pyjamas,Child+Just one more,Child+Nap,Midnight+Child|Said with both eyes closed.|a child sitting upright in a tiny bed with arms crossed and heavy half-closed eyes
 Dust bunny|n_house|#a9a49c|#d9d2c4|pet,quiet|Under the bed+Lamplight,Under the bed+Torch,Under the bed+Lantern,Under the bed+Night light|Nobody feeds it. It grows.|a fluffy grey ball of dust with two long ears of lint
@@ -119,7 +119,7 @@ Whisper|n_sound|#b9c9dd|#5a6f9a|quiet|Bunk bed+Dark,Bunk bed+Big secret,Bunk bed
 Ceiling stars|n_light|#c6e86a|#2f3768|light,pretty,safe,sleep|Starry sky+Bed,Starry sky+Bunk bed,Starry sky+Child,Fairy lights+Bed|Whoever had this room before you put them up.|a dark blue bedroom ceiling corner with five pale green glowing plastic stars, one peeling off
 Wolf on the wall|n_fright|#2b2f45|#e9d9a8|scary|Shadow puppet+Growl,Shadow puppet+Nightmare,Shadow puppet+Fear of the dark,Shadow puppet+Werewolf|You have taken your hands away. It is still there.|a black wolf-shaped shadow with open jaws on a patch of flowered cream wallpaper
 Cottage|n_tale|#b9633a|#4f7a4a|shelter,warm,safe|Woods+Lit window,Woods+Lamplight,Woods+Old house,Woods+Once upon a time,Once upon a time+Old house,Bedtime story+Woods|Somebody sweeps the path. Nobody uses it.|a tiny crooked cottage with a mossy roof and smoke from the chimney between fir trees
-Midnight snack|n_food|#f0c04a|#c9704a|eat,wake|Fridge+Insomnia,Fridge+Midnight,Fridge+Not tired,Fridge+Footsteps,Fridge+Pyjamas,Fridge+Dark,Fridge+Pitch dark,Fridge+Child,Fridge+Sleep,Fridge+Night shift,Father+Fridge,Prowler+Fridge|Standing up it does not count.|a cold chicken leg and a wedge of cheese on a plate lit from one side
+Midnight snack|n_food|#f0c04a|#c9704a|eat,wake|Fridge+Insomnia,Fridge+Midnight,Fridge+Not tired,Fridge+Footsteps,Fridge+Pyjamas,Fridge+Dark,Fridge+Pitch dark,Fridge+Child,Fridge+Sleep,Fridge+Night shift,Father+Fridge,Prowler+Fridge|Eaten standing up, so that it counts as being on duty.|a cold chicken leg and a wedge of cheese on a plate lit from one side
 Sigh|n_sound|#c9d6e2|#8a98b0|quiet,sleep|Held breath+Lamplight,Held breath+Night light,Held breath+Held breath,Held breath+Mother,Empty chair+Silence|Nobody was in the room.|a small pale blue cloud of breath drifting out of an empty armchair
 Mouse|n_beast|#a9a098|#e9c9b0|pet,quiet|Attic+Rustle,Dust bunny+Rustle,Crumbs in bed+Rustle,Fridge+Rustle,Hole in the floor+Crumbs in bed|Weighs twenty grams. Walks like a removal man.|a small grey mouse with round ears holding a crumb
 Father|n_folk|#5f7fa8|#c98a4a|safe,loud|Prowler+Lamplight,Prowler+Torch,Slippers+Footsteps,Bedtime story+Snoring,Good book+Snoring|Shut his eyes on page three. You finished it for him.|a father with a brown beard and round glasses in a checked blue nightshirt
@@ -147,7 +147,7 @@ Moonlight|n_light|#dce6f4|#7f94c4|light,pretty,magic||Second-hand sunshine. Stil
 Imaginary friend|n_folk|#a9c9e6|#e8a23a|safe,pet,quiet|Child+Empty chair,Little brother+Empty chair,Empty chair+Trainee|Has his own chair at the table. Eats very little.|an empty small red chair with a paper party hat floating above it
 Bodyguard|n_sleep|#8a5a34|#c9a24a|safe,pet|Teddy bear+Monster,Teddy bear+Dark figure,Teddy bear+Under the bed,Teddy bear+Fear of the dark,Teddy bear+Dark,Teddy bear+Nightmare|Thirty centimetres tall. Nothing has ever got past him.|a brown teddy bear standing at attention with a wooden sword and a saucepan helmet
 Phantom|n_grave|#e9f0f6|#9ab0c8|scary,magic,quiet|Gravestone+Dark,Gravestone+Shadow,Gravestone+Sigh,Graveyard+Dark,Graveyard+Midnight,Old house+Sigh,Scream+Attic|Lived here first. Would like that noted.|a see-through pale blue lady-shaped mist with hollow dark eyes and trailing hem
-Lit window|n_light|#ffcf5a|#2f3768|light,wake|Lamplight+Insomnia,Lamplight+Old house,Lamplight+Cottage,Lamplight+Midnight,Dark+Old house,Old house+Night light|There is one in the shop across the water. The shop has been shut for years.|a single glowing yellow four-pane window in a dark blue wall
+Lit window|n_light|#ffcf5a|#2f3768|light,wake|Lamplight+Insomnia,Lamplight+Old house,Lamplight+Cottage,Lamplight+Midnight,Dark+Old house,Old house+Night light|Some nights there is one in the shop at the end of the quay. The lamp in there has no oil.|a single glowing yellow four-pane window in a dark blue wall
 Hole in the floor|n_house|#2b2622|#9a6a3c|scary,trouble|Loose floorboard+Loose floorboard,Loose floorboard+Footsteps,Loose floorboard+Cellar,Loose floorboard+Giant|You dropped a marble down it in March. You are still listening.|a jagged black hole in brown floorboards with splintered edges
 Black cat|n_beast|#1f1f2a|#e8c13a|pet,scary,quiet|Eyes in the dark+Lamplight,Eyes in the dark+Torch,Warm milk+Eyes in the dark,Crone+Warm milk|Crossed the road in front of you. Then came back to make sure.|a sleek black cat with yellow eyes and an arched back
 Sleepwalker|n_folk|#a9b9dd|#f3ecdc|travel,scary|Sleep+Footsteps,Sleep+Stairs,Sleep+Door ajar,Sleep+Moonlight,Pyjamas+Footsteps,Pyjamas+Stairs,Pyjamas+Woods|Do not speak to him. He is nearly there.|a man in a white nightshirt walking with his arms stretched out and eyes closed
@@ -178,7 +178,7 @@ Magic lamp|n_tale|#e3a82e|#5f86c9|magic,light,pretty|Lamplight+Spell,Lamplight+O
 Branch at the window|n_fright|#5a4a3a|#a9bcd0|scary,loud|Rustle+Lit window,Rustle+Knock,Long fingers+Lamplight,Long fingers+Torch,Face at the window+Lamplight|Father has said he will saw it off. He said so last year.|a bare crooked black branch scratching against a white-framed window
 Hoot|n_sound|#8a6a45|#3a4a6a|loud,scary,wake|Woods+Moonlight,Woods+Midnight,Woods+Small hours,Woods+Echo,Eyes in the dark+Echo|Who, it asks. It has asked everybody.|a round brown owl leaning out of a hole in a tree trunk, beak wide open, three curved noise lines
 Missing hour|n_hour|#5a6fa8|#c6e84a|scary,trouble|UFO+Sleep,UFO+Grandfather clock,UFO+Alarm clock,UFO+Midnight,Grandfather clock+Black hole,Alarm clock+Black hole|You left at eleven. It is a ten minute walk.|a round white clock face with one clean slice missing like a cake
-Astronomer|n_folk|#3b4f9a|#d9a02e|wake|Starry sky+Night watchman,Starry sky+Insomnia,Starry sky+Night shift,Outer space+Insomnia,Outer space+Night watchman|Has discovered eleven comets and lost four umbrellas.|a man in a long scarf and blue coat bent over a big brass telescope
+Astronomer|n_folk|#3b4f9a|#d9a02e|wake|Starry sky+Night watchman,Starry sky+Insomnia,Starry sky+Night shift,Outer space+Insomnia,Outer space+Night watchman|Has looked up every night since he was a boy. There has been a lamp in the way.|a man in a long scarf and blue coat bent over a big brass telescope
 Family secret|n_house|#7a4a5a|#c9a24a|trouble,quiet|Skeleton+Wardrobe,Big secret+Big secret,Big secret+Old photograph,Big secret+Grandfather,Big secret+Mother,Big secret+Attic,Big secret+Old house,Diary+Mother,Diary+Little brother,Whisper+Mother,Wardrobe+Skeleton key,Big secret+Wardrobe,Diary+Attic|Aunt Inger spent a year at sea. We say it was for the air.|a brown family portrait with one face carefully cut out of it
 Poltergeist|n_grave|#b9c9e0|#c9704a|trouble,loud,scary|Phantom+Old house,Phantom+Pillow fight,Phantom+Little brother,Phantom+Scream,Phantom+Not tired|Dead for a hundred years and still slamming doors.|a pale blue ghost throwing a plate, a spoon and a teapot in all directions
 Good dog|n_beast|#3a3540|#e8a23a|pet,safe,warm|Black dog+Bone,Black dog+Child,Black dog+Midnight snack,Black dog+Teddy bear,Black dog+Slippers,Black dog+Lamplight|Who is? He is.|a shaggy black dog lying on its back with its tongue out and paws in the air
@@ -207,7 +207,7 @@ Mist|n_tale|#d6e0e6|#8fa3a9|quiet,scary,pretty|Woods+Cold breath,Hill+Cold breat
 The other you|n_fright|#7a94b0|#2b2f45|scary,quiet|Hall mirror+Dark,Hall mirror+Midnight,Hall mirror+Held breath,Hall mirror+Spell,Hall mirror+Hall mirror|You turned off the lamp. He was a little late.|a gold mirror frame with a grey man inside who faces the wrong way
 Attic|n_house|#a9835a|#d9cba8|scary,shelter,quiet|Stairs+Stairs,Stairs+Cobweb,Stairs+Old house,Old house+Cobweb,Old house+Dust bunny|Everything you did not throw away is waiting up here.|a steep triangular attic room with wooden beams, one round window and a trunk
 Matchbox|n_light|#c9362f|#e9c46a|light,trouble,warm,hot|Blackout+Mother,Blackout+Cellar,Blackout+Lantern,Blackout+Night light|Three left. You are saving them for something.|a small red matchbox half open with wooden matches, one of them burning
-Alarm clock|n_sleep|#c9362f|#e9e4d6|loud,wake,trouble|Grandfather clock+Bed,Grandfather clock+Sleep,Grandfather clock+Deep sleep,Grandfather clock+Scream,Twelve strokes+Sleep|Everybody hates it. It is always right.|a red wind-up alarm clock with two bells, jumping with small legs
+Alarm clock|n_sleep|#c9362f|#e9e4d6|loud,wake,trouble|Grandfather clock+Bed,Grandfather clock+Sleep,Grandfather clock+Deep sleep,Grandfather clock+Scream,Twelve strokes+Sleep|It is set for six. When it rings, everybody looks at the door.|a red wind-up alarm clock with two bells, jumping with small legs
 Will-o'-the-wisp|n_light|#a9e6d0|#3f6a5a|light,scary,magic|Mist+Lantern,Mist+Torch,Mist+Lamplight|Follow me, it says. It does not say where.|a small floating blue-green flame with a sly face above dark water and reeds
 Keyhole|n_house|#d9a02e|#5a4632|quiet,trouble|Door ajar+Big secret,Door ajar+Whisper,Eye at the keyhole+Lamplight|The smallest window in the house.|a brass keyhole plate on dark wood with a thin beam of yellow light coming out
 Tent|n_sleep|#e8a23a|#4f8a5a|shelter,travel,sleep|Woods+Bed,Woods+Duvet,Woods+Blanket fort,Woods+Sleep|There is a stone under it. It will be under you.|a small orange tent with an open flap and a light glowing inside
@@ -232,7 +232,7 @@ Cradle|n_sleep|#c9a06a|#f3ecdc|sleep,safe|Baby+Bed,Baby+Sleep,Baby+Rocking chair
 Mosquito|n_beast|#5a5248|#c9362f|wake,trouble,loud|Tent+Woods,Tent+Insomnia,Tent+Sleep|One is a whole swarm if you are lying down.|a skinny long-legged mosquito with a red belly and a very long nose
 Milky Way|n_sky|#c9d0f0|#3b3f86|pretty,light|Starry sky+Starry sky,Starry sky+Warm milk,Outer space+Outer space,Outer space+Starry sky|Four hundred billion of them, and you left yours on in the hall.|a tilted spiral of white and pale blue stars like spilt milk on dark blue
 Old photograph|n_house|#c9b48f|#7a5f42|quiet,pretty|Attic+Grandfather,Attic+Family secret,Attic+Mother,The one at the back+Lamplight|Four sisters and a dog. The dog moved.|a brown old photograph with a scalloped white edge showing a stiff family of four
-Spider|n_beast|#3a3540|#8a6a4a|scary,pet,quiet|Cobweb+Dark,Cobweb+Lamplight,Cobweb+Torch,Cobweb+Rustle,Cobweb+Held breath|It is gone. That is worse.|a round black spider with long hairy legs and eight shiny eyes
+Spider|n_beast|#3a3540|#8a6a4a|scary,pet,quiet|Cobweb+Dark,Cobweb+Lamplight,Cobweb+Torch,Cobweb+Rustle,Cobweb+Held breath|It has the corner by the ceiling. You have the rest, for now.|a round black spider with long hairy legs and eight shiny eyes
 Blanket fort|n_sleep|#d8443a|#f3e6c0|safe,shelter,warm|Duvet+Little brother,Duvet+Armchair,Duvet+Duvet,Duvet+Torch,Duvet+Bunk bed,Duvet+Child,Tent+Child,Tent+Bed,Tent+Pillow|Passwords only. The password is password.|two wooden chairs with a red checked blanket draped over them and light glowing inside
 Broomstick|n_tale|#b98a4a|#6b4a2c|travel,magic|Crone+Dust bunny,Crone+Cobweb,Attic+Crone|Has never once been used on a floor.|a crooked witch's broomstick with a bundle of golden twigs, hovering
 Snooze|n_sleep|#7f9ad0|#c9362f|sleep,trouble|Alarm clock+Sleep,Alarm clock+Bed,Alarm clock+Duvet,Alarm clock+Pillow,Alarm clock+Just one more,Alarm clock+Alarm clock,Bed+Nap|Nine minutes. Nobody has ever explained why nine.|a hand reaching out from under a blue duvet and flattening a red alarm clock
@@ -251,7 +251,7 @@ Hour of the wolf|n_hour|#59618a|#ffd23c|scary,wake|Small hours+Growl,Small hours
 Darkest hour|n_hour|#0c0e20|#4a5596|scary,quiet|Small hours+Dark,Small hours+Pitch dark,Small hours+Dead silence,Small hours+Small hours,Hour of the wolf+Dark|There is supposed to be something just after it.|a black clock face with no hands at all and one tiny star far down
 Ghost train|n_fright|#9ac4c0|#2f3a4a|scary,travel,loud|Last train+Phantom,Last train+Skeleton,Last train+Mist,Last train+Graveyard|Stops here every night. There are no rails.|a see-through pale green steam locomotive with no wheels, floating
 Cocoa|n_food|#7a4a2c|#f3e6c0|warm,sleep,eat,heal|Warm milk+Marshmallow,Warm milk+Midnight snack,Warm milk+Bonfire|There is a skin on it, and you are very brave.|a red mug of brown cocoa with a blob of white cream and steam
-Skeleton|n_grave|#f3ecdc|#3a3f58|scary|Bone+Bone,Bone+Grave,Bone+Coffin,Bone+Wardrobe,Bone+Cellar|You have one on you at this moment.|a small grinning white skeleton with one hand raised in greeting
+Skeleton|n_grave|#f3ecdc|#3a3f58|scary|Bone+Bone,Bone+Grave,Bone+Coffin,Bone+Wardrobe,Bone+Cellar|Everybody in the street brings one to work.|a small grinning white skeleton with one hand raised in greeting
 Bonfire|n_light|#f28c2e|#6b4226|warm,light,safe,hot|Matchbox+Woods,Matchbox+Tent,Tent+Cold feet|Everybody has a stick, and an opinion.|a small crackling orange campfire of crossed logs ringed by grey stones
 Night nurse|n_folk|#f7f9fb|#4f8ac0|heal,safe,wake|Night shift+Baby,Night shift+Mother,Night shift+Warm milk|Comes in at four to ask if you are lying comfortably. Then you have to begin again.|a nurse in a white cap and blue cape holding a small lantern
 Morning star|n_sky|#fff0b0|#6a7fd0|light,pretty|Planet+Small hours,Planet+Darkest hour,Starry sky+Darkest hour,Starry sky+Hope|The last one up. Somebody has to be.|one bright white-gold star low over a dark blue rooftop with a pale edge of sky
@@ -279,7 +279,7 @@ Blackout curtain|n_watch|#23264a|#6a5aa0|sleep,quiet|Dark+Lit window,Lit window+
 Fuse|n_watch|#e9e2cf|#b5762a|trouble|Blackout+Night shift,Blackout+Old house,Blackout+Fairy lights|Somebody went down to look at it the first evening. He is bound to be up soon.|a white porcelain fuse with brass ends and a burnt brown mark across the middle
 Fire alarm|n_watch|#c23b34|#d9b04a|loud,wake,scary|Alarm clock+Bonfire,Alarm clock+Matchbox,Bonfire+Scream,Bonfire+Twelve strokes|It goes off by itself when anything is wrong. It has never gone off, so nothing has been.|a round red wall bell with a small hammer beside it, dust on the top
 The beep|n_watch|#dfe6ee|#c23b34|trouble,wake|Fire alarm+Silence,Attic+Fire alarm,Fire alarm+Insomnia,Fire alarm+Small hours|Once a minute, somewhere in the house. They have had the floor up twice.|a small round white ceiling box with one tiny red lamp and three thin arcs of sound
-Wall of lamps|n_watch|#3a4a5a|#7fe08a|light,trouble|Fairy lights+Night shift,Fairy lights+Night watchman,Fairy lights+Shift plan,Fairy lights+Uniform|All of them came on at once. He has one pencil.|a wide grey steel panel with four straight rows of small round glass lamps and an empty office chair in front of it
+Wall of lamps|n_watch|#3a4a5a|#7fe08a|light,trouble|Fairy lights+Night shift,Fairy lights+Night watchman,Fairy lights+Shift plan,Fairy lights+Uniform|One of them is on. He has moved his chair a little closer.|a wide grey steel panel with four straight rows of small round glass lamps and an empty office chair in front of it
 Countdown|n_watch|#c23b34|#ffcf5a|loud,trouble,wake|Night shift+Sheep number 412,Alarm clock+Sheep number 412,Held breath+Twelve strokes,Alarm clock+Held breath|The night shift counts them the other way, so as not to fall asleep. Nobody knows what comes after one.|a brass kitchen timer with one red hand almost back at the top, three sheep jumping backwards round its rim
 Crossword|n_watch|#efe2c4|#23264a|write,wake,trouble|Good book+Small hours,Insomnia+Shift book,Good book+Worry,Shift book+Small hours|Three generations on it, and one clue left. Who minds the shop, six letters. Nobody can get it.|a folded yellowed newspaper square with a black and white crossword grid, no letters, a chewed pencil stub on top
 The ward|n_watch|#cfe3dc|#7aa89a|heal,safe|Bunk bed+Night nurse,Bed+Night nurse,Night nurse+Night nurse,Night nurse+Old house|Twelve beds, and she tucks in all twelve. Two of them have somebody in them.|a row of small white iron beds with folded pale green blankets, seen from the side, one lamp above
@@ -355,7 +355,7 @@ STORIES: {
   ], end: 'She saw the whole night. At seven she lay with her ear in the porridge. She says she was listening to it.' },
   arvid: { steps: [
     ['I look after the whole street from ten to six. Nobody looks after me. I need somebody. They need not be big.', ['Night watchman', 'Imaginary friend', 'Father', 'Teddy bear', 'Mother', 'Bodyguard', 'Good dog']],
-    ['Now nothing happens at all. I have written nothing in the book for nineteen years. I need a burglar. A small one.', ['Prowler']],
+    ['Now nothing happens at all. I have written "nothing" in the book for nineteen years. I need a burglar. A small one.', ['Prowler']],
     ['The burglar is afraid of the dark too. We will go together, but neither of us will go first. We need somebody in front.', ["Will-o'-the-wisp", 'Black cat', 'Black dog', 'Little brother']]
   ], end: 'They do the rounds together now. Each of them says that it is for the other one\'s sake. The burglar has been given a whistle.' },
   gunnhild: { steps: [
@@ -416,17 +416,17 @@ STORIES: {
   einar: { steps: [
     ['I drive the last train. After me there is nothing, so I walk home. Fourteen kilometres. I would like a lift.', ['Ghost train', 'Broomstick', 'Giant']],
     ['The driver has to get home as well. He drives me, then I drive him. We want to lie down halfway, in a bed each.', ['Bunk bed', 'Tent', 'Cottage', 'Old house']],
-    ['People get off there now. They think it is a station. Then it needs a clock, so they can see how late I am.', ['Grandfather clock', 'Alarm clock', 'Twelve strokes']]
-  ], end: 'It is called Halfway now, and there is a bench. He still walks home, but only seven kilometres.' }
+    ['Halfway looks like a station now. If the relief ever stands there, they should see how late I am. It needs a clock.', ['Grandfather clock', 'Alarm clock', 'Twelve strokes']]
+  ], end: 'It is called Halfway now, and there is a bench for the relief. He still walks home, but only seven kilometres.' }
 },
 QUIP: {
   ebba: { 'Alarm clock': 'Can it sleep in my bed? It does not have to sleep.', Monster: 'Mine is blue. And nicer.', Baby: 'We have one of those at home. It was not my idea.', 'Not tired': 'That is what I have been saying.', Sandman: 'Tell him I have moved.', 'Warm milk': 'That is a trick.', Nap: 'I stopped doing that when I was little.', 'Midnight snack': 'Is this what you do when we have gone to bed?', 'Goodnight kiss': 'One more. That one did not work.' },
   arvid: { Dark: 'I have that already. I have all of it.', 'Night watchman': 'A colleague. Could he come with me? Could he go first?', Footsteps: 'Those are mine. Please say that those are mine.', Shadow: 'It has been following me. I have written a report.', 'Coat on a chair': 'I arrested one of those in March.', Fridge: 'That is where I take my breaks.', 'Door ajar': 'The shop at the end of the quay stands like that all night. I check it from here.', Prowler: 'Ask him if he is dangerous. I will be behind you.', 'Good dog': 'He can have my badge.', Morning: 'I clap, every time. I am usually the only one.' },
   gunnhild: { 'Once upon a time': 'It was a Monday. I have never told the children.', Scream: 'A little more from the stomach.', 'Good book': 'Is anybody eaten in it?', Ogre: 'Elbows off the table. The children are looking.', Crone: 'I do that one with my teeth out.', 'Night light': 'Whose side are you on?', 'Wolf on the wall': 'Lovely ears. Who is holding it?', 'Goodnight kiss': 'Yes, yes. First the part with the axe.' },
   grom: { 'Under the bed': 'That is my address. Has there been any post?', Monster: 'Where?', Child: 'Does it bite?', 'Dust bunny': 'That is Bjarne. Where did you find him?', 'Cold feet': 'I only wanted to warm them.', Slippers: 'I have thirteen of those. They come in by themselves.', Torch: 'You do not have to look at me like that.', 'Night light': 'Could you turn it a little. More. More. Off.', 'Teddy bear': 'He falls down to me sometimes. We do not say much.', 'Wardrobe monster': 'He has a whole cupboard to himself. With coats in it.' },
-  tove: { Scream: 'Room six. He is out of jam.', 'Night nurse': 'Are you here to relieve me? Say yes.', Baby: 'Ten past three. They always come at ten past three.', 'Full moon': 'Then I need three more beds and a net.', Zombie: 'That is Kjell from the day shift. Good morning, Kjell.', Snooze: 'Nine minutes? What do people do with them?', Coffin: 'We always check twice.', 'Black dog': 'He is lying outside room twelve tonight. I gave him a biscuit.', 'Goodnight kiss': 'It is not in the budget. I do about twenty a night.', Nap: 'Where did you get that? Who else knows?' },
+  tove: { Scream: 'Room six. He is out of jam.', 'Night nurse': 'Are you here to relieve me? Say yes.', Baby: 'Ten past three. They always come at ten past three.', 'Full moon': 'Then I need three more beds and a net.', Zombie: 'That is Kjell. He took an extra shift. Sit down, Kjell.', Snooze: 'Nine minutes? What do people do with them?', Coffin: 'We always check twice.', 'Black dog': 'He is lying outside room twelve tonight. I gave him a biscuit.', 'Goodnight kiss': 'It is not in the budget. I do about twenty a night.', Nap: 'Where did you get that? Who else knows?' },
   sverre: { Pillow: 'I have tried both sides.', Insomnia: 'No, thank you. I have one at home.', 'Alarm clock': 'I am always up before it. It has stopped trying.', Snoring: 'Listen to him. Listen to how good he is.', 'Warm milk': 'I have had sixteen litres.', Worry: 'That one usually comes at ten to four.', 'Grandfather clock': 'It said tick on Tuesday. I am still waiting for the other one.', 'Deep sleep': 'Could I just hold it for a moment?', 'Good book': 'I read it to the end. It was about a man who slept.', 'Sleeping beauty': 'A hundred years. What did she take?' },
-  mads: { 'First batch': 'Who got up before me?', Silence: 'Is something broken?', 'Dead silence': 'I whistle in the churchyard as well. Somebody down there knows the second part.', Baker: 'Good morning. Good evening. We say both, to be safe.', Midnight: 'Then I have two hours left. Good night.', Snooze: 'I tried it once. Six hundred people had no breakfast.', Blackbird: 'It starts at four. I would call that a lie-in.', 'Crumbs in bed': 'Caraway. I do not use caraway. Who is he?' },
+  mads: { 'First batch': 'Who got up before me?', Silence: 'Is something broken?', 'Dead silence': 'I whistle in the churchyard as well. Somebody down there knows the second part.', Baker: 'Good morning. Good evening. We say both, to be safe.', Midnight: 'Then I have two hours left. Good night.', Snooze: 'I tried it once. The whole street had breakfast for dinner.', Blackbird: 'It starts at four. I would call that a lie-in.', 'Crumbs in bed': 'Caraway. I do not use caraway. Who is he?' },
   ask: { Fairy: 'No.', 'Pitch dark': 'That is my room. How did you get into my room?', Howl: 'Finally somebody says it.', 'Fairy lights': 'Put those away. Somebody could see me.', 'Teddy bear': 'That is not mine. Where did you find him?', Mother: 'Did she see me? Was she angry? Is there dinner?', Gravestone: 'Nice lettering.', Diary: 'Give me that. How far did you get?', 'End of the world': 'Before or after Thursday? I am on duty.', Morning: 'It is all right. Do not tell anybody I said that.' },
   linnea: { 'Full moon': 'Could somebody move that?', 'Falling star': 'Four billion years on its way here, and then somebody wishes for a bicycle.', UFO: 'I have seen six of those. I do not write them down. It only leads to letters.', 'Big Bang': 'I missed it. I was cleaning the lens.', 'Black hole': 'I used to have an assistant. Do not stand there.', 'Ceiling stars': 'The Plough is upside down. Otherwise, good work.', 'Good dog': 'Is it going to look at me like that the whole time?', Morning: 'Who left that on?' },
   rolf: { Silence: 'Thank you.', Gravestone: 'I knew him. He never said much, but he waited until you had finished.', Gravedigger: 'Bend your knees. That is all I can teach you.', Zombie: 'We have talked about this, Arne.', Phantom: 'Are you not comfortable?', Bone: 'I will put it back before he notices.', 'Word in the dust': 'There is often one on the counter in the open shop. I always answer.', 'Hole in the floor': 'Good edges. Who is it for?' },
@@ -447,7 +447,7 @@ RARE: {
   yes: [
     'A whole row. Look at that. Somebody has been brushing.',
     'I only need the one. The others can stay in until I come back.',
-    'Upper left. I have been looking for an upper left since the old king died.',
+    'Upper left. I have been looking for an upper left since the lights went out.',
     'There. That did not hurt. It never hurts. Ask anybody.'
   ],
   no: [
@@ -484,22 +484,22 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
   // What people ask for at this hour
   WANTS: {
     scary: ['They yawned at the horrible part. I need something more horrible.', 'I have to cross the churchyard. I want it to be afraid of me.', 'The burglar has started to say hello. Frighten him.', 'Nobody is afraid of the dark any more. Help it along a little.', 'My cousin lies there with the lamp out, just to show us. Scare him a little.'],
-    sleep: ['My foot has fallen asleep. I would like to know how it did it.', 'I counted until the sheep asked if they could go home.', 'I have tried the bed from both ends. I would like to get some sleep.', 'There are sixty-one cracks in my ceiling. Let me sleep before I check.', 'I have been in bed since Monday. I would also like to sleep.'],
+    sleep: ['My foot has fallen asleep. I would like to know how it did it.', 'I have been let off for an hour. I want to be asleep before they change their minds.', 'I have tried the bed from both ends. I would like to get some sleep.', 'There are sixty-one cracks in my ceiling. Let me sleep before I check.', 'I have been in bed since Monday. I would also like to sleep.'],
     quiet: ['The baby has shut one eye. From now on, only quiet things.', 'My neighbours are dead, and they still complain about the noise.', 'He talks to himself all night, and he wants answers. Something quiet, please.', 'I can hear the fridge thinking. I would like something quieter.', 'My cuckoo clock has learned a second song. Something quiet, please.'],
-    heal: ['I have a temperature, and the wallpaper has started to move.', 'I found the bedpost with my little toe. It hurts all the way up.', 'I fell out of the top bunk. Somebody has to make it better.', 'I have lain on it wrong, and now my neck only goes to the left.', 'I sat up all night with a sick hedgehog. Now we are both ill.'],
+    heal: ['I have a temperature, and the wallpaper has started to move.', 'I have stood at the same window since I was twenty. Something has to be done about my knees.', 'I fell out of the top bunk. Somebody has to make it better.', 'I have lain on it wrong, and now my neck only goes to the left.', 'I sat up all night with a sick hedgehog. Now we are both ill.'],
     light: ['I am on guard tonight. I would like to see what I am guarding.', 'The matches are on the far side of the room. So is the breathing.', 'I brushed my teeth in the dark. It was not toothpaste. I need light.', 'I have been digging since ten, and I cannot read whose grave it is.', 'It has been dark here for some time. I miss the sight of my feet.'],
     warm: ['We share a duvet. He has it. I am freezing.', 'The stove went out at two. I have burned both chairs. I am still cold.', 'A dead man shook my hand. It has been cold ever since.', 'I have my break on a gravestone. It is nice there, but it is cold.', 'I put one foot out in the night. I cannot get it warm again.'],
-    safe: ['I am alone in the house. Somebody just flushed. Make me feel safe.', 'I looked under the bed, and somebody looked back. Keep me safe.', 'Mother has gone to a party. I said that was fine. It is not fine.', 'The duvet covers my head or my feet. I need something safer.', 'I would like to lie with my back to the door and feel safe.'],
+    safe: ['I am alone in the house. Somebody just flushed. Make me feel safe.', 'I looked under the bed, and somebody looked back. Keep me safe.', 'Mother is on duty until somebody comes. I said that was fine. I do not feel safe.', 'The duvet covers my head or my feet. I need something safer.', 'I would like to lie with my back to the door and feel safe.'],
     trouble: ['My neighbour says that he has slept. He says it every morning. Ruin it for him.', 'They said nine o\'clock and not a minute later. They will regret it.', 'My sister got the top bunk. I would like something to happen to it.', 'He told everybody how the story ends. I want him to have a bad night.', 'There is a dance in the churchyard. They forgot to ask me. Spoil it.'],
-    wake: ['I am on the gate tonight, and I keep dreaming that I am on the gate.', 'My husband is on until six, and so am I. One of us has to stay awake.', 'There is cake at midnight. I must not fall asleep before that.', 'Every time I shut my eyes somebody asks for my report. Keep me up.', 'Something comes at three. It always says I was asleep. Not tonight.', 'I am sitting with somebody tonight. I must not close my eyes.'],
+    wake: ['I am on the gate tonight, and I keep dreaming that I am on the gate.', 'My husband is on until six, and so am I. One of us has to stay awake.', 'The relief may come tonight. I will not be the one they find asleep.', 'Every time I shut my eyes somebody asks for my report. Keep me up.', 'Something comes at three. It always says I was asleep. Not tonight.', 'I am sitting with somebody tonight. I must not close my eyes.'],
     shelter: ['I went out in my pyjamas to look at the moon. The door fell shut.', 'I live under a bed. The new one has no legs. I need a roof.', 'My ghost says that it was there first. I need somewhere else to live.', 'It is raining on my pillow. I turned it over. It is raining on that side too.', 'There are owls in my bedroom. We have agreed that I am to move out.'],
-    magic: ['I rubbed a lamp all evening. Now it is clean. I want the other thing.', 'I left a tooth under the pillow. It is still a tooth. Magic, please.', 'They say anything can happen at midnight. I sat up. It became one.', 'I have tried nine wardrobes. All of them had a back. Magic, please.', 'I have kissed three toads. I would like something that works.'],
+    magic: ['I rubbed a lamp all evening. Now it is clean. I want the other thing.', 'I left a tooth under the pillow. It is still a tooth. Magic, please.', 'They say anything can happen at midnight. I sat up. It became one.', 'I have tried nine wardrobes. All of them had a back. Magic, please.', 'I wished for the relief, and opened my eyes, and it was Arvid. I need stronger magic.'],
     write: ['I need something to read aloud. She knows the other one by heart.', 'I finished my book, and it is still four minutes past two. Have you got another?', 'If I do not read something soon, I will start to think.', 'I have read the milk carton four times. Something to read, please.', 'I have read every gravestone we have. What else is there to read?'],
     pretty: ['We met in the dark. Now she wants to see where I live. Something nice.', 'The grave next to ours has roses now. I will not be beaten.', 'I work nights. I have seen nothing pretty since August.', 'A ghost has moved in, and she has taste. Something pretty, quickly.', 'I have looked at the same lid for as long as I have been dead. Something pretty, please.'],
     loud: ['I said boo. She said bless you. I need something louder.', 'Everybody here whispers. I would like to hear something properly.', 'He is only resting his eyes, he says, and the glasses ring. I would like to answer him.', 'Grandfather has sat quite still since Friday. I want something loud, to be sure.', 'There is something in the attic. I want to be the louder one.'],
     eat: ['My stomach growled, and the whole house went to look under the bed.', 'I shut my eyes and there were meatballs. Somebody shouted before I got to the first one.', 'I have brushed my teeth. I regret it. Is there any food?', 'I went down for a glass of water. We both know it was not water.', 'I have my lunch at three in the night. Everything is shut but you.'],
     pet: ['There is a dent at the end of my bed. I want something to lie in it.', 'I say good night, and nobody answers. I would like some company.', 'I leave the door ajar every night. So far nothing has moved in.', 'Everybody I know is on duty. I would like somebody to sit up with.', 'The cat went out when my mother was small. I think I can let something else in now.'],
-    travel: ['I do the same round every night, and it ends in the kitchen. I want to get further.', 'I have packed for the moon. Now I only need something to get me there.', 'I have to be home before it gets light. It is a long way.', 'I shut my eyes and was nearly there. Then somebody asked if I was asleep. Get me there.', 'He is under my window with a guitar again. Get me out the back.']
+    travel: ['I do the same round every night, and it ends in the kitchen. I want to get further.', 'Somebody ought to go and meet the relief. I could do it, if I had something to go in.', 'I have to be home before it gets light. It is a long way.', 'I shut my eyes and was nearly there. Then somebody asked if I was asleep. Get me there.', 'He is under my window with a guitar again. Get me out the back.']
   },
 
   // The second half of a picky request
@@ -554,8 +554,8 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
   // Things that happen to the whole quay for a while. [what, which things fetch double]
   EVENTS: [
     ["Something red went past the clock","loud","Real rocket"], ["It is coming over again","wake","Satellite"], ["Everybody is on the line","safe","Network"],
-    ['The moon is being washed', 'light'], ['Monsters on strike', 'scary'], ['No sheep this week', 'sleep'], ['New baby on every floor', 'quiet'], ['Frost on the pillow', 'warm'], ['Something on the stairs', 'safe'],
-    ['Nothing to report', 'trouble'], ['Comet tonight at four', 'wake'], ['Locked out in pyjamas', 'shelter'], ['Full moon on a Friday', 'magic'], ['The pencil has gone missing', 'write'], ['Ball until midnight', 'pretty'],
+    ['The moon is being washed', 'light'], ['One monster short tonight', 'scary'], ['No sheep this week', 'sleep'], ['New baby on every floor', 'quiet'], ['Frost on the pillow', 'warm'], ['Something on the stairs', 'safe'],
+    ['Nothing to report', 'trouble'], ['Comet tonight at four', 'wake'], ['Locked out in pyjamas', 'shelter'], ['Full moon on a Friday', 'magic'], ['The pencil has gone missing', 'write'], ['Tidying up for the relief', 'pretty'],
     ['The rooster has a cold', 'loud'], ['Dinner was at four', 'eat'], ['The cats are out tonight', 'pet'], ['The last train has gone', 'travel'], ['Chickenpox in every bed', 'heal'], ["Two o'clock came twice", 'sleep']
   ],
 
@@ -564,12 +564,12 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     dead: ['It is only standing there. It has stood there since my grandfather.', 'Ours does nothing either. You get fond of it.', 'I will have one when it has something to do.', 'What does it do? No. I know. I walk past it every night.'],
     asleep: ['It is waiting for something. You know how that is, in this street.', 'The {x} has not been told what it is for.', 'You wait for the {x}. The {x} thinks that it is somebody else\'s turn.', 'Nothing. The {x} is on duty, it says, and it has not heard anything.'],
     miss: ['Both of them pretended to be asleep.', 'They lay back to back and said nothing.', 'You held your breath. So did they. Then you had to breathe.', 'Something moved. It was you.', 'One of them took the whole duvet.', 'A floorboard creaked in another room. In here, nothing.', 'You will think of what you should have tried at about four.', 'It nearly worked. Then somebody coughed.', 'They turned over.', 'One of them is afraid of the other one. They would not say which.', 'Not tonight, they said.', 'A dog barked, far away, about something else.', 'You turned your back on them for a minute. They have not moved. You think.', 'A light went on next door. It went off again.', 'A little dust got up, looked at it and lay down again.', 'Shh, said one of them. That was the whole conversation.'],
-    no: ['{X}. No. I have counted mine, and they are all there.', 'I got out of bed for this. {X}.', '{X}? The moth in your lamp had a better idea.', '{X}. I have that under the bed. I was trying to get away from it.', 'I have whispered it three times now. I never whispered {x}.', 'You should lie down for a while. You just said {x}, out loud.', '{X}. My grandmother would have known better, and she is dead.', 'I stood in the dark for an hour before I dared to ask. {X}.', 'Turn up the lamp. That is {x}.', '{X}. I would rather go back to bed with the problem.', '{X} will be no help at all where I am going.', '{X}. We tried that. The doctor had to come out in his slippers.'],
+    no: ['{X}. No. I have counted mine, and they are all there.', 'I got out of bed for this. {X}.', '{X}? The moth in your lamp had a better idea.', '{X}. I have that under the bed. I was trying to get away from it.', 'I have whispered it three times now. I never whispered {x}.', 'You should lie down for a while. You just said {x}, out loud.', '{X}. My grandmother would have known better, and she is dead.', 'I stood in the dark for an hour before I dared to ask. {X}.', 'Turn up the lamp. That is {x}.', '{X}. I would rather go back to bed with the problem.', '{X} will be no help at all where I am going.', '{X}. We tried that. Tove had to come out in her slippers.'],
     ok: ['{X}. I lay there trying to think of what it was called.', 'Yes. Hand it over quietly. They are lying down.', 'Sold. Leave the lamp on until I am past the churchyard.', '{X}. I would never have thought of that in daylight.', 'I will put it under the pillow and see.', '{X}. If this is a dream, I have still paid.', 'That will see me through to six.', 'Here is the money. Nobody saw me come in.', 'Good. I will carry it in front of me on the stairs.', '{X}. At this hour I say yes to most things.', 'That is it. I can feel my shoulders coming down.', 'Good. Now I can go home and lie down next to it.'],
     first: ['{X}. I thought they had made that up to get us to sleep. Double.', 'I am awake, and that is {x}. Double.', 'Hold the lamp closer. It is {x}. Double.', '{X}. Grandmother always stopped just before that part. Double.', '{X}. I have to go and tell somebody. They are all up. Double.', '{X}? I have only lain there and wondered about that. Double.'],
     love: ['{X}! Shh. I have to be quiet. {X}!', '{X}. I will lie awake tonight and enjoy it.', 'I wished for {x} with my eyes closed. I did not think that worked.', 'Put it in my arms. No, do not say anything.', '{X}. You can have everything I keep under my pillow.', '{X}! I am going to say good night to it by name.'],
     hate: ['{X}. It stays outside the door. Half.', 'Half. I am walking home with my eyes closed.', '{X}. I had just managed to forget about that. Half.', 'It will do. I am turning it to face the wall. Half.', 'I have lain awake because of {x}. Half, and only because I must.', 'Half. I would have paid in full not to know about {x}.'],
-    bye: ['Never mind. I will wait until it gets light. It usually does.', 'I shut my eyes standing here. That was the best part of the visit.', 'I must be home before the clock strikes. It has started.', 'I would sleep on it, if I slept.', 'The shop down the quay is open. There is nobody in it, but it is open.', 'Good night. I mean that as a complaint.', 'I may only have lain there and thought that I needed it. I will go home and check.', 'I am going back to look at the ceiling. It never promised me anything.'],
+    bye: ['Never mind. I will wait until it gets light. It usually does.', 'I shut my eyes standing here. That was the best part of the visit.', 'I must be home before the clock strikes three. I have never been late yet.', 'I would sleep on it, if I slept.', 'The shop down the quay is open. There is nobody in it, but it is open.', 'Good night. I mean that as a complaint.', 'I may only have lain there and thought that I needed it. I will go home and check.', 'I am going back to look at the ceiling. It never promised me anything.'],
     abroad: ['One of them comes from another harbour. It is still daytime in there.', 'The one from away asks when it gets light. Nobody has the heart to say.', 'It has never been up this late. It is sitting quite still with its eyes open.', 'One of them is from another harbour. It keeps asking why we whisper.', 'They have never met, and this is no hour to start.', 'The visitor has kept its coat on. It says it is only stopping for one night.', 'One of them is from away. It has brought its own pillow.']
   },
 
@@ -616,7 +616,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
 },
 {
   RIDDLES: {
-    'Shift book': "Three families have written in it, and all of them have written the same thing.",
+    'Shift book': "Three people have had the pencil, one after the other, and all of them have written the same thing.",
     'Shift plan': "One half of it is worn through. Nobody has ever touched the other half.",
     'Uniform': "It was cut for one man, and four have stood in it since. The sleeves are still waiting.",
     'Lunch box': "Somebody got up early to pack it, and put a few words in with the cheese.",
@@ -643,41 +643,41 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Star chart': "She has written down where all of them are, and one of them does not do as it is told.",
     'The dome': "It has a roof that opens, and a woman in a coat under it.",
     'Space junk': "It was two good things until they met.",
-    'Silence': 'Say what it is called, and you have broken it.',
-    'Bed': 'It has a head, a foot and four legs, and it has never once got up.',
+    'Silence': 'The whole street whispers, so as not to break it, and that is how it was broken.',
+    'Bed': 'It has four legs, it is made every evening, and nobody in the street has had the time for it.',
     'Child': 'Everybody has been one, and hardly anybody could wait to stop.',
-    'Woods': 'You can only walk halfway into it. After that every tree is on the way out.',
-    'Sleep': 'The harder you try, the longer it takes. People have tried with sheep.',
-    'Once upon a time': 'Four words, and a whole room full of children lies down to listen.',
+    'Woods': 'It came in a crate. The captain climbed in to find the bottom, and was gone for an hour. He had leaves in his hair.',
+    'Sleep': 'You fall into it, and nobody in this street will admit to it. They were only resting their eyes.',
+    'Once upon a time': 'Four words. It was a Monday, says Gunnhild, but she has never told the children.',
     'Bedtime story': 'It is read for the child, and it works on the father.',
     'Good book': 'You were only going to read one more chapter, and now the birds are singing.',
     'Under the bed': 'You look there every evening, upside down, and hope that nobody looks back.',
     'Night light': 'It has to be on all night, for somebody who is not afraid of anything, he says.',
-    'Fairy lights': 'Put away neatly in January. By December they have tied themselves in a knot.',
+    'Fairy lights': 'Red, green, yellow and blue. They hang behind the black curtain in Ask\'s room, and you did not hear it from me.',
     'Heartbeat': 'It has been knocking since before you were born, and you only hear it when you are afraid.',
     'Insomnia': 'You went to bed at ten, and you have said hello to every hour since.',
-    'Fridge': 'You open it, there is nothing there, and ten minutes later you try again.',
+    'Fridge': 'It came from the city without its wire and has not noticed. Arvid takes his breaks in the light from it.',
     'Night watchman': 'He walks through the streets and tells everybody that they can sleep. They lie there and hear him say it.',
     'Bunk bed': 'Two people share it. One has the ceiling, and the other has the feet.',
     'Nightmare': 'You ran for your life the whole night, and you are still in bed.',
     'Scream': 'It comes out of one mouth, goes through three floors and turns on all the lights.',
-    'Dust bunny': 'It lives behind the sofa, it has no ears, and it has never seen a carrot.',
+    'Dust bunny': 'It lives under the bed, it gets bigger if you leave it alone, and Grom calls it Bjarne.',
     'Nap': 'It was going to be twenty minutes, and now it is dark outside.',
     'Worry': 'By day you forget where you put it. At three in the morning it finds you.',
     'Imaginary friend': 'Only the five-year-old can see him, and the rest of us have to hold the door.',
     'Tent': 'You put it up in the rain and take it down in the rain, and there is always one peg too few.',
     'Whisper': 'It was meant for one ear, and now the whole room is leaning over.',
-    'Shadow': 'It has lain in every puddle you have walked past, and it has never been wet.',
-    'Gravestone': 'It has your name on it, and you are the only one who will never get to read it.',
+    'Shadow': 'Everything on your shelf has one. Turn down the lamp, and one of them comes a little late.',
+    'Gravestone': 'It has a name and two dates on it. The captain read it, turned it face down, and will not say whose.',
     'Held breath': 'You take it when you hear somebody on the stairs, and give it back when they have gone.',
     'Night shift': 'You kiss the children good night, put on your coat and go out to begin the day.',
-    'Snoring': 'Everybody in the house can hear it, except the one who is doing it.',
+    'Snoring': 'When somebody in the street has nodded off, the others come and stand under the window to hear it.',
     'Midnight snack': 'It is eaten cold, by the light from an open door, and in the morning nobody did it.',
     'Pillow': 'The cold side is the good one, and when you have found it, it is warm.',
-    'Father': 'He pays for all the lamps in the house, and goes round turning them off.',
+    'Father': 'He is going to saw off the branch outside your window. He has said so every year.',
     'Ceiling stars': 'They have never been in the sky, and one of them is coming unstuck.',
-    'Duvet': 'It is full of feathers, and it takes two people and a quarrel to get its cover on.',
-    'Moth': 'It has the whole night to fly about in, and it goes straight for the lamp.',
+    'Duvet': 'It is full of feathers, and nothing that lives under a bed can get through it. Grom has confirmed this.',
+    'Moth': 'When a window in the street goes dark, it moves on to the next one. It has never asked who lives there.',
     'Mosquito': 'It sings until you turn on the light, and then it was never there.',
     'Shadow puppet': 'It is a rabbit, it has ten fingers, and it lives on the wall.',
     'Hoot': 'It is a question of one word, and it comes out of a tree.',
@@ -687,46 +687,46 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Glass of water': 'It had to be fetched, it had to be cold, and nobody was thirsty.',
     'Diary': 'It is locked, and the key is in the first place your mother looked.',
     'Torch': 'When the lights go out you have to find it, and to find it you need it.',
-    'Footsteps': 'They come up to your door at four and stop. You never hear them leave.',
+    'Footsteps': 'You hear them on the stairs at four. Arvid has signed for them as his own, and he was sitting down at the time.',
     'Prowler': 'He hopes with all his heart that you sleep well, and that the silver is real.',
     'Moonlight': 'It came in through a closed window, lay down on the floor and was gone by morning.',
     'Mother': 'She does not hear the thunder. She hears you cough two floors down.',
-    'Armchair': 'Four legs, two arms and no head, and your grandfather has to be helped out of it.',
+    'Armchair': 'It has two arms and no hands. Mads sat down in it, only for a moment, and it took a tray of buns to get him up.',
     'Crumbs in bed': 'You ate most of it. This is the part you are lying on.',
     'Sandman': 'You have met him every night of your life, and you could not say what he looks like.',
     'Sleeping beauty': 'She overslept by a hundred years. So did the cook, and there was still no breakfast.',
     'Loose floorboard': 'It lies still all day and waits for somebody to come home late in their socks.',
     'Little brother': 'He got your old shoes, your old bicycle and half of your room.',
     'Wet bed': 'It happened in the night, nobody is angry, and now it is hanging out to dry.',
-    'Graveyard': 'Hundreds of people lie there side by side, and nobody snores.',
+    'Graveyard': 'Rolf shuts the gate every evening and asks if they are lying comfortably. Nobody has complained yet.',
     'Family secret': 'Everybody at the table knows it, and somebody asks for the potatoes.',
     'Blanket fort': 'It has a roof, a guard and a password, and it has to be down before dinner.',
     'Door ajar': 'It has to stand exactly as far open as it did last night, or somebody calls.',
     'Pillow fight': 'There are feathers in the lamp, everybody is laughing, and soon somebody will not be.',
     'Goodnight kiss': 'It is delivered to the forehead, and it has to get there before the lamp goes out.',
-    'Stairs': 'They go up and they go down, and they have stood still since the house was built.',
+    'Stairs': 'People go down them for a fuse or a piece of string, and say that they will not be long.',
     'Sleepwalker': 'He has been all round the garden, and he cannot think why his feet are wet.',
     "Will-o'-the-wisp": 'It offers to light you across the marsh, and nobody has come back to complain.',
     'Phantom': 'It always comes in through the wall. In its day there was a door there.',
     'Coat on a chair': 'At night it sits there and looks at you. In the morning you put it on and go to work.',
-    'Echo': 'You ask who is there, and it would like to know that too.',
+    'Echo': 'They shouted down into the cellar to ask if it was the fuse. The fuse, it said. They have let it get on with it.',
     'Alarm clock': 'You asked it to do it. It did it. You hit it.',
     'Baby': 'It cannot walk and it cannot talk, and it decides when the whole house gets up.',
     'Black cat': 'It only wanted to cross the road, and now you have to go home and start again.',
-    'Coffin': 'It is the only bed in the street that nobody has got up from to complain about.',
-    'Mouse': 'It weighs as much as a letter, and your aunt is standing on the table.',
+    'Coffin': 'The only bed in the street for somebody who is off duty. It comes with a lid.',
+    'Mouse': 'It weighs as much as a letter. Arvid has reported it as a man in boots.',
     'Good dog': 'You ask him who he is, in a silly voice, every day, and he never tires of it.',
     'Cocoa': 'It is brown, it comes when you have been out too long, and you burn your tongue on it.',
-    'Matchbox': 'Forty thin men live in one small room, and every one of them has a red head.',
+    'Matchbox': 'There were forty in it, and there are three left. The whole street feels along the shelf for it in the dark.',
     'Werewolf': 'He is a quiet man, and once a month he asks you to lock the door from the outside.',
     'Cold feet': 'You have two of them, and in the winter you warm them on somebody else.',
     'Clean sheets': 'Because of them you go to bed an hour early, and lie quite still so that it will last.',
-    'End of the world': 'It has been announced many times, by men with a sign, and always put off.',
+    'End of the world': 'It has been announced so often that nobody in the street gets up for it any more.',
     'Milky Way': 'Somebody spilled it across the whole sky, and went to look for a cloth.',
     'Draught': 'Nobody let it in, nobody can see it, and everybody says shut the door.',
     'Gravedigger': 'The further he gets with his work, the less you see of him.',
     'Empty chair': 'Nobody sits there any more, and nobody has moved it.',
-    'Grandfather clock': 'He has stood in the hall for two hundred years, counting out loud.',
+    'Grandfather clock': 'He counted out loud in the hall for two hundred years. The house only noticed him when he stopped.',
     'Branch at the window': 'It has scratched at the glass all night, and in the morning it has leaves.',
     'Night nurse': "Soft shoes, a soft voice and a cold thermometer, and it is four o'clock.",
     'Keyhole': 'You have to go down on one knee to look through it, and afterwards you deny it.',
@@ -734,7 +734,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Snooze': 'It lasts nine minutes. You have had five of them, and now you are late.',
     'Howl': 'It is long and sad, it is sung with the nose in the air, and all the dogs join in.',
     'Rocking chair': 'Nobody is in it, nobody has touched it, and it is still going back and forth.',
-    'Black hole': 'It has eaten whole suns, and it has never left a crumb.',
+    'Black hole': 'Linnea had an assistant who leaned over to look. It has his lamp, his chair and the other slipper.',
     'Poltergeist': 'You have never seen him, and there is not a whole plate left in the house.',
     'Slippers': 'A pair of them waits by the bed, to go with you to the fridge and no further.',
     'Falling star': 'It was on its way for a million years, and you blinked.',
@@ -753,23 +753,23 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Bone': 'The dog buried it, and somebody else had buried it before him.',
     'Cobweb': 'It is the finest lace in the house, and you found it with your face.',
     'Spinning wheel': 'Every one of them in the kingdom was burned, except the one in the tower.',
-    'Midnight': 'Two days meet there, every night, and neither of them stays.',
+    'Midnight': 'One day goes off duty there, and the next one comes on. Nobody else in the street has managed it.',
     'Man in the moon': 'He has seen the whole world go to bed, and he lives alone.',
     'Crone': 'She lives in a cake in the woods, and she thinks that children are too thin.',
-    'Skeleton': 'It holds you up all your life, and if you met it on the stairs you would scream.',
+    'Skeleton': 'Everybody who comes in here has one inside, and it is smiling. It is only you and I who do without.',
     'Spider': 'It has hung up its washing in the corner, and it has eight socks to hang.',
     'Old photograph': 'They put on their best clothes, stood very still, and have not sat down since.',
     'Marshmallow': 'It is ready one second before it falls into the fire.',
-    'Twelve strokes': 'This is the longest thing the church clock ever has to say.',
+    'Twelve strokes': 'It is the longest thing a clock can say, and the one on the church has been working up to it for years.',
     'Veil': 'It is lifted once, by a nervous man.',
     'Darkest hour': 'It is said to come just before it gets better, by people who go to bed at ten.',
     'Broomstick': 'It was made for the floor, and it has been twice round the church tower.',
-    'Last train': 'You ran the whole way. Now you have the platform to yourself until six.',
+    'Last train': 'It goes out every morning at twenty to six to fetch somebody, and it has always come home alone.',
     'Baker': 'He gets up in the middle of the night so that you can have breakfast.',
     'Blackbird': 'Black coat, yellow beak, and it cannot wait until five.',
     'Raven': 'It is dressed for every funeral, and it always stays to see if there is any food.',
     'Morning star': 'All the others up there have gone home. This one wants to see how it ends.',
-    'Hope': 'When all the misery had flown out of the box, this was still lying at the bottom.',
+    'Hope': 'It is so small that you hold your hand round it. In the shift book it is spelled: relief due at six.',
     'First batch': 'You can smell it all down the street, and it is not for sale until seven.',
     'Dawn chorus': 'Forty singers and forty tunes, and they begin at four whether you like it or not.',
     'Morning': 'You lie awake all night and wait for it. When it comes you have a few things to say to it.'
@@ -804,7 +804,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Network+Network': S => S.works.sundry ? 'There is only the one. He counted it twice.' : 'There is only the one. They went and looked, in case.',
     'Network+Empty chair': "It says that the chair is taken.",
     'Hold music+Hold music': "They began four bars apart. It is very nearly a song.",
-    'Hold music+Baby': "It went quiet at once. It thinks that it is number nine.",
+    'Hold music+Baby': "It went quiet at once. It is number three as well.",
     "Giant's bowl+Giant": "He has never seen it before. He eats out of the church.",
     'Boot print+Slippers': "You hold them against it. They would both fit in the heel.",
     'Space junk+Little brother': "It was like that when he came.",
@@ -905,7 +905,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Lamplight+Ceiling stars': 'They drink it up. You will get it back when the lamp is out.',
     'Lamplight+Duvet': 'You are reading under there. Everybody on the stairs can see you glow.',
     'Lamplight+Moth': 'It has been on its way here all its life. Now it does not know what to say.',
-    'Lamplight+Warm milk': 'It has a skin. You fish it out with a finger, and now you have that.',
+    'Lamplight+Warm milk': 'You can see now that it was not the clean mug.',
     'Lamplight+Shadow puppet': 'The closer the lamp, the bigger the rabbit. That is big enough.',
     'Lamplight+Lost child': 'It is standing quite still, just where the light stops.',
     'Lamplight+Pyjamas': 'They turn out to be hers. You keep them on. They are better than yours.',
@@ -913,7 +913,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
 
     'Bed+Night light': 'That is better. And the door open. And the other door shut.',
     'Bed+Just one more': 'You lay down next to him for the last page. Now neither of you can get up without the other one noticing.',
-    'Bed+Night watchman': 'He looks at it the way other people look at the sea.',
+    'Bed+Night watchman': 'He has walked round it twice and reported that it is empty.',
     'Bed+Bunk bed': 'Three storeys. The one at the top has a nosebleed.',
     'Bed+Rustle': 'The mattress is full of straw. One of the straws has feet.',
     'Bed+Imaginary friend': 'You have to lie right out on the edge. He needs the room.',
@@ -928,14 +928,14 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Bed+Warm milk': 'Sit up when you drink. Sit up. There.',
     'Bed+Shadow puppet': 'You have to lie down now, says the crocodile.',
     'Bed+Lost child': 'It is the wrong bed. It gets in anyway, with its shoes on.',
-    'Bed+Blackout': 'The whole street went to bed at eight. In August there were six christenings.',
+    'Bed+Blackout': 'You have sat down on it. Nobody can see you. You can hear the whole street do the same.',
     'Bed+Pyjamas': 'They were lying on the pillow, folded. You did not fold them.',
     'Bed+Black cat': 'It weighs four kilos, and it takes up the whole bed.',
     'Bed+Giant': 'He has put his big toe in it. The rest of him is in the next valley.',
     'Bed+Midnight': 'Now it is tomorrow, and you have not even slept yet.',
     'Bed+Morning': 'It is here, says the bed. It will still be here in nine minutes.',
 
-    'Child+Deep sleep': 'Carried in from the train with one shoe on. Never noticed a thing.',
+    'Child+Deep sleep': 'Carried up two floors with one shoe on. Never noticed a thing.',
     'Child+Fairy lights': 'It has put one of them in its mouth. Both its cheeks are lit up.',
     'Child+Eyes in the dark': 'They stare at each other. One of them is about to say boo.',
     'Child+Heartbeat': 'It puts an ear to your chest. It listens for a long time, and frowns.',
@@ -954,7 +954,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Child+Ceiling stars': 'What is that one called? You think for a moment. Gerd, you say.',
     'Child+Moth': 'Is it a butterfly? Yes, you say. It is a tired one.',
     'Child+Mosquito': 'Eleven bites. You are told about them one at a time.',
-    'Child+Shadow puppet': 'Do the rabbit. Do it again. Now do a lorry.',
+    'Child+Shadow puppet': 'Do the rabbit. Do it again. Now do the relief.',
     'Child+Hoot': 'Me, it shouts back.',
     'Child+Lost child': 'Where do you live, says the one. At home, says the other.',
     'Child+Family secret': 'It asked at dinner. Everybody has stopped chewing.',
@@ -973,7 +973,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Woods+Just one more': 'Just to the next bend. And the next. It has got dark.',
     'Woods+Night watchman': 'All is well, he says from the edge, and walks back quite fast.',
     'Woods+Nightmare': 'You run. The trees run too.',
-    'Woods+Creak': 'That one is going to fall. It has been saying so since the war.',
+    'Woods+Creak': 'That one is going to fall. All the trees round it have leaned the other way.',
     'Woods+Dead silence': 'The birds stopped first.',
     'Woods+Big secret': 'You buried it by the third tree from the left. Now you have come from the right.',
     'Woods+Scream': 'That was a fox. It is always a fox. You walk a little faster.',
@@ -1149,7 +1149,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Fairy lights+Fairy lights': 'Two sets, four ends, and none of them fits any of the others.',
     'Fairy lights+Eyes in the dark': 'Red, green, yellow, blue. Two of them have just blinked.',
     'Fairy lights+Monster': 'He has them round his horns. He asked you not to laugh, and you did not.',
-    'Fairy lights+Tent': 'The whole camp site has come to buy ice cream.',
+    'Fairy lights+Tent': 'The whole street has come down in slippers to ask what it costs to get in.',
     'Fairy lights+Gravestone': 'It is a bit much, says the widow. She leaves them on.',
     'Fairy lights+Ghost story': 'Nobody can be frightened in this. You look like a cake.',
     'Fairy lights+Father': 'One bulb had gone. He has tried all of them now, and two are gone.',
@@ -1193,7 +1193,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Insomnia+Monster': 'He cannot sleep, either. You lie there and talk about the neighbours.',
     'Insomnia+Nightmare': 'It has been ready since eleven. You will have to fall asleep first.',
     'Insomnia+Creak': 'That was the fourth step. You know them all by now.',
-    'Insomnia+Dead silence': 'You would give a great deal for a lorry.',
+    'Insomnia+Dead silence': 'You would give a great deal for the train. It does not go until twenty to six.',
     'Insomnia+Not tired': 'He is standing beside your bed. He asks if you are awake as well.',
     'Insomnia+Nap': 'You rested your eyes from two to four this afternoon. This is the bill.',
     'Insomnia+Imaginary friend': 'He fell asleep hours ago.',
@@ -1283,15 +1283,15 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Bunk bed+Rustle': 'It came from the lower bunk, says the upper one. The lower one is empty.',
     'Bunk bed+Imaginary friend': 'He has been given the top one. Your brother has to lie on the floor.',
     'Bunk bed+Ghost story': 'It is being told from the top one. At the end an arm comes down over the edge.',
-    'Bunk bed+Night shift': 'One gets in when the other one gets out. It is never cold.',
+    'Bunk bed+Night shift': 'The top one is for the day shift. It has been ready since the first evening.',
     'Bunk bed+Midnight snack': 'The crumbs have moved down a floor.',
     'Bunk bed+Sheep number 412': 'It cleared both of them.',
     'Bunk bed+Father': 'He lay down in the lower one to read to you. It took two of you to get him out.',
-    'Bunk bed+Ceiling stars': 'Up there you are so close that you can read where they were made.',
+    'Bunk bed+Ceiling stars': 'Up there you are so close that you can see the glue.',
     'Bunk bed+Teddy bear': 'He fell out at two. He lay there until seven and never said a word.',
     'Bunk bed+Glass of water': 'It was standing on the edge of the top one. The one below has noticed.',
 
-    'Nightmare+Night shift': 'You lay there and went through work for eight hours. Now you have to go there.',
+    'Nightmare+Night shift': 'Somebody tapped you on the shoulder and said that you could go home. You woke up shouting.',
     'Nightmare+Midnight snack': 'It was the cheese.',
     'Nightmare+Pillow': 'You turn the pillow over. It was on that side.',
     'Nightmare+Duvet': 'You are tangled up in it. A moment ago it had eight arms.',
@@ -1364,8 +1364,8 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Ghost story+Father': 'He tells it in one sentence, turns off the light and goes.',
     'Ghost story+Lost child': 'It knows one, too. It is about some parents.',
 
-    'Night shift+Father': 'He and your mother only talk in notes now. This one says that you are out of milk.',
-    'Night shift+Dawn chorus': 'They are singing you home.',
+    'Night shift+Father': 'He came home at six. Your mother asked who had relieved him. He has gone back.',
+    'Night shift+Dawn chorus': 'An hour to go, they say to each other, and put their caps straight.',
 
     'Cottage+Snoring': 'Seven small beds, and all seven are snoring. You close the door again.',
 
@@ -1399,8 +1399,8 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Father+Pyjamas': 'He only went out to look at the clock in them. He met the priest.',
     'Father+Teddy bear': 'He has found his own, from when he was small. He has gone very quiet up there.',
     'Father+Fairy': 'He has been given one wish. He asks about the boiler.',
-    'Father+Grandfather': 'They are discussing the best road to get here.',
-    'Father+Bonfire': 'Stand back, he says. He had eyebrows when he said it.',
+    'Father+Grandfather': 'They are discussing whose turn it was to look at the fuse.',
+    'Father+Bonfire': 'Stand back, he says. Everybody has. He is the one who has not.',
     'Father+Darkest hour': 'You meet in the kitchen. He puts the kettle on and asks nothing.',
 
     'Ceiling stars+Astronomer': 'He has lain down on the floor. He has not been this happy for years.',
@@ -1433,7 +1433,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Lit window+Lit window': 'Two people awake, one on each side of the street. One of them lifts a hand.',
 
     'Diary+Diary': 'They do not agree about Saturday.',
-    'Diary+Grandfather': 'The fourth of March, it says. Rain. That is all he ever wrote about the war.',
+    'Diary+Grandfather': 'Saturday the thirteenth of August, it says. Slept until it was dark. That is all he ever wrote about it.',
 
 
     'Torch+Torch': 'You shine them at each other. Now nobody can see anything.',
@@ -1482,7 +1482,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Grandfather+Grandfather': 'It was better before, they agree. They do not agree on before what.',
     'Grandfather+Baby': 'They are the only two who are up at five. They get on very well.',
     'Grandfather+Cocoa': 'You may have the skin, he says. He thinks that it is a present.',
-    'Grandfather+End of the world': 'He has been through three of them. He would like his coffee.',
+    'Grandfather+End of the world': 'He slept through the last one, he says. He would like his coffee.',
     'Grandfather+Seance': 'Yes, what is it, he says. He is alive, and he is in the next room.',
     'Grandfather+Zombie': 'Is that you, Olaf, he says. You are looking well.',
     'Grandfather+Small hours': 'He is up already. He has made porridge for eleven.',
@@ -1513,7 +1513,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
     'Mouse+Grandfather clock': 'It ran up. It struck one. It ran down. You feel that this has happened before.',
     'Mouse+Skeleton': 'It has moved in behind the ribs.',
 
-    'Giant+Giant': 'They have shaken hands. Two villages are without a roof.',
+    'Giant+Giant': 'They have shaken hands. They have been asked to do it further away next time.',
 
     'Good dog+Good dog': 'Both of them are.',
     'Good dog+Werewolf': 'They are out for a walk. It is not quite clear who is holding the lead.',
@@ -1566,7 +1566,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
 
     'Falling star+Falling star': 'You were looking the other way, both times.',
 
-    'Full moon+Full moon': 'One of them is a street lamp.',
+    'Full moon+Full moon': 'Linnea has asked if one of them can be turned down.',
     'Full moon+Morning': 'It stayed too long. Now it hangs over the church and tries to look like a cloud.',
 
     'Man in the corner+Man in the corner': 'Then there are only two corners left for you.',
@@ -1585,7 +1585,7 @@ WON: 'It comes in over the churchyard and down the street, one window at a time.
 
     'Marshmallow+Marshmallow': 'Two on one stick. Both are in the fire.',
 
-    'Twelve strokes+Twelve strokes': 'Twenty-four. Everybody on the quay counted, and nobody has mentioned it.',
+    'Twelve strokes+Twelve strokes': 'Twenty-four. Arvid ran all the way to the church to look. Four minutes past two.',
 
 
 
@@ -1708,7 +1708,7 @@ LOST: {
   'The third wish': ['He rubbed it, and got three of us. He spent one on gold and one on more gold. Me he put somewhere safe.', ['Magic lamp', 'Fairy', 'Silent wish']],
   'The marble': ['You dropped me in March, and lay down with your ear to the boards. I have not landed yet.', ['Loose floorboard', 'Hole in the floor']],
   'Aunt Inger': ['There were five of us and a dog in that frame. I went to sea, and somebody fetched the scissors.', ['Family secret', 'Old photograph']],
-  'Half past two': ['One night a year the clock goes straight from two to three. I stand there with my coat on, and nobody comes.', ['Missing hour', 'Grandfather clock', 'Night watchman', 'Alarm clock']],
+  'Half past two': ['The church clock stopped at four minutes past two. I come after that. I have stood here with my coat on ever since.', ['Grandfather clock', 'Missing hour', 'Night watchman', 'Alarm clock']],
   'The best excuse': ['First she was thirsty, and then her toe hurt. She was saving me for last, and then she could not remember what I was.', ['Glass of water', 'Little brother']],
   'The last slice': ['There was a signed note on me. At twenty to four somebody stood barefoot in the light from the door.', ['Fridge', 'Midnight snack']],
   'The potatoes': ['It was October, and they sent somebody down for us. He got as far as the fourth step.', ['Fear of the dark', 'Cellar']],
@@ -1742,7 +1742,7 @@ LOST: {
     'The shop is open, so you cannot even break in. I wrote NOBODY CARES in the dust on the counter. The next night the last word was gone, and it said NOBODY IS COMING BACK. That is the darkest thing I have ever read. I have it on a jacket.', 'I have lost something. It was on my face for a moment. It does not matter. Is it here?'],
   'The ninth planet': ['We were nine, and I was the one furthest out. Then they held a meeting, and put their hands up.', ['Outer space', 'Planet'], 'linnea',
     'I was at that meeting. I had my hand up because I wanted to ask something. They counted it. I have never dared to say so.',
-    'I can see the skylight of the open shop. The dust on it has drawn aside and left a round hole, facing east. That is where the sky turns pale in the end and spoils it all. A beginner, I thought. I left a star chart on the step.', 'There were nine planets when I went to bed. Now they say eight. Do you have the one that is missing?'],
+    'I can see the skylight of the open shop. The dust on it has drawn aside and left a round hole, facing east. That is where the sky turns pale in the end and spoils it all. A beginner, I thought. I left a star chart on the step.', 'There were nine planets when I took over. The street has voted, and now there are eight. Do you have the one that is missing?'],
   'An answer': ['Every evening he asks them, down there, if they are lying comfortably. I came once, just after he had shut the gate.', ['Graveyard', 'Gravestone', 'Coffin', 'Grave', 'Gravedigger'], 'rolf',
     'He holds it to his ear for a long time. Then he takes off his hat. "They are," he says. "They thank me for asking."',
     'One night a man in a hood asked my grandfather if he could get somebody up. We only put them down, said my grandfather. It was somebody who had gone down for string. He stood there until the lantern went out. You were my last idea, he said.', 'I ask them every evening if they are lying comfortably. I must have missed an answer. Is it here?'],
@@ -1767,14 +1767,14 @@ LOST: {
 DEEP: ['The rest of it', 'The reason', 'A soft click', 'A small sorry'],
 LINES: {
   "Shift book": [[S => S.works.tied, 'Nobody is on duty. Everything is fine.'], [S => S.works.ear && S.works.ear['three!'], 'Nothing to report. The relief has stopped for the night. We are number three.'], [S => S.got.Satellite, 'Nothing to report. The relief is on its way. They have stopped for the night.']],
-  "Satellite": [[S => S.works.ear && S.works.ear['three!'], 'Goes round every ninety minutes and never gets off. It says that we are number three.']],
+  "Satellite": [[S => S.works.ear && S.works.ear['two!'], 'Goes round every ninety minutes and never gets off. You are number two. You have not told anybody.'], [S => S.works.ear && S.works.ear['three!'], 'Goes round every ninety minutes and never gets off. It says that we are number three.']],
   "Overtime": [[S => S.works.tied, 'It stopped one morning, and nobody noticed when.']],
   "Wall of lamps": [[S => S.works.tied, 'Eight of them are on. He has asked which of them is the problem.']],
   "Fuse": [[S => S.works.tied, 'Somebody went down to look at it the first evening. They have put a plate on the stairs.']],
   'Skeleton key': [[S => S.low.open, 'Opens every door in the house. The one that asked it not to has changed its mind.']],
   'Word in the dust': [[S => S.sib.night >= 4, 'It says SIT. You did.'], [S => S.got['The rest of it'], 'It says SIT. And further along: WITH ME, IF YOU HAVE FIVE MINUTES.']],
   Sigh: [[S => S.sib.night >= 4, 'Nobody was in the room. He was only tired.']],
-  'Lit window': [[S => S.sib.night >= 4, 'There is one in the shop across the water. Somebody is leaning on the sill, very lightly.']],
+  'Lit window': [[S => S.sib.night >= 4, 'There is one in the shop at the end of the quay. Somebody is leaning on the sill, very lightly.']],
   Draught: [[S => S.got['A small sorry'], 'Came in without a word. It has one with it now.']],
   Attic: [[S => S.got['The reason'], 'Everything you did not throw away is up here. It has stopped asking why.']],
   'Door ajar': [[S => S.sib.night >= 4, 'A bit more. More. There. So that he can find his way in.']],
@@ -1831,7 +1831,7 @@ LINES: {
       done: 'It goes up, and this time Linnea has told them how hard to throw it. It falls and falls, and there is no ground where it was going to land. After ninety minutes it comes up behind the church, a little tired, and goes over the street without a sound.',
       else: [
         [[0, 1], ['Lantern', 'Torch', 'Lit window', 'Magic lamp'], 'It shone down so brightly that all it could see was people with a hand over their eyes.'],
-        [[0, 2], ['Mother', 'Night nurse', 'Good dog', 'Keyhole', 'Echo', 'Little brother'], 'It heard somebody cough on the other side of the world, and it got off.'],
+        [[0, 2], ['Mother', 'Night nurse', 'Good dog', 'Keyhole', 'Echo', 'Little brother'], 'Halfway up it heard that room six was out of jam. It turned round.'],
         [[1, 2], ['Hill', 'Stairs', 'Attic', 'Giant', 'Broomstick', 'Old house'], 'It is as high up as you could get it. It can hear the whole street from there, and the street can hear itself. Three people have moved.']
       ]
     },
@@ -1894,7 +1894,7 @@ LINES: {
     { id: 'wall', who: 'sverre', want: 'light', at: [56, 48], ask: 'There are four hundred lamps, and somebody has to see that they are all out. It is dark in there, so it has to bring its own.',
       owed: 'His, and his mother\'s. She never came down to sign for it.', on: '{X} has the chair now. Sverre stood behind it for an hour, in case.',
       rest: 'I count when I lie down as well. I cannot help it. Four hundred and twelve.', dark: '{N}, says Sverre. He waits for somebody to take the next one.',
-      bad: { pretty: ['scary', 'People come in the evening to look at it. Nobody is looking at the wall. They need to be sent home.', 'They went home all at once. One of them is still under desk nine.'],
+      bad: { pretty: ['scary', 'People come in the evening to look at it. Nobody is looking at the wall. They need to be sent home.', 'They went home all at once. One of them is still behind the wall, and says that it is nicer there.'],
         hot: ['quiet', 'It crackles. Sverre says that this is how a lamp sounds before it comes on, and he has been up nineteen times. Something quiet.', 'He listened for an hour and lay down again. He is a little disappointed.'],
         any: ['write', 'It saw one come on. There is a form for that, and nobody has ever filled it in.', 'It is filled in. Under cause it says: somebody opened the door.'] } }
   ],
@@ -1938,7 +1938,7 @@ LINES: {
   },
   // the shift that is always signed for
   SHIFT: {
-    page: ['Night 1. Got up. The church clock says four minutes past two and it is dark, so we are late. No current. Somebody has gone down to look at the fuse. The day shift were still in their chairs with the lamps off. We said that they could go home. In five minutes, they said. Relief due at six.', 'Night 2. Relief late. Stayed on.', 'Night 3. Relief late. Stayed on. The one with the fuse is not up yet.', 'Night 41. Relief late. The clock still says four minutes past two, so it cannot be long. In the meantime we go by the train.', 'Night 7 019. Took over the pencil from Mother. Relief late.', 'Night 16 803. Took over the pencil. It is a new pencil. Relief late.', 'Night {n}. A shop has come. We asked if it was the relief. It did not say no.'],
+    page: ['Night 1. Got up. The church clock says four minutes past two and it is dark, so we are late. No current. Somebody has gone down to look at the fuse. The day shift were still in their chairs with the lamps off. We said that they could go home. In five minutes, they said. Relief due at six.', 'Night 2. Relief late. Stayed on.', 'Night 3. Relief late. Stayed on. The one with the fuse is not up yet.', 'Night 41. Relief late. The clock still says four minutes past two, so it cannot be long. In the meantime we go by the train.', 'Night 7 019. Took over the pencil from Mother. Relief late.', 'Night 16 803. Took over the pencil. It is a new pencil. Relief late.', 'Night {n}. A shop has come. We asked if it was the relief. It did not say no. The night was signed for before we got to it. The page is damp.'],
     row: 'The shop. {from} to {to}. {c}', sign: 'Where the name should be there is a ring of damp, as when somebody breathes on a window.',
     selma: 'There is somebody on the list who is paid every night, and nobody has ever seen him. I have never been paid. One does notice.', flour: 'Selma has strewn flour on your floor. Whoever it is has feet, she says.', floor: 'The floor is clean. The flour is back in the bag, and there is a peg on it.', sure: 'Then there has been nobody here. That settles it.',
     strike: 'Strike it out', stand: 'Let it stand', struck: 'You draw a line through it. It is dry by morning.', stood: 'You let it stand. Selma walks through you on her way out. Then she comes back and does it once more.', back: 'Write it in again', again: 'You write it in again. The line you drew has gone faint, as if somebody had tried to rub it out so that you would not have to.',

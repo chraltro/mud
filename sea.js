@@ -30,7 +30,7 @@ grow('sea', {
     ['Boat engine', 750, 'Took four men to carry. It coughed, and then it took two.'],
     ['Icicle', 1250, 'Keep out of the sun, it says. It is a little shorter than when we left.', 'Wireless', 'He will not go that far north before he can call home.'],
     ['Bad omen', 1900, 'The crew would not touch it. I pushed it here with an oar.'],
-    ['Concertina', 2700, 'Something in there breathes when it is lifted, and groans when it is put down.', 'Sonar', 'It is to lie where he rows himself, in the dark. He would like to know how deep it is there.'],
+    ['Concertina', 2700, 'Something in there breathes when it is lifted, and groans when it is put down.', 'Sonar', 'He wants to put it down where he rows himself, in the dark. He would like to know how deep it is there first.'],
     ['Longing', 3700, 'Weighs nothing. The boat still leaned towards it the whole way.', 'Calculating machine', 'It can only be fetched at the lowest water. He would like to know when that is.']
   ],
   RAW: `
@@ -91,7 +91,7 @@ Weather forecast|s_yarn|#a9d3ef|#ffd23c|write,luck||Saturday: fine, light breeze
 Swimmer|s_folk|#f2c09a|#c9362c|loud,pet|Tide+Passenger,Ocean+Passenger,Wave+Passenger,Tide pool+Passenger,Passenger+Jetty,Passenger+Swimming trunks,Rogue wave+Rower,Passenger+Lifebuoy|"Lovely once you are in", through blue lips.|a man with a red bathing cap up to his chest in water, blue lips and a stiff smile
 Doubloon|s_drift|#ffc930|#b98312|shiny,luck||Somebody was killed for it. It buys two buns.|one thick uneven gold coin with a worn ship stamped on it
 Seashell|s_life|#f2dcc0|#c98a5a|pretty,luck,music|Ebb+Beach,Tide pool+Beach,Beach+Mussel,Mussel+Seagull,Beach+Oyster|The sea left a message. You have to hold it to your ear.|one cream fan-shaped seashell with brown stripes
-Hurricane|s_weather|#55657a|#aebccb|scary,loud,trouble|Gale+Gale,Breeze+Gale,Gale+Headwind,Gale+Storm warning,Gale+Waterspout|They give it a friendly name first.|a grey spiral of cloud seen from above with a small round eye in the middle
+Hurricane|s_weather|#55657a|#aebccb|scary,loud,trouble|Gale+Gale,Breeze+Gale,Gale+Headwind,Gale+Storm warning,Gale+Waterspout|Came back for the roof.|a grey spiral of cloud seen from above with a small round eye in the middle
 Amber|s_drift|#e39a26|#a9621a|shiny,pretty,luck|Sunset+Pebble,Sunset+Sea glass,Pebble+Midnight sun|There is a mosquito in it that was only going to stay a minute.|a clear golden lump of amber with a tiny black mosquito inside
 Jellyfish|s_life|#7fc0d8|#c9e6ee|scary,sharp,trouble|The deep+Plankton,Ocean+Parasol,The deep+Parasol,Current+Sea anemone|No brain, no heart, and it still ruined your Saturday.|a see-through blue jellyfish with long thin threads
 Ginger beer|s_food|#d9a44a|#4f8f5f|drink,heal|Foam+Lime,Cabin boy+Grog,Foam+Grog|Shake it once and it remembers.|a green glass bottle with white foam pouring out of the neck
@@ -118,12 +118,12 @@ Pickled herring|s_food|#9fb7c4|#e8ecea|eat|Sea salt+Herring,Herring+Barrel,Herri
 Boat engine|s_gear|#d9462f|#4a5058|loud,travel||Starts on the ninth pull, just after you have sworn.|a small red outboard engine with a grey propeller and a puff of smoke
 Cod|s_life|#a89a6a|#6f6a48|eat|Ocean+Fishing rod,The deep+Fishing rod,Seabed+Fishing rod,Ocean+Bait,Ocean+Fisherman,The deep+Fisherman,The deep+Bait,Fishing rod+Bait,The deep+Net,The deep+Trawler|Was asked a question and is still thinking.|a fat olive-brown spotted fish with an open mouth and a little beard on its chin
 Shrimp sandwich|s_food|#f3a77c|#f6e7b8|eat,pretty|Shrimp+Passenger,Shrimp+Holiday,Shrimp+Packed lunch,Shrimp+Ship's biscuit,Shrimp+Ferry|The bread is under there somewhere, says the menu.|a slice of bread with a tall heap of small orange shrimps, mayonnaise and dill
-Net|s_gear|#5f8a7a|#c9a56a|build,trouble|Knot+Knot,Twine+Knot,Shoal+Twine,Twine+Fisherman,Ocean+Twine,Herring+Twine|A lot of holes, tied together.|a green fishing net hanging in a bunch with three brown cork floats
+Net|s_gear|#5f8a7a|#c9a56a|build,trouble|Knot+Knot,Twine+Knot,Shoal+Twine,Twine+Fisherman,Ocean+Twine,Herring+Twine|Two men to let it down, and four to find out what it has caught on.|a green fishing net hanging in a bunch with three brown cork floats
 Raft|s_boat|#a88352|#6f8fa0|float,travel|Driftwood+Driftwood,Ocean+Driftwood,Tide+Driftwood,Driftwood+Knot,Driftwood+Barrel,Driftwood+Castaway|A floor, for people with low expectations.|five logs tied together with rope floating on blue water
 Diver|s_folk|#c98a3a|#3f5f7f|travel,scary|The deep+Swimmer,Seabed+Swimmer,Oyster+Swimmer,Pearl+Swimmer,Swimmer+Wreck,Swimmer+Diving helmet,Sailor+Diving helmet,Passenger+Diving helmet,Swimmer+Submarine|Went down to see what everyone was dropping.|a heavy diver in a grey canvas suit with a copper helmet and lead boots
 Sea chest|s_drift|#7a4f2c|#c9962f|trouble,luck|Driftwood+Doubloon,Barrel+Doubloon,Doubloon+Doubloon,Wreck+Doubloon,Diver+Wreck,Beach+Treasure map,Treasure map+Desert island,Bucket and spade+Treasure map,Sea cave+Treasure map,Seabed+Wreck,Compass+Treasure map,Doubloon+Buccaneer|Two socks, a tooth and a letter he never sent.|a closed brown wooden chest with brass corners and a rope handle
 Knot|s_gear|#d1b07a|#8a6a3c|luck,trouble|Twine+Twine,Twine+Sailor,Twine+Cabin boy,Octopus+Twine,Eel+Fishing rod,Twine+Tall ship,Twine+Dinghy|Easy to tie. The other thing takes all winter.|one fat complicated knot on a piece of brown rope
-Jetty|s_ground|#a98458|#5f8ba0|build,travel|Skerry+Driftwood,Fjord+Driftwood,Beach+Raft,Skerry+Raft|A road that changed its mind.|a short wooden jetty on posts over blue water with one iron ring at the end
+Jetty|s_ground|#a98458|#5f8ba0|build,travel|Skerry+Driftwood,Fjord+Driftwood,Beach+Raft,Skerry+Raft|Built for whoever is coming. The gulls use it in the meantime.|a short wooden jetty on posts over blue water with one iron ring at the end
 Oil slick|s_drift|#2b2b33|#6f8fb0|trouble,scary|Ocean+Boat engine,Tide+Boat engine,Reef+Motorboat,Reef+Trawler|Every colour there is, and all of them are your fault.|a black shiny puddle with a rainbow shimmer and one sad drop beside it
 Dolphin|s_life|#6f9fc0|#dfeaf1|pet,travel,pretty|Wave+Shoal,Wave+Seal,Flying fish+Seal|Always smiling. It came like that.|a grey-blue dolphin jumping in an arch
 Humpback|s_life|#2f4a66|#c3d0da|scary,travel,music|The deep+Shoal,The deep+Dolphin,Spray+The deep|Came up, breathed out, and you will tell your grandchildren.|a dark blue whale tail with white patches standing up out of the water
@@ -155,12 +155,12 @@ Stockfish|s_food|#d9c48f|#9a8455|eat,build|Breeze+Cod,Sunshine+Cod,Gale+Cod,Warm
 Albatross|s_fur|#f4f5f2|#5a626b|luck,travel|Ocean+Seagull,Seagull+Tall ship,Seagull+Bad omen,Seagull+Long voyage|Has not been home for four years. Sends nothing.|a large white bird with very long narrow dark-tipped wings, gliding
 Wreck|s_drift|#6f5a48|#4f7f85|scary,trouble|Skerry+Sailing boat,Reef+Sailing boat,Hurricane+Sailing boat,Rogue wave+Sailing boat,Skerry+Tall ship,Reef+Tall ship,Hurricane+Tall ship,Tall ship+Iceberg,Skerry+Trawler,Sailing boat+Siren,Tall ship+Siren,Captain+Siren,Whirlpool+Tall ship,Whirlpool+Sailing boat,Whirlpool+Trawler,Sailing boat+Iceberg,Reef+Bad omen,Skerry+Bad omen,Hurricane+Trawler,Iceberg+Trawler,Tall ship+Sea serpent,Seabed+Motorboat|The map said there was water here. There was. A little.|half a broken brown wooden ship with ribs showing, lying on a rock
 A reply|s_drift|#f3e9c9|#c9362c|write,magic|Ocean+Message in a bottle,Tide+Message in a bottle,Message in a bottle+Sweetheart,Message in a bottle+Longing,Wireless+Message in a bottle|Received. It is Wednesday. Who are you?|a small opened cream letter with a red wax seal sticking out of a wet green bottle neck
-Lamp oil|s_drift|#d9a441|#5c6773|light,warm,hot|Barrel+Oil slick,Oil slick+Storm lantern,Cod liver oil+Storm lantern,Barrel+Cod liver oil,Lighthouse keeper+Barrel|One can, one lamp, one night. The captain has a standing order.|a dented brass oil can with a long thin spout and one golden drop at the end of it
-Smuggler|s_folk|#4a4f45|#c08a4a|trouble,scary|Sea cave+Sailor,Sea cave+Fisherman,Sea cave+Doubloon,Sea cave+Aquavit,Sea cave+Barrel,Sea cave+Customs officer,Barrel+Customs officer,Customs officer+Aquavit|He is out for some air. With eleven barrels.|a man in a dark coat and pulled down hat carrying a small barrel, finger to his lips
+Lamp oil|s_drift|#d9a441|#5c6773|light,warm,hot|Barrel+Oil slick,Oil slick+Storm lantern,Cod liver oil+Storm lantern,Barrel+Cod liver oil,Lighthouse keeper+Barrel|One can, seven lamps, one night. The captain has a standing order.|a dented brass oil can with a long thin spout and one golden drop at the end of it
+Smuggler|s_folk|#4a4f45|#c08a4a|trouble,scary|Sea cave+Sailor,Sea cave+Fisherman,Sea cave+Doubloon,Sea cave+Aquavit,Sea cave+Barrel,Sea cave+Customs officer,Barrel+Customs officer,Customs officer+Aquavit|He is out for some air. The barrels needed some too.|a man in a dark coat and pulled down hat carrying a small barrel, finger to his lips
 Fish soup|s_food|#f0c987|#e07a3a|eat,drink,warm,heal|Mussel+Cod,Shrimp+Cod,Cod+Ship's cook,Mussel+Ship's cook,Stockfish+Ship's cook,Shrimp+Ship's cook,Herring+Ship's cook,Salmon+Ship's cook,Shoal+Ship's cook,Flounder+Ship's cook|There is an eye in it. That means it is good.|a blue enamel bowl of creamy orange soup with a shrimp and a fish tail sticking up
 Fish and chips|s_food|#e0a040|#f3efe2|eat,warm|Passenger+Cod,Holiday+Cod,Beach fire+Cod|Eat with your back to the sky.|a paper cone with golden chips and a piece of battered fish
 Treasure map|s_drift|#e3c78a|#c9362c|write,travel,trouble,luck|Sea chart+Doubloon,Sea chart+Buccaneer,Doubloon+Desert island,Buccaneer+Sea chest,Postcard+Buccaneer|Whoever drew it could not draw. That is the only clue.|a burnt-edged brown parchment with a dotted line and a red cross
-Submarine|s_boat|#e0b030|#5f6a72|travel,scary|The deep+Motorboat,The deep+Boat engine,Diver+Boat engine,Motorboat+Diving helmet,Humpback+Boat engine|The only boat that sinks on purpose.|a small round yellow-grey submarine with a periscope and one porthole
+Submarine|s_boat|#e0b030|#5f6a72|travel,scary|The deep+Motorboat,The deep+Boat engine,Diver+Boat engine,Motorboat+Diving helmet,Humpback+Boat engine|It has one window, and something has been looking in.|a small round yellow-grey submarine with a periscope and one porthole
 Storm lantern|s_gear|#d9462f|#ffd87a|light,warm,hot|Gale+Beach fire,Storm warning+Beach fire,Beach fire+Sea glass,Hurricane+Beach fire|Stays lit through any storm. Goes out when you look for the matches.|a red metal storm lantern with a yellow flame behind glass
 Trawler|s_boat|#2f6f8f|#c9502f|travel,float,loud|Net+Boat engine,Net+Motorboat,Fisherman+Motorboat,Fisherman+Boat engine,Shoal+Motorboat,Shoal+Boat engine|A cloud of gulls with a boat in the middle.|a stout blue and red fishing boat with a net hanging from a crane at the back
 Anglerfish|s_life|#4a3f45|#ffe07a|scary,light|Cod+Storm lantern,Herring+Storm lantern,The deep+Storm lantern,Bait+Storm lantern,Shoal+Storm lantern,Flounder+Storm lantern|Leave a light on and somebody always comes.|a dark brown round fish with huge teeth and a small glowing lamp on its forehead
@@ -169,7 +169,7 @@ Ice floe|s_ground|#e6f4f9|#6fa9c9|float,scary|Icicle+Icicle,Tide+Icicle,Wave+Ici
 Foghorn|s_gear|#c9502f|#d9a02e|loud,scary,music|Sea mist+Boat engine,Sea mist+Lighthouse keeper,Sea mist+Ferry,Sea mist+Concertina,Sea mist+Buoy|The loneliest cow in the world.|a big red and brass horn on a small white tower with sound rings
 Pineapple|s_food|#f0b52e|#4f8f3f|eat,pretty,sharp|Sea urchin+Coconut,Sea urchin+Palm,Umbrella drink+Palm|Armoured, with a haircut.|one golden pineapple with a green leafy crown
 Bad omen|s_yarn|#3a3a48|#a9b0c0|scary,trouble,magic||Everyone aboard has seen it. Everyone is whistling.|a black bird sitting on an empty rocking chair on a ship's deck
-Packed lunch|s_food|#d9b98a|#8fb0a0|eat,travel|Holiday+Ship's biscuit,Passenger+Ship's biscuit,Ship's biscuit+Cabin boy|The same as yesterday. It has stood by you.|a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
+Packed lunch|s_food|#d9b98a|#8fb0a0|eat,travel|Holiday+Ship's biscuit,Passenger+Ship's biscuit,Ship's biscuit+Cabin boy|Same as yesterday. It may be yesterday's.|a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
 Parrot|s_fur|#d9382c|#2f8fc0|loud,pet,pretty|Seagull+Palm,Seagull+Buccaneer,Seagull+Desert island,Puffin+Buccaneer,Puffin+Coconut,Puffin+Palm|Repeats what you said, to the person you said it about.|a red parrot with blue and yellow wings sitting on a wooden perch
 Barrel|s_gear|#9a6a3a|#5f6a72|build,float|Driftwood+Ginger beer,Driftwood+Pickled herring,Driftwood+Grog,Driftwood+Aquavit|Goes downhill on its own. Uphill it wants company.|one brown wooden barrel with dark iron hoops
 Motorboat|s_boat|#f4f4ef|#d9462f|loud,travel,float|Dinghy+Boat engine,Raft+Boat engine,Sailing boat+Boat engine,Jetty+Boat engine,Oars+Boat engine|He has it so he can enjoy the silence out there.|a small white motorboat with a red stripe, nose up, foam behind
@@ -194,9 +194,9 @@ Eider|s_fur|#f1f1ea|#2f3a40|pet,warm|Archipelago+Rubber duck,Fjord+Rubber duck,S
 Walrus|s_fur|#a87f63|#f2ead8|loud,scary|Seal+Ice floe,Seal+Icicle,Seal+Iceberg,Seal+Foghorn|Looks like the uncle who owns the boat.|a big brown walrus with two long white tusks and a thick moustache
 Fish story|s_yarn|#8fb4c9|#e0a57a|loud,trouble|Fisherman+Fisherman,Fisherman+Grog,Passenger+Fisherman,Fisherman+Sailor,Sailor+Sailor,Fisherman+Sea serpent,Fishing rod+Fisherman,Sailor+Sea serpent,Fisherman+Siren,Captain+Sea serpent,Fisherman+Cod,Fisherman+One that got away,Holiday+Fisherman|Grows about four inches every winter.|two hands held very far apart with a tiny silver fish between them
 Concertina|s_gear|#b5402f|#e9d9b0|music,loud||Breathes in. Regrets it.|a six-sided red and brass concertina, half open
-Hammock|s_gear|#e0c48a|#6f9a8a|sleep|Net+Sailor,Net+Palm,Twine+Palm|Getting in is easy. Getting out is an event.|a striped green and cream hammock hanging between two posts with a round bulge in it
+Hammock|s_gear|#e0c48a|#6f9a8a|sleep|Net+Sailor,Net+Palm,Twine+Palm|It was a net once. It still keeps what it catches.|a striped green and cream hammock hanging between two posts with a round bulge in it
 Spyglass|s_gear|#b9812c|#4f3a28|travel,shiny|Sea glass+Captain,Sea glass+Sailor,Sea glass+Sea glass,Sea glass+Buccaneer|Makes trouble arrive sooner.|a brass and leather spyglass pulled out to full length
-Customs officer|s_folk|#2f4a6f|#d9b03a|write,scary,trouble|Jetty+Smuggler,Smuggler+Ferry,Jetty+Doubloon,Jetty+Aquavit,Ferry+Aquavit|Anything to declare, he asks. Your bag has already clinked.|a stern man in a dark blue uniform and cap looking into a suitcase with a torch
+Customs officer|s_folk|#2f4a6f|#d9b03a|write,scary,trouble|Jetty+Smuggler,Smuggler+Ferry,Jetty+Doubloon,Jetty+Aquavit,Ferry+Aquavit|Anything to declare, he asks. He has only had gulls so far. They have never declared anything.|a stern man in a dark blue uniform and cap looking into a suitcase with a torch
 Lighthouse keeper|s_folk|#e0ab80|#3a5f7a|light,pet|Fisherman+Storm lantern,Sailor+Storm lantern,Light on the rock+Sailor,Light on the rock+Fisherman|Has five lamps on this coast. He has never lit the sixth.|a thin old man in a dark blue jumper with a ring of keys and an oil can
 Oars|s_gear|#c08a4a|#d9462f|travel,build|Driftwood+Dinghy,Driftwood+Rower,Dead calm+Dinghy,Dead calm+Sailing boat,Dinghy+Headwind|They only work as a couple.|two crossed wooden oars with red blades
 Ship's cat|s_fur|#6f6a66|#f2ede2|pet,luck,sleep|Herring+Trawler,Herring+Tall ship|Employed for the rats. They have come to an arrangement.|a grey striped cat with a white chest asleep in a coil of rope
@@ -234,7 +234,7 @@ Polar bear|s_fur|#f7f6ee|#c9d6de|scary,warm|Seal+North Pole,Seal+Blizzard,Walrus
 Compass|s_gear|#c9962f|#f3ead2|travel,shiny|Sea mist+Sailor,Sea mist+Captain,Sea mist+Sea chart,Captain+North Pole,Sea chart+North Pole|Only ever talks about one place.|a round brass compass with a red and white needle, lid open
 Wooden leg|s_yarn|#b07a42|#6f4a28|build,trouble|Driftwood+Buccaneer,Humpback+Captain,Captain+Harpoon,Buccaneer+Harpoon,Captain+Swordfish|He tells it differently every time. The leg says nothing.|one turned wooden peg leg with a leather cup on top
 Jig|s_yarn|#e0a03a|#2f6f8f|music,loud|Wooden leg+Concertina,Passenger+Concertina,Holiday+Concertina,Sailor+Shanty,Grog+Shanty,Wooden leg+Shanty,Beach+Concertina,Midnight sun+Concertina|Arms folded, legs gone mad.|a sailor dancing with folded arms and one leg kicked high, sweat drops flying
-Longing|s_yarn|#6f8fb5|#f0c08a|music,trouble||Weighs nothing. Fills the whole trunk.|a small lit window with a curtain and an empty chair turned towards the sea
+Longing|s_yarn|#6f8fb5|#f0c08a|music,trouble||Fills the whole trunk. You do not remember packing it.|a small lit window with a curtain and an empty chair turned towards the sea
 Sea chart|s_gear|#efe3bd|#5f9fb5|write,travel|Ocean+Captain,Archipelago+Captain,Reef+Captain,Sandbank+Captain,Skerry+Captain,Captain+Compass,Lead line+Captain,Lead line+Fjord,Pilot+Archipelago|All the places where somebody else found the bottom.|a rolled out cream chart with blue coastlines, a pair of brass dividers on it
 St Elmo's fire|s_yarn|#6fb8ff|#4a3a7a|light,scary,magic|Storm lantern+Bad omen,Beach fire+Bad omen|Blue fire in the mast that burns nothing. Nobody climbs up to check.|the top of a dark wooden ship's mast with small cold blue flames at the tips
 Fiddler crab|s_life|#e39a2f|#3f6f8f|pet,sharp|Hermit crab+Concertina,Hermit crab+Shanty,Hermit crab+Jig|One big claw, one small one, and he knows three tunes.|an orange crab with one giant claw held like a violin under its chin
@@ -243,8 +243,8 @@ Medal|s_yarn|#ffc930|#2f6fa0|shiny,luck|Captain+Rescue,Sailor+Rescue,Rescue+Rowe
 Tattoo|s_yarn|#2f5f8f|#e6ab80|pretty,write,luck|Anchor+Sailor,Octopus+Sailor,Sailor+Sweetheart,Sailor+Grog,Anchor+Captain,Buccaneer+Sweetheart,Anchor+Buccaneer|Says Mother. Spelled wrong. She cried anyway.|a thick bare upper arm with a blue anchor and a red heart drawn on it
 Cutlass|s_gear|#cfd8de|#c9962f|sharp,shiny,scary|Sailor+Buccaneer,Captain+Buccaneer,Buccaneer+Customs officer,Buccaneer+Swordfish|For opening letters. And the man who brought them.|a short wide curved sword with a brass hand guard
 Siren|s_yarn|#3f9f9a|#e0b06a|music,scary,magic,pretty|Reef+Shanty,Skerry+Shanty,Skerry+Sweetheart,Reef+Sweetheart,Skerry+Figurehead|Knows your name. Sings it with the stress in the right place.|a woman with long dark green hair sitting on a rock, singing, with bird wings and a golden comb
-Grog|s_food|#a9622a|#d9c08a|drink,warm,sleep,booze|Sailor+Barrel,Barrel+Buccaneer,Captain+Barrel,Fisherman+Barrel,Tall ship+Barrel,Sailor+Lime,Sailor+Aquavit,Lime+Aquavit|Watered down. After two you water it yourself.|a dented tin mug with steaming brown drink and a slice of lime
-Swordfish|s_life|#3f6f9f|#c9dbe6|sharp,scary,eat|Herring+Cutlass,Cod+Cutlass,Shoal+Cutlass,Salmon+Cutlass,Flounder+Cutlass|Terrible at hugs. Excellent at queues.|a blue fish with a very long pointed sword for a nose
+Grog|s_food|#a9622a|#d9c08a|drink,warm,sleep,booze|Sailor+Barrel,Barrel+Buccaneer,Captain+Barrel,Fisherman+Barrel,Tall ship+Barrel,Sailor+Lime,Sailor+Aquavit,Lime+Aquavit|Watered down, so that they could still stand. They sat.|a dented tin mug with steaming brown drink and a slice of lime
+Swordfish|s_life|#3f6f9f|#c9dbe6|sharp,scary,eat|Herring+Cutlass,Cod+Cutlass,Shoal+Cutlass,Salmon+Cutlass,Flounder+Cutlass|Everybody ducks when it turns round.|a blue fish with a very long pointed sword for a nose
 Sweetheart|s_folk|#c9462f|#f2c9a0|pretty,warm,write,pet|Sailor+Longing,Captain+Longing,Postcard+Longing,Sunset+Longing,A reply+Longing,Buccaneer+Longing,Lighthouse keeper+Longing|One in every harbour. They have met.|a woman in a red dress and wind-blown brown hair waving a white handkerchief
 Lime|s_food|#8fc53a|#d7eaa0|heal,eat|Ship's cook+Scurvy,Grog+Scurvy,Scurvy+Rescue,Desert island+Scurvy,Umbrella drink+Scurvy|Saved more sailors than the navy did.|one bright green lime with a cut half showing its segments
 Scurvy|s_yarn|#b9a24a|#7a5a3a|scary,trouble|Sailor+Ship's biscuit,Ship's biscuit+Buccaneer,Dead calm+Sailor,Dead calm+Tall ship,Sailor+Long voyage,Ship's biscuit+Long voyage|He is smiling. Count the teeth.|a yellowish smiling mouth with only three teeth left and one tooth falling
@@ -252,7 +252,7 @@ Aquavit|s_food|#e9c25a|#9a6a3a|drink,warm,booze|Barrel+Long voyage,Pickled herri
 Long voyage|s_yarn|#3f7fa0|#e9d9b0|travel,trouble|Ocean+Tall ship,Ocean+Sailing boat,Tall ship+Compass,Tall ship+Sea chart,Sailing boat+Sea chart,Sailing boat+Compass,Captain+Sea chart,Headwind+Sailing boat,Headwind+Tall ship,Ocean+Longing,Sailing boat+Longing,Ocean+Farewell,Ocean+Emigrant,Captain+Logbook,Sea chart+Compass,Tall ship+Farewell,Sailing boat+Farewell,Log line+Tall ship|He knew all the jokes on board by Thursday.|a wooden globe with a small ship on it and a dotted line going all the way round
 Homecoming|s_yarn|#f0b04a|#7a4f35|warm,shelter,loud|Rescue+Longing,Long voyage+Longing,Rescue+Sweetheart,A reply+Sweetheart,Longing+Emigrant,Compass+Longing,Castaway+Sweetheart,Medal+Sweetheart|The dog knew him. The dog was the only one.|an open house door with warm yellow light and a sea bag on the step, a brown dog jumping
 Figurehead|s_drift|#c98a5a|#2f7f9f|pretty,luck|Driftwood+Sweetheart,Tall ship+Sweetheart,Driftwood+Siren|First to arrive and last to be told why.|a carved wooden lady with a blue dress and yellow hair from the bow of a ship
-Emigrant|s_folk|#7a6a55|#b9c4c9|travel|Passenger+Longing,Ferry+Longing,Fisherman+Longing,Tall ship+Longing,Passenger+Long voyage,Fjord+Longing|One trunk, eleven words of English and a cheese.|a man in a brown coat and cap sitting on a wooden trunk with a small bundle
+Emigrant|s_folk|#7a6a55|#b9c4c9|travel|Passenger+Longing,Ferry+Longing,Fisherman+Longing,Tall ship+Longing,Passenger+Long voyage,Fjord+Longing|One trunk, one cheese and six words of English, all of them about the cheese.|a man in a brown coat and cap sitting on a wooden trunk with a small bundle
 Farewell|s_yarn|#f4f1e6|#6f8fa8|pretty,trouble|Jetty+Emigrant,Sweetheart+Emigrant,Tall ship+Emigrant,Ferry+Emigrant,Ferry+Sweetheart,Jetty+Sweetheart,Long voyage+Sweetheart,Sailing boat+Sweetheart|You wave until you cannot see them, and then a little more.|a white handkerchief waving from a hand over the end of a wooden jetty
 Mutiny|s_yarn|#c9362c|#3a3f48|loud,trouble,scary|Sailor+Captain,Captain+Scurvy,Dead calm+Captain,Captain+Captain,Fish soup+Captain,Lutefisk+Captain,Lutefisk+Sailor,Captain+Cutlass,Captain+Ship's cook|It started with the soup.|a captain's blue hat being lifted off by three raised fists, one holding a spoon
 Equator|s_yarn|#f0a02e|#2f8fa8|warm,travel|Sunshine+Long voyage,Palm+Long voyage,Sunshine+Sea chart|We looked over both sides. No line.|a small globe wearing a thick golden belt round the middle with a buckle
@@ -262,7 +262,7 @@ The innocent shark|lost|#8b99a3|#dfe6ea|pet,trouble||It was a deckchair. The sha
 The best chip|lost|#f2c14b|#c98a2a|eat||A little sandy, with one bite gone. He would still take it.|one fat golden chip on a small wooden fork, a little bite out of the top
 Day twelve|lost|#efe6cf|#3f7f6f|write,scary||It was not water.|a loose yellowed logbook page with a big round bite out of the side and three green sucker marks
 The plug|lost|#2f343a|#9aa5ad|trouble||The chain goes on and on. You have decided not to pull it.|a big black rubber bath plug with a heavy rusty anchor chain
-The actual length|lost|#9fb6c4|#c98a4a|trouble||Eleven centimetres, with the tail.|a very small silver fish lying at one end of a very long plain wooden ruler
+The actual length|lost|#9fb6c4|#c98a4a|trouble||Four inches, with the tail.|a very small silver fish lying at one end of a very long plain wooden ruler
 The last long summer|lost|#e0503c|#ecca84|warm,sleep,pretty||Still warm. It smells of sun cream and wet wool.|one small red child's sandal full of yellow sand, with a daisy stuck in it
 The line|lost|#d9402f|#3f8fc0|travel||Thinner than on the map. That is how they missed it.|a thin red thread wound round a small blue globe, the loose end hanging down
 The crew|lost|#bcdce8|#5d8fb0|loud,scary||Five of them. They only went up to have a look.|five small pale blue see-through sailors in a row, each holding a soup spoon
@@ -276,7 +276,7 @@ The fortieth herring|lost|#a9bfcc|#3f6f8f|eat,luck||It saw its chance, and it ha
 The last match|lost|#d9302f|#e3c08a|light,warm||Quite dry. Somebody kept it in his cap.|one big wooden match with a round red head, standing upright, not lit
 The X|lost|#d9302f|#ecca84|trouble,luck||It marks the spot. For now the spot is your shelf.|two rough planks nailed together in a slanting cross, painted bright red, sand on them
 His dignity|lost|#f7f9fb|#23272e|pretty||Wet through. It still stands up by itself.|a stiff white shirt collar with a black bow tie, dripping, standing upright on its own
-What she said|lost|#f7f9fb|#d98a3a|loud||Three times. The last time you could hear it in the village.|a white speech bubble with a small steaming plate of dinner in it, water dripping from its edge
+What she said|lost|#f7f9fb|#d98a3a|loud||Three times. The third time, somebody on the big ship said yes.|a white speech bubble with a small steaming plate of dinner in it, water dripping from its edge
 The key to room six|lost|#d9a441|#8a6a2a|shelter,shiny||It has a brass ball on it, so that nobody walks off with it.|an old iron key chained to a shiny brass ball as big as an apple
 A pinch of nutmeg|lost|#8a5a34|#c3ced8|eat||You grate it over at the end. His mother never mentioned it.|a round brown nutmeg leaning on a tiny silver grater
 A reason to stay in|lost|#c9472f|#4f7f5a|warm,sleep,shelter||Perfectly good. She has walked past it every morning for sixty years.|a pair of worn red checked slippers in front of a small black glowing stove
@@ -382,7 +382,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
         ['She has read it twice and she believes me. Now she asks where the milk is.', ['Coconut']],
         ['She says it was worth the wait. Now we are going back for more, both of us. We need something with a sail on.', ['Sailing boat', 'Tall ship', 'Sail']]
       ],
-      end: 'They left in May. A card has drifted in. It says they can almost see the shop.'
+      end: 'They left in May and came home in June. Each of them thought that the other one had the milk.'
     },
     tordis: {
       steps: [
@@ -394,7 +394,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     },
     ulrik: {
       steps: [
-        ['The lobster in the tank on the big ship is Torleif. They will swap him for another dinner. Nothing that had a mother.', ['Seaweed', 'Coconut', 'Pineapple', 'Lime', "Ship's biscuit", 'Packed lunch']],
+        ['The big ship has one lobster left. It is Torleif. They will swap him for another dinner. Nothing that had a mother.', ['Seaweed', 'Coconut', 'Pineapple', 'Lime', "Ship's biscuit", 'Packed lunch']],
         ['Torleif lives in my bath now. He gets shy when I brush my teeth. He needs something he can back into.', ['Old boot', 'Barrel', 'Sea chest', 'Diving helmet', 'Sea cave', 'Wreck']],
         ['I owe Torleif an apology. She has had nine thousand children. I need something to write all the names in.', ['Logbook', 'Sea chart']]
       ],
@@ -469,8 +469,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'Sideways rain': 'It was like this the first week. I read every book on board. Then the fire instructions.',
       Jellyfish: 'I will be on the jetty. Tell me when it has gone.',
       Postcard: 'I have written forty. They lie in the drawer in the right order, for when there is a post.',
-      'Sea cave': 'I asked about the price once. I had to sit down in the sand.',
-      Puffin: 'Stand still. Stand still. Thank you. I have run out of blue.',
+      'Sea cave': 'I have looked at it as a cabin. It is drier than mine.',
+      Puffin: 'Stand still. Stand still. Thank you. I have run out of orange.',
       Lutefisk: 'They said it was a speciality. Then they all stopped eating and watched me.',
       Deckchair: 'We know each other. Last time they had to send for Odd and a saw.'
     },
@@ -532,7 +532,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'Packed lunch': 'I had one with me. It was meant to last until two.',
       'Sea cave': 'I went into one to get out of the rain. When I came out it was Peru. They had their washing out. I waited.',
       Emigrant: 'I took one of those to America. We knocked for two days. Then he wanted to go home.',
-      'Desert island': 'I was there for two years. Then I walked round it, and there was a hotel.',
+      'Desert island': 'I was there for two years. Then I walked round it, and there was a hotel. I rang the bell. I think they are at lunch.',
       Anchor: 'I dropped ours in my first week. I had forgotten to tie it on.',
       'Edge of the world': 'Oh, that. Keep to the left.'
     },
@@ -654,8 +654,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     loud: ['I shouted to the pilots that I was sinking, and they waved. Next time I want to be heard.', 'The foghorn is broken. I have been doing it by mouth since Friday.', 'I shouted in the fog and nobody came. He was no help. Something louder.', 'The gulls on my roof start screaming at three. I want to start at two.', 'My brother lives on the next island. He pretends he cannot hear me.'],
     scary: ['Children jump off my jetty all day. I want them to think twice.', 'Somebody empties my pots at night. I want him to meet something.', 'A man from the big ship asks if he can stay until word comes. Scare him, kindly.', 'My cousin sleeps like a log on the night watch. Give him a fright.', 'I said I saw something terrible out there. Now they want to see it.'],
     eat: ['The potatoes are ready. There is nothing next to them.', 'I ate the bait at noon. That was on Tuesday. I need some food.', 'There is one sausage left on the ferry. We take it out at Christmas and look at it.', 'I am so hungry that the gulls are keeping their distance.', 'Six men have come in from the sea, and they are looking at my stove.'],
-    heal: ['The doctor comes by boat on Thursdays. This happened on a Friday.', 'I have a cough. Last night a ship answered it.', 'The anchor came up. My back is still down there.', 'I swallowed a good part of the fjord. It does not agree with me.', 'I felt in the pot to see if there was a lobster. There was.'],
-    trouble: ['Somebody has taken my place at the quay. He says he is only waiting. So am I.', 'The next island says that theirs is the best place to wait. I want it spoiled.', 'Nothing has gone wrong out here since May. I cannot take the waiting.', 'They have begun to practise going ashore, in rows, on the jetty. I do not want anybody to finish.', 'My cousin has bought a boat with a bar in it. I wish him some trouble.'],
+    heal: ['The doctor comes by boat on Thursdays. This happened on a Friday.', 'I have a cough. Last night the big ship answered it.', 'The anchor came up. My back is still down there.', 'I swallowed a good part of the fjord. It does not agree with me.', 'I felt in the pot to see if there was a lobster. There was.'],
+    trouble: ['Somebody has taken my place at the quay. He says he is only waiting. So am I.', 'The next island says that theirs is the best place to wait. I want it spoiled.', 'Nothing has gone wrong out here since May. I cannot take the waiting.', 'Every evening they practise the reception on the jetty, for when word comes. I want it to go wrong.', 'My cousin has bought a boat with a bar in it. I wish him some trouble.'],
     sleep: ['I am ashore, and the bed lies quite still. I cannot sleep like that.', 'The man in the bunk above rows in his sleep. I get none.', 'The sun is up at midnight, and so are the gulls. I need to sleep.', 'I lie there and count the waves. There is always one more.', 'I had the night watch. After that they gave me the day watch.'],
     sharp: ['There is a rope round my propeller. So far the rope is winning.', 'My boots got wet, and then they dried. I need to be cut out of them.', 'My knife went over the side. The fish is still here, looking at me.', 'The captain wants a shave before we land. All we have is a spoon.', 'Something has hold of the anchor. I would like to poke it.'],
     shiny: ['The ring went off the jetty. The wedding is at two. Anything shiny.', 'I told everybody I had found treasure. They are on their way over.', 'All summer I dived for gold. I have found one fork.', 'The mate has gold stripes on his sleeve. I have a stain on mine.', 'I want them to see from the big ship that I am doing well.'],
@@ -665,7 +665,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     music: ['There is a dance in the boathouse. So far it is people standing.', 'We all pull on the rope at different times. We need a song.', 'We have a wedding on board, and nobody is allowed to whistle.', 'Somebody out on the rock hums at night. I want something to hum back.', 'My gramophone got salt in it. It plays the sea, whatever I put on.'],
     pet: ['I was alone in the boat for a week. By Friday I had lost an argument.', 'I sail alone. The bucket has been made first mate.', 'I have fed the same gull for six years. I do not think it likes me.', 'The night watch is long. I would like somebody to sit next to.', 'Everybody has somebody to wait with. I have the jetty.'],
     float: ['My boat is lying very still. It is lying on the bottom.', 'I have been treading water since noon. Could we do this quickly?', 'Everything I own sinks. I would like one thing that stays up.', 'I live at the end of a jetty, and the jetty is getting shorter.', 'There is a hole in the boat. It is a small hole. It has been a long day.'],
-    magic: ['A man has counted everything in the fjord. I want there to be one more.', 'I have looked at the sea all my life. So far it has been fish.', 'They say that somebody saw something out there. I want to have seen it too.', 'My grandmother saw something out there once. Now it is my turn.', 'Everything down there has a Latin name. I want something without one.'],
+    magic: ['A man has counted everything in the fjord. I want there to be one more.', 'I have looked at the sea all my life. So far it has been fish.', 'They say that somebody saw something out there. I want to have seen it too.', 'Everything out here turns out to be the wind. I want one thing that does not.', 'Everything down there has a Latin name. I want something without one.'],
     write: ['I promised to write when I got here. I have got as far as the date.', 'I said it with signal flags. He moved his boat. I need it in writing.', 'The captain wrote nothing down. Now we do not know where we are.', 'Nobody will believe where I have been. I need it written down.', 'Two of us own the same rock. I want to see it in writing.']
   },
   ALSO: {
@@ -703,7 +703,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     pretty: ['music', '{X}. That was all it took. The wedding is on Saturday, and there is no band.', 'led to a wedding on a Saturday'],
     loud: ['sleep', 'The {x} can be heard day and night. I would like to have the nights back.', 'kept two islands awake'],
     scary: ['pet', '{X}. The man in my spare room rowed back to the big ship the same evening, and the dog went with him. It is quiet.', 'scared off a man with a ticket'],
-    eat: ['drink', 'The {x} fed eleven people. Nobody thought of anything to drink.', 'fed eleven people'],
+    eat: ['drink', 'The {x} fed the whole quay. Nobody thought of anything to drink.', 'fed the whole quay'],
     heal: ['music', 'The {x} got me back on my feet. The feet want to dance.', 'got somebody back on their feet'],
     trouble: ['travel', 'They know that the {x} came from me. When does the next boat go?', 'led straight back to the buyer'],
     sleep: ['loud', 'I slept so well with the {x} that I missed two meals and a tide. Wake me up.', 'made somebody miss a tide'],
@@ -725,7 +725,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     travel: ['float', '{X}. That got me halfway. The rest is open water. I need something that floats.', 'got somebody exactly halfway'],
     build: ['scary', 'I built a landing with the {x}. Now people can get here. Scare them off.', 'became a landing, and then people came'],
     warm: ['clean', 'The {x} thawed me out. It turns out that I smell.', 'thawed somebody, smell and all'],
-    light: ['build', 'With the {x} my house could be seen for miles. A ship came in. I need a wall.', 'brought a ship into a kitchen'],
+    light: ['build', 'With the {x} my house could be seen for miles. A boat came in, through the kitchen. I need a wall.', 'brought a boat into a kitchen'],
     pretty: ['eat', '{X}. Half the coast came to look. Now they have looked, and they want lunch.', 'drew a crowd that stayed for lunch'],
     loud: ['travel', 'The {x} woke something under the jetty. I would like to be somewhere else.', 'woke something under the jetty'],
     scary: ['luck', '{X}. It followed me home. I have locked the door. Something for luck, please.', 'followed somebody home'],
@@ -817,7 +817,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     first: ['{X}. So that is what it looks like when it is dry. Double.', 'I have seen {x} out there. Never on a shelf. Double.', 'Nobody has ever sold me {x} before. Double.', '{X}. I will have to write home about this. Double.', 'They will row over from the next island to look at {x}. Double.', '{X}. Let me sit down first. Double.'],
     love: ['{X}! Take the money. Take the boat.', 'I would have swum here for {x}.', '{X}. Say nothing. Let me just stand here for a moment.', 'You saw me row in, and you knew.', '{X}. I could hug you. I will nod twice.', 'That is the best thing that has come ashore since the crate of oranges.'],
     hate: ["{X}. I will carry it home at arm's length. Half.", 'Half. I will keep it in the boathouse, behind the nets.', '{X}. If anybody asks, it washed up. Half.', 'Of all the things in the sea, {x}. Half.', 'I need it, so here is half. The sea will hear about this.', '{X} will do it. I was afraid of that. Half.'],
-    bye: ['The tide is leaving, and so am I.', 'I will ask on the next island. They lie, but they are quick.', 'I could have rowed to Denmark and back.', 'Never mind. The sea has taken care of it.', 'I am going home to look at the water.', 'While you were thinking, my boat left.', 'I have stood here so long that something has settled on me.', 'It is all right. Out here we are used to waiting.'],
+    bye: ['The tide is leaving, and so am I.', 'I will ask on the next island. They lie, but they are quick.', 'I could have rowed to the big ship and back.', 'Never mind. The sea has taken care of it.', 'I am going home to look at the water.', 'While you were thinking, my boat left.', 'I have stood here so long that something has settled on me.', 'It is all right. Out here we are used to waiting.'],
     abroad: [
       'It comes from another harbour. It has not got its sea legs yet.',
       'They do not speak the same language. One of them is mostly wet.',
@@ -882,7 +882,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     { p: 'aslak', want: 'Foghorn', when: S => S.sales > 14, pays: 40, text: 'There used to be a cow on the rock. It had a deep voice, and the boats went round it. I would like to hear it again.', yes: 'That is her.', news: 'Has said good evening to a foghorn.' },
     { p: 'odd', want: 'Mast', when: S => S.got.Sail, pays: 60, text: 'I have built two hundred boats and always stopped at the same height. There is supposed to be something further up.', yes: 'So that is where the sail goes. I have used them as lids.', news: 'Has been up his first mast since noon. They send him soup on a string.' },
     { p: 'sigge', want: 'Lead line', when: S => S.got.Wireless, pays: 90, text: 'They say there is something that knows how deep it is without going down. What do they want me for, then?', yes: 'It says nine. I could have told them that. Nobody asked.', news: 'Races the lead to the bottom every morning. He is ahead.' },
-    { p: 'borghild', want: 'Trawler', when: S => S.got.Sonar, pays: 130, text: 'There is something black on the bottom, as thick as my arm. It took four men to let go of it. I need a boat that can lift.', yes: 'That will do. That one has shoulders.', news: 'Has shaken hands with the winch.' },
+    { p: 'borghild', want: 'Trawler', when: S => S.got.Sonar, pays: 130, text: 'There is something black on the bottom, as thick as my arm. Four men had to let go of it. I need a boat that can lift.', yes: 'That will do. That one has shoulders.', news: 'Has shaken hands with the winch.' },
     { p: 'bull', want: 'Log line', when: S => S.got.Sonar, pays: 110, text: 'I have been round the world, and nobody can tell me how far that is. My wife thinks I have rounded it up.', yes: 'You count the knots. And somebody has to be the one who lets go.', news: 'Has measured the way to the shed. It is four knots. He had said six.' }
   ],
 
@@ -908,7 +908,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       done: 'You shout into it. Nothing. You stop shouting, and then you can hear that somebody has been talking the whole time.',
       else: [
         [[0, 1], ['Storm lantern', 'Light on the rock', 'Lamp oil'], 'They talk into it and wave the lamp. The next island has answered with a lamp. Nobody knows what about.'],
-        [[0, 1], ['Seagull', 'Albatross', 'Puffin'], 'You tied it to a gull. It flew eleven miles and said one word the whole way.'],
+        [[0, 1], ['Seagull', 'Albatross', 'Puffin'], 'You tied it to a gull. It flew off with the word, and now all the gulls say it.'],
         [[0, 2], ['Twine', 'Fishing rod', 'Knot'], 'It works for as far as the string goes. That was what was wrong with the last one.'],
         [[1, 2], ['Seashell'], 'You can hear the sea in it. You could before as well.']
       ]
@@ -1031,11 +1031,11 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   AGAIN: ['Again', 'And Again', 'Number Four', 'Number Five', 'Number Six', 'Number Seven', 'Number Eight', 'Number Nine', 'Number Ten'],
   NOTICED: {
     Twine: 'It smells of coffee out here. It comes from further north.',
-    Doubloon: 'It is a good place to put something down. It has been used before.',
+    Doubloon: 'There is a lamp on a rock further out. It blinked at them, two short, one long. They did not know what to say.',
     Coconut: 'There is a band out here somewhere. It has stopped. It has started again. It is the same song.',
     'Boat engine': 'Somebody is saying numbers in the fog, further north. They say thank you after each one. Nobody answers.',
     Icicle: 'It is not one lamp in there. They have counted to two hundred and stopped.',
-    'Bad omen': 'Nothing. The gulls have turned round at a line you cannot see.',
+    'Bad omen': 'The gulls have turned round. There are no crumbs further in.',
     Concertina: 'The one at the oars says that he does not need the calls here. It is nine all the way.',
     Longing: 'One of them asks if they can lie here for a bit before they row home.'
   },
@@ -1044,7 +1044,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       name: 'The pilots',
       want: 'warm',
       found: ['Seven men in white caps are standing in a row inside an open door, with their coats on. "Are you a ship?" says the first one. You think about it. "Then we will wait a little longer."'],
-      ask: 'The door has stood open since the Saturday, in case one comes. It is not warm in there. They would like something, one kind, so that nobody has a better one.',
+      ask: 'The door has stood open since the Saturday, in case one comes. It is not warm in there. They would like something, the same for all seven, so that nobody has a better one.',
       given: 'They take off their mittens, all seven at once.',
       bad: {
         hot: ['clean', 'The pilots have got the {x}. It smokes. We had four thousand sheets out to dry on that side. Can you get them white again?', 'They are white. They have been hung out again. The band played while they did it.'],
@@ -1064,7 +1064,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       ask: 'There is a band of five. They know eleven songs. They ask if you have another.',
       given: 'The {x} went on until it got light. Nobody clapped at first. They had forgotten that one does.',
       bad: {
-        loud: ['build', 'On the big ship they stamp in time to the {x}, four thousand of them. Our glass jumps. We have reported eleven storms this week. We need something to prop it up with.', 'The glass is still. They looked out of the window. There was a storm as well.'],
+        loud: ['build', 'On the big ship they stamp in time to the {x}, four thousand of them. Our barometer jumps. We have reported a storm every day this week. We need something to prop it up with.', 'The barometer hangs still. They looked out of the window. There was a storm as well.'],
         sleep: ['loud', 'They play the {x} over there every night, and it carries. Nobody here has been awake at three since Monday. There is no weather for Tuesday.', 'They are awake. For Tuesday they have written: probably.'],
         any: ['trouble', 'The {x} comes across the water, but the wind takes the end of it. Eight of us have had the same half song in our heads for nine days. Give us something else to think about.', 'They have quarrelled about whose turn it is to look out. It has done them good. It was blowing from the north the whole time.']
       },
@@ -1101,20 +1101,20 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       text: 'And now the weather for Saturday the thirteenth of August. Fine. Light breeze, good visibility. A good day to be outdoors.',
       then: 'Fine, light breeze, good visibility. Everybody has written it down. "That is word from land," says Skipper Bull. "That is what it sounds like." It is raining.'
     },
-    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold.' }
+    queue: { after: 'forecast', text: 'You are number four in the queue. Please hold the line.' }
   },
   CABLE: {
     tap: 'It was here before the jetty. The children dry their towels on it.',
     piece: 'Something black lies down there, and goes on.',
-    end: 'It stops here. It has been torn off. The end points to the west.',
+    end: 'It stops here. It has been torn off. The end points to the north-west.',
     far: 'Here is the other end. It goes in towards the land.',
-    lifted: "They have got it up. It is as thick as Isak's arm. They stand and hold it.",
+    lifted: "They have got it up. It is as thick as Borghild's arm. They stand and hold it.",
     hold: 'They stand and hold it.',
     words: 'BACK IN 5 MINUTES.',
-    after: ['It has been lying in there the whole time, on its way out.', 'Everybody on the quay takes off their caps. "Five minutes," says Skipper Bull. "Then there is no hurry."', 'There is more. You can hear the first letter of the name. Then it goes quiet. It has broken again, further in, where no boat can go.'],
+    after: ['It has been lying in there the whole time, on its way out. It is addressed to everybody.', 'Everybody on the quay takes off their caps. "Five minutes," says Skipper Bull. "Then there is no hurry."', 'There is more. A name begins. Then it goes quiet. It has broken again, further in, where no boat can go.'],
     tray: 'It came to {n} shells a word. Baltasar has bought the old piece. It is copper, and he is going to write on it. +900'
   },
-  PING: { some: 'It answers sooner than it should. There is something standing down there.', none: 'It takes its time. There is a long way down.' },
+  PING: { some: 'It answers sooner than it should. Something is standing down there. You put a cross on the paper.', none: 'It takes its time. It is a long way down.' },
   FIVE: [
     'They are from the front of the rail. They have come to see the houses first. There is a light in every one of them and nobody has drawn a curtain.',
     'They have chosen already. The third from the left, at the top. They will have a good view there.',
@@ -1168,7 +1168,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     { photo: 'lamps', cam: [0.5, 0.4, 1.4], text: 'They left a crate of herring on the stones, to say thank you.' }
   ],
   WORDNEWS: {
-    dagny: 'Has aired all the rooms. Four thousand are coming, and she has seven.',
+    dagny: 'Has aired all the rooms. Four thousand are coming, and she has nine.',
     bull: 'Has put on the coat with the missing button. He is holding his hand over it.',
     baltasar: 'Has painted the jetty. It says WELCMOE.',
     tordis: 'Has not asked what the word was. Nobody has. Everybody thinks that one of the others knows.'
@@ -1182,7 +1182,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       { photo: 'laid', cam: [0.5, 0.6, 1.4], text: '"They had sat down," says the captain. "I have never found out what they were waiting for."', hold: 1200 },
       { photo: 'laid', cam: [0.3, 0.45, 1.8], text: 'He puts a fork straight. He does it in every house.' },
       { photo: 'laid', cam: [0.78, 0.38, 2], text: 'There is jam in the cupboard. He looks at the label, puts it in a crate and nails down the lid. "It is still good," he says. "Somebody ought to have it."', hold: 1200 },
-      { photo: 'lamps', cam: null, text: 'Behind the houses there is a hill. "One for each table," he says. "I did not want to split them up."', hold: 1500 },
+      { photo: 'lamps', cam: null, text: 'Behind the houses is the hill with the lamps. "One for each table," he says. "I did not want to split them up."', hold: 1500 },
       { photo: 'lamps', cam: null, text: 'One thousand four hundred and twelve. He began forty years ago, with a coal shovel. He does one a week, when the ground lets him.', hold: 1500 }
     ],
     wick: 'The one at the end is not lit. He gives you the matches.',
@@ -1193,7 +1193,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     { photo: 'fleet', cam: [0.5, 0.72, 1.7], text: 'They had not been told to.', hold: 1500 },
     { photo: 'fleet', cam: [0.5, 0.22, 1.8], text: 'The big ship let down its steps. Four thousand and eleven people came ashore in the order they got on.', hold: 1500 },
     { photo: 'fleet', cam: [0.5, 0.6, 1.9], text: 'There are eleven houses here. By the evening they had started on the twelfth.' },
-    { photo: 'fleet', cam: null, cls: 'end', text: 'Dagny asks what the word was. "There was one in the boat over there who was hungry," says Borghild.', hold: 1800 }
+    { photo: 'fleet', cam: null, cls: 'end', text: 'Dagny asks what the word was. "Supper," says Borghild.', hold: 1800 }
   ],
   ABOARDSHIP: {
     oil: 'He has taken two hundred cans of lamp oil on board. He has one lamp, and it is not lit.',
@@ -1220,8 +1220,8 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   CRUNCH: '"{calls}" After that there was a rock. It is called {rock} now.',
   LEADLINE: 'They have a lead on board. They throw it where you point, if they lie still.',
   KNOWN: 'They know that one. They go round it.',
-  FREE: 'The rest they know by heart.',
-  PAYS: 'They want three shells for each length from now on, where nobody has been.',
+  FREE: 'They know this water by heart. They take nothing for it.',
+  PAYS: 'From now on they want three shells for every boat length, where nobody has rowed before.',
   OUT: 'He does not take a full boat in between the rocks. He has put it down where there is water enough, and drawn a ring on your paper.',
   STILLOUT: 'It is lying where he put it. He has drawn the ring once more, a little thicker.',
   HEPAYS: 'He pays them until it is on the quay. He does not ask where they have been.',
@@ -1235,7 +1235,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   GOODLINE: 'It is a good line, this. I would not have dared to draw it.',
   HOME: ['They have pulled the boat up.', 'They are home. They stay in the boat a little, in case there is more.'],
   THERE: 'The lamps are burning. Nobody has come out.',
-  WOKEN: 'You have a look at the shelf when you get in.',
+  WOKEN: 'Go in and look at the shelf',
   ABOARD: 'The {x} is on board.',
   HATES: '{P} looks at the {x} and stays on the quay. Somebody else will have to go.',
   NOTTHAT: 'Not that one. It is asleep, and it would only get wet.',
@@ -1246,12 +1246,12 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   FISHING: 'They have gone fishing.',
   PLATES: 'There are three plates on the middle thwart. It looks nice.',
   SEARCH: 'Look under the thwart',
-  LOAD: 'What do they take along?',
+  LOAD: 'What should they take with them?',
   BOW: 'Whoever sits in the bow says how deep it is. They all say it in their own way.',
   INFRONT: '{P} sits in the bow.',
   ROCK60: ['To ask about a rock', 'Everybody knows that one. Everybody except you.'],
   ROCKPAY: 'Seven men bend over it. "We have always wondered what that one was called."',
-  BRING: 'They can bring one thing back. What do you want from home?',
+  BRING: 'They can bring one thing back. Which one?',
   SAILED: 'They have gone out by the foot of the paper.',
   SHIPBACK: 'They are back. They have the {x} with them.',
   UNLOADED: 'The {x} lies on the shelf.',
@@ -1270,9 +1270,9 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
   LETTER: 'There is a letter on the paper.',
   BROUGHT: 'You have the {x} in your hand. Tap a boat.',
   JAM: 'There is a jar on the step. It is jam. It says August on the label.',
-  QUIET: ['There is nobody out there who is waiting.'],
+  QUIET: ['Nobody is waiting out there any more.'],
   EMPTYSEA: 'The paper is empty. You can still hear the oars for a while.',
-  COAT: ['He asks if you have a coat.', 'Fetch it'],
+  COAT: ['He asks if you have a coat.', 'Look for one'],
 
   // Riddles, pairs, deeds
   RIDDLES: {
@@ -1281,7 +1281,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Wave: 'It travels a thousand miles to fall flat on its face at your feet.',
     Ebb: 'Your boat is where you left it. The sea is not.',
     Sunset: 'Everybody turns round to watch it go down, and nobody tries to save it.',
-    Foam: 'You will find it on top of a wave, and on top of a beer.',
+    Foam: 'A wave wears it for a second. A beer wears it until the first sip.',
     Grit: 'You never packed it in the sandwich, and it crunches.',
     Pebble: 'The sea spent ten thousand years making it round. You make it jump four times.',
     Sunburn: 'You got it for nothing by lying still, and now nobody is allowed to touch you.',
@@ -1325,7 +1325,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Seal: 'The head of a dog, the body of a sack, and it claps.',
     Walrus: 'Two teeth that have never fitted in its mouth, and a moustache to hide them.',
     Parrot: 'It can talk, and it has never had anything to say.',
-    'Beach towel': 'The more it dries, the wetter it gets.',
+    'Beach towel': 'It has kept the best place on the beach since the Saturday, lying flat, with a fringe at both ends.',
     Sandcastle: 'You defend it all day with a bucket and a moat, and by evening it is flat.',
     Deckchair: 'It folds up by itself, usually with your fingers in it.',
     Parasol: 'You put it up because it is not raining.',
@@ -1333,7 +1333,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Umbrella drink': 'It is the only one on the beach with an umbrella, and it is wet on the inside.',
     Stockfish: 'It used to swim. Now you need a hammer to eat it.',
     Lutefisk: 'First it could swim. Then it was as hard as a plank. Now it shakes when you look at it.',
-    Coconut: 'Hair on the outside, milk on the inside, and it grows on a tree.',
+    Coconut: 'There is milk in it and hair on it, and no cow has ever heard of it.',
     Pineapple: 'It wears a crown and a suit of armour, and it is eaten in slices.',
     Knot: 'The harder you pull at it, the worse it gets, and it was your own rope.',
     Net: 'It lets the whole sea through and keeps the fish.',
@@ -1344,7 +1344,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Sail: 'It eats wind. When it is full, the whole boat moves.',
     Oars: 'Two of them take you across. One of them takes you round and round.',
     Lifebuoy: 'There is a hole in the middle, and that is the part that saves you.',
-    Compass: 'Turn round as often as you like. It goes on pointing at the same place.',
+    Compass: 'It has four directions painted on it, and is only interested in one.',
     'Treasure map': 'It is worthless until you find the cross, and after that it is worthless again.',
     Foghorn: 'You only hear it when there is nothing to see.',
     Hammock: 'It hangs between two trees, and it is smiling.',
@@ -1368,10 +1368,10 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Seasickness: 'There is one sure cure for it. Go and stand under a tree.',
     Longing: 'The further you sail from home, the more of it there is on board.',
     'The horizon': 'You can see it from anywhere, and you have never been any closer.',
-    Mast: 'It stands up all its life, and lies down when it is over.',
+    Mast: 'It was a tree once. Now it stands in a boat with a sheet on, and sways more than it ever did.',
     'Signal flag': 'It only talks when it blows, and only to people who are too far away to hear.',
     'Lead line': 'Every time somebody wants to ask it something, he throws it away.',
-    Wireless: 'It passes on everything it hears, and has never understood a word.',
+    Wireless: 'Turn the knob, and there is somebody in the box. Say thank you, and he cannot hear it.',
     Passenger: 'He has paid to be here, and nobody can tell him for how long.'
   },
   PAIR: {
@@ -1382,7 +1382,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Sideways rain+Tide': 'You cannot get any wetter, so you stay.',
     'Herring+Tide': 'The herring goes out with it and promises to write.',
     'Holiday+Tide': 'You put your blanket above the line of seaweed. So that is what the line was.',
-    'Postcard+Tide': 'Gone without a stamp. It may still get there first.',
+    'Postcard+Tide': 'Gone, stamp and all. It is the first post to leave here since the Saturday.',
     'Tide+Twine': 'You tie it up. It leaves at ten past four all the same.',
     'Bad omen+Tide': 'It goes out with the water, and at a quarter to eleven it is back.',
     'Sea mist+Tide': 'You can hear it coming in. You cannot hear how far.',
@@ -1431,7 +1431,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Cliff+Skerry': 'Same family. One of them fell in.',
     'Seaweed+Skerry': 'It has hair now. It takes a thousand years off.',
     'Barnacle+Skerry': 'You put it back. It had not noticed it was gone.',
-    'Skerry+Passenger': 'He asks if it is included.',
+    'Skerry+Passenger': 'He has never stood on one before. He asks which deck this is.',
     'Holiday+Skerry': 'A week on a rock. By Wednesday you have a favourite side.',
     'Skerry+Skinny-dipper': 'No trunks, no towel, and they have a telescope on the big ship.',
     'Beach towel+Skerry': 'You have reserved it.',
@@ -1447,7 +1447,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Breeze+Swimmer': 'He stays in. It is warmer in here, he says.',
     'Breeze+Jetty': 'It creaks as if somebody was coming. Nobody is coming.',
     'Breeze+Sideways rain': 'It was sideways already. Now some of it comes from below.',
-    'Breeze+Herring': 'The whole village knows what is for dinner.',
+    'Breeze+Herring': 'The whole quay knows what is for dinner.',
     'Breeze+Fish and chips': 'The gulls have got the message.',
     'Breeze+Seagull': 'It hangs outside the window without moving a feather, and looks in.',
     'Breeze+Dinghy': 'The dinghy has gone visiting. The knot was yours.',
@@ -1477,7 +1477,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Beach fire+Breeze': 'It has gone out twice. Everybody has explained how it is done.',
     'Breeze+Raft': 'An inch. You all cheer.',
     'Breeze+Light on the rock': 'The light stops. It is waiting to see if anybody came with the wind.',
-    'Fjord+Sunshine': 'The cows look ten years younger.',
+    'Fjord+Sunshine': 'It shines on one side at a time. The other side has written it down.',
     'Grit+Sunshine': 'It is too hot to stand on. You find that out when you are halfway.',
     'Storm warning+Sunshine': 'Nobody believes it, and out goes the washing.',
     'Seagull+Sunshine': 'It has a shadow now, so you get a warning.',
@@ -1504,7 +1504,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Beach towel+Sunshine': 'Dry, and as stiff as a door.',
     'Sunshine+Swimming trunks': 'They have shrunk, he says. It must be the sun.',
     'Jellyfish+Sunshine': 'Only a wet patch is left on the sand. The patch still stings.',
-    'Herring+Sunshine': 'The cat has noticed. So have the cats from the next village.',
+    'Herring+Sunshine': 'The cat has noticed. The cats on the next island are looking at a boat.',
     'Light on the rock+Sunshine': 'You cannot tell from here if it is on. It is on.',
     'Dead calm+Wave': 'Just the one. They talk about it on board until supper.',
     'Sandbank+Wave': 'It trips.',
@@ -1513,7 +1513,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Fjord+Ocean': 'It is the same water, with better manners.',
     'Ocean+Sea mist': 'The ocean has gone. You can hear it breathing, quite close.',
     'Ocean+Sideways rain': 'It does not get any fuller.',
-    'Ocean+Raft': 'There is a great deal of the one and very little of the other.',
+    'Ocean+Raft': 'A great deal of sea, and five logs.',
     'Dinghy+Ocean': 'You can still see the shop. Then you cannot.',
     'Oars+Ocean': 'You row for an hour and turn round. There is the jetty.',
     'Ocean+Old boot': 'Somewhere out there is the right one.',
@@ -1559,7 +1559,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Seagull+Tide pool': 'There were four shrimps in there.',
     'Grit+Sea salt': 'You will be sorting that for the rest of the week.',
     'Sea salt+Swimmer': 'He has had enough of that for one morning, he says, and spits.',
-    'Archipelago+Jetty': 'Every island wants one. A committee has been rowed together.',
+    'Archipelago+Jetty': 'Every island wants one. They have rowed out to vote on it, and there is nowhere to land.',
     'Skinny-dipper+Warm rock': 'Ow. Then nothing. Then a long sigh.',
     'Deckchair+Warm rock': 'Nobody has ever needed both.',
     'Tide pool+Tide pool': 'They compare shrimps.',
@@ -1607,7 +1607,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Seagull+Waterspout': 'In at the bottom and out at the top, still talking.',
     'Swimmer+Waterspout': 'He comes down on the other side of the fjord, still doing the breaststroke.',
     'Gale+Hammock': 'Twice round the posts, with somebody in it.',
-    'Ferry+Gale': 'Cancelled. Nobody had noticed that it was going.',
+    'Ferry+Gale': 'Cancelled, says the board. Everybody nods. It is good to have a reason.',
     'Gale+Tall ship': 'Two hundred ropes, and all of them want something.',
     'Gale+Sailing boat': 'Nobody on board had asked to go this fast.',
     'Rogue wave+Tall ship': 'Up, and up, and for a moment they can all see home.',
@@ -1616,7 +1616,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Gale+Pebble': 'It rolls over and faces the other way.',
     'Gale+Swimmer': 'Refreshing, he says. You have to read his lips.',
     'Gale+Sandcastle': 'By lunch it is a hill.',
-    'Gale+Parasol': 'Eleven people are running after it. It is winning.',
+    'Gale+Parasol': 'Half the beach is running after it. It is winning.',
     'Gale+Swimming trunks': 'They were last seen over the church.',
     'Gale+Jetty': 'Four planks shorter. You will find out which four.',
     'Captain+Gale': 'A bit of wind, he says. He has tied himself to something.',
@@ -1632,7 +1632,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Fine weather+Motorboat': 'There goes the quiet.',
     'Hurricane+Hurricane': 'They have been introduced. They are using first names.',
     'Holiday+Hurricane': 'You can ask for your money back at the office. There is no office.',
-    'Hurricane+Passenger': 'He asks if it is always like this.',
+    'Hurricane+Passenger': 'He looks it up in the programme. Day nine, it says. Fresh air on deck.',
     'Beach towel+Hurricane': 'That place was reserved, somebody shouts after it.',
     'Holiday+Storm warning': 'You look at the sky. You think about what you have paid.',
     'Captain+Storm warning': 'He has a knee that told him yesterday.',
@@ -1663,7 +1663,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Ebb+Swimmer': 'He lies on his stomach in four inches of water and goes on swimming.',
     'Ebb+Jetty': 'The ladder stops halfway. The crabs down there look up.',
     'Ebb+Mussel': 'Closed until further notice.',
-    'Cod+Ebb': 'It did not check the timetable.',
+    'Cod+Ebb': 'It had not looked at the tide table.',
     'Ebb+Sandcastle': 'You have been given six more hours. There are plans for a cathedral.',
     'Ebb+Light on the rock': 'The water draws back. A door opens a crack out there, and shuts again.',
     'Current+Raft': 'You are making good speed towards something.',
@@ -1692,7 +1692,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Beach+Beach': 'Twice as far to the water.',
     'Beach+Sandcastle': 'Everybody walks round it. One small brother does not.',
     'Beach+Parasol': 'It goes in at the fifth try and leans towards the neighbours.',
-    'Beach+Humpback': 'The whole village comes with buckets. It takes all night, and it goes well.',
+    'Beach+Humpback': 'Everybody comes with buckets. It takes all night, and it goes well.',
     'Beach+Seal': 'Nobody has noticed that one of them is a seal.',
     'Beach+Jellyfish': 'Somebody pokes it with a stick. Somebody always does.',
     'Beach+Iceberg': 'The water is a little colder than he was promised.',
@@ -1712,13 +1712,13 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Ferry+Reef': 'The captain has written it down as a stop.',
     'Reef+Sea chart': 'Somebody has drawn that one in afterwards, in a shaky hand.',
     'Rescue+Skinny-dipper': 'They have brought a blanket. They have also brought everybody else.',
-    'Swimmer+Polar bear': 'He had no idea he could do it in eleven seconds.',
+    'Swimmer+Polar bear': 'He had no idea that he could swim like that. Nor had the bear.',
     'Deckchair+Holiday': 'You sat down in it on the first day. You will be asking for help on the last.',
     'Holiday+Raft': 'It was cheap. You can see why.',
     'Parasol+Passenger': 'He lies in the shade, all of him except the feet.',
     'Herring+Passenger': 'It looks at him for so long that he puts down his fork.',
     'Sea chart+Passenger': 'He is holding it upside down. Nobody has the heart to tell him.',
-    'Midnight sun+Passenger': 'He asks if somebody could turn it off.',
+    'Midnight sun+Passenger': 'He has gone to bed four times, so as not to miss breakfast.',
     'Coconut+Passenger': 'He has been at it for an hour with a pair of nail scissors.',
     'Sunset+Sunset': 'Twice in one evening. People are cooking a second dinner.',
     'Beach fire+Sunset': 'Somebody has brought a guitar. It is too late to leave.',
@@ -1730,7 +1730,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Beach towel+Sunburn': 'Do not rub. He rubbed.',
     'Sunburn+Sunburn': 'It is peeling. There is another one underneath.',
     'Holiday+Holiday': 'You have been away so long that nobody knows who has the key.',
-    'Passenger+Passenger': 'They have made friends. They live in the same street at home.',
+    'Passenger+Passenger': 'They have the cabins next to each other. So had their grandfathers.',
     'Passenger+Swimmer': 'Is it cold, asks one. Lovely, says the other. They both know.',
     'Bucket and spade+Passenger': 'He says it is for the children. He has come alone.',
     'Seagull+Passenger': 'He had a sausage.',
@@ -1767,7 +1767,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Captain+Deckchair': 'He goes down with it.',
     'Deckchair+Iceberg': 'You move it a little to the left. That is better.',
     'Beach towel+Beach towel': 'They were both here first.',
-    'Swimming trunks+Swimming trunks': 'There was an offer that year. He bought two.',
+    'Swimming trunks+Swimming trunks': 'His grandfather packed two pairs, in case it turned out to be three weeks.',
     'Light on the rock+Light on the rock': 'Two short, one long. Two short, one long. Nobody has answered yet.',
     'Light on the rock+Lighthouse keeper': 'That one is not his, he says. He says it quite quietly.',
     'Light on the rock+Storm lantern': 'You hold it up in your window. The light out there stops dead.',
@@ -1784,7 +1784,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Humpback+Plankton': 'It opens its mouth and goes for a walk.',
     'Seashell+Seashell': 'One at each ear. Now it is coming from both sides.',
     'Captain+Seashell': 'He listens. He nods. He gives it back without a word.',
-    'Seaweed+Passenger': 'He puts it on his face. At home he pays for that, he says.',
+    'Seaweed+Passenger': 'He puts it on his face. There is a picture of it in the brochure.',
     'Barnacle+Barnacle': 'Neighbours for thirty years. They have never met.',
     'Barnacle+Tall ship': 'It is coming along. It has not asked where.',
     'Oyster+Passenger': 'He chewed it.',
@@ -1820,7 +1820,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Lobster pot+Passenger': 'He got in without any trouble. Now he asks about the other thing.',
     'Knot+Swimming trunks': 'Those are never coming off again.',
     'Treasure map+Treasure map': 'Now there are two crosses, and you trust nobody.',
-    'Fishwife+Foghorn': 'Ships are turning round as far away as Iceland.',
+    'Fishwife+Foghorn': 'You can hear every door on the quay being shut.',
     'Seagull+Twine': 'One end is inside the gull. There is a good deal still to come.',
     "Ship's cat+Twine": 'Nobody will be tying anything up today.',
     'Boat engine+Rower': 'He says he does it for the exercise. He looks at it for a long time.',
@@ -1847,7 +1847,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     "Ship's biscuit+Ship's biscuit": 'You knock them together. There are sparks.',
     'Bad omen+Bad omen': 'Some say that two of them cancel out. They say it from the quay.',
     'Concertina+Concertina': 'They breathe in at the same time. The room gets smaller.',
-    'Fisherman+Seal': 'They want the same fish. Lawyers have been mentioned.',
+    'Fisherman+Seal': 'They want the same fish. Neither of them has blinked since noon.',
     'Sailor+Swimmer': 'The sailor watches from the rail. People do that on purpose, he says.',
     'Sailor+Seasickness': 'Thirty years, he says. Every single time.',
     'Fish soup+Seasickness': 'Please take that away.',
@@ -1881,7 +1881,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     'Passenger+Word from land': 'He asks if it said anything about breakfast.',
     'Word from land+Fishwife': 'Now the next three islands have heard it as well. They have asked what it was.',
     'Lead line+The deep': 'You run out of line. The one who is holding it does not say anything for a while.',
-    'Log line+Whirlpool': 'You have gone eleven knots, and you are where you were.',
+    'Log line+Whirlpool': 'You have run out of knots, and you are where you were.',
     'Cabin boy+Mast': 'He has gone up. He has not said how he means to get down.',
     'Weather forecast+Sideways rain': 'Fine, light breeze. He holds it over his head.',
     'Tide table+Dead calm': 'It says that the tide has turned. The water has not been told.',
@@ -1924,7 +1924,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     ['Shore leave', 'Eight of something strong. The jetty is not as straight as it was.', S => S.news.booze >= 8],
     ['Plenty of water', 'A house has burned down forty steps from the sea.', S => ['borghild', 'aslak', 'petra', 'konrad', 'sigge', 'dagny', 'isak', 'edel', 'bull', 'tordis', 'ulrik', 'baltasar', 'maren', 'odd'].some(p => S.folk[p].home)],
     ['Good Samaritan', 'You put a man on an island and then you sent a boat. He is very grateful.', S => has(S, 'Castaway', 'Rescue')],
-    ['One in every harbour', 'Three sweethearts sold. They have started having coffee together.', S => S.sold.Sweetheart >= 3],
+    ['One in every harbour', 'Three sweethearts sold. They all had the same letter with them.', S => S.sold.Sweetheart >= 3],
     ['It moved again', 'You have sold the same sandbank four times.', S => S.sold.Sandbank >= 4],
     ['Pen friend', 'Somebody wrote back. It was a Wednesday.', S => S.got['A reply']],
     ['Nearly a pair', 'You have a wooden leg and a left boot. Somewhere there is a man for this.', S => has(S, 'Wooden leg', 'Old boot')],
@@ -2085,7 +2085,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       ['Light on the rock', 'Lighthouse keeper', 'Storm lantern', 'Beach fire', 'Lamp oil'],
       'aslak',
       'So there was one left. I am not going to strike it. I just like knowing.',
-      'My grandfather kept the light. One night in June he wrote: flat calm on the whole coast, wind on one rock. He did not drink. The next evening there was a sixth lamp out there, and he wrote to the office to say it was not him.', 'There ought to be one match left from the lighthouse. I have counted many times. Is it here?'
+      'My grandfather kept the light. One night in June he wrote: flat calm on the whole coast, wind on one rock. He did not drink. The next evening there was a sixth lamp out there, and he wrote to the office to say it was not him. The office has not answered.', 'There ought to be one match left from the lighthouse. I have counted many times. Is it here?'
     ],
     'The X': [
       'The map is quite right about me. But he drew me in the sand, with a stick, and sailed off.',
@@ -2141,7 +2141,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       ['Albatross', 'Bad omen'],
       'tordis',
       'A good one. I have only read about them. What happens now? Do I just stand here?',
-      'That light goes two short, one long. My grandmother said it means he will be back any minute. But it has said so every night since my grandmother was small, and no sign is wrong for that long. So I have put it down as a limp.', 'I only ever see bad omens. There is said to be a good one. Somebody must have it. Is it you?'
+      'That light goes two short, one long. My grandmother said it means he will be back any minute. But it has said so every night since I was small, and no sign is wrong for that long. So I have put it down as a limp.', 'I only ever see bad omens. There is said to be a good one. Somebody must have it. Is it you?'
     ],
     'The name of a whale': [
       'He knows them all by name. Then somebody huge came up by his boat and breathed out, and I was gone.',
@@ -2154,7 +2154,7 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
       'The anchor was good, and so was the heart. Then came the writing. He went from the T right to the E.',
       ['Anchor', 'Tattoo', 'Sailor'],
       'baltasar',
-      'So there is one in the middle. I have sixteen sailors to ring. And sixteen mothers.',
+      'So there is one in the middle. I have sixteen sailors to row out to. And sixteen mothers.',
       'My great-grandfather painted names on boats. One day a man in a hood wanted a shop sign that said "& Sundry". And in front of that? The man thought for a long time. Leave a space, he said. It is our only sign without a spelling mistake.', 'Somebody says there is an H in Mother. Then I am one short. Sixteen, in fact. Do you have one?'
     ],
     Thursday: [
@@ -2193,14 +2193,14 @@ A tear|lost|#bfe0f2|#5d9fd0|shiny,pretty||Held back for a very long time, for re
     Equator: [[S => S.got['The line'], 'There is a line now. People trip over it.']],
     'Ghost ship': [[S => S.got['The crew'], 'Everybody is back at the table. The soup was cold.'], [S => S.seen.tables, 'The kettle was still warm. He had only been out with the oil.']],
     'Rubber duck': [[S => S.got['The other 29 999'], 'Has had to tell the whole story, from the beginning, to all of them.']],
-    'Fish story': [[S => S.got['The actual length'], 'Eleven centimetres. It has already started growing again.']],
+    'Fish story': [[S => S.got['The actual length'], 'Four inches. It has already started growing again.']],
     'Wooden leg': [[S => S.got['The innocent shark'], 'He has left out the shark. It is a much shorter story.']],
     Logbook: [[S => S.got['Day twelve'], 'Day twelve is back in. Somebody has glued the pages together.']],
     Shanty: [[S => S.got['Verse twenty-three'], 'The vicar has asked for the one about the lobster.']],
     Sail: [[S => S.got['The pillowcase'], 'A bedsheet with a career. The others have asked it home for Christmas.']],
     Sunburn: [[S => S.got['Good advice'], 'There was a number on the tube. You thought it was the price.']],
     Herring: [[S => S.back['The fortieth herring'], 'Looks at you as if you had told on somebody.']],
-    'Lighthouse keeper': [[S => S.back['The last match'], 'Has five lamps on this coast, and they light themselves these days. He looks in on them every evening with one match, in case.']],
+    'Lighthouse keeper': [[S => S.back['The last match'], 'Has five lamps on this coast. He has heard that there is one match left over, and he has not asked for it.']],
     'Treasure map': [[S => S.back['The X'], 'The X is back where it should be. There is a queue.']],
     'Swimming trunks': [[S => S.back['His dignity'], 'Bought for the two weeks. These days he wears them with his chin up.']],
     'Beach towel': [[S => S.back['The key to room six'], 'You put it out at six in the morning. Dagny was already standing there.']],
