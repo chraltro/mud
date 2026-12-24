@@ -10,7 +10,7 @@ const VIEW = [
   ['Cloud', 330, 178, 62, 'drift', 'It follows the washing around.', { g: 'sky', more: [[790, 188, 48], [1090, 172, 70]] }],
   ['Rain', 480, 170, 48, 'drift', 'It only rains there. Somebody must have asked for it.', { g: 'sky' }],
   ['Storm', 1370, 166, 62, 'drift', 'It is having a word with somebody out there.', { g: 'sky' }],
-  ['Rainbow', 610, 128, 138, '', 'One end is in a field. He charges for parking.', { g: 'sky', at: 'day' }],
+  ['Rainbow', 610, 128, 138, '', 'One end is in a field. The farmer charges to look at it.', { g: 'sky', at: 'day' }],
   ['Northern lights', 560, 120, 230, 'glow', 'Somebody left the sky on.', { g: 'sky', at: 'night' }],
   ['Star', 930, 190, 22, 'glow', 'It has been winking at you for some time. Nothing has come of it.', { g: 'sky', at: 'night' }],
   ['Comet', 1180, 184, 50, '', 'It looks like it knows where it is going.', { g: 'sky', at: 'night' }],
@@ -29,7 +29,7 @@ const VIEW = [
   ['Haunted house', 382, 110, 62, '', 'There is a light on in the room without a door.', { g: 'far' }],
   ['Castle', 560, 114, 72, '', 'Nobody has found the way up. There are people living in it.', { g: 'far' }],
   ['City', 888, 112, 70, '', 'You can hear it from here. It is arguing with itself.', { g: 'far' }],
-  ['Tornado', 1012, 104, 62, 'sway', 'It is looking for a parking space.', { g: 'far' }],
+  ['Tornado', 1012, 104, 62, 'sway', 'It is looking for something it put down somewhere.', { g: 'far' }],
 
   ['Cactus', 24, 62, 44, '', 'It has been standing with its hands up for years. Nobody has told it.', { more: [[108, 88, 26]] }],
   ['Ruin', 68, 82, 42, '', 'Two columns left. They are not on speaking terms.'],
@@ -198,7 +198,7 @@ function viewTap(target, S) {
     '*shop': S.end ? 'Your shop. Somebody has put a chair outside.' : 'Your shop. From out here it looks as if there is nobody in it.',
     '*mast': S.seen.word ? 'It is quiet up there. They have gone home.' : 'Somebody is talking up there. It is about the weather.', '*over': S.seen.queue === 3 ? 'It says that we are number three.' : 'It goes over us as well.',
     '*square': 'A square with no stars in it. About the size of a crate.', '*body': 'Nobody. He waves.', '*you': 'You. In boots.',
-    '*graves': S.folk.birte && S.folk.birte.step > 2 ? 'Five. There is room for one more. She had it measured.' : 'Four. They all liked her cooking.',
+    '*graves': S.folk.birte && S.folk.birte.step > 5 ? 'Five. There was a hole for a sixth. She has filled it in and planted parsley.' : S.folk.birte && S.folk.birte.step > 2 ? 'Five. There is room for one more. She had it measured.' : 'Four. They all liked her cooking.',
     Sun: S.got.Ragnarok ? 'Somebody has taken a bite out of it.' : 'It goes down over there every evening. Nobody has gone to look.', Moon: 'You put that up there. It is a little crooked.'
   }[v] || VLINE[v] || (here(S).VIEW || []).filter(q => q[0] === v).map(q => q[5])[0] || null;
 }

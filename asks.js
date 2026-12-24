@@ -45,7 +45,7 @@ Object.assign(PLACE.home, {
       sleep: ["The dough gets up at three and wakes me. Do you have something that makes us both sleep?", "I said good night to a customer. It was eight in the morning. I have to get some sleep."],
       sharp: ["Monday's rye bread is still whole. The bread knife is not. What do you have that is sharp?", "Nine brothers have bought one bun between them. It must be something very sharp."],
       write: ["The recipe fell into the batter. I can still taste it. I want to write it down.", "The mayor says I can put it on his bill. He has no bill. Give me something to write one on."],
-      heal: ["Birte gave me a pie to sell. I have sold one slice. Something healing, quickly.", "I have burned nine fingers, and the last one is for the icing. What heals a burn?"],
+      heal: ["Birte gave me a pie to sell. I have sold one slice. Something for a stomach, quickly.", "I have burned nine fingers, and the last one is for the icing. What heals a burn?"],
       shiny: ["The buns shine when I rub them with butter. I want to shine too, without the butter.", "At the wedding they took me for a wall. It is the flour. I need something shiny."],
       magic: ["The yeast died in the night. I have tried singing. Now it takes something magic.", "I have promised two hundred buns by noon, and I have flour for twelve. I need some magic."],
       sweet: ["I filled the sugar jar with salt. Eighty buns. I need something sweet before anybody bites.", "Little Ida has licked my window clean. Give me something sweet before she gets to the door."],
@@ -61,13 +61,13 @@ Object.assign(PLACE.home, {
       scary: ["Grandpa says that nothing scares him any more. I want to check.", "The others brought a frog to school and people screamed. I want something scarier."],
       loud: ["I hid so well that they all went home. Next time I want something loud with me.", "When I say something, they say in a minute. I want something so loud that they say now."],
       pretty: ["I broke the vase. Then I broke the other vase. Something pretty has to stand there.", "I have to say sorry to the teacher. It should be something pretty, because of the frog."],
-      travel: ["I am running away, but I have to be home by six. How do I get as far as possible?", "It is the dentist tomorrow. I would like to be in another country."],
+      travel: ["I am running away, but I have to be home by six. How do I get as far as possible?", "I have the dentist tomorrow. I would like to be in another country."],
       shelter: ["I live in the wardrobe now, but they keep coming for their coats. I want my own roof.", "There are five of us in the den, and one is a hen. It rains in. We need a roof."],
       eat: ["I gave my lunch to the goose. It was her idea. I need something else to eat.", "It is liver for supper. I need to eat something first, so that I can say I am full."],
       pet: ["I have a stone called Per. He is good, but I want one that is alive.", "Mum says I cannot have a brother. Then I want something else that is alive."],
       sleep: ["If I do not sleep, it will not be my birthday. I need something that makes me sleep.", "My aunt is minding me and she never blinks. What makes an aunt sleep?"],
       sharp: ["I am a pirate today. The others say that a spoon does not count. It has to be sharp.", "Mum took the scissors. She had seen the cat. Do you have anything else that is sharp?"],
-      write: ["I must write that I will not bite, a hundred times. I have nothing left to write with.", "I am going to write my name on everything that is mine. I start with the goose."],
+      write: ["I must write that I will not bite, a hundred times. I have nothing left to write with.", "I am going to write my name on everything that is mine. I am starting with the goose."],
       heal: ["I told the teacher I was ill, and now I am. Do you have something that makes me well?", "I played doctor with Doctor Holm, and now he is lying down. What makes a doctor well?"],
       shiny: ["I buried a treasure, but I forgot to have one. It has to be shiny.", "I am the queen until supper. They keep forgetting it. I need something that glitters."],
       magic: ["I said abracadabra to my aunt, and she is still here. I need real magic.", "I made Mum's ring disappear. That was easy. Now I need the kind of magic that gets it back."],
@@ -91,7 +91,7 @@ Object.assign(PLACE.home, {
       sleep: ["I lay awake and counted the votes. It comes out different every time. I need to sleep.", "The council should be asleep when we get to point nine. What do you have for that?"],
       sharp: ["The council says that we have to make cuts. I want to be ready. Something sharp, please.", "I am cutting a ribbon at noon, and Kaja has made the ribbon. It must be very sharp."],
       write: ["My speech says dear friends, and there it stops. What do you have to write with?", "There ought to be a law. I need something to write it on before I calm down."],
-      heal: ["I shook every hand in the village, and one was Solveig's. Do you have something that heals?", "I held my chin up for the painter all day. It will not come down. Something healing, please."],
+      heal: ["I shook every hand in the village, and one was Solveig's. Do you have something that heals?", "I held my chin up for the painter all day. It will not come down. Do you have anything for a neck?"],
       shiny: ["The mayor across the fjord has nine links in his chain. I have six. Something shiny, please.", "Yesterday I was in a crowd and nobody could tell. I want something shiny on me."],
       magic: ["I have promised good weather for all of July. That will take some magic.", "The village purse is empty, and I have announced what is in it. I need some magic."],
       sweet: ["They said no to the tax. I want to ask again when they have something sweet in their mouths.", "A child in the front row remembers what I promised last year. Something sweet, quickly."],
@@ -101,25 +101,25 @@ Object.assign(PLACE.home, {
     birte: {
       build: ["People stop at my fence and count the rose beds. What can I build it higher with?", "One of my rooms is going to be a metre shorter. What do you have to build with?"],
       warm: ["The other side of the bed is cold again. Something warm, please.", "One gets so cold standing at a grave. I would like something warm before Saturday."],
-      drink: ["A gentleman in my parlour is telling me about herring. I said I was only fetching a drink.", "Six are coming to hear the will. Five of them will need something to drink."],
-      light: ["I have lost something in the garden, and I would rather look for it at night. I need a light.", "A guest nearly fell on my cellar stairs. I suppose I ought to get some light down there."],
+      drink: ["The choir is meeting at my house. I am the only one who can hold her drink. I need more of it.", "Six are coming to hear the will. Five of them will need something to drink."],
+      light: ["I read until three. Nobody has told me to put it out since the spring. I need another light.", "A guest nearly fell on my cellar stairs. I suppose I ought to get some light down there."],
       clean: ["The sheriff is coming for coffee. I would like to wash the floor first. And one of the walls.", "The mayor kissed my hand. What do you have to wash with?"],
       scary: ["His children are coming to look at the furniture. I would like something scary in the hall.", "The new neighbour came over to say hello. I want something scary to put in the window."],
       loud: ["He proposed. I have said yes three times, but he is rather deaf. It has to be something loud.", "He is reading me his first wife's letters. There are ninety. Do you have something loud?"],
       pretty: ["I get so many flowers when somebody dies, and nothing in between. Do you have something pretty?", "His sister's wreath is nicer than mine. Find me something pretty before they carry him out."],
-      travel: ["Doctor Holm has begun to count. I would like something that can take me away for a month.", "The honeymoon will be by some high cliffs. How do I get the two of us there?"],
+      travel: ["Doctor Holm has begun to count. I would like something that can take me away for a month.", "I have not left this village since I was a girl. I have been packed all along. What can take me?"],
       shelter: ["There is nothing wrong with my house. His mother has moved in. I need another one.", "My late husband was married already. She has come for the house. I need a roof over my head."],
       eat: ["They bring a widow dinner for a month. It is now the second month.", "Nobody at the wake will touch what I made. I need food that is not from my kitchen."],
-      pet: ["It would be nice to have something alive in the house. It has been a while.", "There is a bowl in my kitchen that says Henrik. An animal could use it."],
+      pet: ["I talk to the kettle, and it has begun to sound interested. I ought to get something alive.", "There is a bowl in my kitchen that says Henrik. An animal could use it."],
       sleep: ["He lies awake and thinks. I would prefer him asleep. What do you recommend?", "My mattress has a hollow after each of them, and I roll from one to the next. I want to sleep."],
       sharp: ["I have inherited a ham and a brother-in-law. I need something sharp for one of them.", "The roses must be cut back before anybody looks closely. Do you have something sharp?"],
       write: ["He wants to put me in his will. All he lacks is something to write with.", "Somebody has sent me a card about the wrong husband. I would like to write back."],
-      heal: ["He has a cough. I would like it to look as if I tried. Do you have any medicine?", "I pricked my finger on one of my own roses, and I know what they live on. What heals fast?"],
+      heal: ["I have won at cards six evenings in a row, and my hand hurts. Do you have any medicine?", "I pricked my finger on one of my own roses, and I know what they live on. What heals fast?"],
       shiny: ["At the last funeral nobody looked at me for almost an hour. I need something that glitters.", "There is a younger widow in church now. I would like to glitter a little more than she does."],
       magic: ["I would like a husband who lasts. Doctor Holm says it would take magic. Do you have any?", "My third husband said he would come back, and he always kept his word. I need some magic."],
       sweet: ["His grandchildren call me Auntie Careful. I need something sweet to win them over.", "The sheriff asks fewer questions with his mouth full. I need something sweet for him."],
-      music: ["We danced every Sunday. I still do. Only the music is missing.", "They have played the same tune at all my funerals, and people hum along. Is there other music?"],
-      trouble: ["My neighbour's husband turned ninety, and she waved at me. I want to send her some trouble.", "Fru Lund says that my bad luck is no accident. What do you have that causes trouble?"]
+      music: ["We danced every Sunday. I still do. Only the music is missing.", "They have played the same tune at all my funerals, and people hum along. Is there any other music?"],
+      trouble: ["My neighbour's husband is a hundred and eighty, and she waved at me. I want to send her trouble.", "Fru Lund says that my bad luck is no accident. What do you have that causes trouble?"]
     },
     agnes: {
       build: ["The chapel leans to the left, so we all sit on the right. What do you have to build with?", "The pulpit gave way in the middle of a sentence about patience. I need something to build with."],
@@ -158,7 +158,7 @@ Object.assign(PLACE.home, {
       eat: ["I told a lady that I live on air and moonlight. She believed it. I have had no dinner.", "They paid me in applause again, and I cannot fry that. Do you have food?"],
       pet: ["My muse has left me for the baker. I would like an animal. They stay.", "I would like something alive that looks at me while I read. It may have a tail."],
       sleep: ["I have been awake for two nights because of a comma. Do you have something that makes me sleep?", "I dreamt the perfect poem and woke up before the last line. I must get back to sleep at once."],
-      sharp: ["I have been asked to cut forty verses, and I have never done it before. I need something sharp.", "The newspaper calls my pen blunt. I want to bring something sharp when I visit them."],
+      sharp: ["I have been asked to cut forty verses, and I have never done it before. I need something sharp.", "In Anton's queue they say that my pen is blunt. I want to bring something sharp tomorrow."],
       write: ["Both my arms are full, and I have started on one leg. I need something else to write on.", "I am writing the story of my life. At the age of four I ran out of things to write on."],
       heal: ["I have been dying beautifully since October. Now it has begun to hurt. Do you have medicine?", "My heart is broken, but that is my work. It is the ankle I need something for."],
       shiny: ["When I read, the light falls on the mayor. I need something shiny, so that it finds me.", "I have rhymed gold with cold for twenty years and never owned any. Do you have something shiny?"],
@@ -176,10 +176,10 @@ Object.assign(PLACE.home, {
       scary: ["The crows used to be afraid of me. Now one of them sits on my hat. I want something scary.", "The children knock on my door and run away. They do not run fast enough. Frighten them."],
       loud: ["My own snoring does not wake me any more. I need something louder.", "The goat hears me call. She looks at me and stays where she is. Give me something loud."],
       pretty: ["I have looked at one wall for fifty years, and I know how it ends. I want something pretty.", "Somebody said once that my window was nice. I want to put something pretty in it again."],
-      travel: ["I have to go to town to prove that I am alive. How does one get there?", "My sister is turning ninety, and I have run out of reasons. I need a way to get there."],
+      travel: ["I have to go to town to prove that I am alive. How does one get there?", "My sister is turning a hundred and seventy. I have run out of reasons. How do I get there?"],
       shelter: ["My roof and I are the same age, and it gave up first. I need another.", "The goat has taken the house. We talked it over. I need somewhere to live."],
       eat: ["I made a stew at Christmas. Today I reached the bottom. What is there to eat?", "I was asked to dinner on Wednesday. I went. It was the wrong Wednesday. I am still hungry."],
-      pet: ["I still take the dog for a walk every evening. There is no dog. I could use something alive.", "The goat is not company. She only lives there. I would like another animal."],
+      pet: ["I still take the dog for a walk every evening. There is no dog. I could use something alive.", "The goat only lives there. I would like an animal that is glad to see me."],
       sleep: ["I go to bed at eight and wake up at nine. The same evening. I would like to sleep longer.", "At night I think about a door I should have knocked on. I would rather sleep."],
       sharp: ["My toenails have come out through the boots. Give me something sharp.", "The neighbour's hedge has reached my bed. Do you have something sharp?"],
       write: ["I tie a knot in my handkerchief to remember things. It is all knots now. I must write it down.", "I want a sign on my gate. It is going to say no. I need something to write it with."],
@@ -188,7 +188,7 @@ Object.assign(PLACE.home, {
       magic: ["The goat said good morning to me. I need some magic to make her stop.", "I said out loud that I do not believe in trolls. Now one of them is angry. Do you have magic?"],
       sweet: ["I had something sweet once, when I was six. I still think about it.", "Doctor Holm said no sugar. He also said that I would be dead by Easter. I want something sweet."],
       music: ["A girl asked me to dance once. I said I would wait for the next tune. Do you have it?", "I hummed a little, and the goat left the room. We need some proper music."],
-      trouble: ["My neighbour has painted his house. I can see it from mine. I want to give him some trouble.", "I am eighty-four and have never done anything wrong. It is getting late. I want some trouble."]
+      trouble: ["My neighbour has painted his house. I can see it from mine. I want to give him some trouble.", "I am a hundred and sixty-one and have never done anything wrong. I want some trouble."]
     },
     holm: {
       build: ["My waiting room has three walls. I say it is for the air. I need something to build with.", "The operating table gave up before the patient did. What can I build a new one from?"],
@@ -220,7 +220,7 @@ Object.assign(PLACE.home, {
       light: ["In the dark I hit whatever glows. Last night it was Ragnar's pipe. I need light.", "I can hear that the hinge is crooked. Now I want to see it too. Do you have some light?"],
       clean: ["I have to be clean for a funeral. Last time I washed, people asked who I was.", "I shook hands with a bride. We both need something to wash with."],
       scary: ["Once a week a man explains to me how to hold a hammer. I want to frighten the next one.", "I made old Tore an iron scarecrow. The crows like it. Now he wants something that frightens."],
-      loud: ["The cock crows and I do not hear him. Nineteen years beside a hammer. I need something louder.", "Fru Lund says my hammering is out of tune. I want to answer her with something loud."],
+      loud: ["The cock crows and I do not hear him. Thirty years beside a hammer. I need something louder.", "Fru Lund says my hammering is out of tune. I want to answer her with something loud."],
       pretty: ["A customer asked for pretty hinges. I made good ones. What do you have that is pretty?", "My mother is coming to see the forge. She will look for something pretty. There is an anvil."],
       travel: ["There is a man in the south who makes better nails than me. How do I get there?", "I walked two days with a stove on my back. He wants one more. I need something to travel with."],
       shelter: ["It is raining on my anvil. It sounds lovely. I need a roof.", "I made the lock for every house here, and I sleep under a workbench. I need somewhere to live."],
@@ -229,7 +229,7 @@ Object.assign(PLACE.home, {
       sleep: ["I lie in bed and my arm goes on hammering. I need something that makes me sleep.", "I hammered until four. Now I cannot sleep, and nobody in the street feels sorry for me."],
       sharp: ["I went on sharpening the knife until it was gone. Do you have something else that is sharp?", "A customer said my knife was sharp enough. Enough. Bring me something really sharp."],
       write: ["The mayor wants his name in iron. I would like to have the spelling in writing first.", "Forty-one people owe me for nails. I remember thirty-nine. I need to write it down."],
-      heal: ["I picked it up by the end I had just been heating. Do you have something that heals?", "The horse and I did not agree about the shoe. One of us needs medicine."],
+      heal: ["I picked it up by the end I had just been heating. What do you have for a burn?", "The horse and I did not agree about the shoe. One of us needs medicine."],
       shiny: ["My forge is black, and so is everything that comes out of it. I want one thing that shines.", "Birte says the chain I made is strong but dull. She wants glitter. Do you have something shiny?"],
       magic: ["He wants a hammer that comes back when he throws it. Mine stay where they land. I need magic.", "I look at a thing and see how it is made. It ruins presents. Do you have something magic?"],
       sweet: ["I gave my nephew a chisel for his birthday. He is four. My sister says something sweet.", "The mayor's horse stands still if he gets something sweet. So does the mayor."],
@@ -252,7 +252,7 @@ Object.assign(PLACE.home, {
       sleep: ["I tried to count sheep. I had stolen most of them. Now I need something to make me sleep.", "I cannot fall asleep any more. There used to be forty men snoring. What do other people take?"],
       sharp: ["I gave away my axe. Nobody told me about firewood. I need something sharp.", "I used the axe on one of Anton's loaves. The axe is ruined. Do you have something sharp?"],
       write: ["I want my raids written down now, before I start to make them nicer. What do I write with?", "After a visit one writes and says thank you. We never did. What do I write on?"],
-      heal: ["Thirty years of raiding and never a cold. Then Ida sneezed on me. I need medicine.", "I took an axe in the shoulder without a word. This is a splinter. Something that heals, please."],
+      heal: ["Thirty years of raiding and never a cold. Then Ida sneezed on me. I need medicine.", "I took an axe in the shoulder without a word. This is a splinter. I need medicine."],
       shiny: ["The old crew wants to see my treasure. I spent it on a good chair. I need something shiny.", "I polished my helmet. It was the rust that held it together. I want something that shines."],
       magic: ["My grandmother was a seal in winter. Nobody here believes me. I want to show them some magic.", "A witch made me safe from iron on Tuesdays. It has run out. Do you have more magic?"],
       sweet: ["I knocked to borrow some sugar. They gave me the silver and ran. I still need something sweet.", "I promised the children something sweet if they stopped climbing on me. They have stopped."],
@@ -321,7 +321,7 @@ Object.assign(PLACE.home, {
       sleep: ["I get my best ideas at night. Four of them are still burning. Make me sleep.", "I built a bed that turns you over every ten minutes. It never forgets. I need to sleep."],
       sharp: ["The rope holds. That was the test. Now Magnus is up there and I need something sharp.", "My sleeve is in the machine. The machine is running. Something sharp, please."],
       write: ["The insurance form has one line for what happened. I need more to write on.", "I know what I did. I do not know in what order. I must write it down before the next test."],
-      heal: ["I held the nail and Solveig held the hammer. Do you have something for a thumb?", "The doctor wrote 'see last week' and went home. What do you have that heals?"],
+      heal: ["I held the nail and Solveig held the hammer. Do you have something for a thumb?", "The doctor wrote 'see last week' and went home. I would like some medicine."],
       shiny: ["A man with money is coming to see the machine. It does nothing yet. It should at least glitter.", "Magnus gave me a medal. It is inside the pump now. He wants to see it. Something shiny, quick."],
       magic: ["I am insured against everything that can happen. I need something that cannot.", "I took out all the parts and it still works. If you have something magic, I can blame that."],
       sweet: ["The children helped with the test. I promised them something sweet when they came down.", "I have measured it. One sweet thing is one hour of thinking. I have a long evening."],
@@ -339,7 +339,7 @@ Object.assign(PLACE.home, {
       ["There are mice on my ferry. They do not pay, and they do not get off. I want somebody who catches them.", ["Cat", "Owl", "Snake", "Fox", "Dog", "Hedgehog", "Wolf"],
         "The mice looked at that and went on eating. Somebody who has mice for supper, please.", "Look. They are standing at the railing with their children.", "Has no mice on the ferry any more. They got off at the bakery."],
       ["The wind took my sail and left me the mast. What can I hang on it?", ["Blanket", "Kite", "Flying carpet", "Umbrella", "Wool", "Paper", "Newspaper", "Map", "Sock"],
-        "Something light that the wind can get hold of. It has done it before.", "It pulls. Get on. We are leaving.", "Has been to four villages she had never heard of. She was aiming for the landing."],
+        "Something light that the wind can get hold of. It has done it before.", "It pulls. Get on. We are leaving.", "Has been to four villages. There was nobody in any of them. She was aiming for the landing."],
       ["They ask how long it takes. I say until we get there. They want something more exact.", ["Clock", "Hourglass", "Time", "Sun", "Candle", "Sand", "Moon", "Map", "Telescope", "Lighthouse"],
         "Something they can look at and see how much is left. I have my back to it.", "Good. Now they can look at that instead of me.", "Can now see exactly how late she is. So can everybody else."],
       ["There is a rock in the middle of my route. I have hit it eleven times. What hits harder than a ferry?", ["Hammer", "Cannon", "Firework", "Lightning", "Volcano", "Dragon", "Golem", "Troll", "Kraken", "Ragnarok", "Sea", "Time"],
@@ -352,7 +352,7 @@ Object.assign(PLACE.home, {
         "I can still hear him. It has to be soft enough to press in.", "He is still reading. I can see it. What a lovely evening.", "Cannot hear Viggo any more. He told her twice that the ferry was sinking."]
     ],
     anton: [
-      ["My chimney is blocked, and the smoke goes into the buns. What goes up a chimney and takes it all along?", ["Wind", "Storm", "Tornado", "Firework", "Rocket", "Cannon", "Geyser", "Steam", "Dragon", "Phoenix", "Volcano", "Rope", "Hedgehog", "Goose", "Cat", "Bird"],
+      ["My chimney is blocked, and the smoke goes into the buns. What goes up a chimney and takes everything with it?", ["Wind", "Storm", "Tornado", "Firework", "Rocket", "Cannon", "Geyser", "Steam", "Dragon", "Phoenix", "Volcano", "Rope", "Hedgehog", "Goose", "Cat", "Bird"],
         "It has to go up, and it has to be quick. That soot was here before I was.", "Stand back. Further. Is that your good coat?", "Has a clean chimney. Fru Lund has black washing."],
       ["Birte wants a groom on top of the wedding cake. She says he does not have to look like anybody.", ["Gingerbread man", "Statue", "Snowman", "Penguin", "Person", "Prince", "King", "Knight", "Frog", "Clay", "Scarecrow", "Golem"],
         "He has to stand up by himself and look like a husband. She was not strict about the rest.", "Perfect. He looks as if he suspects nothing.", "Made a wedding cake with a groom on it. The groom was gone before they had cut the cake."],
@@ -482,7 +482,7 @@ Object.assign(PLACE.home, {
         "Something that shows it for me. I am not going to wave.", "Good. Then I can sit as before.", "Is clearly alive now. Nobody brings flowers any more. He had begun to like it."],
       ["The goat has eaten the mayor's hat. He is coming to fetch it at noon. What else can one wear on a head?", ["Pot", "Nest", "Crown", "Beehive", "Wool", "Sock", "Paper", "Newspaper", "Bread", "Blanket", "Moss", "Umbrella", "Flower"],
         "It has to stay on a head. It is a large head.", "If he asks, it has been out in the rain.", "Gave the mayor another hat and said nothing. Eleven people have ordered the same one."],
-      ["My neighbour moves the border stone every night. I move it back every morning. We are both past eighty.", ["Tree", "Wall", "Mountain", "House", "Forest", "Statue", "Iron", "Well", "Cactus", "Oven", "Dog", "Golem"],
+      ["My neighbour moves the border stone every night. I move it back every morning. We are both past a hundred and fifty.", ["Tree", "Wall", "Mountain", "House", "Forest", "Statue", "Iron", "Well", "Cactus", "Oven", "Dog", "Golem"],
         "Something he cannot move. He is stronger than he looks.", "Let him try that with his back.", "Has won the quarrel about the border. Nobody comes by in the mornings any more."],
       ["I want to know what the weather is like without getting up. I have got up enough.", ["Window", "Glass", "Mirror", "Telescope", "Glasses", "Rope", "Stone", "Frog", "Crystal ball", "Newspaper", "Kite", "Bell"],
         "Something I can see or hear from the bed.", "It is raining. I thought so.", "Can tell the weather from his bed. He has not found a reason to get up since."],
@@ -492,7 +492,7 @@ Object.assign(PLACE.home, {
         "Something that makes a sound when I hit it or blow in it. He starts at nine.", "Good. Not a word to the boy.", "The echo on the hill has got much better. Jonas has had to start practising."]
     ],
     holm: [
-      ["The mayor is green in the face. He says that it is my eyes there is something wrong with. He has to see for himself.", ["Mirror", "Glass", "Window", "Water", "Well", "Bath", "Ice", "Quicksilver", "Obsidian", "Sea", "Sword", "Crystal ball"],
+      ["The mayor is green in the face. He says that there is something wrong with my eyes. He has to see for himself.", ["Mirror", "Glass", "Window", "Water", "Well", "Bath", "Ice", "Quicksilver", "Obsidian", "Sea", "Sword", "Crystal ball"],
         "Something that shows him what he looks like. I have described it to him twice.", "There. Now two of us can see it.", "Proved to Magnus that he is green. Green is now the colour of the village."],
       ["You hold the wrist and count. That much I know. But for how long? I need something to time it with.", ["Clock", "Hourglass", "Time", "Sand", "Sun", "Candle", "Bell", "Moon"],
         "It must show how long something takes. The patient wants his arm back.", "Thank you. I have been holding this man since Monday.", "Took a man's pulse until Friday. The man missed his own wedding and has thanked him."],
@@ -532,7 +532,7 @@ Object.assign(PLACE.home, {
         "Somewhere high or green, out of the wind. She has three eggs and is particular.", "I will ask her.", "Kept the forge cold for three weeks. She told everybody it was the coal."]
     ],
     ragnar: [
-      ["I have slept with my head on a shield since I was fourteen. I would like to try what others use.", ["Wool", "Sheep", "Blanket", "Cloud", "Moss", "Grass", "Duck", "Goose", "Chicken", "Bird", "Cat", "Sock"],
+      ["I have slept with my head on a shield since Sunday. Do not ask what was there before. I need something soft.", ["Wool", "Sheep", "Blanket", "Cloud", "Moss", "Grass", "Duck", "Goose", "Chicken", "Bird", "Cat", "Sock"],
         "Soft. There, I have said it.", "Oh. And you all knew about this?", "Slept so long that Birte came with flowers and asked about the house."],
       ["I am minding a baby. It roared, so I roared back. Now it is better at it. What does it want?", ["Milk", "Blanket", "Wool", "Sheep", "Cat", "Lullaby", "Tune", "Singer", "Nightingale", "Bird", "Grandmother", "Family", "Dream"],
         "Something soft, or somebody who can sing. That is what I would want myself.", "It has stopped. Nobody move.", "Was found asleep on the floor. The baby was awake and had the helmet on."],
@@ -653,8 +653,8 @@ Object.assign(PLACE.home, {
     "Choir contest": [
       "Our choir knows one song. The other village sang it this morning. We need new music by tonight.",
       "Our tenor sings for the other side now. They have cake. Do you have anything that can hold a tune?",
-      "At rehearsal the last singer finished four minutes after the first. Is there easier music?",
-      "There is a hen sitting in the organ, and she is not done until Easter. Is there other music?",
+      "At rehearsal the last singer finished four minutes after the first. Do you have any easier music?",
+      "There is a hen sitting in the organ, and she is not done until Easter. Is there any other music?",
       "Last year the judge wept and begged us to stop. This year I would like there to be a melody.",
       "I have been asked to move my lips and nothing else. Something has to make the music for me.",
       "The prize is a ham. I have seen the ham. We must have better music."
@@ -737,7 +737,7 @@ Object.assign(PLACE.home, {
       "My shadow came home two hours after me. Is there a spell for that?",
       "The well gave me one wish. I was startled and said good evening. Is there any more magic?",
       "At every full moon I wait by the old stone for something magical. So far it has been my uncle.",
-      "At full moon the tailor asks to be locked in. The lock is old. Do you have magic against that?",
+      "At full moon the tailor asks to be locked in. The lock is old. Do you have any magic for that?",
       "I said the words backwards under the moon, and a hen came. I need stronger magic."
     ],
     "Baby boom": [
@@ -755,7 +755,7 @@ Object.assign(PLACE.home, {
       "I brought the twins something sweet. One thing. There are two of them. I need another one.",
       "The miller says he wants nothing for his birthday. Last year we believed him. Something sweet.",
       "It is my birthday on Friday. To be on the safe side I am buying the sweets myself.",
-      "The priest is turning eighty and has given up sugar. He asked me to bring some after dark.",
+      "The priest is turning a hundred and sixty and has given up sugar. He asked me to bring some after dark.",
       "I have seven birthdays to go to and no sugar left. My cousin was alone with it for an hour."
     ],
     "Everybody is lonely": [
@@ -789,14 +789,14 @@ Object.assign(PLACE.home, {
     magic: [["shelter", "The {x} did something to my house. It is the size of a loaf. I need a bigger one.", "shrank a house"], ["heal", "I have had a tail since I got the {x}. A short one. Can it be cured?", "gave someone a tail"], ["drink", "Since the {x} my well says good morning. I would rather drink something else.", "got a well talking"], ["warm", "It has snowed in my kitchen ever since the {x}. Only there. I need something warm.", "made it snow in a kitchen"], ["travel", "The {x} showed me next Tuesday. I would like to be far away by then.", "showed someone next Tuesday"]],
     travel: [["shelter", "I was away with the {x} for a year. There is a family in my house now. I need a roof.", "stayed away too long"], ["clean", "The {x} took me through five countries. I have some of each on me. How do I wash it off?", "went through five countries"], ["loud", "I was gone for a month with the {x}. Nobody noticed. I want to make some noise.", "was not missed"], ["sweet", "I promised to bring something sweet home. I went all that way with the {x} and forgot.", "came home without presents"], ["pet", "The {x} took me to the edge of the world. I had nobody to say look to. I want a pet.", "went to the edge of the world"]],
     shelter: [["warm", "The {x} came with a draught. It sleeps on my side. I need something warm.", "came with a draught"], ["shiny", "The postman cannot find the {x}. He is not trying. Something shiny by the door might help.", "was never found by the postman"], ["build", "My soup runs to one side of the plate in the {x}. I have to build up a corner.", "started to lean"], ["sweet", "The neighbours came to see the {x}. They are waiting for something sweet. They said so.", "got its first guests"], ["scary", "Four cousins have heard about the {x}, and they have all packed. Frighten them.", "attracted four cousins"]],
-    pretty: [["sharp", "My neighbour says half of the {x} is his. The priest agrees. What do you have that cuts?", "had to be shared"], ["light", "The {x} is the loveliest thing I own. After four o'clock nobody can see it.", "disappeared at four every day"], ["build", "The {x} is too good for my house. I have to build a better house around it.", "was too good for the house"], ["eat", "I have been looking at the {x} since Monday. I forgot to eat.", "made someone forget to eat"], ["heal", "I was admiring the {x} and walked into the side of the church. Something for a sore nose?", "led someone into a church"]],
+    pretty: [["sharp", "My neighbour says half of the {x} is his. The priest agrees. What do you have that cuts?", "had to be shared"], ["light", "The {x} is the loveliest thing I own. After four o'clock nobody can see a thing.", "disappeared at four every day"], ["build", "The {x} is too good for my house. I have to build a better house.", "was too good for the house"], ["eat", "I have been looking at the {x} since Monday. I forgot to eat.", "made someone forget to eat"], ["heal", "I was admiring the {x} and walked into the side of the church. Something for a sore nose?", "led someone into a church"]],
     build: [["pet", "I made a kennel with the {x}. It turned out well. Now I need something to live in it.", "became a kennel"], ["eat", "Six men helped me with the {x}. The work is done. They are still here, and hungry.", "took six men"], ["light", "I built a house with the {x} and forgot the windows. It is always night in there.", "became a house without windows"], ["pretty", "I built something with the {x}. I have been asked to put something pretty in front of it.", "became something nobody asked for"], ["write", "I built a fence with the {x}. My neighbour wants it in writing that it is on my side.", "became a fence, a little too far over"]],
     light: [["magic", "The {x} showed me that my ghost was a curtain. I miss it. Do you have anything magic?", "turned a ghost into a curtain"], ["travel", "A ship saw the {x} and sailed into my garden. How does one get thirteen sailors home?", "guided a ship into a garden"], ["write", "By the {x} I could read my aunt's letter. It ends with a question. I have to write back.", "made a letter readable"], ["eat", "I took the {x} into the pantry and saw how things are. I need food.", "lit up an empty pantry"], ["sharp", "I saw my own hair by the {x}. Nobody had said anything. Do you have something sharp?", "showed someone their own hair"]],
     clean: [["shiny", "I washed the family silver with the {x}. It was not silver. What do you have that shines?", "found out about the silver"], ["build", "I washed the wall with the {x}. The dirt was holding it up. Now I have to build one.", "washed away a wall"], ["pet", "My dog does not know me after the {x}. He has moved in next door. I want another animal.", "fooled a dog"], ["trouble", "Everything is so neat after the {x}. I cannot stand it. I want something to go wrong.", "left nothing to complain about"], ["write", "The {x} got my list, too. It was in my pocket. I have to write a new one.", "washed a pocket"]],
     sleep: [["magic", "The {x} let me dream that I could fly. I tried it awake, from the shed. I need magic.", "let someone fly for a night"], ["travel", "The {x} let me sleep. My trunk left on the boat without me. How do I catch up with it?", "made someone miss the boat"], ["sharp", "The {x} let me sleep so long that the hedge has come in. How do I cut it back?", "let the hedge in"], ["drink", "The {x} put me to sleep for two days with my mouth open. I need a drink.", "dried out a mouth"], ["warm", "The {x} put me to sleep outdoors. There is frost in my ears. Something warm, please.", "let someone sleep in the frost"]],
     heal: [["sweet", "I was brave about the {x}. I was told there would be something sweet afterwards.", "was taken bravely"], ["shiny", "I was dying, so I gave away my gold. Then came the {x}. I need something that glitters.", "came after the gold was gone"], ["music", "My legs are as good as new after the {x}. I want to dance. Where is the music?", "got a pair of legs going"], ["eat", "The {x} gave me my appetite back. I have a year of dinners to catch up on.", "brought back an appetite"], ["pretty", "When I was ill, people brought me pretty things. Then the {x} cured me. Now I have to buy them myself.", "put an end to the presents"]],
-    write: [["shelter", "I used the {x} to tell my landlord what I think. He can read. I need somewhere to live.", "reached a landlord"], ["music", "I have written a song with the help of the {x}. Fourteen verses. It has no tune.", "led to fourteen verses"], ["loud", "I used the {x} to write down what I mean. Nobody read it. Now I want something loud.", "was not read by anybody"], ["clean", "I wrote all night with the {x}. I am blue up to the elbows. What gets it off?", "turned two arms blue"], ["light", "I sat with the {x} until it had got dark twice. I am not done. Some light, please.", "went on past bedtime"]],
-    eat: [["sharp", "A bit of the {x} is stuck between my teeth. I need something with a point.", "got stuck between two teeth"], ["music", "Everybody has eaten the {x}. Now they sit there and look at me. Some music, please.", "fed a very quiet party"], ["magic", "The {x} was for my brother. It is gone. He comes home at six. Only magic can help now.", "was somebody else's dinner"], ["pet", "I cut the {x} in two and had nobody to give the other half to. Could I have a pet?", "was eaten alone"], ["heal", "The {x} and my stomach have not come to an agreement. Is there medicine for that?", "was hard to digest"]],
+    write: [["shelter", "I used the {x} to tell my landlord what I think. He can read. I need somewhere to live.", "reached a landlord"], ["music", "I have written a song with the help of the {x}. Fourteen verses. It has no tune.", "led to fourteen verses"], ["loud", "I used the {x} to write down what I mean. Nobody read it. Now I want something loud.", "led to something nobody read"], ["clean", "I wrote all night with the {x}. I am blue up to the elbows. What gets it off?", "turned two arms blue"], ["light", "I sat with the {x} until it had got dark twice. I am not done. Some light, please.", "went on past bedtime"]],
+    eat: [["sharp", "The {x} got stuck between my teeth. I need something with a point.", "got stuck between two teeth"], ["music", "Everybody has eaten the {x}. Now they sit there and look at me. Some music, please.", "fed a very quiet party"], ["magic", "The {x} was for my brother. Now there is only a plate. He comes home at six. It will take magic.", "was somebody else's dinner"], ["pet", "I cut the {x} in two and had nobody to give the other half to. Could I have a pet?", "was eaten alone"], ["heal", "The {x} and my stomach have not come to an agreement. Is there medicine for that?", "was hard to digest"]],
     warm: [["clean", "I was too cold to notice a smell. Then I got the {x}. It was me. I have to wash.", "brought out a smell"], ["scary", "The whole street comes to warm itself at my {x}. Something has to frighten them home.", "collected a whole street"], ["light", "I was too comfortable with the {x} to get up when the lamp went out. It has been dark since Tuesday.", "made it hard to get up"], ["travel", "The {x} has given me a taste for heat. I want to go where they have it outdoors.", "gave someone a taste for the south"], ["sharp", "With the {x} I can finally take off my winter underwear. It will have to be cut off me.", "put an end to somebody's winter"]],
     drink: [["eat", "The {x} is splashing around all alone in my stomach. I need some food to go with it.", "landed in an empty stomach"], ["light", "I drank the {x} at bedtime. Now I cross the yard every hour. It is very dark out there.", "sent someone out in the night"], ["warm", "I spilled the {x} in both boots and then went out in the snow. Something warm, please.", "filled two boots"], ["scary", "I drank the {x} too fast. I have had the hiccups since Sunday. Frighten me.", "caused the hiccups"], ["trouble", "I put the {x} down, and my cousin drank it. He asked for more. I want him to regret it.", "was finished by a cousin"]],
     sweet: [["clean", "My brother and I shared the {x}. Now we are stuck together. We need a wash.", "stuck two people together"], ["scary", "The {x} brought the ants in. They march past my bed. I need something that frightens ants.", "brought the ants in"], ["shiny", "I lost a tooth in the {x}. This time I want one that glitters.", "kept a tooth"], ["sleep", "I gave the twins the {x}. They have run round the church since noon. Make them sleep.", "set the twins running"], ["pet", "Everybody was my friend while there was some of the {x} left. I would like a pet.", "bought an hour of friendship"]],
@@ -827,6 +827,27 @@ Object.assign(PLACE.home, {
     trouble: ["And it should ruin somebody's Sunday.", "It should cause a little trouble. Not here.", "And my neighbour should be sorry I bought it."]
   }
 });
+// Lines that anybody may say are not for everybody: a nun has no landlord, and only two of them have a beard.
+// Read by sayable() in engine.js, for what they ask, what they come back with and the second half of a picky request
+PLACE.home.NOTBY = {
+  gudrun: /[Bb]ridge (broke|went|is out)|mends the bridge|on the other side|road round the fjord|[Mm]y beard/, // she has a ferry
+  ida: /ex-husband|anniversary|engaged|landlord|mother-in-law|[Mm]y (beard|baby|cousin's baby|funeral)|in the army|a will\b|[Tt]he bank came|house on a card|sold my house|swapped houses|like to toast|[Tt]he inn|tax collector|feel twenty|was dying|borrow some money/,
+  jonas: /ex-husband|anniversary|engaged|landlord|mother-in-law|[Mm]y (beard|baby|funeral)|a will\b|[Tt]he bank came|house on a card|sold my house|swapped houses|tax collector|feel twenty|borrow some money/,
+  agnes: /ex-husband|anniversary|engaged|landlord|mother-in-law|[Mm]y (beard|baby)|[Tt]he priest|seat in church|closed my eyes in church|whole pew|house on a card|in the army|under the wrong window/,
+  birte: /ex-husband|[Mm]y beard/, // none of them got that far
+  magnus: /the mayor|[Mm]y beard/,
+  old: /ex-husband|anniversary|engaged|mother-in-law|[Mm]y (aunt|uncle|baby)/,
+  anton: /[Mm]y beard/, viggo: /[Mm]y beard/, holm: /[Mm]y beard/, solveig: /[Mm]y beard/, lund: /[Mm]y beard/, kaja: /[Mm]y beard/
+};
+// And some have a time: from which step to which step of whose story nobody hears them. Small jobs too. Without it somebody's mother is on the stairs after she has moved out
+PLACE.home.NOTNOW = {
+  ida: [['ida', 3, 5, /\bMum\b|[Mm]y aunt/]],
+  birte: [['birte', 6, 9, /He proposed|bed is cold|standing at a grave|hear the will|look at the furniture|carry him out|has come for the house|a widow dinner|at the wake|husband who lasts|younger widow|A gentleman is coming|one more name|The soup is|somebody new|go skating|We are engaged/]],
+  jonas: [['jonas', 0, 2, /[Tt]he (echo|band)\b|in the band/]], old: [['jonas', 0, 2, /the echo/], ['old', 5, 9, /I should have knocked on/]],
+  holm: [['holm', 6, 9, /It is chalk|my advice is worth|the rent is due|looks expensive|the liver is|says leeches|without a beard|That much I know|the man kicked/]], // he has learned it since
+  kaja: [['kaja', 0, 2, /[Pp]ostcard|the machine left/]],
+  agnes: [['agnes', 0, 2, /no pulse/]]
+};
 Object.entries({
   build: ["My neighbour has put his fence on my land. I am going to build mine on his.", "I built a boat in my kitchen. I got it out yesterday. Now I have to rebuild the kitchen.", "I told everybody I was building something. That was in May. They have started to ask.", "My uncle built our outhouse. It tips over when you sit down. What do you have to build with?"],
   warm: ["I borrow the neighbour's cat to keep my feet warm. He has asked for it back.", "My cousin said the water was lovely. It was January. I would like to get warm again.", "There is frost on the inside of my hat.", "My hands have frozen to the garden gate. I brought it with me. Something warm, please."],
@@ -903,7 +924,7 @@ Object.entries({
     ["It stopped as soon as I looked. Never mind. I have work to do, and I need something to hammer on.", ["Iron", "Ore", "Gold", "Sword", "Knife", "Hammer", "Stone", "Rust"]]
   ], "All nine of them sang along. She hums while she works. In thirty years nobody had dared to mention it."],
   ragnar: [[
-    ["I have my pillow back, and I lie awake on it. A woman once threw me out with a ladle. I want to send her a few words.", ["Paper", "Ink", "Bird", "Owl", "Bottle", "Book"]],
+    ["I lie awake at night. A woman once threw me out with a ladle. I want to send her a few words.", ["Paper", "Ink", "Bird", "Owl", "Bottle", "Book"]],
     ["She answered with one word. Thursday. That gives me two days to get clean. Is that enough?", ["Soap", "Bath", "Water", "Steam", "Geyser", "Sea", "Rain", "Well"]],
     ["She came by ship, with eleven women and axes. There is nothing in my house worth stealing. Quick, find me something that is.", ["Treasure", "Gold", "Coin", "Crown", "Ring", "Diamond", "Statue", "Violin", "Philosopher's stone"]]
   ], "She took everything and sailed at noon. She is coming back in spring. He has started to buy nicer things."],
@@ -916,7 +937,7 @@ Object.entries({
     ["The echo sang something last night that I had not sung. It was a girl. I need something to write it down with.", ["Paper", "Ink", "Book", "Ash"]],
     ["I played it for Gran. She had to sit down. She sang it up there herself, at sixteen. What can carry her up the hill?", ["Cart", "Horse", "Flying carpet", "Unicorn", "Wheel", "Dragon", "Troll", "Train"]],
     ["It was a question, and it was for Old Tore. He never heard it. He is going up there now. He asks if he can wash first.", ["Soap", "Bath", "Water", "Steam", "Rain", "Geyser"]]
-  ], "Gerda got her answer sixty-six years late, and it was still yes. Jonas has mentioned this at school."],
+  ], "Gerda got her answer a hundred and thirty-two years late, and it was still yes. Jonas has mentioned this at school."],
   kaja: [[
     ["The machine has written on a postcard for the first time. The letters are very small. What can I read them with?", ["Glasses", "Glass", "Telescope", "Crystal ball", "Water"]],
     ["The machine says it has built a small one, and the small one will not sleep. Mother says there are things for that. Like what?", ["Lullaby", "Blanket", "Milk", "Sheep", "Book", "Dream", "Tune", "Violin", "Moon"]],
@@ -986,7 +1007,7 @@ Object.assign(RIDDLES, {
   "Prince": "His father has the only job he was ever taught, and his father is in very good health.",
   "Fox": "It could not reach the berries, so it tells everybody that they are sour.",
   "Potion": "The label says one spoon. The man who took two lives in the pond now.",
-  "Astronaut": "He held up his thumb, and everybody he had ever known was behind it.",
+  "Astronaut": "They packed him a lunch, lit the fuse, and found him on the other side of the barn.",
   "Horse": "You can walk it all the way down to the water. The rest is its own business.",
   "Troll": "It is terrible until sunrise. After that you can sit on it and eat your lunch.",
   "Tax": "Once a year the king remembers that you exist, and he asks how many cows you have.",

@@ -12,8 +12,8 @@ Dust|earth|#c9ad84|#9c7f58|trouble|Earth+Air,Sand+Wind,Stone+Wind,Earth+Wind|It 
 Smoke|air|#8d949c|#5d646c|scary|Fire+Air|Where there is this, there is a meeting about it.|a dark grey rolling column of smoke
 Lava|fire|#e8431f|#ffb02e|warm,light,scary,hot|Earth+Fire,Stone+Fire|It was here first. It would like the place back.|a glowing orange puddle with cracked black crust
 Stone|earth|#8f979e|#636b73|build|Earth+Earth,Lava+Water,Lava+Air,Lava+Wind|Patient. Good listener.|a single smooth grey boulder
-Clay|earth|#c07a52|#8f5232|build|Mud+Earth,Mud+Dust,Mud+Stone|Mud with ambitions.|a lump of orange-brown clay with a thumbprint
-Brick|craft|#c4472f|#8c2c1c|build|Clay+Fire,Mud+Fire,Mud+Sun,Clay+Sun|A stone that went to school.|one red brick at an angle
+Clay|earth|#c07a52|#8f5232|build|Mud+Earth,Mud+Dust,Mud+Stone|It remembers every hand that has held it.|a lump of orange-brown clay with a thumbprint
+Brick|craft|#c4472f|#8c2c1c|build|Clay+Fire,Mud+Fire,Mud+Sun,Clay+Sun|Nobody has ever stopped at one.|one red brick at an angle
 Person|folk|#e9b48f|#3b6fb0|pet|Clay+Air,Clay+Wind,Clay+Lightning|You breathed on some clay. This is your fault.|a small standing man in a blue jumper, arms at his sides
 Cloud|air|#f1f6fa|#b9cfdd|sleep|Water+Air,Air+Steam,Steam+Wind,Steam+Steam|Looks like a sheep. Remember that.|one plump white cloud
 Rain|water|#5d9fd0|#dfeaf0|drink,clean|Cloud+Water,Cloud+Cloud,Cloud+Steam|It knew you had washed the windows.|a small grey cloud dropping five blue drops
@@ -23,13 +23,13 @@ Glass|craft|#bfe6ea|#6db7c2|pretty,build,sharp|Sand+Fire,Sand+Lava,Sand+Lightnin
 Sea|water|#1f78c1|#7cc8ee|travel,scary,clean|Water+Water,Rain+Rain,Water+Rain,Water+Salt|Mostly unread.|a curling blue wave with a white crest
 Salt|food|#f6f8fa|#b8c4cf|eat|Fire+Sea,Lava+Sea,Sea+Sun|What the sea was hiding.|a small open bowl heaped with white salt
 Wall|craft|#b9543c|#e2d6c6|build,shelter|Brick+Brick,Stone+Brick,Clay+Brick,Wood+Wood|Holds up opinions about the neighbours.|a short section of red brick wall
-House|craft|#d8463a|#f6f1e6|shelter,warm|Person+Wall,Wall+Wall,Brick+Person,Person+Wood,Wall+Wood,Brick+Wood,Wall+Window|Walls that agreed to meet.|a small red wooden house with a white door and one chimney
+House|craft|#d8463a|#f6f1e6|shelter,warm|Person+Wall,Wall+Wall,Brick+Person,Person+Wood,Wall+Wood,Brick+Wood,Wall+Window|It has a draught, and everybody has a theory about the draught.|a small red wooden house with a white door and one chimney
 Wind|air|#a9d5e6|#5e9fb8|loud,travel|Air+Air|It has read everybody's letters and dropped them in a hedge.|three bold blue swirling gusts
 Mountain|earth|#7d8896|#f4f7fa|scary,travel|Stone+Stone,Stone+Earth,Stone+Lava|Refuses to come to you.|one sharp grey mountain with a snow cap
 Ice|water|#bfe4f5|#7fbcdc|drink|Water+Wind,Sea+Wind,Water+Snow|Water holding its breath.|a clear blue block of ice
 Snow|water|#ffffff|#a8cfe6|pretty|Cloud+Ice,Rain+Ice,Cloud+Mountain,Rain+Mountain|Quiet. Then you have to shovel it.|one large white six-armed snowflake
 Island|earth|#e8c776|#3f9f5a|travel|Sea+Earth,Sea+Sand,Sea+Mountain|Has never replied to a letter.|a tiny round island with one palm tree and a ring of water
-Bottle|craft|#4f9d74|#2f6d4d|drink|Air+Glass,Glass+Wind,Water+Glass|Glass that learned to keep something in.|an empty green glass bottle with a cork
+Bottle|craft|#4f9d74|#2f6d4d|drink|Air+Glass,Glass+Wind,Water+Glass|It has held everything once. Smell it first.|an empty green glass bottle with a cork
 Ash|earth|#a7a9ab|#6f7275|write|Fire+Dust,Lava+Person,Fire+Paper,Fire+Wood,Fire+Tree,Fire+Forest|Whatever it was, it is this now.|a soft grey pile of ash with one glowing ember
 Sun|sky|#ffc928|#f28c1a|light,warm,hot|Fire+Fire,Fire+Lava,Lava+Lava|If you just keep adding fire.|a round golden sun with short triangular rays
 Rainbow|sky|#e8453c|#3f8fe0|pretty,magic|Rain+Sun,Water+Sun,Glass+Sun,Cloud+Sun|No pot. We looked.|a small thick rainbow arch ending in two little clouds
@@ -69,17 +69,17 @@ Candle|craft|#f6ead6|#f4a02a|light,warm,pretty|Rope+Beehive,Fire+Beehive,Wool+Be
 Ore|metal|#6b6f78|#d99a3f|build||Heavy. The captain is glad to see it go.|a rough dark rock with orange metal veins
 Iron|metal|#8b98a5|#5c6773|build|Ore+Fire,Ore+Lava,Ore+Oven,Ore+Volcano,Ore+Stone+x|It remembers being a hill.|a dull grey iron ingot
 Knife|metal|#c3ced8|#74461f|sharp|Stone+Iron,Person+Iron,Fire+Iron|For cheese. Officially.|a small kitchen knife with a wooden handle
-Sword|metal|#c9d4de|#c79d2e|sharp,scary|Iron+Knife,Knife+Knife,Hammer+Knife,Iron+Iron|A knife that wants to be in a song.|a short straight sword with a gold hilt
+Sword|metal|#c9d4de|#c79d2e|sharp,scary|Iron+Knife,Knife+Knife,Hammer+Knife,Iron+Iron|It has a name. You will be told the name.|a short straight sword with a gold hilt
 Bell|metal|#d9a02e|#96691a|loud,shiny,music|Iron+Cow,Iron+Goat,Iron+Sheep,Iron+Cat+x|Says one word. Means it.|a round golden hand bell
 Hammer|metal|#7b8793|#a9703f|build,loud|Wood+Iron,Tree+Iron,Viking+Iron,Lightning+Iron|Everything starts to look like a nail.|a sturdy hammer with a wooden handle
 Rust|metal|#b85a2a|#7c3414|trouble|Rain+Iron,Water+Iron,Sea+Iron|The rain finally won.|a corroded orange-brown bent iron gear
 Gold|metal|#ffc928|#d1901a|shiny,pretty|Rainbow+Pot,Sun+Ore,Rainbow+Ore,Iron+Philosopher's stone|So there was a pot after all.|a stack of two gleaming gold bars
 Ring|metal|#ffcf3f|#d8342b|shiny,pretty|Person+Gold,Family+Gold,Hammer+Gold,Diamond+Gold|One size fits nobody.|a gold ring with a red stone
-Crown|metal|#ffc928|#c02942|shiny,pretty|Gold+Gold,Ring+Gold,Ring+Ring|A hat that gives orders.|a gold crown with red velvet inside
+Crown|metal|#ffc928|#c02942|shiny,pretty|Gold+Gold,Ring+Gold,Ring+Ring|Goes on easily. When it comes off, the head is often still in it.|a gold crown with red velvet inside
 King|folk|#c02942|#ffc928|loud,shiny|Person+Crown,Village+Crown,Viking+Crown,Knight+Crown|Has already asked where his horse is.|a short stout king with a red cloak, crown and white beard
 Knight|folk|#9aa7b4|#c02942|scary,sharp,shiny|Person+Sword,Iron+King,Sword+King,Person+Horse,Sword+Horse|Clanks at night.|a small knight in grey armour with a red plume
 Soap|craft|#f3b7c6|#d97f98|clean|Ash+Milk,Water+Ash,Flower+Bath|Made of ash. Cleans. Do not ask.|a pink bar of soap with three bubbles
-Book|craft|#2f6fb0|#f6f1e6|write,sleep|Paper+Paper,Person+Paper,Paper+Ink|Paper that would not stop talking.|a thick closed blue book with a ribbon
+Book|craft|#2f6fb0|#f6f1e6|write,sleep|Paper+Paper,Person+Paper,Paper+Ink|Somebody has turned down the corner on page twelve, and stopped there.|a thick closed blue book with a ribbon
 Ink|craft|#22264a|#4f5a9a|write|Bottle+Ash,Rain+Ash,Bottle+Kraken|The dark, but bottled.|a small square ink bottle with a feather pen
 Firework|fire|#e8453c|#ffd23c|loud,pretty,light,trouble,hot|Fire+Rainbow,Lightning+Rainbow,Fire+Star,Fire+Party|The bottle had other plans.|a red paper rocket with a lit fuse and yellow stars
 Moon|sky|#e8ecf2|#aab4c4|light,sleep,pretty||The captain will not say how.|a pale crescent moon with small craters
@@ -101,14 +101,14 @@ Philosopher's stone|spirit|#e0243f|#ffd23c|magic,shiny,heal|Potion+Quicksilver,P
 Swamp|earth|#5c6b3a|#3d4a25|scary|Mud+Water,Mud+Rain,Mud+Mud,Mud+Sea|It has your other boot.|a murky green puddle with two bubbles and three reeds
 Fog|air|#c3ccd4|#94a1ad|scary|Earth+Cloud,Cloud+Sea,Cloud+Swamp,Smoke+Cloud|A cloud that came down to look at you.|a low flat bank of pale grey fog in three layers
 Geyser|water|#6fc3ea|#8f979e|warm,clean,loud|Steam+Stone,Steam+Earth,Steam+Mountain,Water+Volcano|Punctual. Rude.|a jet of blue water shooting out of a small grey rock mound
-Volcano|earth|#6b5148|#f4552a|scary,warm,hot,loud|Mountain+Fire,Mountain+Lava,Island+Fire,Island+Lava|A mountain with a history.|a dark brown cone volcano with orange lava running down
+Volcano|earth|#6b5148|#f4552a|scary,warm,hot,loud|Mountain+Fire,Mountain+Lava,Island+Fire,Island+Lava|The last people to live beside it had a very nice view.|a dark brown cone volcano with orange lava running down
 Obsidian|earth|#2c2f42|#6a6f96|sharp,pretty|Lava+Rain,Lava+Ice,Lava+Snow|Lava, startled.|a glossy black jagged shard of volcanic glass
 Statue|craft|#c6ccd2|#959fa9|pretty,pet|Stone+Person,Stone+Knife,Stone+Hammer,Stone+King|Excellent listener. Will not blink first.|a grey stone bust of a man on a small plinth
 Snowman|folk|#ffffff|#f28c3a|pet|Person+Snow,Snow+Snow,Family+Snow,Toddler+Snow|Has until March.|a snowman of two balls with a carrot nose and a red scarf
 Family|folk|#e9b48f|#c9252d|loud,pet|Person+Person,Person+House,Person+Village|Two people had an idea.|a mother, a father and a small child holding hands
 Village|craft|#d8463a|#7fbf8a|shelter|House+House,House+Family,Family+Family,Farm+Farm|Four houses and a grudge.|three small red and white houses huddled together
 City|craft|#5f7ea8|#c3d3e6|loud,shelter,travel|Village+Village,House+Village,Brick+Village,Wall+Village|A village where nobody waves.|a tight cluster of four tall blue and grey city buildings
-Window|craft|#bfe6ea|#a9703f|light,build|Glass+Wall,Glass+House,Glass+Brick,Glass+Wood|A wall that lost its nerve.|a white four-pane window with a small sill
+Window|craft|#bfe6ea|#a9703f|light,build|Glass+Wall,Glass+House,Glass+Brick,Glass+Wood|You clean one side. The dirt is on the other.|a white four-pane window with a small sill
 Glasses|craft|#2b2f55|#bfe6ea|write|Glass+Glass,Glass+Book,Person+Glass,Glass+Paper|Suddenly there are leaves on the trees.|a pair of round black spectacles
 Bath|craft|#f7f9fb|#5d9fd0|clean,warm,heal|Water+Pot,Rain+Pot,Water+Soap,Water+Person,House+Geyser|A lake you can own.|a white claw-foot bathtub full of bubbles
 Oven|craft|#b9543c|#ffb02e|warm|Fire+Wall,Fire+House,Fire+Brick,Lava+Brick,Brick+Pot|The fire may live here as long as it keeps quiet and bakes.|a red brick dome oven with fire in the opening
@@ -137,7 +137,7 @@ Bear|beast|#8a5a34|#5f3a1f|scary,warm|Forest+Honey,Mountain+Honey,Forest+Beehive
 Goat|beast|#d9d2c4|#8f979e|eat,trouble,pet|Mountain+Sheep,Mountain+Grass,Mountain+Farm,Sheep+Trouble|Has eaten the receipt.|a cream goat with curved grey horns and a beard
 Pig|beast|#f2a9a0|#d97f78|eat,pet,loud|Mud+Farm,Swamp+Farm,Mud+Farmer|Cleaner than its reputation. Look at it, though.|a round peach coloured pig with a curly tail
 Cow|beast|#f7f9fb|#3a3f48|eat,loud,pet|Grass+Farm,Farm+Milk,Grass+Milk,Farmer+Milk|Four stomachs. No plans.|a white cow with black patches and a bell
-Horse|beast|#9a6331|#4a2e18|travel,pet|Farm+Cart,Farm+Knight,Grass+Cart,Wheat+Cart|Afraid of a plastic bag.|a brown horse standing with a dark mane
+Horse|beast|#9a6331|#4a2e18|travel,pet|Farm+Cart,Farm+Knight,Grass+Cart,Wheat+Cart|Afraid of a thin white bag that blows across the field. Nobody has ever caught it.|a brown horse standing with a dark mane
 Whale|beast|#3b6fb0|#c3d3e6|scary,travel|Fish+Sea,Fish+Mountain+x,Fish+Island,Cow+Sea,Fish+Fish|A fish that stopped counting.|a blue whale with a spout of water
 Shark|beast|#7d8f9f|#f7f9fb|scary,sharp|Sea+Wolf,Fish+Wolf,Fish+Trouble,Fish+Vampire|Only wants to know what you taste like.|a grey shark with a toothy grin
 Crab|beast|#d8463a|#a42f25|sharp,eat,pet|Sand+Fish,Sea+Knight,Fish+Knight|Never once taken the direct route.|a red crab with raised claws
@@ -149,7 +149,7 @@ Beehive|craft|#e9b93f|#b7791f|sweet|Bee+Bee,Wood+Bee,House+Bee,Tree+Bee,Bee+Hone
 Pie|food|#d98f3e|#8f2f3a|eat,sweet|Apple+Dough,Dough+Chicken,Apple+Flour,Apple+Oven,Dough+Mushroom|The window is open. A mistake.|a golden pie with a lattice crust and steam
 Pizza|food|#f2b13f|#d8342b|eat|Dough+Cheese,Bread+Cheese,Cheese+Oven,Cheese+Fire|The other half was here a minute ago.|one slice of pizza with cheese strings and red sausage
 Sock|craft|#c9252d|#f7f9fb|warm|Snow+Wool,Ice+Wool,Wool+Family,Blanket+Knife,Grandmother+Wool|There were two.|one red knitted sock with white stripes
-Ship|craft|#8a5a34|#f7f9fb|travel,shelter|Boat+Boat,Wind+Boat,Wood+Boat,Boat+Blanket,Sea+Boat|A boat that takes itself seriously.|a wooden sailing ship with two white sails
+Ship|craft|#8a5a34|#f7f9fb|travel,shelter|Boat+Boat,Wind+Boat,Wood+Boat,Boat+Blanket,Sea+Boat|One man steers. The other thirty-nine would have done it differently.|a wooden sailing ship with two white sails
 Harbour|craft|#a9703f|#3f9fe0|travel,loud|Boat+House,Boat+Village,Ship+Village,Ship+City,Boat+Wall|Smells of fish and plans.|a wooden pier with a crane and a small boat
 Viking|folk|#d9772b|#79838f|scary,loud,travel,trouble|Person+Boat,Sword+Ship,Boat+Sword,Boat+Knight,Boat+Hammer|Only came to trade. Brought an axe to do it.|a red-bearded viking with a round shield and a plain iron helmet
 Umbrella|craft|#3f6fb0|#ffd23c|shelter|Rain+Blanket,Person+Rain,Rain+Mushroom|Turns inside out when you need it most.|an open blue umbrella with a wooden handle
@@ -189,12 +189,12 @@ Lullaby|air|#a9bfe0|#28357a|music,sleep|Night+Tune,Blanket+Tune,Milk+Tune,Moon+T
 Band|folk|#5a4fb0|#ffb02e|music,loud|Singer+Drum,Singer+Singer,Drum+Violin,Drum+Trumpet,Singer+Violin,Tune+Tune|They split up twice while you read this.|three tiny musicians with a drum, a horn and a fiddle
 Opera|craft|#8f1f3a|#ffc928|music,loud,sleep|Singer+House,Singer+Castle,Singer+King,Band+Castle,Singer+City|She is dying. It will take forty minutes.|a small theatre stage with red curtains and gold trim
 Party|spirit|#e8453c|#3f8fe0|music,loud,trouble|Village+Tune,House+Band,Village+Band,Family+Cake,Cider+Family,Cake+Candle|Somebody will cry in the kitchen.|a striped party hat with streamers and confetti
-Comet|sky|#bfe4f5|#f28c1a|light,scary,pretty|Star+Ice,Star+Wind,Star+Stone,Star+Snow,Star+Mountain|Back in seventy-six years. Do not wait up.|a glowing pale blue comet with an orange tail
+Comet|sky|#bfe4f5|#f28c1a|light,scary,pretty|Star+Ice,Star+Wind,Star+Stone,Star+Snow,Star+Mountain|Back in a hundred and fifty-two years. Do not wait up.|a glowing pale blue comet with an orange tail
 Northern lights|sky|#3fb58a|#5a4fb0|pretty,light,magic|Night+Rainbow,Night+Ice,Night+Lightning,Night+Snow,Star+Rainbow|It is the sun, waving from work.|green and violet curtains of light over a dark blue hill
 Rocket|metal|#f7f9fb|#c9252d|travel,loud,hot|Moon+Firework,Firework+Ship,Firework+Train,Firework+Star,Firework+Cart|A firework with a door in it. Point it away from the village. Too late.|a white rocket with red fins and a flame below
 Astronaut|folk|#f7f9fb|#3f6fb0|travel|Person+Rocket,Viking+Rocket,Family+Rocket|Went all the way over the barn for a rock.|a small astronaut in a white suit with a gold visor
 Alien|folk|#7fd06a|#2f7f42|scary,magic|Egg+Moon+x,Egg+Star,Rocket+Egg,Star+Frog,Moon+Frog|Took one look and asked for the cow.|a green alien with three eyes and little antennae
-Trouble|spirit|#3a3f48|#e8431f|trouble,scary||The crate was already open.|a small dark scribbled cloud with two mischievous orange eyes
+Trouble|spirit|#3a3f48|#e8431f|trouble,scary||The crate was already open. You kept the lid. It says DO NOT, then scratches, then one brown thumbprint.|a small dark scribbled cloud with two mischievous orange eyes
 Thief|folk|#3a3f48|#f7f9fb|trouble,scary|Person+Trouble,Key+Trouble,House+Trouble,Night+Trouble,Person+Treasure|Check your pockets.|a thief with a black mask, striped shirt and a sack
 Pirate|folk|#c9252d|#3a3f48|trouble,scary,travel|Boat+Trouble,Ship+Trouble,Sea+Trouble,Ship+Thief,Rum+Ship|Has a pension plan. It is buried.|a pirate with a black hat, eye patch and a grin
 Troll|folk|#7a8f5a|#5c6b3a|scary,trouble,magic|Trouble+Mountain,Trouble+Stone,Trouble+Bridge,Trouble+Forest,Trouble+Swamp|Charges for the bridge. Does not own the bridge.|a big mossy green troll with a large nose and a club
@@ -219,9 +219,9 @@ History|craft|#7a4a2c|#d9a02e|write,sleep|Time+Book,Time+Newspaper,Time+Paper,Ti
 Museum|craft|#e6e0d2|#c9252d|write,sleep|Fossil+House,Statue+House,Mummy+House,Statue+City,Fossil+City|Please do not touch. Especially you.|a white classical building with columns and red banners
 Tomorrow|spirit|#ffb98a|#5a4fb0|magic,sleep|Time+Sun,Time+Dream,Time+Night,Time+Lullaby,Hourglass+Dream|Already fully booked.|a sun rising out of a small purple cloud behind a door
 Robot|folk|#9aa7b4|#ffb02e|pet,loud,scary|Person+Clock,Lightning+Golem,Iron+Golem,Clock+Golem|Beeps when it is sad. It beeps a lot.|a boxy grey robot with a yellow light on its head
-Genie|folk|#3f8fe0|#ffc928|magic,trouble|Ghost+Desert,Ghost+Treasure,Ghost+Rum|Has a lawyer now. Read the wish twice.|a blue genie with a gold armband rising from an oil lamp
+Genie|folk|#3f8fe0|#ffc928|magic,trouble|Ghost+Desert,Ghost+Treasure,Ghost+Rum|Used to live in a small round box, and answered if you said its name. Speak clearly. It mishears.|a blue genie with a gold armband rising from an oil lamp
 Crystal ball|spirit|#b9a6e0|#d9a02e|magic,light,pretty|Glass+Wizard,Glass+Ghost,Glass+Dream,Glass+Witch,Mirror+Ghost|It says you will ask again.|a violet crystal ball on a gold stand
-Flying carpet|craft|#8f1f3a|#ffc928|travel,magic|Blanket+Wizard,Blanket+Genie,Blanket+Witch,Desert+Blanket|No seat belts. No seats.|a red carpet with gold tassels floating with a curl
+Flying carpet|craft|#8f1f3a|#ffc928|travel,magic|Blanket+Wizard,Blanket+Genie,Blanket+Witch,Desert+Blanket|No railing. No seats.|a red carpet with gold tassels floating with a curl
 Unicorn|beast|#f7f9fb|#b78fe0|magic,pretty,travel,pet,heal|Rainbow+Horse,Wizard+Horse,Dream+Horse|A horse with a point.|a white unicorn with a golden horn and lilac mane
 Mermaid|folk|#3fb58a|#e87a2a|music,magic,pretty|Fish+Person,Fish+Singer,Fish+Queen,Sea+Singer|Half of her disagrees.|a mermaid with orange hair and a green tail
 Vampire|folk|#2b2f55|#c9252d|scary,magic|Bat+Person,Bat+Ghost,Bat+King,Bat+Castle,Bat+Wizard|May he come in? Think carefully.|a pale vampire in a black cape with a red lining
@@ -243,7 +243,7 @@ Eyebrows|lost|#6b4226|#3a2418|||Singed at the ends. Still surprised.|two thick b
 The right word|lost|#f7f9fb|#5a4fb0|||It was on the tip of his tongue. It left a mark.|a white speech bubble with one small glowing golden heart shape inside it
 An oar|lost|#c98a4a|#1f6fb5|||One. Which explains the circles.|one wooden oar with a blue painted blade
 The extra vote|lost|#f7f9fb|#1e4aa8|||Very neat handwriting. Not from anyone who lives here.|a folded white ballot paper with one neat blue cross on it, sticking out of a small box
-Ring number one|lost|#ffc928|#b97d10|||There were five. This is the only one she looked for.|a thin plain gold wedding ring, a little scratched, on a scrap of brown paper
+Ring number one|lost|#ffc928|#b97d10|||There have been others. This is the only one she looked for.|a thin plain gold wedding ring, a little scratched, on a scrap of brown paper
 An unanswered prayer|lost|#f7f9fb|#b78fe0|||Returned to sender. The sender had moved.|a small white envelope with two tired little wings and a red stamp
 The third goat|lost|#c3ced8|#79838f|||Technically the second. It is a sore point.|a small grey goat with one crooked horn, looking offended
 A diploma|lost|#f7f3e6|#c9252d|||Signed, stamped and never collected.|a rolled paper diploma with a red ribbon and a cobweb on it
@@ -299,7 +299,7 @@ const CRATES = [
   ['Ore', 480, 'Took four men to carry. Two have quit.'],
   ['Tune', 750, 'The captain hums whenever he stands near it.'],
   ['Moon', 1250, 'Light comes out between the boards.'],
-  ['Trouble', 1900, 'Somebody has written DO NOT on the lid. The rest is scratched off. There is a brown thumbprint beside it.'],
+  ['Trouble', 1900, 'Somebody has written DO NOT on the lid. The rest is scratched off. There is a brown thumbprint beside it. It smells of herring.'],
   ['Time', 2700, 'It arrived before the boat did.'],
   ['Ghost', 3700, 'Weighs nothing. Sighs when you leave the room.']
 ];
@@ -345,8 +345,8 @@ const AFTER = {
   clean:['warm','The {x} worked. I am clean, wet and freezing.','got someone clean'],
   sleep:['loud','I slept for three days with the {x}. Something must wake me.','put someone out for three days'],
   heal:['travel','The {x} cured me. I want to see the world.','cured someone'],
-  write:['travel','I read the {x}. It says there are other places.','gave someone ideas'],
-  eat:['drink','I ate the whole {x}. Now I need something to drink.','was eaten in one sitting'],
+  write:['travel','Since I got the {x} I have been reading. It says there are other places.','gave someone ideas'],
+  eat:['drink','I had the {x} in one go. Now I need something to drink.','was eaten in one sitting'],
   warm:['drink','The {x} is too good. I am sweating.','made someone sweat'],
   drink:['travel','I drank the {x} and agreed to a voyage.','led to a rash promise']
 };
@@ -363,12 +363,12 @@ const PEOPLE = [
 const TAGNAME = { build:'things to build with', warm:'warm things', drink:'drinks', light:'light', clean:'being clean', scary:'scary things', loud:'noise', pretty:'pretty things', travel:'travel', shelter:'roofs', eat:'food', pet:'animals', sleep:'sleep', sharp:'sharp things', write:'writing', heal:'medicine', shiny:'shiny things', magic:'magic' };
 const SAY = {
   miss:['Nothing. They ignore each other.','A small cough. Then nothing.','They look at you. Then at each other. No.','It fizzled, out of politeness.','Nothing happened, quite firmly.','You stirred. It judged you.'],
-  no:['{X}? For that? No.','I will pretend you did not say {x}.','I asked a simple question and you said {x}.','{X}. Interesting. No.','My problem is still here, and now there is {x} in it.'],
-  ok:['That will do.','Fine work. Take the money.','I did not expect {x}. Sold.','{X}. Of course. Why did I not think of that.','Wrap it up.','Yes. Before I change my mind.'],
-  far:['{X}? That is not from around here. Four times what you ask.','Nobody in this street has one of those. I will pay four times.','You have been travelling. So has {x}. Four times the price.','I have only heard of {x}. In a song, I think. Four times.','{X}! The neighbours will want to come in and look. Four times.','Did it come on the boat? I thought so. It is looking around. Four times.'],
-  first:['I have never seen {x} before. Double.','{X}! Where did you even get that? Double.'],
+  no:['{X}? For that? No.','I will pretend you did not say {x}.','I asked a simple question and you said {x}.','{X}. Interesting. No.','My problem is still here, and now it has company.'],
+  ok:['That will do.','Fine work. Take the money.','The {x}? I did not expect that. Sold.','{X}. Of course. Why did I not think of that.','Wrap it up.','Yes. Before I change my mind.'],
+  far:['{X}? That is not from around here. Four times what you ask.','Nobody in this street has one of those. I will pay four times.','You have been travelling. So has the {x}. Four times the price.','{X}? We have a song about that. Four times the price.','{X}! The neighbours will want to come in and look. Four times.','Did it come on the boat? I thought so. It is looking around. Four times.'],
+  first:['{X}. Wait until my neighbour hears about this. Double.','{X}! Where did you even get that? Double.'],
   love:['{X}! You understand me.','I love it. I love it. Take everything.'],
-  hate:['{X}. I hate these. Half price.','It solves my problem and I resent it. Half.'],
+  hate:['{X}. Anything but that. Half price.','It solves my problem and I resent it. Half.'],
   bye:['I will ask the other shop.','I have grown old here.','Forget it. The problem left on its own.','I am going home to be disappointed there.']
 };
 const PLUS = {
@@ -388,7 +388,7 @@ const PLUS = {
   sharp:['This cake is older than I thought.','My beard has caught a bird.','I need to get out of a sweater.'],
   write:['I had a brilliant thought at breakfast. It is leaving.','Somebody must write down what he did.','I need to know what day it is.'],
   heal:['I bent down and heard a song.','It is green and it was not green yesterday.','I lifted a cow. For a bet.'],
-  shiny:['I am going to a wedding to be looked at.','The bank wants to see something.','I want magpies to respect me.'],
+  shiny:['I am going to a wedding to be looked at.','I want to borrow some money. First I have to look as if I do not need it.','I want magpies to respect me.'],
   magic:['I am bored of things that are possible.','The priest says no such thing exists. Prove him wrong.','I need my ex-husband to be a newt.'],
   sweet:['I was good all week. Pay me.','I have one tooth left and it wants sugar.','The children are at the door and they are organised.','It is my birthday. Nobody has said anything.'],
   music:['It is so quiet I can hear my knees.','I want to dance and the wind keeps bad time.','My funeral needs a better programme.','The choir quit. All of him.'],
@@ -406,11 +406,11 @@ const AFTER2 = {
   hot:['clean','The {x} went everywhere. The ceiling is black.','blackened a ceiling'],
   booze:['trouble','The {x} gave me an idea. I need some trouble to go with it.','gave someone an idea'],
   pet:['clean','The {x} is part of the family. It is not house-trained.','ruined a carpet'],
-  scary:['light','I scared myself with the {x}. I am not going to bed in the dark.','scared its owner'],
+  scary:['light','I scared myself with the {x}. I am not going to bed in the dark.','scared the owner'],
   loud:['travel','They asked me to take the {x} and go far away.','got someone asked to leave'],
   sharp:['build','I tested the {x} on the table. I need a new table.','went through a table'],
   shiny:['shelter','Everyone has seen the {x}. I need something with a door.','drew a crowd'],
-  magic:['scary','The {x} works. Now my cousin wants it. Frighten him.','made a cousin jealous'],
+  magic:['scary','The {x} works. Now my cousin wants one. Frighten him.','made a cousin jealous'],
   travel:['warm','The {x} took me north. Nobody said how far north.','took someone too far north'],
   shelter:['pet','The {x} is large and it echoes. Something alive, please.','was too big for one person'],
   pretty:['write','They cried when they saw the {x}. Now I have to write a speech.','made someone cry'],
@@ -419,7 +419,7 @@ const AFTER2 = {
   clean:['pretty','The {x} took off the dirt and I look worse. Distract them.','revealed a face'],
   sleep:['eat','I slept through four meals thanks to the {x}.','caused four missed meals'],
   heal:['trouble','The {x} fixed me. I feel twenty. I want to do something stupid.','made someone feel twenty'],
-  write:['magic','I read the {x}. It mentions things that cannot be. I want one.','raised questions'],
+  write:['magic','I sat up and read, thanks to the {x}. There are things that cannot be. I want one.','raised questions'],
   eat:['sweet','The {x} was good. What is for dessert?','left room for dessert'],
   warm:['sleep','The {x} is so warm I keep nodding off. Let me finish.','made someone drowsy'],
   drink:['clean','I spilled the {x}. On me, on the priest, on the dog.','was spilled on a priest'],
@@ -436,11 +436,11 @@ PEOPLE.push(
   { id:'kaja', name:'Kaja', job:'inventor, insured', love:'build', hate:'magic', skin:'#8a5a40', hair:'#1f1a18', style:'goggles', top:'#f28c3a', from:60 },
   { id:'stranger', name:'The stranger', job:'pays in full, asks in riddles', style:'hood', skin:'#cfd8e0', hair:'#28357a', top:'#28357a', from:1e9 }
 );
-const RIDDLES = {"Clock": "It has a face and two hands. It has never washed either.", "Candle": "It eats itself so that you can see your plate.", "Egg": "Somebody is at home. You will have to break in to find out who.", "Sea": "It never stops moving and never leaves.", "Bell": "One pull on the string, and the whole village has to stop what it is doing.", "Cat": "You feed it for years. It still thinks you work there.", "Snowman": "Born in December, dressed by children, killed by April.", "Boat": "It is dry inside only while it is wet outside.", "Salt": "It came out of the water, and water would kill it.", "Smoke": "The father is not born yet, and the son is already on the roof.", "Bridge": "It has been lying down since it was built, and everybody walks over it. It is proud of that.", "Well": "People tell it their wishes, and then they lower a bucket on them.", "Potato": "You bury one, and it comes back as a family.", "Sock": "It is born with a twin and dies alone.", "Key": "It is small, it has teeth, and it lets you into the house.", "Glass": "You notice it only when you walk into it.", "Book": "It says the same thing every time, and you tell people that it changed you.", "Sheep": "It is shaved every year and still never has a beard.", "Mirror": "It agrees with everything you do, the wrong way round.", "Umbrella": "It is yours until the sun comes out. Then it is somebody else's.", "Map": "Everything on it is in the right place, and you are still lost.", "Bread": "It rises before you do, and you hit it.", "Fire": "It warmed the first house, and it ate the second.", "Wind": "It has no mouth, and it howls. It has no hands, and it slams the door.", "Rain": "It falls on the good and on the bad, and on the washing first.", "House": "It has eyes that open and close, and it never sleeps.", "Bee": "It carries a sword and works with flowers.", "Nest": "Built without hands, sold without furniture.", "Snail": "It is always home and always late.", "Owl": "It asks the same question all night and never writes down the answer.", "Moon": "It works nights and is paid in borrowed light.", "Coin": "The king lives on it. He has been in everybody's pocket.", "Ghost": "It walks through walls and still slams doors.", "Violin": "Hold it by the neck and rub its belly until it cries.", "Hourglass": "Two rooms, one door. When everyone has moved, you turn the house over.", "Crown": "It is heavy, it is useless in the rain, and people die for it.", "Fog": "It came in the night and took the neighbours. By ten they were back.", "Frog": "Kiss it at your own risk.", "Trumpet": "It is quiet until you spit in it.", "Diamond": "It took a million years and a lot of pressure, and now it sits on a finger.", "Kite": "It flies best when you hold it back.", "Mountain": "You climb it for a whole day to look at the place you came from.", "Ink": "It is black, and it has started wars.", "Goose": "It has a neck like a question and a voice like the wrong answer.", "Star": "It comes out at night without being called.", "Dream": "You were there, you were naked, and nobody minded.", "Cheese": "The older it gets, the more it costs and the worse it smells.", "Tornado": "It has one eye and cannot see where it is going.", "Toddler": "It is one metre tall and runs the house."};
+const RIDDLES = {"Clock": "It has a face and two hands. It has never washed either.", "Candle": "It eats itself so that you can see your plate.", "Egg": "Somebody is at home. You will have to break in to find out who.", "Sea": "It never stops moving and never leaves.", "Bell": "One pull on the string, and the whole village has to stop what it is doing.", "Cat": "You feed it for years. It still thinks you work there.", "Snowman": "Born in December, dressed by children, killed by April.", "Boat": "It is dry inside only while it is wet outside.", "Salt": "It came out of the water, and water would kill it.", "Smoke": "The father is not born yet, and the son is already on the roof.", "Bridge": "It has been lying down since it was built, and everybody walks over it. It is proud of that.", "Well": "People tell it their wishes, and then they lower a bucket on them.", "Potato": "You bury one, and it comes back as a family.", "Sock": "It is born with a twin and dies alone.", "Key": "It is small, it has teeth, and it lets you into the house.", "Glass": "You notice it only when you walk into it.", "Book": "It says the same thing every time, and you tell people that it changed you.", "Sheep": "It is shaved every year and still never has a beard.", "Mirror": "It agrees with everything you do, the wrong way round.", "Umbrella": "It is yours until the sun comes out. Then it is somebody else's.", "Map": "Everything on it is in the right place, and you are still lost.", "Bread": "It rises before you do, and you hit it.", "Fire": "It warmed the first house, and it ate the second.", "Wind": "It has no mouth, and it howls. It has no hands, and it slams the door.", "Rain": "It falls on the good and on the bad, and on the washing first.", "House": "It has eyes that open and close, and it never sleeps.", "Bee": "It carries a sword and works with flowers.", "Nest": "Built without hands, sold without furniture.", "Snail": "It is always home and always late.", "Owl": "It asks the same question all night and never writes down the answer.", "Moon": "It works nights and is paid in borrowed light.", "Coin": "The king lives on it. He has been in everybody's pocket.", "Ghost": "It walks through walls and still slams doors.", "Violin": "Hold it by the neck and rub its belly until it cries.", "Hourglass": "Two rooms, one door. When everyone has moved, you turn the house over.", "Crown": "It is heavy, it is useless in the rain, and people die for it.", "Fog": "It came in the night and took the neighbours. By ten they were back.", "Frog": "As a child it was all tail and no legs. Now it sits by the pond and talks about it all night.", "Trumpet": "It is quiet until you spit in it.", "Diamond": "It took a million years and a lot of pressure, and now it sits on a finger.", "Kite": "It flies best when you hold it back.", "Mountain": "You climb it for a whole day to look at the place you came from.", "Ink": "A drop on your finger stays for a week. A drop on paper can outlive the marriage.", "Goose": "It has a neck like a question and a voice like the wrong answer.", "Star": "It comes out at night without being called.", "Dream": "You were there, you were naked, and nobody minded.", "Cheese": "The older it gets, the more it costs and the worse it smells.", "Tornado": "It came in through the kitchen, went out through the roof, and took the kitchen along.", "Toddler": "It is one metre tall and runs the house."};
 SAY.miss.push('One of them left the room.','It almost did something. It was wind.','You made the same two things, but closer together.','A sigh. Possibly yours.','They shook hands and went home.','You have invented a pile.','Nope.','The tray is warm. That is all.');
-SAY.no.push('My grandmother warned me about shops with {x}.','I have {x} at home. It did not help there either.','You are guessing.','{X}? Read my lips. Read my problem.','I will wait while you think again.');
+SAY.no.push('{X}? My grandmother warned me about this shop.','{X}. I tried that at home. It did not help there either.','You are guessing.','{X}? Read my lips. Read my problem.','I will wait while you think again.');
 SAY.ok.push('Ha! {X}. Good.','I will tell people I thought of it myself.','You do not want to know what I paid last time.','Done. Do not ask how I will use it.','That is so stupid it will work.');
-SAY.first.push('{X}. New to me, and I am old. Double.','Is that {x}? I thought that was a story. Double.');
+SAY.first.push('{X}. New to me. I will not let it show. Double.','{X}! I thought that was only in stories. Double.');
 SAY.love.push('{X}! I take back what I said about you.','You remembered. Here, take all of it.');
 SAY.hate.push('Oh good. {X}. Half, and I am not smiling.','{X} it is, then. Half. Do not tell anyone I bought it.');
 SAY.bye.push('I solved it by lying down.','My cousin has a shop. He also has things.','You keep mixing. I keep ageing.','I have forgotten why I came.');
@@ -448,6 +448,8 @@ SAY.plain = ['Everybody has {x}. Yours comes over a counter. Double.', '{X}. I w
 SAY.riddle = ['{X}. Yes. Few get that one.','{X}. You have done this before.','Correct. I will be back with a worse one.'];
 SAY.near = ['Right shelf, wrong thing.', 'The right sort. The wrong one.', 'It was a relative of this one.'];
 SAY.wrong = ['Listen to the words again.','No. But I like where your head is.','{X}? The riddle is offended.','Colder.'];
+// Names that are more than one thing, in every place: "The chips were good". Read by say() in engine.js
+const MANY = ['Glasses', 'Chips', 'Bagpipes', 'Northern lights', 'Eight lives', 'Eyebrows', 'Five minutes', 'Two cups', 'Roadworks', 'Crumbs', 'Minutes', 'The good intentions', 'Swimming trunks', 'Fish and chips', 'Oilskins', 'Oars', 'His bearings', 'Woods', 'Fairy lights', 'Stairs', 'Ceiling stars', 'Footsteps', 'Clean sheets', 'Long fingers', 'Cold feet', 'Pyjamas', 'Twelve strokes', 'Small hours', 'Slippers', 'The potatoes', 'The trousers'];
 // Secret deeds: shown only once done. [name, line, test]
 const has = (S, ...x) => x.every(i => S.got[i]), nFam = (S, f) => ITEMS.filter(i => i.fam === f && S.got[i.id]).length;
 const bag = (S, p) => S.folk[p] ? S.folk[p].bag : [], anyBag = (S, f) => PEOPLE.some(p => f(bag(S, p.id)));
@@ -474,7 +476,7 @@ const DEEDS = [
   ['Crisis of faith','You sold something impossible to a nun.', S => bag(S, 'agnes').some(x => BY[x].tags.includes('magic'))],
   ['Royal family','A king, a queen and a prince with a secret.', S => has(S, 'King', 'Queen', 'Prince')],
   ['Orchestra pit','A violin, a trumpet, a drum and somebody to shout over them.', S => has(S, 'Violin', 'Trumpet', 'Drum', 'Singer')],
-  ['Three ways to skin it','You found four ways to make the same thing.', S => ITEMS.some(i => i.rec.filter(k => S.mixes[k]).length >= 4)],
+  ['Three ways to skin it','You found three ways to make the same thing. Then you found a fourth.', S => ITEMS.some(i => i.rec.filter(k => S.mixes[k]).length >= 4)],
   ['Riddle me this','Five riddles solved. The stranger almost smiled.', S => (S.riddles || 0) >= 5],
   ['The stranger sits down','Fifteen riddles. He has run out of the easy ones.', S => (S.riddles || 0) >= 15],
   ['Cat person','Three cats sold. All three came back on their own.', S => S.sold.Cat >= 3],
@@ -493,7 +495,7 @@ const STORIES = {
   birte: { steps: [['My fourth husband has passed. Something nice for the grave, please. Nothing expensive.', ['Flower', 'Garden', 'Candle']], ['I have met a man. I would like to cook him something from the forest.', ['Mushroom']], ['The fifth one turned out to have money. I need somewhere to keep it.', ['Treasure', 'Castle', 'Key']]], end: 'She is looking again. She is in no hurry.' },
   agnes: { steps: [['The chapel is so quiet. God has not complained, but I have.', ['Bell', 'Trumpet', 'Drum', 'Singer']], ['It worked too well. People came. They expect wine and I have water.', ['Cider', 'Rum']], ['There was somebody in the cellar. White, polite, no feet. I want to know if there are more.', ['Ghost', 'Haunted house', 'Crystal ball']]], end: 'Evensong is at midnight now. Attendance has doubled, depending on how you count.' },
   old: { steps: [['My goat is missing.', ['Goat']], ['That is not my goat. But she is cold, so bring her something to wear.', ['Sock', 'Blanket', 'Wool']], ['My first goat came home. They do not get along. One of them needs a place of her own.', ['Farm', 'House', 'Village', 'Castle']]], end: 'He has three goats now. He does not wish to discuss the third.' },
-  holm: { steps: [['My patients do not believe I am a doctor. I need to look like I can read.', ['Glasses', 'Book']], ['One of them got better on his own. I need something that can take the credit.', ['Potion', 'Tea', 'Soup', 'Honey']], ['A real doctor is coming. I need to be further away, quickly.', ['Train', 'Horse', 'Rocket', 'Flying carpet', 'Ship']]], end: 'He was last seen heading north. His patients are all doing much better.' },
+  holm: { steps: [['My patients do not believe I am a doctor. I need to look like I can read.', ['Glasses', 'Book']], ['One of them got better on his own. I need something that can take the credit.', ['Potion', 'Tea', 'Soup', 'Honey']], ['A real doctor is coming. I need to be further away, quickly.', ['Train', 'Horse', 'Rocket', 'Flying carpet', 'Ship']]], end: 'He was gone for four days. His patients had never been better.' },
   solveig: { steps: [['I can make anything, as soon as you bring me what it is made of.', ['Iron', 'Ore', 'Gold']], ['Somebody has ordered a sword that sings. I have the sword.', ['Tune', 'Nightingale', 'Singer']], ['It sings. It does not stop. I need somewhere deep.', ['Well', 'Sea', 'Volcano', 'Swamp']]], end: 'On quiet nights you can still hear it down there. It is a little flat.' },
   ragnar: { steps: [['I am invited to dinner. They say I cannot bring the axe. What do people bring?', ['Cake', 'Pie', 'Flower', 'Cider', 'Jam']], ['It went well. They laughed. I want to do it again, but so loud that Odin sits up.', ['Party', 'Band', 'Bagpipes', 'Firework']], ['I want to go out the way my fathers went out. But with somewhere to sit.', ['Ship', 'Dragon', 'Ragnarok']]], end: 'He sailed at sunset and was back for breakfast. He had forgotten his pillow.' },
   lund: { steps: [['I have taught the same scale on the same piano for fifty-one years. Bring me any other instrument.', ['Violin', 'Trumpet', 'Drum', 'Bagpipes']], ['The children have no talent. I will take any pupil. Fur is not a problem.', ['Monkey', 'Bear', 'Owl', 'Cat', 'Fox']], ['We are ready. I need a stage and four hundred seats.', ['Opera', 'Castle']]], end: 'The critics wept. One was bitten.' },
@@ -505,12 +507,12 @@ const EVENTS = [['Wedding on Saturday', 'pretty'], ['Cold snap', 'warm'], ['Harv
 DEEDS.push(
   ['The end, for one of them', 'You saw one villager through to the end of their story.', S => Object.values(S.folk).some(f => f.step >= 3)],
   ['The whole street', 'Seven stories finished. You are in most of them.', S => Object.values(S.folk).filter(f => f.step >= 3).length >= 7],
-  ['Every last one of them', 'All fourteen stories, told to the end.', S => Object.values(S.folk).filter(f => f.step >= 3).length >= 14],
+  ['Every last one of them', 'Everybody here has had their ending. Some of them have asked for another.', S => Object.values(S.folk).filter(f => f.step >= 3).length >= 14],
   ['Insurance job', 'You sold the fire and then you sold the new house.', S => Object.values(S.folk).some(f => f.home === 'new')]
 );
 const ALONG = { any: ['You need that yourself. You put it back under the counter.', 'There is only the one, and you carried it all the way here.'] };
 SAY.story = ['{X}. Yes. That is exactly it.', '{X}! I will tell you how it goes.', 'That will do it. Come and see.'];
-SAY.notit = ['It is a good {x}. It is not what I need.', 'Did you listen to any of that?', '{X} will not get me out of this.'];
+SAY.notit = ['Nothing wrong with the {x}. It is not what I need.', 'Did you listen to any of that?', 'The {x} will not get me out of this.'];
 // The second half of a picky request
 const ALSO = { build: 'It has to hold up a roof.', warm: 'It should be warm, too.', drink: 'And I want to be able to drink it.', light: 'It must shine.', clean: 'And I need to be cleaner afterwards.', scary: 'And it should frighten my brother.', loud: 'And make it loud.', pretty: 'And it has to look nice.', travel: 'And it has to get me out of here.', shelter: 'And I want to live in it.', eat: 'And I want to be able to eat it.', pet: 'And it has to like me.', sleep: 'And I should fall asleep from it.', sharp: 'And it must be sharp.', write: 'And it should leave something in writing.', heal: 'And it should be good for me.', shiny: 'And it has to glitter.', magic: 'And it must be impossible.', sweet: 'And sweet, please.', music: 'And I want to be able to dance to it.', trouble: 'And it should annoy somebody.' };
 function newDeeds(S) { S.deeds = S.deeds || {}; const o = DEEDS.filter(d => !S.deeds[d[0]] && (d[3] === '*' || (d[3] || 'home') === (S.place || 'home')) && d[2](S)); o.forEach(d => { S.deeds[d[0]] = 1; S.coins += 25; }); return o; }
@@ -527,4 +529,4 @@ ${ITEMS.slice(s * 32, s * 32 + 32).map((it, n) => (n % 8 ? '' : `Row ${n / 8 + 1
 
 Check before you finish: exactly 32 icons, 8 per row, 4 rows, in this order.${s ? '\n\nI have attached the first sheet. Match its style exactly.' : ''}`;
 const SHEETS = Array.from({ length: ITEMS.length / 32 }, (_, s) => sheetPrompt(s));
-if (typeof module !== 'undefined') module.exports = { ALONG, has, nFam, plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
+if (typeof module !== 'undefined') module.exports = { MANY, ALONG, has, nFam, plant, deepen, sheetPrompt, ITEMS, BY, R, FAM, FAMS, START, CRATES, WANTS, AFTER, PEOPLE, SAY, SHEETS, TAGNAME, key, AFTER2, RIDDLES, DEEDS, newDeeds, STORIES, EVENTS, ALSO };
