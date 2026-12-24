@@ -42,15 +42,17 @@ if hole.any():
     j = N.distance_transform_edt(bad | bg & ~hole, return_distances=False, return_indices=True)
     im[bad] = im[j[0], j[1]][bad]; bg &= ~hole
 
-# edge: 3 px next to the ground. Colour comes from the nearest inner pixel, alpha from how much ground is mixed in
-band = N.binary_dilation(bg, iterations=3) & ~bg
-j = N.distance_transform_edt(bg | band, return_distances=False, return_indices=True); near = im[j[0], j[1]]
-lab, n = N.label(~bg); far = np.linalg.norm(im - ground, axis=2)
-for k, q in enumerate(N.find_objects(lab), 1):
-    own = lab[q] == k
-    if own.sum() < 600 and (own & ~band[q]).sum() < own.sum() * .1: near[q][own] = np.median(im[q][own & (far[q] >= np.quantile(far[q][own], .7))], 0)
-d = near - ground; mix = np.clip(((im - ground) * d).sum(2) / np.maximum((d * d).sum(2), 1), 0, 1)
-alpha = np.where(bg, 0, np.where(band, mix, 1)); out = im.copy(); out[band] = near[band]
+# edge: the pixels next to the ground are part ground and part drawing. For each of them the pixel close by is found that explains it best:
+# this much of that colour, and the rest is ground. The colour comes from there, and how much of it there is becomes alpha.
+# (It used to take the nearest colour 3 px further in, and where an outline is thinner than that it jumped over it and left dashes.)
+reach = max(3, round(W / 512)); band = N.binary_dilation(bg, iterations=reach) & ~bg; y, x = np.nonzero(band); I = im[y, x] - ground
+best = np.full(len(y), np.inf); near = im[y, x].copy(); mix = np.ones(len(y))
+for dy in range(-reach - 1, reach + 2):
+    for dx in range(-reach - 1, reach + 2):
+        v, u = np.clip(y + dy, 0, H - 1), np.clip(x + dx, 0, W - 1); F = im[v, u]; d = F - ground; t = np.clip((I * d).sum(1) / np.maximum((d * d).sum(1), 1), 0, 1)
+        cost = np.linalg.norm(I - t[:, None] * d, axis=1) + .5 * np.maximum(pinkness(F) - 8, 0) + 2 * np.hypot(dy, dx) + np.where(bg[v, u], 1e6, 0); q = cost < best
+        best[q] = cost[q]; near[q] = F[q]; mix[q] = t[q]
+alpha = np.where(bg, 0., 1.); alpha[y, x] = mix; out = im.copy(); out[y, x] = near
 
 # crumbs of ground colour left in tight gaps become outline navy
 crumb = (pinkness(out) > 55) & (alpha > 0)

@@ -1,0 +1,59 @@
+Make two separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 2 (mend 1) ===
+Landscape 3:2, 1536 by 1024. A sheet of 12 separate game icons, 4 columns by 3 rows, all cells the same size. The attached picture is an example of exactly this: the same grid, the same size of the icons, the same empty space round them, the same outline. Paint 12 new icons like that. Do not repeat any of the ones in the example.
+Background: one perfectly flat solid magenta (#FF00FF) from edge to edge. No gradient, no texture, no shadow, no glow on it.
+Rules for every icon, and they matter more than anything else:
+- It is a whole, finished object, like a sticker. Nothing is cut off by the edge of its cell, not a sleeve, not a hill, not a boat. Where something has to end, it ends in a rounded shape of its own, with an outline.
+- There is empty magenta on all four sides of it, at least a tenth of the cell.
+- The same dark navy outline (#14284f), about 7 pixels thick, goes all the way round it without a gap, along the bottom too.
+- Every loose piece, such as a drop, a ray, a snowflake or a curl of steam, is at least 14 pixels thick and has the same outline all the way round. Few and large, never many and small.
+- Everything is solid paint. Nothing is see-through, nothing is blurred, nothing glows and nothing fades out. Light, mist, smoke and steam are solid shapes with a hard edge and an outline.
+- No pink, no magenta and no reddish purple anywhere in an icon. Where violet is asked for it is a blue violet (#6a4fc0).
+- No text, no letters, no numbers, no grid lines, no frames.
+Each one has to be recognised at once when it is only 60 pixels wide.
+Row 1:
+1. a small child sitting straight up in a little red bed with a blue blanket over the knees, arms crossed, chin in the air, both eyes squeezed shut and the mouth open in the middle of an objection. Sitting, not lying down: there is a clear gap between the head and the pillow
+2. a rescue at sea: a strong hand in a thick yellow oilskin sleeve comes down from the upper right and holds a bare wet arm that comes up from the lower left out of a small round patch of blue water. Between them, on the right, the curved red bow of a small boat, whole, with a white edge. The yellow sleeve ends in a rounded cuff inside the cell. Three large drops
+3. an avalanche: one great rolling wave of white snow that comes tumbling down a short steep grey mountain side from the upper right to the lower left, with five round grey boulders in it. Mountain, snow and boulders are one single piece standing by itself, with an outline all the way round
+4. a long thin dark hand that reaches in round a window frame from outside. It is clearly a hand and an arm, blue black, bony, with five very long pointed fingers bent round the white wood. The window is small and square, with four panes and warm yellow light behind them. No tree, no branch, no bark, no leaves
+Row 2:
+1. a wall of lamps: a very wide light grey steel panel like an old switchboard, standing on two short feet, filled with four straight rows of six round glass lamps each, all twenty-four of the same size. Twenty-three of them are out, dark grey glass. One, in the second row, is lit bright yellow. In front of the panel, low down on the right, stands a small empty office chair on wheels with a red seat, seen from behind. The panel is by far the largest thing
+2. a tired man in a dark waistcoat and white shirt at a small brown desk at night, his cheek in his hand, eyes nearly shut. On the desk a stack of paper and a large cream mug with two fat curls of steam. Over the desk a brass lamp with a green shade and a round yellow bulb showing under it. No beam of light, only the bulb
+3. sea mist: three fat rounded banks of mist lying on each other like pillows, creamy white at the top and pale blue grey at the bottom. Out of the middle of the topmost one sticks the upper end of a brown wooden mast with a small red pennant. Nothing else of the ship can be seen
+4. a blizzard: a leaning wooden signpost with an empty board, deep in a snowdrift, with a thick cap of snow on it. Round it seven large white snowballs of the same size, all flying the same way, and two thick curls of light blue wind. No grey haze and no sky behind it
+Row 3:
+1. a ghost train: a short fat steam engine without wheels, floating. All of it is pale mint green with darker green shadows, solid like a toy, with one round cream lamp in front. It rides on two thick curls of light green smoke, and a third one comes out of its chimney
+2. a small round farmer, full figure from hat to boots, blue overalls, white shirt, yellow straw hat, brown moustache, very pleased, one hand held out to be shaken. Behind him stands a cone of flat bright green (#8ee02f), narrow at the top and wide at his feet, solid, with a hard edge and an outline all the way round
+3. a round clock with a brass rim, a cream face and twelve short black marks, wearing a tall crooked blue violet witch's hat with a brown band and a gold buckle. Two bent green hands on the clock, both pointing nearly straight up
+4. an echo: a small grey tin man seen half from the side, on the left, shouting to the right with his mouth wide open. Out of his mouth come three thick solid light blue arcs one after the other, the first one large, the next one smaller, the last one small
+
+=== IMAGE 2 OF 2 (mend 2) ===
+Landscape 3:2, 1536 by 1024. A sheet of 12 separate game icons, 4 columns by 3 rows, all cells the same size. The attached picture is an example of exactly this: the same grid, the same size of the icons, the same empty space round them, the same outline. Paint 12 new icons like that. Do not repeat any of the ones in the example.
+Background: one perfectly flat solid magenta (#FF00FF) from edge to edge. No gradient, no texture, no shadow, no glow on it.
+Rules for every icon, and they matter more than anything else:
+- It is a whole, finished object, like a sticker. Nothing is cut off by the edge of its cell, not a sleeve, not a hill, not a boat. Where something has to end, it ends in a rounded shape of its own, with an outline.
+- There is empty magenta on all four sides of it, at least a tenth of the cell.
+- The same dark navy outline (#14284f), about 7 pixels thick, goes all the way round it without a gap, along the bottom too.
+- Every loose piece, such as a drop, a ray, a snowflake or a curl of steam, is at least 14 pixels thick and has the same outline all the way round. Few and large, never many and small.
+- Everything is solid paint. Nothing is see-through, nothing is blurred, nothing glows and nothing fades out. Light, mist, smoke and steam are solid shapes with a hard edge and an outline.
+- No pink, no magenta and no reddish purple anywhere in an icon. Where violet is asked for it is a blue violet (#6a4fc0).
+- No text, no letters, no numbers, no grid lines, no frames.
+Each one has to be recognised at once when it is only 60 pixels wide.
+Row 1:
+1. a white cup of black coffee on a saucer, standing on a folded red and white checked blanket with a fringe. Behind it at the upper right a round yellow sun with eight short thick rays that are joined to it. One fat curl of cream coloured steam over the cup
+2. a round brass kitchen timer with a cream face, twelve short black marks, no digits, and one red hand almost at the top. Over its upper edge three fat little white sheep with black faces walk in a row, all of them backwards
+3. fog: four long low flat layers of grey fog lying on each other like mattresses with round ends, the lowest one the widest, light grey at the top and darker for every layer down. Nothing in it and nothing sticking out of it
+4. a mirage: a palm tree with a wavy, wobbling trunk beside a small round light blue pool on a pale yellow patch of sand. The palm is pale turquoise, everything is a little too light, and every edge is wavy, as if seen through hot air. It is still solid paint with an outline. No loose lines
+Row 2:
+1. three orange sand dunes one behind the other, one single piece standing by itself, rounded at both ends and flat underneath. A small round yellow sun stands well clear above the middle one
+2. a red paper firework rocket with three large yellow stars on it and a wooden stick, leaning to the right. From its lower end comes a short thick curled string, and at the end of the string sits one fat yellow and orange spark with six points. No other sparks
+3. a brown wooden door with a brass handle, standing half open by itself in a brown door frame. Through it, from behind, comes a large round yellow sun with five short thick rays joined to it, and under the sun lies a small blue violet cloud
+4. northern lights: a rounded piece of dark blue night sky, like a badge, with two broad waving curtains of light across it, bright green (#7be04a) at the bottom and blue violet (#6a4fc0) at the top. Three small white stars, and a low dark blue mountain with a white top along the lower edge
+Row 3:
+1. the very first light of the morning: a rounded piece of dark grey blue sky, like a badge, with a long low nearly black hill along the lower edge. Close behind the hill lies one thin band of light, pale grey gold, from side to side. One small star high up. No sun and no rays
+2. a round red wall bell on a square dark grey iron plate, with a small brass hammer beside it, and a thick lump of beige grey dust on the top of the bell and another on the plate
+3. a small dark red house with crooked walls and a pale blue violet roof with a chimney, seen from the front and a little from the left. A brown door in the middle, a window lit in yellow on each side of it, a box of white and yellow flowers under each window. In front, low down at the right, a very small round table with two glasses. The house is by far the largest thing
+4. a small dark green house with crooked walls and a dark green roof with a broad white edge, seen from the front and a little from the left, whole, from the chimney to the doorstep. A red door on the left. On the right one large window lit in yellow, with white lace curtains drawn aside, and behind the glass a small brass music stand

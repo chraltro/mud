@@ -108,13 +108,57 @@ Object.assign(PIC, { again: ['', () => `Landscape 3:2. A sprite sheet of 32 sepa
   'an old red barn with a grey roof and a small hatch under the gable that stands ajar, warm light inside',
   'a small empty wooden shelf with two boards, seen from the front'
 ])] });
+// what came out wrong, twelve to a picture so that everything is twice as large as on an icon sheet. The rules are about what went wrong before: things cut off, light and mist one can see through, and small loose pieces without an outline
+const twelve = l => [0, 1, 2].map(r => `Row ${r + 1}:\n` + l.slice(r * 4, r * 4 + 4).map((t, i) => `${i + 1}. ${t}`).join('\n')).join('\n');
+const mend = l => `Landscape 3:2, 1536 by 1024. A sheet of 12 separate game icons, 4 columns by 3 rows, all cells the same size. The attached picture is an example of exactly this: the same grid, the same size of the icons, the same empty space round them, the same outline. Paint 12 new icons like that. Do not repeat any of the ones in the example.
+Background: one perfectly flat solid magenta (#FF00FF) from edge to edge. No gradient, no texture, no shadow, no glow on it.
+Rules for every icon, and they matter more than anything else:
+- It is a whole, finished object, like a sticker. Nothing is cut off by the edge of its cell, not a sleeve, not a hill, not a boat. Where something has to end, it ends in a rounded shape of its own, with an outline.
+- There is empty magenta on all four sides of it, at least a tenth of the cell.
+- The same dark navy outline (#14284f), about 7 pixels thick, goes all the way round it without a gap, along the bottom too.
+- Every loose piece, such as a drop, a ray, a snowflake or a curl of steam, is at least 14 pixels thick and has the same outline all the way round. Few and large, never many and small.
+- Everything is solid paint. Nothing is see-through, nothing is blurred, nothing glows and nothing fades out. Light, mist, smoke and steam are solid shapes with a hard edge and an outline.
+- No pink, no magenta and no reddish purple anywhere in an icon. Where violet is asked for it is a blue violet (#6a4fc0).
+- No text, no letters, no numbers, no grid lines, no frames.
+Each one has to be recognised at once when it is only 60 pixels wide.
+${twelve(l)}`;
+Object.assign(PIC, {
+  'mend 1': ['', () => mend([
+    'a small child sitting straight up in a little red bed with a blue blanket over the knees, arms crossed, chin in the air, both eyes squeezed shut and the mouth open in the middle of an objection. Sitting, not lying down: there is a clear gap between the head and the pillow',
+    'a rescue at sea: a strong hand in a thick yellow oilskin sleeve comes down from the upper right and holds a bare wet arm that comes up from the lower left out of a small round patch of blue water. Between them, on the right, the curved red bow of a small boat, whole, with a white edge. The yellow sleeve ends in a rounded cuff inside the cell. Three large drops',
+    'an avalanche: one great rolling wave of white snow that comes tumbling down a short steep grey mountain side from the upper right to the lower left, with five round grey boulders in it. Mountain, snow and boulders are one single piece standing by itself, with an outline all the way round',
+    'a long thin dark hand that reaches in round a window frame from outside. It is clearly a hand and an arm, blue black, bony, with five very long pointed fingers bent round the white wood. The window is small and square, with four panes and warm yellow light behind them. No tree, no branch, no bark, no leaves',
+    'a wall of lamps: a very wide light grey steel panel like an old switchboard, standing on two short feet, filled with four straight rows of six round glass lamps each, all twenty-four of the same size. Twenty-three of them are out, dark grey glass. One, in the second row, is lit bright yellow. In front of the panel, low down on the right, stands a small empty office chair on wheels with a red seat, seen from behind. The panel is by far the largest thing',
+    'a tired man in a dark waistcoat and white shirt at a small brown desk at night, his cheek in his hand, eyes nearly shut. On the desk a stack of paper and a large cream mug with two fat curls of steam. Over the desk a brass lamp with a green shade and a round yellow bulb showing under it. No beam of light, only the bulb',
+    'sea mist: three fat rounded banks of mist lying on each other like pillows, creamy white at the top and pale blue grey at the bottom. Out of the middle of the topmost one sticks the upper end of a brown wooden mast with a small red pennant. Nothing else of the ship can be seen',
+    'a blizzard: a leaning wooden signpost with an empty board, deep in a snowdrift, with a thick cap of snow on it. Round it seven large white snowballs of the same size, all flying the same way, and two thick curls of light blue wind. No grey haze and no sky behind it',
+    'a ghost train: a short fat steam engine without wheels, floating. All of it is pale mint green with darker green shadows, solid like a toy, with one round cream lamp in front. It rides on two thick curls of light green smoke, and a third one comes out of its chimney',
+    'a small round farmer, full figure from hat to boots, blue overalls, white shirt, yellow straw hat, brown moustache, very pleased, one hand held out to be shaken. Behind him stands a cone of flat bright green (#8ee02f), narrow at the top and wide at his feet, solid, with a hard edge and an outline all the way round',
+    'a round clock with a brass rim, a cream face and twelve short black marks, wearing a tall crooked blue violet witch\'s hat with a brown band and a gold buckle. Two bent green hands on the clock, both pointing nearly straight up',
+    'an echo: a small grey tin man seen half from the side, on the left, shouting to the right with his mouth wide open. Out of his mouth come three thick solid light blue arcs one after the other, the first one large, the next one smaller, the last one small'
+  ])],
+  'mend 2': ['', () => mend([
+    'a white cup of black coffee on a saucer, standing on a folded red and white checked blanket with a fringe. Behind it at the upper right a round yellow sun with eight short thick rays that are joined to it. One fat curl of cream coloured steam over the cup',
+    'a round brass kitchen timer with a cream face, twelve short black marks, no digits, and one red hand almost at the top. Over its upper edge three fat little white sheep with black faces walk in a row, all of them backwards',
+    'fog: four long low flat layers of grey fog lying on each other like mattresses with round ends, the lowest one the widest, light grey at the top and darker for every layer down. Nothing in it and nothing sticking out of it',
+    'a mirage: a palm tree with a wavy, wobbling trunk beside a small round light blue pool on a pale yellow patch of sand. The palm is pale turquoise, everything is a little too light, and every edge is wavy, as if seen through hot air. It is still solid paint with an outline. No loose lines',
+    'three orange sand dunes one behind the other, one single piece standing by itself, rounded at both ends and flat underneath. A small round yellow sun stands well clear above the middle one',
+    'a red paper firework rocket with three large yellow stars on it and a wooden stick, leaning to the right. From its lower end comes a short thick curled string, and at the end of the string sits one fat yellow and orange spark with six points. No other sparks',
+    'a brown wooden door with a brass handle, standing half open by itself in a brown door frame. Through it, from behind, comes a large round yellow sun with five short thick rays joined to it, and under the sun lies a small blue violet cloud',
+    'northern lights: a rounded piece of dark blue night sky, like a badge, with two broad waving curtains of light across it, bright green (#7be04a) at the bottom and blue violet (#6a4fc0) at the top. Three small white stars, and a low dark blue mountain with a white top along the lower edge',
+    'the very first light of the morning: a rounded piece of dark grey blue sky, like a badge, with a long low nearly black hill along the lower edge. Close behind the hill lies one thin band of light, pale grey gold, from side to side. One small star high up. No sun and no rays',
+    'a round red wall bell on a square dark grey iron plate, with a small brass hammer beside it, and a thick lump of beige grey dust on the top of the bell and another on the plate',
+    'a small dark red house with crooked walls and a pale blue violet roof with a chimney, seen from the front and a little from the left. A brown door in the middle, a window lit in yellow on each side of it, a box of white and yellow flowers under each window. In front, low down at the right, a very small round table with two glasses. The house is by far the largest thing',
+    'a small dark green house with crooked walls and a dark green roof with a broad white edge, seen from the front and a little from the left, whole, from the chimney to the doorstep. A red door on the left. On the right one large window lit in yellow, with white lace curtains drawn aside, and behind the glass a small brass music stand'
+  ])]
+});
 const BULK = [
   [[A.s, A.f, A.l, A.c, A.u], ['faces city', 'land city', 'door city', 'under city', 'figures2'].map(one)],
   [[A.s, A.g, A.f], (x => x && [one('soot'), ...x])(sheets('city', 1, 4))],
   [[A.s, 'soot.png, the one from the order before', 'door-city.png', 'faces-city.png', A.c], (x => x && [...x, one('kin city')])(sheets('city', 5, 8))]
 ];
 // the rest have names, and the files are called after them. What is painted in one order is attached to a later one
-const NAMED = { 1: '3', 2: '4', 3: 'village', 4: 'city', 5: 'sea-1', 6: 'sea-2', 7: 'sea-3', 8: 'sea-4', 9: 'night-1', 10: 'night-2', 11: 'night-3', 12: 'night-4', 13: 'last', 14: 'again' }, L = 'figures2.png'; BULK[3] = [[A.s, A.f, A.l], ['finds', 'ground', 'bench', 'ruins', 'land home'].map(one)]; // the village, hours 3 to 6
+const NAMED = { 1: '3', 2: '4', 3: 'village', 4: 'city', 5: 'sea-1', 6: 'sea-2', 7: 'sea-3', 8: 'sea-4', 9: 'night-1', 10: 'night-2', 11: 'night-3', 12: 'night-4', 13: 'last', 14: 'again', 15: 'mend' }, L = 'figures2.png'; BULK[3] = [[A.s, A.f, A.l], ['finds', 'ground', 'bench', 'ruins', 'land home'].map(one)]; // the village, hours 3 to 6
 BULK[4] = [['land-city.png', 'faces-city.png', A.f, A.l, 'finds.png', A.c], ['lit', 'earrings', 'box', 'poster', 'meeting'].map(one)]; // the city: what happens when things begin to work
 const I = (p, a, b, ...m) => (x => x && [...x, ...m.map(one)])(sheets(p, a, b));
 BULK[5] = [[A.s, A.f, A.l, A.c, A.u, L], ['tow', 'faces sea', 'land sea', 'door sea', 'under sea'].map(one)];
@@ -134,6 +178,7 @@ Object.assign(PIC, {
 BULK[11] = [[A.s], I('night', 1, 4)]; BULK[12] = [[A.s, A.c], I('night', 5, 8, 'thirteenth')];
 BULK[13] = [[A.s, A.g, 'table, from night-2'], ['last', 'stone', 'seat', 'lid', 'crate'].map(one)];
 BULK[14] = [[A.s, 'sheet9.png', 'figures2.png', A.l], ['again'].map(one)]; // the last one can be painted at any time
+BULK[15] = [['mend-example.png, which lies beside the order'], ['mend 1', 'mend 2'].map(one)];
 BULK.forEach(([attach, list], n) => {
   if (!list || (process.argv[2] && process.argv[2] !== (NAMED[n] || String(n + 1)))) return; const N = ['no', 'one', 'two', 'three', 'four', 'five'][list.length];
   const t = `${list.length === 1 ? 'Make one image, at the largest size you can make.' : `Make ${N} separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".`}\n\n${STYLE}\n\n` + list.map(([k, f], i) => `=== IMAGE ${i + 1} OF ${list.length} (${k}) ===\n${f()}`).join('\n\n') + '\n';

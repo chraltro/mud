@@ -81,7 +81,8 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/icons.py art/sheet11.png 11 --purple 22 --keep 22
     python3 tools/icons.py art/sheet12.png 12 --purple 24 --plain 0,15,20,25
     python3 tools/icons.py art/sheet13.png 13 --plain 29 --glow 2 --swap 25:0,14:2
-    python3 tools/icons.py art/sheet14.png 14 --plain 9,28 --swap 9:1
+    python3 tools/icons.py art/sheet14.png 14 --plain 9,28 --swap 9:1 --without 384,256,392,512
+    python3 tools/icons.py art/sheet4.png 4 --plain 18        the only one of the village that has been cut again
     python3 tools/icons.py art/sheet15.png 15 --purple 10
     python3 tools/icons.py art/sheet16.png 16 --plain 26 --swap 2:4
     python3 tools/icons.py art/sheet17.png 17 --purple 19 --plain 22,31       and the sea
@@ -331,6 +332,8 @@ Prompts come from `SHEETS` in `data.js`, and Settings, Repaint the icons, copies
 
 When a new sheet is added, write its name in `PAINTED` in `art.js`.
 
+**The edges.** For every pixel next to the ground `icons.py` looks for the one close by that explains it best. It used to take the colour 3 px further in, and since an outline on a painting of 1536 px is thinner than that, it jumped over it: drops, rays, steam and whole top edges came out as dashes in the city, the sea and the night, although the paintings were clean. So look at the painting beside the cut before ordering anything again.
+
 **What you pick up has its picture at once.** A browser throws unpacked pictures away when it likes, and then has to unpack 32 icons to show one. So `fetchArt` in `game.js` keeps the sheets of the place unpacked (`INK`), and `ink(element)` draws the icons in it from there. Call it after putting an icon where somebody is waiting for it. Before the sheets are in, the picture comes the ordinary way.
 
 `figures.webp` had hand repairs too: the rope is taken out because it reads as a noose (never use `fig('rope')`), and pink crumbs by the first figure were recoloured.
@@ -370,7 +373,15 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 - Tested in Chromium at phone size with simulated touch. Never run on a real iPhone or Android phone, so hold-to-drag and sound need a check there.
 - The bot measures pacing. It cannot tell whether the late game is fun.
 - Offline play was tested in Chromium only.
-- The avalanche icon is cut off straight on its right side in the original painting, and so is Rescue (sheet 21, cell 15). Long fingers (sheet 28, cell 22) looks almost like Branch at the window (cell 9), and Not tired (sheet 26, cell 2) shows a child asleep. Put them on the next sheet of things to paint again.
+- 22 icons and two village houses are ordered once more, in `art/bulk/mend.txt`: `node tools/bulk.js mend`. The table below says where each of them goes. Two pictures of 4 by 3, so that everything is twice as large as on an icon sheet, and `art/bulk/mend-example.png` is attached. Until they come, the old ones are in the game.
+
+| `mend 1` | goes to sheet:cell | `mend 2` | goes to sheet:cell |
+| --- | --- | --- | --- |
+| Not tired, Rescue, Avalanche, Long fingers | 26:2, 21:15, 4:19, 28:22 | Weekend, Countdown, Fog, Mirage | 14:28, 31:18, 4:1, 4:18 |
+| Wall of lamps, Night shift, Sea mist, Blizzard | 31:17, 30:12, 17:22, 21:18 | Desert, Firework, Tomorrow, Northern lights | 4:17, 3:15, 7:23, 6:28 |
+| Ghost train, The fourth farmer, Witching hour, Echo | 30:19, 32:12, 30:9, 27:7 | First light, Fire alarm, two houses | 30:31, 31:15, `again.webp` 12 and 19 |
+
+  They are best put straight into the finished `icons/*.webp`, cell by cell, so that no sheet has to be cut again. When the two houses are whole, `infront` in `art.js` can go.
 
 ## Hosting
 
