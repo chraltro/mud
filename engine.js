@@ -102,7 +102,7 @@ function plea(S, who, tag, most) {
 const sells = (S, x) => !asleep(S, x) && !(LOST[x] && LOST[x][2]), suits = (v, x) => (BY[x].tags.includes(v.tag) || !!v.or && BY[x].tags.includes(v.or)) && (!v.also || BY[x].tags.includes(v.also));
 const served = (S, v) => v.want ? v.want === '@nothing' || !!S.got[v.want] : v.any ? v.any.some(x => S.got[x] && !asleep(S, x)) : Object.keys(S.got).some(x => suits(v, x) && sells(S, x));
 // What it comes down to when a joke has been no help twice. Riddles are left alone
-const about = (S, v) => { if (v.tag) return `It is about ${TAGNAME[v.tag]}${v.also ? ` and ${TAGNAME[v.also]}` : ''}.`; if (!v.any || v.nob || v.nisse || v.odd || v.miss) return ''; const { far } = reach(S), n = x => far[x] === undefined ? 9 : far[x], x = v.any.reduce((a, b) => n(b) < n(a) ? b : a); return `Something ${FAM[BY[x].fam][1]}, perhaps.`; };
+const about = (S, v) => { if (v.tag) return `It's about ${TAGNAME[v.tag]}${v.also ? ` and ${TAGNAME[v.also]}` : ''}.`; if (!v.any || v.nob || v.nisse || v.odd || v.miss) return ''; const { far } = reach(S), n = x => far[x] === undefined ? 9 : far[x], x = v.any.reduce((a, b) => n(b) < n(a) ? b : a); return `Maybe something ${FAM[BY[x].fam][1]}.`; };
 const jobOf = (S, v) => ((here(S).JOBS || {})[v.p] || [])[v.n] || [];
 const gist = v => v.any && Object.keys(TAGNAME).find(t => v.any.filter(x => BY[x].tags.includes(t)).length >= v.any.length * .7) || ''; // a job about teeth is a customer who wants medicine
 function visitor(S, who, tag) {
@@ -271,20 +271,20 @@ function offer(S, i, id) {
   const v = S.vis[i], it = BY[id], f = S.folk[v.p], P = here(S), SAY = P.SAY; S.t = Date.now(); pass(S);
   const quip = (QUIP[v.p] || {})[id], fresh = quip && !S.seen[v.p + id], q = t => fresh ? (S.seen[v.p + id] = 1, quip) : t;
   if (LOST[id] && LOST[id][2] === v.p && !S.back[id]) { // it was theirs all along
-    const c = 75, l = LOST[id]; S.back[id] = v.p; delete S.fresh[id]; S.coins += c; S.turn++; S.last = v.p; f.news = `Has ${small(id)} back.`; if (v.any && !v.nob) f.rest = S.turn + 2;
+    const c = 75, l = LOST[id]; S.back[id] = v.p; delete S.fresh[id]; S.coins += c; S.turn++; S.last = v.p; f.news = `Has ${small(id)} back again.`; if (v.any && !v.nob) f.rest = S.turn + 2;
     S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c, why: 'back', text: l[3], mem: l[4], item: id };
   }
-  if (LOST[id] && LOST[id][2]) { v.left--; return { type: 'no', text: pick(['That is not mine. I would remember.', 'Somebody is missing that. It is not me.', 'No. But I know the feeling.']), gone: v.left <= 0 }; }
+  if (LOST[id] && LOST[id][2]) { v.left--; return { type: 'no', text: pick(['That was never mine. Have you tried the others?', 'Somebody must be missing that, but not me.', 'No, sorry, not mine.']), gone: v.left <= 0 }; }
   if (along(S, id) && !v.want) return { type: 'no', text: pick((l => l[id] || l.any)((here(S).SAY || {}).along || ALONG)), dead: 1 }; // there is only the one, and nobody minds being asked
   if (it.at === S.place && asleep(S, id) && !v.want) return { type: 'no', text: pick(SAY.dead), dead: 1 }; // nobody minds being asked
   if (v.want === '@nothing') { v.left--; v.n = (v.n || 0) + 1; return { type: 'no', text: MINE.nothing[Math.min(v.n, MINE.nothing.length) - 1], gone: v.left <= 0 }; }
   if (v.nob) {
     if (!v.any.includes(id)) { v.left--; v.n = (v.n || 0) + 1; const x = v.any.find(x => S.got[x]) || v.any[0]; return { type: 'no', text: q(MINE[v.n < 2 ? 'look' : v.n < 3 ? 'fam' : 'letter'].replace('{f}', FAM[BY[x].fam][1]).replace('{l}', x[0])), gone: v.left <= 0 }; } // three wrong ones, and he has as good as said it
     const n = NOBODY[v.nob - 1]; S.nob++; if (v.nob === NOBODY.length) S.body = id; S.sales++; S.turn++; S.last = 'stranger'; S.coins += 111; f.bag.push(id); f.news = S.body ? BODY[id] : n[3];
-    S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c: 111, why: 'nobody', text: S.body ? 'Oh.' : 'Yes. That is mine.', line: S.body ? BODY[id] : n[3], item: id };
+    S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c: 111, why: 'nobody', text: S.body ? 'Oh.' : 'Yes, that one is mine.', line: S.body ? BODY[id] : n[3], item: id };
   }
   if (v.nisse) {
-    if (!v.any.includes(id)) { v.left--; return { type: 'no', text: 'That is no porridge.', gone: v.left <= 0 }; }
+    if (!v.any.includes(id)) { v.left--; return { type: 'no', text: "That's no porridge.", gone: v.left <= 0 }; }
     S.seen.fed = 1; S.coins += 124; S.sales++; S.turn++; f.bag.push(id); f.news = NISSE.thanks; S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c: 124, why: 'nisse', text: 'Hm. Good.' };
   }
   if (v.errand !== undefined) {
@@ -309,7 +309,7 @@ function offer(S, i, id) {
     if (!v.any.includes(id)) { v.left--; v.no = (v.no || 0) + 1; return { type: 'no', text: say(unsaid(S, SAY.notit), id), about: v.no > 1 ? about(S, v) : '', gone: v.left <= 0 }; }
     f.step++; const T = STORIES[v.p], end = f.step === 3 || f.step === T.steps.length, c = 30 + it.depth * 9 + (end ? 200 : 0);
     S.coins += c; S.sales++; S.turn++; S.last = v.p; f.rest = S.turn + (end ? 14 : 4); f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
-    f.news = end ? toldOf(v.p, f) : say('Got the {x}. Will be back about it.', id); tick(S); S.vis[i] = null; S.vis[i] = visitor(S);
+    f.news = end ? toldOf(v.p, f) : say('Took the {x} and will be back to say how it went.', id); tick(S); S.vis[i] = null; S.vis[i] = visitor(S);
     return { type: 'sold', c, why: 'story', end, line: f.news, text: q(say(pick(SAY.story), id)) };
   }
   if (!suits(v, id)) { v.left--; v.no = (v.no || 0) + 1; return { type: 'no', text: q(say(unsaid(S, SAY.no), id)), about: v.no > 1 ? about(S, v) : '', gone: v.left <= 0 }; } // a joke first, and from the second time on what it is about
@@ -383,7 +383,7 @@ function asks(S) { // the three that are talking
 }
 function lower(S, id) {
   const L = S.low, c = ropeCost(S), DOWN = here(S).DOWN; S.t = Date.now(); asks(S); const x = listening(S); if (x && wasDown(S, x, id)) return { type: 'again', text: pick(DOWN.again) }; if (!x && !(id === 'Mud' && home(S))) return { type: 'none', text: pick(DOWN.none) }; if (S.coins < c) return { type: 'poor', c };
-  if (id === 'Mud' && home(S)) { if (S.got.Sundry) return { type: 'again', text: 'He is up here now.' }; S.coins -= c; if (!ready(S)) { S.seen.tug = 1; return { type: 'tug', text: DOWN.tug[0] }; } return { type: 'sundry' }; }
+  if (id === 'Mud' && home(S)) { if (S.got.Sundry) return { type: 'again', text: "He's up here now." }; S.coins -= c; if (!ready(S)) { S.seen.tug = 1; return { type: 'tug', text: DOWN.tug[0] }; } return { type: 'sundry' }; }
   S.coins -= c; const up = holdsOn(x, id) ? x : L.ask.find(y => holdsOn(y, id));
   if (up) { enter(S, up, 'l'); S.fresh[up] = 1; ['clue', 'hint', 'no'].forEach(k => delete L[k][up]); const n = L.ask.indexOf(up), old = L.ask.filter(y => y !== up); asks(S); const fresh = L.ask.filter(y => !old.includes(y)), stay = L.ask.filter(y => old.includes(y)); // whoever comes next sits down where that one sat, and the others stay where they are
     if (fresh.length) L.ask = [...stay.slice(0, n), ...fresh, ...stay.slice(n)]; if (up === x && stay.length) L.on = stay[Math.min(n, stay.length - 1)]; listening(S); return { type: 'up', item: up, other: up !== x }; }
