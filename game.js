@@ -133,7 +133,7 @@ function drawShelf(fresh) {
 // the shelf shows one family, what has worked before (@ and what it was for), or everything. clue: it was the clue that led there
 function look(f, clue) { fam = f; famByClue = !!clue; sift(); drawFams(); drawShelf(); }
 let famKey;
-repOf = f => S && (S.rep[f] || S.trunk.find(x => BY[x].fam === f));
+repOf = f => S && (S.rep[f] || shelf(S).find(i => i.fam === f)?.id);
 function drawFams() {
   reps(S);
   const have = FAMS.filter(f => shelf(S).some(i => i.fam === f && !(pending && pending.includes(i.id)))), k = have.join();
