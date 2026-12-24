@@ -375,7 +375,7 @@ function give(i, at) { // at: where the finger let go of it
   if (res.type === 'no') { // what they did not want is put back, so that the next thing you pick up is a new try and not a mix
     drop(); const n = since[i] = performance.now(), r = run; drawPips(i); busy[i] = 2; if (res.gone) { busy[i] = 1; leave(S, i); save(); }
     return fly(from, face, icon(id), 44, 170, () => {
-      if (since[i] !== n || !busy[i]) return; snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); if (r === run) msg(name, res.text, dim('', res.about, note));
+      if (since[i] !== n || !busy[i]) return; snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); if (r === run) { msg(name, res.text, dim('', res.about, note)); if (res.about && $('msg').matches('.terse')) msg(name, res.about); } // the joke stands over the customer as well
       fly(face, homeOf(id), icon(id), 44, 200); if (res.gone) return goodbye(i);
       buzz([12, 40, 12]); bubble(i, res.text, -1); hold[i] = setTimeout(() => { busy[i] = 0; drawVisitor(i); }, dwell(res.text));
     });
@@ -585,7 +585,7 @@ $('body').addEventListener('click', async e => {
   else if (q.take) { const y = $('body').scrollTop, x = q.take, n = S.trunk.indexOf(x); if (n >= 0) S.trunk.splice(n, 1); else if (S.trunk.length < TRUNK) S.trunk.push(x); else return snd.no(); snd.pick(BY[x].fam); save(); const to = $('body').querySelector('[data-go]').dataset.go; $('body').innerHTML = pages.pack(to)[1]; $('body').scrollTop = y; }
   else if (q.go) { hide(); G.on.go(q.go); }
   else if ('table' in q) { hide(); G.on.table(); }
-  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain says', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He would not say what comes out.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
+  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He would not say what comes out.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
   else if (q.book) show('book', q.book), $('body').scrollTop = 0;
   else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here. Select the text below.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
   else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
