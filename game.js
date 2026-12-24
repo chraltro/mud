@@ -227,7 +227,7 @@ function idle() {
   msg('', S.sales < 20 ? 'Tap two things to mix them. Or one thing, then a customer.' : 'Quiet in the shop. It never lasts.');
 }
 function draw() {
-  sift(); LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; dress(S.place); G.on.draw?.();
+  mid = 0; tale = null; sift(); LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; dress(S.place); G.on.draw?.();
   app.classList.toggle('held', !!sel); app.classList.toggle('fold', !!folded); hand(); drawFams(); drawShelf(); drawEvent(); [0, 1, 2].forEach(i => { clearTimeout(hold[i]); busy[i] = 0; drawVisitor(i); }); drawPurse();
   wells(sel); showOut(result); if (!sel && !result) idle();
 }

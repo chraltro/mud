@@ -121,6 +121,10 @@ const TRIPS = {
   magnus: { find: 'Loud vest', cost: 280, tag: 'write', go: 'He goes as mayor. He has had cards made.', no: 'He came to a gate with a sign on it. He had nothing in writing. He stood there for a while, and went home.', back: 'He put it on, and he could go in everywhere. There was nobody there to stop him. He thinks it was the vest.' },
   ida: { find: 'Cloth drum', cost: 0, tag: 'sweet', go: 'She has asked eleven times. You say no. She has gone.', no: 'She turned back at the bridge. The sweets were finished. There had not been any sweets.', back: 'She was home before supper. She says it was lonely.' }
 };
+{ // what stands on the row before they have been there once. It is about what they will need, and does not say what it is
+  const W = { ragnar: 'Nobody has lit a stove out there for a long time, he says.', viggo: 'He has heard that the evenings are long out there.', solveig: 'It is two days on foot, and all of it is dust.', old: 'The goat would like to know what there is for dinner.', kaja: 'Some of the doors out there are stuck. She does not like a closed door.', magnus: 'He would like to have it on paper that he was there.', ida: 'She says she can walk as far as her pocket lasts.' };
+  for (const p in W) TRIPS[p].want = TRIPS[p].want || W[p];
+}
 const ROAD = { name: 'The road', away: ['Not back yet.', 'Nobody has heard anything. That is how it usually sounds.', 'Any day now.'], none: 'There is nobody left who wants to go. For now.', hate: 'That stays here. {who} will not carry it.', took: 'takes {x} along.' };
 const LONG = 12; // mixes and sales until somebody is back
 
