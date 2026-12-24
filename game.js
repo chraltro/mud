@@ -27,7 +27,7 @@ let wrote = null;
 function elsewhere() {
   const now = read(SAVE); if (locked || !S || !now || now === wrote) return false;
   try { const s = JSON.parse(now); if (s.v !== 1 || s.ed > EDITION) throw 0; S = fix(s); } catch (e) { return false; }
-  wrote = now; run++; sel = result = pending = born = lately = kept = seen = null; deed = 0; fam = null; famByClue = false; if (open) hide(); draw(); msg('', 'The shop was open in another window too, and this is how it was left there.'); return true;
+  wrote = now; run++; sel = result = pending = born = lately = kept = seen = null; deed = 0; fam = null; famByClue = false; if (open) hide(); draw(); msg('', 'The shop was open in another window too. This is how it was left there.'); return true;
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) elsewhere(); }); addEventListener('pageshow', elsewhere); addEventListener('storage', e => { if (e.key === SAVE) elsewhere(); });
 const code = raw => 'MUD' + btoa(unescape(encodeURIComponent(raw)));
@@ -92,8 +92,8 @@ const snd = {
 /* ---------- drawing ---------- */
 const span = id => `<span>${icon(id)}</span>`;
 // something out of the ground that still has something to say, or that the bench has not settled
-const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf goes with it.' + (b ? ' You could try the bench out the back too.' : '') : b ? "Nobody knows what it was for, but there's always the bench out the back." : ''; };
-const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = "There's nothing new to make with these, but they still sell.";
+const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf goes with it.' + (b ? ' You could try the bench out the back too.' : '') : b ? 'Nobody knows what it was for. Try the bench out the back.' : ''; };
+const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new to make with these, but they still sell.';
 function tile(id) {
   if (tiles[id]) return tiles[id];
   const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : ''); b.dataset.id = id;
@@ -105,7 +105,7 @@ let below = null, mid = 0, stale = 0, shown = null; const sift = () => { below =
 const spent = i => !((left(S, i.id)[1] || puzzle(i.id)) && !(seen && seen.has(i.id))) && i.at === S.place && !(i.fam === 'lost' && LOST[i.id][2]);
 function drawShelf(fresh) {
   if (fam && !shelf(S).some(i => fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam)) { fam = null; famByClue = false; drawFams(); } // the last one in there has gone home
-  if (!below) { below = new Set(shelf(S).filter(spent).map(i => i.id)); rule.textContent = kept ? `Already tried with ${kept}, or nothing new to make with them.` : "There's nothing new to make with these, but they still sell."; }
+  if (!below) { below = new Set(shelf(S).filter(spent).map(i => i.id)); rule.textContent = kept ? `Already tried with ${kept}, or nothing new in them.` : 'Nothing new to make with these, but they still sell.'; }
   const g = $('grid'), at = fresh && !calm && shown === fam ? new Map([...g.children].map(b => [b, [b.offsetLeft, b.offsetTop]])) : null, own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
   const on = [], off = []; own.forEach(i => (below.has(i.id) ? off : on).push(i)); const all = off.length && on.length ? [...on, null, ...off] : own; shown = fam;
@@ -197,7 +197,7 @@ function hand() { // the small button under what you are holding
 function keep() {
   if (!sel) return; sift(); snd.pick(BY[sel].fam);
   if (kept) { kept = seen = null; msg(sel, "It's only in for the next mix now."); }
-  else { kept = sel; seen = new Set(shelf(S).filter(i => S.tried[key(sel, i.id)] || S.mixes[key(sel, i.id)]).map(i => i.id)); msg(sel, 'This stays in the tray, and whatever you tap gets mixed with it.'); $('shelf').scrollTop = 0; }
+  else { kept = sel; seen = new Set(shelf(S).filter(i => S.tried[key(sel, i.id)] || S.mixes[key(sel, i.id)]).map(i => i.id)); msg(sel, 'This one stays in the tray while you try the others with it.'); $('shelf').scrollTop = 0; }
   hand(); drawShelf();
 }
 const heard = new Set(); // requests that have been read, so that the folded shop can show who has a new one
@@ -215,18 +215,18 @@ function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML
 const PROBLEMS = 'Your customers have problems, so pick something up and tap whoever should get it.';
 function idle() {
   if (S.sales === 0 && count(S) > 4) return msg('', PROBLEMS);
-  if (count(S) === 4) return msg(home(S) ? 'Your shop' : here(S).name, home(S) ? 'There are four things on the shelf. Tap two of them to mix them.' : here(S).HELLO);
+  if (count(S) === 4) return msg(home(S) ? 'Your shop' : here(S).name, home(S) ? "You've got four things on the shelf. Tap two to mix them." : here(S).HELLO);
   if (S.sales >= 20) { // whoever has been here a while knows how it is done, and would rather hear what is waiting
-    const c = nextCrate(S), t = S.trip; if (t && t.left <= 0) return msg('', `${PEOPLE.find(p => p.id === t.who).name} is back, and waiting in the doorway out the back.`);
+    const c = nextCrate(S), t = S.trip; if (t && t.left <= 0) return msg('', `${PEOPLE.find(p => p.id === t.who).name} is home again, waiting in the doorway out the back.`);
     if (ready(S)) return msg('', "There's one voice left in the cellar.");
-    if (lostHere(S).some(x => S.got[x] && LOST[x][2] && !S.back[x])) return msg('', "There's something on your shelf that somebody's been missing.");
-    if (c && S.coins >= costOf(S, c) && !crateWaits(S, c)) return msg('', "The boat's in, and you can afford what's on it.");
+    if (lostHere(S).some(x => S.got[x] && LOST[x][2] && !S.back[x])) return msg('', "There's something on your shelf that somebody has been missing.");
+    if (c && S.coins >= costOf(S, c) && !crateWaits(S, c)) return msg('', "There's something on the boat you can afford now.");
     if (home(S) && S.low.open && !S.end && S.low.ask.length) return msg('', 'You can hear them talking under the floor.');
   }
-  if (!openMixes(S).length && !openOnes(S).length && here(S).CRATES.every(([x]) => S.got[x])) return msg('', "There's nothing left to mix, but there are still people with problems.");
-  if (!openMixes(S).length) return msg('', openOnes(S).length ? here(S).ALONE.nudge : "You've mixed everything you can from this shelf, but there are crates on the boat.");
+  if (!openMixes(S).length && !openOnes(S).length && here(S).CRATES.every(([x]) => S.got[x])) return msg('', "There are still people with problems even if there's nothing left to mix.");
+  if (!openMixes(S).length) return msg('', openOnes(S).length ? here(S).ALONE.nudge : "You've mixed all you can from this shelf. Have a look at the crates on the boat.");
   if (yard(S) && !S.seen.door) return msg('', "There's a door behind the shop that you've never had a reason to open. It's the dark sign beside the shelves.");
-  msg('', S.sales < 20 ? 'Tap two things to mix them, or one thing and then a customer to sell it.' : "It's quiet in the shop, for a change.");
+  msg('', S.sales < 20 ? 'Tap two things to mix them, or one thing and then a customer.' : "It's quiet in the shop, for a change.");
 }
 function draw() {
   mid = 0; tale = null; sift(); LOOK.nob = S.nob; LOOK.body = S.body; LOOK.end = S.end; dress(S.place); G.on.draw?.();
@@ -278,12 +278,12 @@ $('reveal').addEventListener('click', () => { const now = performance.now(); if 
 function describe(id, also) {
   const [now, all] = left(S, id), c = S.clue[id], P = here(S), tell = (h, p, tip) => msg(h, p, (tip || '') + dim('', also));
   if (along(S, id)) return tell(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return tell(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} in it all the same.</p>` : '');
-  if (BY[id].at !== S.place) return tell(id, `From ${PLACE[BY[id].at].from}. It won't mix with anything here, but nobody's seen one before.`);
+  if (BY[id].at !== S.place) return tell(id, `From ${PLACE[BY[id].at].from}. It won't mix with anything here, but nobody has seen one before.`);
   if (S.dim) return tell(id, 'Tap it again in the dark.');
-  if (BY[id].fam === 'lost') return tell(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here has been missing this.' : " Somebody's missing this, and they'll come in and ask for it."));
-  if (id === 'Crystal ball') return tell(id, "It's cloudy, but it clears if you ask nicely.", '<button class="tip" data-ask>Ask it</button>');
+  if (BY[id].fam === 'lost') return tell(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here has been missing this.' : " Whoever's missing this will come in and ask for it."));
+  if (id === 'Crystal ball') return tell(id, "It's cloudy until you ask it nicely.", '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return tell(id, lineOf(S, id));
-  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? 'Nothing new in it yet, not with this shelf.' : "You've had everything there is to get out of it.");
+  const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? "Nothing new in it until there's more on the shelf." : "That's all you'll get out of it.");
   tell(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery
@@ -327,7 +327,7 @@ function finish(r, a, b, res) {
   else if (res.type === 'lost') { snd.no(); msg('', res.text || "You'd better leave that alone, it belongs to somebody.", dim('', note)); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
   else {
     snd.miss(); buzz([8, 50, 8]); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
-    msg('', made || (res.type === 'again' ? "You've tried that before, and nothing's changed." : res.text), res.clue ? tipFor(res.clue) + dim(note) : dim(res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : "There's nothing new on this shelf for either of them.", note));
+    msg('', made || (res.type === 'again' ? 'You got nothing out of that last time either.' : res.text), res.clue ? tipFor(res.clue) + dim(note) : dim(res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : "There's nothing new on this shelf for either of them.", note));
     drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700);
   }
   if (result && sel) setTimeout(() => { if (r === run) { shelve(); wells(sel); } }, 1500); // what is kept comes back when you have seen what it made
@@ -355,18 +355,18 @@ function ask(i) {
   const v = S.vis[i], p = PEOPLE.find(q => q.id === v.p); if (v.want === '@nothing') return G.on.nothing(i);
   const fits = x => !v.also || BY[x].tags.includes(v.also), known = Object.keys(S.good[v.tag] || {}).filter(fits).length; snd.pick();
   if (tucked() && asked !== v.text) { asked = v.text; heard.add(v.p + v.text); unread(i); return msg(p.name, v.text); } asked = null; // the bubbles are folded away, so the first tap reads it out
-  if (v.nisse) return msg(p.name, "He's got a bowl with him, and he looks at it and then at you.");
+  if (v.nisse) return msg(p.name, 'He keeps looking from his bowl to you and back again.');
   if (v.odd) return msg(p.name, here(S).RARE.wait);
-  if (v.nob) return msg('Nobody', "He's very good at waiting. Look for the word nobody in your book, and what he wants stands right next to it.");
+  if (v.nob) return msg('Nobody', "He's very good at waiting. What he wants stands next to the word nobody in your book.");
   if (v.miss) { look('lost', 1); $('shelf').scrollTop = 0; return msg(p.name, `You've got ${say('the {x}', v.any[0])}, from down in the cellar. Tap it, and then ${p.name}.`, '<button class="tip" data-all>Show the whole shelf</button>'); }
   if (v.want) return msg(p.name, "There's one right answer. Pick it up and give it to him.");
-  if (v.job) return msg(p.name, v.no && jobOf(S, v)[2] || 'Any of a few things would do, and you may have one already.');
-  if (v.any) return msg(p.name, 'This one matters more than usual, so only the right thing will do.', dim('', about(S, v)));
+  if (v.job) return msg(p.name, v.no && jobOf(S, v)[2] || 'There are a few things that would do. You may have one already.');
+  if (v.any) return msg(p.name, 'Only the one right thing will do when it matters this much.', dim('', about(S, v)));
   if (!S.sales) return msg(p.name, `Pick something up from the shelf, and then tap ${p.name}.`);
   if (v.also) return msg(p.name, `Two things at once, ${TAGNAME[v.tag]} and ${TAGNAME[v.also]}, so it pays double.`);
   if (!known) return msg(p.name, `${about(S, v)} New things pay double.`);
   look('@' + v.tag, 1); $('shelf').scrollTop = 0;
-  msg(p.name, 'These have worked before, but something new pays double.', '<button class="tip" data-all>Show the whole shelf</button>');
+  msg(p.name, 'These have worked before. Something new pays double.', '<button class="tip" data-all>Show the whole shelf</button>');
 }
 function give(i, at) { // at: where the finger let go of it
   if (busy[i] === 3 || busy[i] === 1 && performance.now() - since[i] < 700) return; // the second half of a double tap is not meant for the next one
@@ -400,19 +400,19 @@ function give(i, at) { // at: where the finger let go of it
 }
 
 /* ---------- the pull-up pages ---------- */
-const passage = () => S.cards >= POSTCARDS.length ? S.seen.steer ? "<p>He's been everywhere with you.</p>" : `<p>He's been everywhere with you, and he asks if you'd like to steer for once.</p><p class="sheetrow"><button class="btn" data-steer>Take the wheel</button></p>` : `<div class="row"><span>${icon('Ship')}</span><div><b>One passage, anywhere</b><small>${S.end ? 'He looks at your boots and says any time you like.' : "He says he can't take you, and he looks at your hands when he says it."}</small></div><button class="btn" data-passage ${!S.end || S.coins < PASSAGE ? 'disabled' : ''}>${COIN}${PASSAGE}</button></div>`;
+const passage = () => S.cards >= POSTCARDS.length ? S.seen.steer ? "<p>He's been everywhere with you.</p>" : `<p>He's been everywhere with you, and he asks if you'd like to steer for once.</p><p class="sheetrow"><button class="btn" data-steer>Take the wheel</button></p>` : `<div class="row"><span>${icon('Ship')}</span><div><b>One passage, anywhere</b><small>${S.end ? 'He looks at your boots and says any time you like.' : "He looks at your hands when he says he can't take you."}</small></div><button class="btn" data-passage ${!S.end || S.coins < PASSAGE ? 'disabled' : ''}>${COIN}${PASSAGE}</button></div>`;
 const pages = {
   boat() {
     const o = openMixes(S).length, rc = rumourCost(S), ones = openOnes(S).length, CR = here(S).CRATES, next = nextCrate(S), had = CR.filter(([x]) => S.got[x]), tow = nextTow(S), far = S.tow.filter(x => x !== S.place), sea = BOATS.captain(S), told = S.told && unmade(S, S.told) && S.told.split('+'), later = home(S) && !tow && S.tow.length === 1 && count(S) >= 60; // later: the other places are not painted yet, but he knows of them
-    return ['The boat', `<div class="cap"><span>${skipper()}</span><p>${sea.cap || (next ? "The captain sells sealed crates, and you find out what's in them once you've paid." : "The hold's empty, so he's only here for the company now.")}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
+    return ['The boat', `<div class="cap"><span>${skipper()}</span><p>${sea.cap || (next ? "The captain sells sealed crates. You'll see what's in one when you've paid for it." : "He's only here for the company now that the hold is empty.")}</p></div>${(sea.lines || []).map(l => `<p>${l}</p>`).join('')}` + (sea.coat ? `<p>${sea.coat[0]}</p><p class="sheetrow"><button class="btn red" data-coat>${sea.coat[1]}</button></p>` : '') +
       (next ? `<div class="row"><span>${CRATE}</span><div><b>Sealed crate</b><small>${crateSays(S, next)}</small></div><button class="btn" data-buy="${next[0]}" ${S.coins < costOf(S, next) || crateWaits(S, next) ? 'disabled' : ''}>${COIN}${costOf(S, next)}</button></div>` : home(S) ? passage() : '') +
       (home(S) && S.end && !S.table && kin(S).length === 3 ? `<h3>One more thing</h3><p>${TOWALL}</p><p class="sheetrow"><button class="btn red" data-table>Let him</button></p>` : '') +
-      (later ? `<h3>The rope</h3><div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>He's bought a rope that's long enough for the whole shop. They're still painting the houses over there, and he'll say when it's dry.</small></div></div>` : '') +
+      (later ? `<h3>The rope</h3><div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>He's bought a rope that's long enough for the whole shop. They're still painting the houses over there. He'll say when it's dry.</small></div></div>` : '') +
       (tow || far.length ? '<h3>The rope</h3><p>He can tow the whole shop, with you inside it keeping dry.</p>' : '') + far.map(x => `<div class="row"><span>${placeIcon(x)}</span><div><b>${PLACE[x].name}</b><small>${PLACE[x].road}</small></div><button class="btn" data-pack="${x}">Go there</button></div>`).join('') +
       (tow ? `<div class="row"><span>${CRATE_ROPE()}</span><div><b>Somewhere else</b><small>${tow[2]}</small></div><button class="btn" data-tow ${S.coins < tow[1] || tow[3] ? 'disabled' : ''}>${COIN}${tow[1]}</button></div>` : '') +
       (sea.cans ? `<p class="sheetrow"><button class="btn" data-cans ${S.coins < sea.cans[1] ? 'disabled' : ''}>${COIN}${sea.cans[1]} ${sea.cans[0].toLowerCase()}</button></p>` : '') +
       (had.length ? `<h3>Already yours</h3><div class="bk">${had.map(([x]) => `<button data-book="${x}" aria-label="${x}">${icon(x)}</button>`).join('')}</div>` : '') +
-      '<h3>Rumours</h3>' + (o || ones ? `<p>The captain's seen a mix work in another harbour, and everything it takes is on your shelf already.${rc > firstCost(S) ? ' He looks into his glass and says it costs more to remember now.' : ''}</p>` : '') +
+      '<h3>Rumours</h3>' + (o || ones ? `<p>The captain has seen a mix work in another harbour that you've got everything for on your shelf.${rc > firstCost(S) ? ' He looks into his glass and says it costs more to remember now.' : ''}</p>` : '') +
       (told ? `<p>The last thing he said was ${told[0]}${!told[1] ? ', all by itself' : ` and ${told[1] === told[0] ? 'another one' : small(told[1])}`}.</p>` : '') + '<p class="sheetrow">' +
       (o || ones ? `<button class="btn red" data-rumour ${S.coins < rc ? 'disabled' : ''}>${COIN}${rc} for a rumour</button>` : next ? "He's got nothing new to tell you until you buy a crate." : "He's told you everything he's seen, true or not.") + '</p>'];
   },
@@ -426,7 +426,7 @@ const pages = {
     newDeeds(S); const n = count(S), deed = d => `<p class="deed"><b>${d[0]}</b><br>${d[1]}</p>`, fresh = Object.keys(S.deeds).slice(S.seen.deeds).map(x => DEEDS.find(d => d[0] === x)).filter(Boolean); let top = '';
     if (id) {
       const it = BY[id], made = it.rec.filter(k => S.mixes[k]), more = it.rec.length - made.length;
-      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways too.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'Dug up out of the ground.', r: 'Worked out on the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here before you were.' : PLACE[it.at].CRATES.some(c => c[0] === id) ? 'Came on the boat.' : 'Made so long ago that nobody wrote down how.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p>${id === here(S).WIN ? '<button class="btn" data-win>See what it's led to</button>' : ''}</div></div>`;
+      top = `<div id="card">${span(id)}<div><h3>${id}</h3><p>${lineOf(S, id)}</p><p class="dim">${it.fam === 'lost' ? (S.back[id] ? `Given back to ${PEOPLE.find(p => p.id === S.back[id]).name}.` : 'It came up from below.') : made.length ? made.map(k => k.replace('+', ' + ')).join(', ') + (more ? `${''}. There are other ways too.` : '.') : ONE_FROM(id) ? ONE_FROM(id) : it.own ? { d: 'Dug up out of the ground.', r: 'Worked out on the bench.', x: 'Somebody carried it home.' }[(S.how[id] || '')[0]] || '' : PLACE[it.at].START.includes(id) ? 'It was here before you were.' : PLACE[it.at].CRATES.some(c => c[0] === id) ? 'Came on the boat.' : 'Made so long ago that nobody wrote down how.'}${S.sold[id] ? ` Sold ${S.sold[id]}.` : ''}</p>${id === here(S).WIN ? '<button class="btn" data-win>See what it has led to</button>' : ''}</div></div>`;
     }
     if (fresh.length) { S.seen.deeds = Object.keys(S.deeds).length; save(); drawPurse(); top += `<h3>Just written down</h3>${fresh.map(deed).join('')}<p class="dim">That put ${fresh.length * 25} coins in the till.</p>`; }
     return ['The book', top + `<p style="margin-top:8px">${full(S) > 1 ? `${n} things written down, and the book of this place is full.` : `${n} things written down so far.`}</p>` + FAMS.map(f => { const l = ITEMS.filter(i => i.fam === f && S.got[i.id]); return l.length ? `<h3>${FAM[f][0]}</h3><div class="bk">` + l.map(i => `<button data-book="${i.id}" class="${i.id === id ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('') + '</div>' : ''; }).join('') + (S.end && home(S) && SCENES.finale ? `<h3>Outside</h3><button class="hung" data-hung="finale" aria-label="The village in the rain, in front of your shop" style="background-image:url(${SCENES.finale})"><b class="onsign"><span>Mud</span> &amp; Sundry</b></button>` : '') + (S.cards && home(S) ? `<h3>Postcards</h3>${POSTCARDS.slice(0, S.cards).map(c => `<p class="hand card">${c}</p>`).join('')}` : '') + (G.on.pictures?.(S) || '') + (Object.keys(S.deeds).length ? '<h3>Deeds</h3>' + DEEDS.filter(d => S.deeds[d[0]]).map(deed).join('') : '')];
@@ -444,10 +444,10 @@ const pages = {
   stuck() { return ['The door is stuck', `<p>Your shop is in there and nothing is lost, but this version of the game couldn't open it. Close the page and try again later, or copy the shop and keep the text somewhere safe.</p><div class="sheetrow"><button class="btn" data-wont>Copy my shop</button><button class="btn red" data-fresh>${sure ? 'Tap again for a new shop' : 'Open a new shop'}</button></div><p id="movesay" class="dim" aria-live="polite">If you open a new shop, the old one is kept in Settings.</p>`]; },
   more() {
     return ['Settings', `${iphone && onHome && S.sales < 5 ? '<h3>Played before?</h3><p>The shop you had in Safari is still there, because an iPhone keeps the two apart. Open the game in Safari, go to Settings, tap Copy my shop, and paste it here.</p><div class="sheetrow"><button class="btn" data-import>Paste a shop</button></div>' : ''}<h3>Sound</h3><button class="btn" data-mute>${mute ? 'Turn sound on' : 'Turn sound off'}</button>${iphone && !mute ? `<p class="dim" style="margin-top:8px">If you can't hear anything, check the switch on the side of the phone.</p>` : ''}
-      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. If you tap a customer with empty hands, you see what's worked for that problem before. A blue frame round what they say means that only the right thing will do.</p><p style="margin-top:8px">The dots under a customer are their patience, and a mix that comes to nothing costs each of the three a dot.</p><p style="margin-top:8px">When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there's something new behind that button.</p>
+      <h3>Good to know</h3><p>Tap two things to mix them, or hold one and drag it onto another. A thing can also be mixed with itself: tap it twice. If you tap a customer with empty hands, you see what's worked for that problem before. A blue frame round what they say means that only the right thing will do.</p><p style="margin-top:8px">The dots under a customer are their patience. Each of the three loses one when a mix comes to nothing.</p><p style="margin-top:8px">When the shelf gets long, the arrow beside it folds the shop away. A yellow dot at the bottom means there's something new behind that button.</p>
       ${inside && !cloud ? '<h3>Keep your shop</h3><p>This window belongs to another app, which may not keep your shop. Open the game in Safari instead.</p>' : iphone && !onHome && !cloud ? `<h3>Keep your shop</h3><p>An iPhone clears out pages that haven't been opened for about a week, and your shop would go with them. It's safe on the home screen: copy your shop below, tap Share (behind the three dots in newer versions) and then Add to Home Screen, open the game from there, and paste the shop.</p>` : ''}<h3>Move your shop</h3><p>${unsaved && !cloud ? "<b>Your shop isn't being saved.</b> This browser won't let the game keep anything, so the shop is gone when you close the page. Copy it first, or open the game in an ordinary window." : `Your shop lives in ${onHome ? 'this app' : 'this browser'}. Copy it here to paste it on another phone.`}</p><div class="sheetrow"><button class="btn" data-export>Copy my shop</button><button class="btn" data-import>Paste a shop</button>${before() ? '<button class="btn" data-old>Bring back the old shop</button>' : ''}${read(WONT) ? `<button class="btn" data-wont>Copy the shop that's stuck</button>` : ''}</div><p id="movesay" class="dim" aria-live="polite"></p>
       <h3>Start over</h3><button class="btn red" data-reset>${sure ? 'Tap again to empty the shop' : 'Empty the shop'}</button>
-      ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>The icons are cut from painted sheets. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. A prompt gives away everything on its sheet, found or not.</p>` +
+      ${READY.all ? `<details ${painting ? 'open' : ''}><summary>Repaint the icons</summary><p>The icons are cut from painted sheets. Copy a prompt into ChatGPT, load the picture it makes, and the game cuts it up. The prompt and the picture show everything on the sheet, found or not.</p>` +
       SHEETS.map((_, n) => { const at = ITEMS[n * 32].at; return !S.tow.includes(at) || (ITEMS[n * 32].fam === 'lost' && !(at === S.place ? S.low : (S.at[at] || {}).low || {}).open) ? '' : `<h3>Sheet ${n + 1}</h3><div class="sheetrow"><button class="btn" data-copy="${n}">Copy prompt</button><button class="btn" data-file="${n}">Load picture</button>${mine[n] ? `<button class="btn red" data-clear="${n}">Back to the original</button>` : ''}</div>`; }).join('') +
       `<p id="note" class="dim" aria-live="polite" style="margin-top:8px">Loaded pictures stay in this browser.</p><input type="file" id="file" accept="image/*" hidden><div id="prebox"></div></details>` : ''}`];
   },
@@ -456,7 +456,7 @@ const pages = {
     const P = here(S), all = ITEMS.filter(i => i.at === S.place && (!i.own || yardOpen())).length;
     return [P.WIN, `<div id="win"><span>${icon(P.WIN)}</span><p style="margin:auto">${home(S) ? `It turns anything into gold, so the village will never need a shop again. ${S.end ? 'And that was you, Mud.' : 'And you did it with mud.'}` : P.WON}</p></div>` +
       [['Things in the book', count(S)], ['Things sold', S.sales], ...Object.keys(N).filter(k => S.news[k]).map(k => [N[k], S.news[k]]), ['Riddles solved', S.riddles], ['Customers who gave up', S.lost], ['Mixes that did nothing', S.misses], ['Most hits in a row', S.best]].map(([a, b]) => `<div class="stat">${a}<b>${b}</b></div>`).join('') +
-      `<p style="margin-top:14px">The shop stays open${count(S) < all ? ", because there are still things nobody's written down." : ", but the book of this place is full. That's everything there is here."}</p>`];
+      `<p style="margin-top:14px">The shop stays open${count(S) < all ? ", because there are still things nobody has written down." : ", but the book of this place is full. That's everything there is here."}</p>`];
   }
 };
 const placeIcon = x => icon(PLACE[x].START[0]), CRATE_ROPE = () => icon('Boat');
@@ -483,8 +483,8 @@ const skipper = () => FACESHEET ? cell(FACESHEET, 14) : icon('Boat');
 // The last thing there was to find in this place. Said once, by whoever is there to say it, when the book is opened
 function lastPage(then) {
   const all = full(S) > 1, him = all && home(S) && G.S.end, pic = him ? G.pix('sundry', 'Sundry') : skipper(); S.seen['full ' + S.place] = full(S); save();
-  G.scene([{ pic, text: `${him ? 'He' : 'The captain'} has your book open. He turns a page, then another one, and then he's at the end.` }, { pic, text: him ? '"It\'s full," he says. "I never got past page four myself."' : all ? '"It\'s full," he says. "I\'ve only ever seen the front half of one of these."' : '"It\'s full," he says. "Almost. There\'s one line left at the bottom, and somebody\'s already written five minutes on it."' },
-    ...all ? [{ ...him ? { photo: 'finale', cam: null, cls: 'low' } : {}, text: `You've had everything there is here in your hands${home(S) ? ', and most of it was mud' : ''}.` }] : []], then);
+  G.scene([{ pic, text: `${him ? 'He' : 'The captain'} has your book open. He turns one page and then another.` }, { pic, text: him ? '"It\'s full," he says. "I never got past page four myself."' : all ? '"It\'s full," he says. "I\'ve only ever seen the front half of one of these."' : '"It\'s full," he says. "Almost. There\'s one line left at the bottom where somebody has already written five minutes."' },
+    ...all ? [{ ...him ? { photo: 'finale', cam: null, cls: 'low' } : {}, text: `Everything there is here has been through your hands${home(S) ? ', most of it as mud' : ''}.` }] : []], then);
 }
 function hide() { if (locked) return; if (open) { sift(); drawShelf(); if (way === shutPage) backs(under); under = null; } open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); if (due) setTimeout(won, 300); }
 
