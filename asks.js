@@ -972,6 +972,121 @@ Object.entries({
     ["The machine's small one wants to leave now, and it's asking me what one does. I'll need something to write back with.", ["Paper", "Ink", "Book", "Ash"]]
   ], "She wrote back that you check every bolt twice even if they're fine, because it gives you one more day with them."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
+// the same step once more, for whoever had to leave without it
+Object.entries({
+  gudrun: [
+    'I\'ve sunk the ferry! I\'m swimming them across!',
+    'I\'ve rowed the whole choir up into Birte\'s roses! How do you find out where the land is?',
+    'Who\'d live under that new bridge and be so horrible that people come back to my ferry?',
+    'Her teeth are chattering louder than my oars, that woman I\'ve got on board! What can I put round her?',
+    'I owe my sister a jar of strawberry jam and she\'s sitting in my boat!',
+    'We\'re across before my sister\'s got her mouth open! Put something huge out there that I\'ll have to row round!'
+  ],
+  anton: [
+    'I\'ve been up since two with the dough for the biggest loaf in the world and there\'s, what was it, nowhere to bake it.',
+    'The loaf\'s grown right across my door and I\'m selling buns through the window and I need a long, sharp blade.',
+    'People come all the way from the next village to see the big loaf and we\'ve eaten it. There ought to be a monument.',
+    'I kept a lump of that big loaf and he gets fed every day and now he needs a bowl you could bath a pig in.',
+    'The dough\'s overslept, how do you wake a dough?',
+    'I said loaf and the dough said no and I said bun and he cried. What else do you make out of dough?'
+  ],
+  ida: [
+    'Mum\'s rule is that my pet\'s got to be small. There isn\'t a rule about slime or pincers or prickles.',
+    'My little pet\'s lonely. I want to get it a really big animal for a friend and then we can both ride on it.',
+    'Can I have one of the animals there aren\'t any of, because Mum\'s only said no to the ones there are?',
+    'What do you need for a letter if your mum\'s at your aunt\'s and you have to tell her that the animals are being good?',
+    'Mum\'s coming home when the animals have a house.',
+    'I said Mum can keep her dog if she walks it. It needs something round its neck.'
+  ],
+  magnus: [
+    'It has been suggested that I\'d look more elected in whatever it is a king wears on his head.',
+    'Is there something very large and useful that I could have built for the village while they weren\'t looking?',
+    'Nothing\'s been found wrong with the other candidate yet. Would you know someone sly?',
+    'How could I see who\'s mending things in the village at night without the council having decided it?',
+    'The other candidate broke his leg on being shouted at, by me, up on the school roof. What would keep it straight?',
+    'I\'ve been up on the school roof, to inspect it, with a nail. What do people get them in with?'
+  ],
+  birte: [
+    'My fourth\'s got nothing on his grave, dear.',
+    'I\'d like to make my new gentleman a stew with some of those that come up under the trees after it\'s rained.',
+    'How do I get my fifth husband\'s money under lock and key before his brothers come to say how sorry they are?',
+    'I\'d like a bottle to take along to dinner with a widower who does all his own cooking.',
+    'My widower\'s roses do so well, dear, that I\'d like to bring my own supper. What\'s there with its shell or its skin still on?',
+    'Do you have a ring I haven\'t had on before, dear? I\'d like this one to last.'
+  ],
+  agnes: [
+    'They walk straight past the chapel to the lake at ten on a Sunday. Is there something they\'d hear from down there?',
+    'The front pew had hoped for wine, and it\'s water.',
+    'Are there more like the man in the chapel cellar who came through the wall at midnight to hold my lamp for me?',
+    'The bishop\'s coming to count us. What do I put over the ones you can see through?',
+    'I ought to be in the book of nuns when the bishop wakes at seven. I\'m afraid I\'ve nothing to write myself in with.',
+    'I only came in here at twenty to get out of the rain. The bishop says I may go now and it\'s pouring.'
+  ],
+  viggo: [
+    'I daren\'t nod to people until I\'ve got this poem down on something. It\'s all in my head, the whole masterpiece.',
+    'They\'d bear my poem, they say, if it were sung.',
+    'What could I put in my empty chairs, my cold, bare, heartless chairs, that looks human and can\'t get up and leave?',
+    'Jonas could listen with his eyes closed for longer, he says, on something softer than my bench.',
+    'What would set light to all my poems, which lie in the yard in a heap, no, a pyre, for putting people to sleep?',
+    'What do I take for a voice that\'s gone, with the whole village out there in the dark waiting to be read to sleep?'
+  ],
+  old: [
+    'She\'s not in the top field and she\'s not by the lake, the goat. I thought she might be in here with you.',
+    'There\'s a goat that isn\'t mine shivering at my gate. I suppose she ought to have something on.',
+    'I don\'t suppose you\'d have a house for a goat? I\'ve got two of them fighting in my kitchen.',
+    'I\'ve had the third goat\'s bell up to my nose and out at arm\'s length. I\'d need the letters on it to be a bit bigger.',
+    'I only got as far as the big stone on my way to Gerda, at the end of the road. What could carry a man with my knees?',
+    'I tried to say it to Gerda and what came out was about the goat. It had better be a letter, I think.'
+  ],
+  holm: [
+    'People have asked me where I studied. What could I have on my nose or under my arm that would put an end to it?',
+    'He\'s up and walking, that patient, a sort of a, a spontaneous recovery. What should I say there was in the spoon?',
+    'The real, the other doctor\'s unpacking at the inn and I ought to be over the hill by supper, with something fast under me.',
+    'The real doctor\'s got a fever. What have you got that\'s cold?',
+    'It turns out that the, the real doctor isn\'t one either, he let it out in his fever, and I\'d like a strong drink, please.',
+    'You can\'t read a whole book of medicine in the dark. I\'d do it by day if they weren\'t all looking.'
+  ],
+  solveig: [
+    'I\'ve got a hot forge and no metal.',
+    'They\'ve ordered this sword with a voice. I only do blades.',
+    'That sword sings all night. I want it down deep.',
+    'These new swords only clang. They need to hear something that can sing.',
+    'There\'s humming in my forge and I can\'t see who.',
+    'The humming only comes when I work. What can I hammer on?'
+  ],
+  ragnar: [
+    'What\'s the proper thing to have in your hands at the door when you\'ve been invited to dinner and aren\'t there to rob them?',
+    'What do I need for a thank-you party that can be heard in Valhalla?',
+    'I\'ve tried sailing off burning at sunset as my fathers did. The rowing boat went out and I\'ll need something bigger.',
+    'How do you send a polite letter to a woman who once threw you out with a ladle?',
+    'She\'s coming on Thursday! How do people wash?',
+    'She\'s come to rob me, with axes, it\'s a great honour, and all I own is a chair! What do you have that\'s worth carrying off?'
+  ],
+  lund: [
+    'If one hears that scale on that piano once more one will scream, in C. They could play some other instrument, couldn\'t they?',
+    'Would you be so kind as to find me a clever animal, not a dog, that I can teach now that the children have been sent home?',
+    'My orchestra needs a stage and a palace round it.',
+    'My F is perfectly correct, whatever that critic says. Would you find me something in tune to prove it with?',
+    'I\'ve taught a wrong F to the whole village, for years. Would you pour me whatever it is that people drink after an accident?',
+    'The piano\'s right now and the whole village is wrong. What does one knock an F out of tune with?'
+  ],
+  jonas: [
+    'Mum\'s given up waking me, so I need, like, something that goes off in the mornings.',
+    'I shouted over to the band, can I join, and they just shouted it back. I think I\'ve got to, like, write it down for them.',
+    'I\'m in the band. I\'ve got, like, nothing to play.',
+    'There\'s a girl in the echo, singing something I never sang. I\'ve got to get the words down before I, you know, forget them.',
+    'It\'s Gran singing in the echo, from when she was my age. She wants to go up the hill again and I\'m, like, not carrying her.',
+    'Old Tore wants, like, a wash before he\'ll go up and hear what Gran asked him.'
+  ],
+  kaja: [
+    'My machine goes by itself, that part\'s solved, it just does it on its stomach. I need something for it to roll on.',
+    'The machine rolls so well that it goes through walls. I\'d like to put something in its head that can think.',
+    'My machine wants to go to the moon and the catapult only got it as far as the mayor\'s garden.',
+    'The machine\'s sent a postcard with writing so small that I nearly wiped it off. What can I read it with?',
+    'What puts a child to sleep? I\'ve tried the switch on the machine\'s little one and I\'ve tried oil.',
+    'I need something to write with. The machine\'s asking me what you do when your little one moves out.'
+  ]
+}).forEach(([p, l]) => { STORIES[p].again = l; });
 // Jonas's second chapter answers what Old Tore's asked, so it has to come after it
 STORIES.jonas.waits = 'old';
 Object.assign(RIDDLES, {

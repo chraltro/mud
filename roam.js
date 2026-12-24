@@ -70,9 +70,10 @@ function door() {
   D.hidden = false; void D.offsetWidth; D.classList.add('on'); tone(66, 0, 1.4, 'triangle', .16, 50); if (!open) G.breath(1);
   if (!was) { S.seen['door' + S.place] = 1; G.save(); let i = 0; const go = () => { dsay(A.first[i++], i < A.first.length ? '<button class="btn" data-more>Go on</button>' : null); D.onmore = go; }; return go(); }
   if (open) return dsay(next('open' + S.place, A.open)); if (r.type === 'wait') return dsay(next('idle' + S.place, A.idle));
-  if (r.type === 'ask') return dsay(r.step.say); dsay(r.step.say, `<button class="btn" data-touch>${{ wipe: 'Wipe the glass', signal: 'Take the lamp', still: 'Stand still' }[r.step.touch]}</button>`);
+  if (r.type === 'ask') return dsay(r.step.say, null, leaving ? '' : A.bare || ACROSS.city.bare); dsay(r.step.say, `<button class="btn" data-touch>${{ wipe: 'Wipe the glass', signal: 'Take the lamp', still: 'Stand still' }[r.step.touch]}</button>`);
 }
-function dsay(t, b) { $('dsay').textContent = t; $('dsay').style.animation = 'none'; void $('dsay').offsetWidth; $('dsay').style.animation = ''; $('dbtn').innerHTML = (b ?? (leaving ? `<button class="btn red" data-leave><span>${icon(leaving)}</span>Leave it here</button>` : '')) + '<button class="btn" data-home>Back to the shop</button>'; }
+function dsay(t, b, more) { const p = $('pane'), w = D.classList.contains('painted') && !D.classList.contains('open') && (t.match(/\b[A-Z][A-Z' ,.?]{7,}(?![a-z])/g) || []).map(x => x.replace(/([.?]) [AI] *$/, '$1').replace(/[, ]+$/, '')).join(' '); p.innerHTML = w ? `<span class="under says hand">${w}</span>` : ''; p.classList.toggle('live', !!w); // what is written on the glass is on the glass
+  $('dsay').textContent = t; if (more) { const m = document.createElement('small'); m.textContent = more; $('dsay').append(m); } $('dsay').style.animation = 'none'; void $('dsay').offsetWidth; $('dsay').style.animation = ''; $('dbtn').innerHTML = (b ?? (leaving ? `<button class="btn red" data-leave><span>${icon(leaving)}</span>Leave it here</button>` : '')) + '<button class="btn" data-home>Back to the shop</button>'; }
 function doorShut(then) { stop && stop(); stop = null; G.breath(0); D.classList.remove('on'); setTimeout(() => { D.hidden = true; D.innerHTML = ''; }, calm ? 0 : 350); G.draw(); then && then(); }
 G.on.across = door; $('across').addEventListener('click', door);
 D.addEventListener('click', e => {
@@ -91,7 +92,7 @@ function out(before) {
 }
 const note = t => `<span class="note2 hand">${t}</span>`;
 function dressUp(s) {
-  const o = { ...s }; if (s.photo && !SCENES[s.photo]) { delete o.cam; delete o.photo; o.cls = s.cam === null ? 'warm' : ''; } else if (s.photo && !/end|low/.test(s.cls || '')) o.cls = (s.cls || '') + ' low'; if (s.big) o.pic = `<b class="bright">${s.big}</b>`; if (s.fig) o.pic = pic2(s.fig) || (FIGS.includes(s.fig) ? fig(s.fig) : G.kinface(s.fig)); if (s.nobody) o.pic = G.S.body ? icon(G.S.body) : fig('hood'); if (s.note) o.pic = note(s.note);
+  const o = { ...s }; if (s.photo && !SCENES[s.photo]) { delete o.cam; delete o.photo; o.cls = s.cam === null ? 'warm' : ''; } else if (s.photo && !/low/.test(s.cls || '')) o.cls = (s.cls || '') + ' low'; if (s.big) o.pic = `<b class="bright">${s.big}</b>`; if (s.fig) o.pic = pic2(s.fig) || (FIGS.includes(s.fig) ? fig(s.fig) : G.kinface(s.fig)); if (s.nobody) o.pic = G.S.body ? icon(G.S.body) : fig('hood'); if (s.note) o.pic = note(s.note);
   o.go = () => { if (s.low) { tone(58, 0, 1.8, 'triangle', .24, 40); buzz([40, 60, 90]); } if (s.tune) placeTune(G.S.place, 4, .34, { chords: 1 }); if (s.quartet) quartet(s.quartet); if (s.steps) for (let i = 0; i < 12; i++) tone(70 + i * 5, i * .16, .09, 'triangle', .2); s.go && s.go(); };
   return o;
 }
@@ -143,7 +144,7 @@ function still(step) { // hands off
 
 /* ---------- pictures in the book ---------- */
 const again = { kin_city: 'The black shop', kin_sea: 'The white shop', kin_night: 'The open shop', quay: 'The quay', table: 'The table' };
-G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><button class="hung" data-hung="${k}" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})"></button>`).join(''); };
+G.on.pictures = S => { const l = Object.keys(again).filter(k => SCENES[k] && (k.startsWith('kin_') ? kin(S).includes(k.slice(4)) : S.table)); return l.map(k => `<h3>${again[k]}</h3><button class="hung" data-hung="${k}" aria-label="${again[k]}" style="background-image:url(${SCENES[k]})">${k.startsWith('kin_') ? `<b class="onsign ${k}"><span>${PLACE[k.slice(4)].ACROSS.name}</span> &amp; Sundry</b>` : ''}</button>`).join(''); };
 
 G.draw(); G.on.begin(); G.fetchArt();
 }

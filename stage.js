@@ -45,10 +45,11 @@ G.fx = fx; G.on.made = id => { const m = MADE[id] || (here(G.S).MADE || {})[id];
 
 /* ---------- scenes: one thing at a time, tap to go on ---------- */
 // the last picture, and a camera over it. at: where to look, in parts of the picture, and how close. Without at, all of it
+const signed = pic => pic.startsWith('kin_') ? PLACE[pic.slice(4)].ACROSS.name : 'Mud'; // whose name is on the sign in that picture
 function camera(at, pic = 'finale') {
   const p = $('scene').firstChild.firstChild, W = p.parentNode.clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
-  if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); }
-  const [x, y, z] = at || [.5, 0, all], w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
+  if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); const s = p.querySelector('.onsign'); s.className = 'onsign ' + pic; s.firstChild.textContent = signed(pic); }
+  const [x, y, z_] = at || [.5, 0, all], z = at ? Math.max(z_, H / (W * 1.5)) : z_, w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
   p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
 }
 let step = null; $('scene').innerHTML = `<div class="photo"><div><b class="onsign"><span>Mud</span> &amp; Sundry</b></div></div><div class="drops">${Array.from({ length: 60 }, () => `<i style="left:${rnd(-2, 102)}%;animation-delay:${-rnd(0, 2)}s;--d:${rnd(.75, 1.5)}"></i>`).join('')}</div><div class="say"></div>`; // the rain is its own layer, so it does not start over at every line
@@ -105,7 +106,7 @@ const knock = (n = 3, gap = .34) => { for (let i = 0; i < n; i++) { tone(92, i *
 let hits = 0;
 G.on.hatch = () => {
   const S = G.S, s = G.sel;
-  if (S.end && home(S)) { const t = HELPER.hatch(S), out = HELPER.stage(S) === 'two'; snd.pick(); if (t) G.save(); return msg(out ? '' : 'Sundry', t || turn(SUNDRY), out ? '' : '<button class="tip" data-down>Go down to the cellar</button>'); }
+  if (S.end && home(S)) { const t = HELPER.hatch(S), out = HELPER.stage(S) === 'two'; snd.pick(); if (t) G.save(); return msg(out ? '' : 'Sundry', t || turn(S.table ? [...SUNDRY, ...QUAYSIDE] : SUNDRY), out ? '' : '<button class="tip" data-down>Go down to the cellar</button>'); }
   if (S.low.open) { if (s) G.drop(); return down(); }
   if (s === here(S).KEY) { G.drop(); return unlock(); }
   tone(110, 0, .08, 'triangle', .3, 70); $('hatch').classList.remove('knock'); void $('hatch').offsetWidth; $('hatch').classList.add('knock');
@@ -182,7 +183,7 @@ async function go() {
   if (r.type === 'none') { h.className = 'bait back'; tone(120, 0, .2, 'triangle', .16, 90); voices(r.hit); lsay(`<b>${say("It wasn't the {x}.", id)}</b> ${TOLD(r)}`); lfam = null; shelfBelow(); if (r.news) $('lbox').scrollTop = 0; await wait(500); h.className = 'bait'; h.innerHTML = ''; busy = 0; maybeDark(); return; }
   $('hole').classList.add('tight'); buzz([60, 40, 120]); tone(64, 0, 1.1, 'triangle', .3, 50); lsay(r.type === 'tug' ? 'The rope goes tight.' : r.other ? "It wasn't for this one, but somebody else has got hold of it." : here(G.S).DOWN.up[0]); await wait(r.type === 'tug' ? 2600 : r.other ? 1900 : 1100); $('hole').classList.remove('tight'); h.className = 'bait'; h.innerHTML = ''; busy = 0; if (C.hidden) return;
   if (r.type === 'tug') { lsay(r.text); return shelfBelow(); }
-  const own = LOST[r.item][2]; lfam = null; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? ' Somebody in the village has been missing it and will come in to ask for it.' : " There's no name on it, so it's yours to sell."), then: () => { voices(); shelfBelow(); $('lbox').scrollTop = 0; lsay(S.low.ask.length ? `The rope's a bit longer now, so it costs ${ropeCost(S)}. Tap what you think this one was with.` : still(S)); } }); melodyBit();
+  const own = LOST[r.item][2]; lfam = null; G.reveal({ id: r.item, title: 'Lost, and found', name: r.item, line: BY[r.item].line + (own ? ' Somebody here has been missing it and will come in to ask for it.' : " There's no name on it, so it's yours to sell."), then: () => { voices(); shelfBelow(); $('lbox').scrollTop = 0; lsay(S.low.ask.length ? `The rope's a bit longer now, so it costs ${ropeCost(S)}. Tap what you think this one was with.` : still(S)); } }); melodyBit();
 }
 const melodyBit = () => { bar(found(G.S) % 8, .5, .2, { dark: 1, vol: .1 }); };
 // once in a while the light goes, and something has changed places
@@ -261,7 +262,7 @@ G.on.passage = () => {
   scene([{ pic: icon('Ship'), move: 'sail', text: SETOFF[n], go: () => bar(4 + n % 4, 0, .3, { chords: 1 }) }, { pic: S.got[x] ? icon(x) : pix('postcard', 'Island'), hand: 1, text: POSTCARDS[n] }, { pic: pix('sundry', 'Sundry'), text: HOMECOMING[n] }], () => G.draw());
 };
 // he has been everywhere with you, and once you may hold the wheel
-G.on.steer = () => { const S = G.S, ship = icon('Ship'), out = nextTow(S) || S.tow.length > 1; S.seen.steer = 1; G.save(); scene([{ pic: ship, text: STEER[0] }, { pic: ship, move: 'sail', text: STEER[1], go: () => bar(0, 0, .3, { chords: 1 }) }, { text: STEER[2], go: () => tone(90, 0, 1.6, 'triangle', .16, 60), hold: 900 }, { text: STEER[out ? 4 : 3] }], () => G.draw()); };
+G.on.steer = () => { const S = G.S, ship = icon('Ship'), out = S.tow.length > 3 || Object.values(PLACE).some(p => p.TOW && openTo(p.id) && !S.tow.includes(p.id)); S.seen.steer = 1; G.save(); scene([{ pic: ship, text: STEER[0] }, { pic: ship, move: 'sail', text: STEER[1], go: () => bar(0, 0, .3, { chords: 1 }) }, { text: STEER[2], go: () => tone(90, 0, 1.6, 'triangle', .16, 60), hold: 900 }, { text: STEER[out ? 4 : 3] }], () => G.draw()); };
 const fare = S => home(S) && S.end && !nextCrate(S) && S.coins >= PASSAGE && S.cards < POSTCARDS.length; // the boat has something for you, also when the hold is empty
 document.addEventListener('DOMContentLoaded', () => { const dots = G.on.dots, boat = () => fare(G.S) && $('nBoat').classList.add('dot'); G.on.dots = () => { dots?.(); queueMicrotask(boat); }; boat(); });
 

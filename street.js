@@ -49,8 +49,8 @@ function paint(was) {
   far().querySelector('.put').innerHTML = (all ? '' : things(S)) + P.POSTS.map(p => {
     const st = post(S, p.id), w = slot(S, p.id), on = all ? !!p.bad : p.bad && !['down', 'well'].includes(st), door = doors.includes(p), ask = ['open', 'lamp', 'wrong'].includes(st) || (door && wants >= owed(S, p));
     return `<button data-post="${p.id}" class="${on ? 'lit' : 'out'}${p.bad ? '' : ' dome'}${ask ? ' ask' : ''}${door ? ' door' : ''}" style="${at(p.at)}" aria-label="${person(p.who).name}${on ? '' : ', dark'}">${(on || !p.bad) && !all ? `<span>${head(p.who)}</span>` : ''}${w && w.id ? `<b>${icon(w.id)}</b>` : ''}${w && w.ok && w.ok !== w.id ? `<b class="two">${icon(w.ok)}</b>` : ''}</button>`;
-  }).join('') + `<button data-own style="${at([80, 90])}" class="${S.works.tied && !S.lampOn ? 'ask last' : S.lampOn ? 'bead' : ''}" aria-label="Your own shop"></button>` + (arvidWaits(S) || S.works.street ? `<button data-arvid class="who${arvidWaits(S) ? ' ask' : ''}" style="${at([38, 86])}" aria-label="Arvid">${head('arvid')}</button>` : '')
-    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) && !HELPER.slippers(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([62, 86])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
+  }).join('') + `<button data-own style="${at([80, 84])}" class="${S.works.tied && !S.lampOn ? 'ask last' : S.lampOn ? 'bead' : ''}" aria-label="Your own shop"></button>` + (arvidWaits(S) || S.works.street ? `<button data-arvid class="who${arvidWaits(S) ? ' ask' : ''}" style="${at([32, 79])}" aria-label="Arvid">${head('arvid')}</button>` : '')
+    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) && !HELPER.slippers(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([58, 80])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
   if (was !== undefined && was !== n) void T.offsetWidth; show(n); threads();
 }
 function look(was) {
@@ -187,7 +187,7 @@ function landed() {
 }
 
 /* ---------- who minds whom ---------- */
-const nodes = () => [...here(G.S).POSTS.map(p => [p.id, ...p.at]), ['street', 38, 86]], node = id => nodes().find(n => n[0] === id), the = id => id === 'street' ? 'Arvid' : say('the {x}', slot(G.S, id).id), where = e => { const r = far().getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
+const nodes = () => [...here(G.S).POSTS.map(p => [p.id, ...p.at]), ['street', 32, 78]], node = id => nodes().find(n => n[0] === id), the = id => id === 'street' ? 'Arvid' : say('the {x}', slot(G.S, id).id), where = e => { const r = far().getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100]; };
 const curve = (a, b) => { const [x, y] = a, [u, v] = b; return `M${x} ${y * 1.5}Q${(x + u) / 2} ${(y + v) * .75 + 7} ${u} ${v * 1.5}`; };
 function threads(end) {
   const S = G.S, r = S.works.ring || {}, s = far().querySelector('.threads'), on = mode === 'ring' || S.works.tied; let h = '';

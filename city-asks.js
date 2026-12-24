@@ -936,6 +936,121 @@ Object.entries({
     ["That worked, and I've painted it. What do I drop on the floor to get the cleaner to come and see it?", ["Rubbish", "Crumbs", "Cold coffee", "Old magazine", "Kebab", "Takeaway", "Laundry", "Dandelion", "Burst pipe", "Sandwich", "Coffee"]]
   ], "The cleaner stood in front of Vilde's new picture, took it down, washed it and hung it up again. Vilde won't have a brush near it now."]
 }).forEach(([p, [steps, end]]) => { STORIES[p].steps.push(...steps); STORIES[p].end2 = end; });
+// the same step once more, for whoever had to leave without it
+Object.entries({
+  berit: [
+    "I've got the wiper up on that car outside the bakery and no slip left in my pad to put under it.",
+    "What could I leave under a man's wiper to say that I don't mind him asking my name?",
+    "My husband wants to take me out in the car, and there isn't one place here where I'd let him stop it.",
+    "Who looks into it when there's a stranger's name in the papers of your own car?",
+    "My husband's saved every fine he's had from me and I need something big enough to keep them in.",
+    "I'll go on fining Mrs Lie's mother's car until there's a paper in the window that says it may stand there."
+  ],
+  osman: [
+    "I'd like to wake the young man who's asleep in my back seat with something that smells good.",
+    "Where would a man live who can only tell me that it's high up and that they drill on the floor below?",
+    "I've been up to my neighbour's and we stood in the kitchen all evening for want of a chair.",
+    "My neighbour's borrowing the taxi tonight and hasn't got a paper to show if they stop him.",
+    "I'd like to stand my neighbour a breakfast for driving my whole shift while I slept in the back.",
+    "How do people pass an evening at home?"
+  ],
+  frida: [
+    "I'm answering a customer who asked what's good and I've run out of receipt to write on.",
+    "There's a machine for the milk and one for the cups. Isn't there one that can copy my paper out for a whole office?",
+    "What do even the free have to pay every month?",
+    "Who could find a man I only know by his cup?",
+    "We've been asked not to argue about page two across the counter. Where do people go to disagree in peace?",
+    "I was wrong about page two. What do people bring for that?"
+  ],
+  stian: [
+    "We're looking for an office that my mother could come and see on Friday.",
+    "My mother wants lunch with the team, and what we've got is me. I'm looking for a few people who'd say we work together.",
+    "What do we say to get out of a talk with the head of department when she's also our mother?",
+    "What do we wear to advise our own mother without her knowing it's me?",
+    "My mother wants the report on Friday and so far it's only a cover. We'd need something thick to go inside.",
+    "My mother's packed my lunch all my life and I'd like to pack hers on her last day here."
+  ],
+  fru_lie: [
+    "I'd like to complain about the saxophone, in writing, with the times and the wrong notes.",
+    "I'd like a little music by the bed now that it's gone quiet on the fourth floor.",
+    "I've heard other people say sorry, but I couldn't hear what they'd brought.",
+    "I want something that'll make them hold their tongues on the stairs while she plays.",
+    "What's a good reason for a whole staircase to be standing outside one door at seven every evening?",
+    "I haven't been asked in anywhere for years and I've forgotten what one brings."
+  ],
+  knut: [
+    "The pigeon won't get off my hat until there's a statue for him to sit on instead.",
+    "These two pigeons want somewhere high up with a ledge, where there's room for twigs.",
+    "The priest says hats off at the funeral, and there's an egg in mine. I'd want a paper that lets me keep it on.",
+    "I've jumped off the bench with my arms out, and the young pigeon only watches. He'd learn it better from higher up.",
+    "I'd like a light on the bench that a young pigeon can see from the roofs.",
+    "I'd like to give my hat to that bronze fellow on the square who never moves."
+  ],
+  tariq: [
+    "Who's good at finding a man who's hugged me over the counter and run?",
+    "I can't go to a wedding in an apron, can I?",
+    "Wrap me something up that smells the way I usually do, or the groom won't know me!",
+    "What's strong enough to get me up before noon to hold a baby?",
+    "He won't sleep! What do you put a baby to sleep with?",
+    "I've got the little boy for a whole afternoon! What do they like, before they like kebab?"
+  ],
+  milo: [
+    "I've sold a place right at the back and there isn't a back. I need a lot more people in my queue.",
+    "What do bosses give people instead of a raise?",
+    "I want somewhere to keep my money that doesn't ask what I'm called.",
+    "My bank number came off in the bath, because I had it on my hand. There must be a picture of me with that hand in it.",
+    "How do I get to the bank before a whole wedding does?",
+    "How much sitting down can I get for this? It's all for Mum."
+  ],
+  ingrid: [
+    "I want to see who's been paying for the light in the black shop all these years.",
+    "I need something that'll take the picture for me when I fall asleep outside the black shop.",
+    "Where on the page do people's eyes give up? That's where I want the piece about the black shop.",
+    "The black shop's paid for its paper again and I owe it something to read.",
+    "I need an ordinary person to follow for a day and write about for the black shop.",
+    "My editor's about to cut the lines I write for one reader. He'd think again if there was something in it for the till."
+  ],
+  bosse: [
+    "They've sent the wrong spring for the lift gate. I'd better have a sign for the door in the meantime.",
+    "The two who are stuck in my lift don't say a word to each other. I can't mend that, but you'd know what people chat about.",
+    "I can't tell the two in the lift what it costs a month to live there, and they've asked.",
+    "What do you bring to a supper in a lift?",
+    "I need something as heavy as me to put in that lift, or it won't come down to the cellar.",
+    "I want it in writing on the lift door that it's still as broken as I said it was."
+  ],
+  nadia: [
+    "I need something that bangs all evening now that my drummer's got an office job.",
+    "I want to play somewhere that only opens when the others are stacking their chairs.",
+    "Where do they play the sort of music that people only notice when the doors open?",
+    "What gets money out of a man who's got my tune in every lift in town?",
+    "I've had a bill for humming my own tune. There's got to be a line in that contract that lets me off.",
+    "Quick, something to write on! I've got a new ending for my tune and a pupil on the stairs."
+  ],
+  ragnhild: [
+    "What is it that keeps a whole road standing still, in your experience?",
+    "I'd like a dog, please, to see for myself whether one can park a car.",
+    "I need a person who can find a man I sent to prison for telling the truth.",
+    "What does one feed a dog who's done his time?",
+    "I should like a person with time and a sharp pencil to help me read through my old excuses.",
+    "I've collected excuses all my life and now I need one for myself."
+  ],
+  thorvald: [
+    "Is there a number one could ring about a tram, only to ask?",
+    "I'd like to have a picture to show people if the tram should come again.",
+    "I've arrived, you see. Is there a room for the night at this end of the line?",
+    "Would it be forward of me to send something hot to the lady across the road?",
+    "Could a person stand at my stop for me, only while I go across the road?",
+    "The lady and I would like something to sit on where we can still see the tracks."
+  ],
+  vilde: [
+    "I want my exhibition back from wherever it is that black bags go.",
+    "I need a person who can talk for an hour at my opening without saying anything.",
+    "The critics want the cleaner's floor in one of those places where people walk round slowly and look at art.",
+    "I want to learn to wash a floor where there's no chance of meeting a critic.",
+    "I'm still happy. Could something terrible happen to me?",
+    "There ought to be a mess in front of my new picture, or the cleaner won't look at it."
+  ]
+}).forEach(([p, l]) => { STORIES[p].again = l; });
 STORIES.milo.waits = "tariq";
 // Who may say a general line and when, as in asks.js: Mrs Lie has nobody at home, Bosse has nobody below him, Milo is eleven and Thorvald lives at the tram stop.
 // They look for words in the lines, so whoever writes a line anew has to look here too. A full stop stands for any sign, also an apostrophe

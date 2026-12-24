@@ -1,0 +1,45 @@
+Make one image, at the largest size you can make.
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== IMAGE 1 OF 1 (again) ===
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheets. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Every house stands by itself, seen from the front and a little from the left, with nothing round it: no ground, no fence, no tree, no smoke. The fourteen houses in row 2 and the first six places of row 3 are all the same height and as wide as they are high, with crooked roofs, round corners and one door each, and they differ in colour and in the one thing that is named. Never a cross on anything.
+Row 1:
+1. a car engine out of its car: a square block of grey metal with four silver cylinder heads on top, a red fan with a black belt at the front and two small puffs of smoke from a short bent pipe. No chimney, no boiler, no big wheel, nothing that belongs to a steam engine
+2. a black car seen from the side, the whole of it from bumper to bumper, both wheels showing, the door in the middle standing open and one green banknote in the air beside it. No speed lines
+3. a skyscraper: a very tall slim office block with straight sides and rows of blue glass windows all the way from the street to the flat top, one small white cloud across its upper third. No mast, no pod, no point
+4. a small red family car with rounded corners seen from the side, the whole car, two wheels, light blue windows. No ring and no circle round it
+5. one single storey of a grey block of flats, cut out like a slice of cake: one row of six windows lit in yellow, a flat bare slab under it and a flat bare slab over it. Nothing on top
+6. a thick round brass coin, worn, seen flat from the front, with a raised edge and a smaller raised ring in the middle and nothing else on it
+7. a wooden crate with its lid nailed on, seen straight from the front: light brown planks, darker corner boards, a rope round it and a round blob of red sealing wax where the rope crosses
+8. a thick coil of tarred rope lying round an iron mooring post
+Row 2:
+1. a boat house of a home: blue boards, a grey roof, an oar hung over the door
+2. a white plastered house with a red tiled roof and a wide brick chimney, a wooden baker's shovel leaning by the door
+3. a low green house with an orange roof, a very small red door, a swing hanging from the gable
+4. a narrow dark blue house with tall windows and a much too large golden balcony over the door
+5. a wine red house with a lilac roof, flowers in both windows and a small table with two glasses by the door
+6. a white house with a black roof, one round window with coloured glass and a small bell under the gable
+7. a violet house that leans to the right, ivy up one side and a lit window in the attic
+8. a low brown log house with grass on its roof and a goat lying up there
+Row 3:
+1. a neat white house with a pale green roof, a brass plate without letters beside the door and a basin under the window
+2. a grey stone house with a black iron roof, a wide open double door with an orange glow inside and a horseshoe over it
+3. a long dark timber house with a steep roof whose two beams meet at the gable and end in carved dragon heads, a round shield on the wall
+4. a dark green house with a white roof edge, lace curtains and a brass music stand to be seen in the window
+5. a dark grey house with every shutter closed and a pair of large white trainers on the doorstep
+6. an orange house patched with copper plates, a crooked pipe out through the wall and a weather vane made of a spoon
+7. the ruin of a small village house that has burnt: black beams, half a wall with an empty window, the chimney still standing, a few small orange embers. No smoke
+8. a village house that has just been built up again: fresh yellow planks that have not been painted yet, a blue roof, a small yellow flag on the ridge
+Row 4:
+1. the ruin of the narrow red brick city house after a fire: sooty brick front, empty black windows, no roof, two charred beams sticking up. No smoke
+2. the same narrow red brick city house, built up again: clean new brick, white window frames, a green copper roof and a small yellow flag on it
+3. the ruin of a red boat house on poles after a fire: black posts, a few charred boards, half a roof frame. No smoke
+4. the same red boat house on poles, built up again: fresh yellow planks, a red roof, a small yellow flag
+5. the ruin of a small crooked violet house after a fire: charred black frame, one empty window, a bent stove pipe. No smoke
+6. the same small crooked violet house, built up again: fresh boards, a dark blue roof, one lit window, a small yellow flag
+7. an old red barn with a grey roof and a small hatch under the gable that stands ajar, warm light inside
+8. a small empty wooden shelf with two boards, seen from the front

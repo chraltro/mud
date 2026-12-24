@@ -9,11 +9,11 @@ const given3 = n => S => given(S) >= n, shelf3 = n => S => Object.keys(S.got).le
 
 const ACROSS = {
   city: {
-    who: 'soot', name: 'Soot', sign: 'the black shop', nobody: 'You get no answer when you knock. There\'s a smudge on the inside of the glass that wasn\'t there when you came.',
+    who: 'soot', name: 'Soot', sign: 'the black shop', bare: 'You\'d have to pick something up from your own shelf first and bring it over.', nobody: 'You get no answer when you knock. There\'s a smudge on the inside of the glass that wasn\'t there when you came.',
     first: ['Right across the street there\'s a closed shop with the same awning as yours, only black, and the same sign over the door, except that the first word has gone.', 'There\'s a note on the door that says Back in 5 minutes. The signature\'s run in the rain and it could be anybody\'s.'],
     idle: ['You can\'t see in. The windows have been blackened from the inside.', 'You can hear paper being unwrapped in there until you knock.', 'The light at the back goes out as soon as you look at it.', 'It says CLOSED on the glass, written with a finger from the inside, and the finger slipped on the D.', 'People cross the street before they get to it.'],
     steps: [
-      { when: shelf3(45), say: 'There\'s writing in the black on the window: WHAT DO YOU WANT. Under it, in smaller letters, it says: LEAVE SOMETHING. NOTHING WHITE.', any: [], no: 'In the morning it\'s still on the step with a black circle round it. It must\'ve been too white for this shop.',
+      { when: shelf3(45), say: 'There\'s writing in the black on the window: WHAT DO YOU WANT, and under it in smaller letters: LEAVE SOMETHING. NOTHING WHITE.', any: [], no: 'In the morning it\'s still on the step with a black circle round it. It must\'ve been too white for this shop.',
         yes: 'It\'s gone in the morning, and on the step there are some black fingerprints and a black coin.', pays: 30 },
       { when: given3(2), say: 'Now it says on the glass: I TOUCHED IT AND NOTHING HAPPENED. NOW BRING SOMETHING I CAN RUIN.', any: [], no: 'It\'s back on the step with a note: THAT IS RUINED ALREADY. BRING SOMETHING WHITE.',
         yes: 'It\'s back on the step and black all over, apart from one small white spot in the middle where whoever it was managed to stop.', pays: 60 },
@@ -22,12 +22,16 @@ const ACROSS = {
       { when: given3(8), touch: 'wipe', say: 'You could wipe the glass, which is black all over tonight. There\'s a tapping on the inside of it, quite low down.', under: 'HERE', hold: 'There\'s a hand against the glass on the other side. Put yours where it is.' }
     ],
     scene: S => [
-      { text: 'It is warm on the other side. Neither of you moves.', hold: 1500, low: 1 }, { cls: 'black', text: 'A key turns. It has to try twice. It has forgotten which way.', hold: 1200, low: 1 },
-      { fig: 'soot', text: 'It is small and black and it has very white eyes. "Do not touch me," says Soot. "I come off."' }, { fig: 'soot', text: 'You have never said anything in your life, so you hold out your hand.', hold: 1200 },
-      { text: 'Soot looks at it for a long time. Then it takes it.', hold: 1800, tune: 1 }, { fig: 'sootsmile', text: '"It does not show," says Soot. It turns your hand over. "It does not show on you at all."' },
-      { fig: 'soot', text: '"I opened for one day," it says. "By noon everything in there was black. They were so angry. So I closed, and waited for him to come back. He said five minutes."' },
-      { text: 'The glass is clean now, and the light falls on the note. The signature has run all the way down the door and out over the step. Soot has looked at it every day. "I think it was a short name," it says.' },
-      { photo: 'kin_city', cam: [.5, .5, 1.5], text: 'Soot opens the shutters. The street goes quiet. Then somebody asks what the black one costs.', hold: 1800 }, { photo: 'kin_city', cam: null, cls: 'end', text: 'They are all black. Soot names a price.', hold: 2600 }
+      { text: 'For a good while neither of you takes your hand away from where it\'s warm.', hold: 1500, low: 1 },
+      { cls: 'black', text: 'Then you can hear the key being turned on the inside, first the wrong way and then the right one.', hold: 1200, low: 1 },
+      { fig: 'soot', text: 'There\'s somebody in the doorway, just your size and black all over except for the eyes. "Don\'t touch me," says Soot, "I come off on things."' },
+      { fig: 'soot', text: 'You\'d like to say that it doesn\'t matter, but you\'ve never said a word in your life, so you hold out your hand.', hold: 1200 },
+      { text: 'Soot looks at it for a long time. Then it wipes its own hand on its apron, which makes neither of them any cleaner, and takes yours.', hold: 1800, tune: 1 },
+      { fig: 'sootsmile', text: 'It turns your hand over to look at the back as well. "It doesn\'t show," says Soot. "It doesn\'t show on you at all."' },
+      { fig: 'soot', text: '"I was open for one day," it says, "and by noon everything I\'d picked up was black and they were all shouting. So I shut the door and waited for him to come back. He\'d said five minutes."' },
+      { text: 'Now that the glass is clean, the light falls on the note. The signature\'s run all the way down the door and out over the step, and Soot has looked at it every day. "I think it was a short name," it says.' },
+      { photo: 'kin_city', cam: [.6, .5, 1.5], text: 'In the morning Soot opens the shutters, and it goes quiet in the street until an old man with a pigeon on his hat asks what the black one costs.', hold: 1800 },
+      { photo: 'kin_city', cam: null, cls: 'end', text: 'Soot names a price for the black one, and the whole queue wants to shake hands on it.', hold: 2600 }
     ],
     open: ['Soot sells umbrellas, liquorice and shoes, all of them black. There\'s a queue outside most mornings.', 'There\'s a sign in Soot\'s window now that says TOUCH EVERYTHING.', 'Soot\'s shaken hands with every customer today. It\'s got all their names written down.', 'Soot has a cake of soap in the window that people can look at but can\'t buy.', 'When Soot waves, its hand is exactly level with the old mark on the glass.']
   },
@@ -101,7 +105,7 @@ const TABLE = S => [
   { photo: 'table', cam: null, cls: 'end', text: 'It sounds like more.', hold: 6000, quartet: 4 }
 ];
 Object.assign(LINES, { 'Two cups': [[S => S.table, 'Two out of six, and he\'s washed them himself.'], ...(LINES['Two cups'] || [])] });
-SUNDRY.push('He\'s been down to the quay, and the black one\'s got a better till, he says.', 'He\'s sure he only asked for one helper. At night you can hear him counting how many of you there are.', 'He\'s bought a new ball of string, and he looked at the end of it before he paid.');
+const QUAYSIDE = ['He\'s been down to the quay, and the black one\'s got a better till, he says.', 'He\'s sure he only asked for one helper. At night you can hear him counting how many of you there are.', 'He\'s bought a new ball of string, and he looked at the end of it before he paid.']; // what Sundry says as well, once they have all sat at the table
 DEEDS.push(
   ['Somewhere else', 'You let the captain tow your house away to somewhere else while you were still in it.', S => S.tow.length > 1, '*'],
   ['Imported', 'You sold them a thing from so far away that they didn\'t have a word for it.', S => S.seen.far, '*'],

@@ -14,8 +14,9 @@ from scipy import ndimage as N
 
 ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int, nargs='?'); ap.add_argument('--purple', default='')
 ap.add_argument('--keep', default='', help='cells where ground colour that is shut in by the drawing belongs to it, such as a light in a doorway'); ap.add_argument('--plain', default='', help='cells with nothing pink in them: what pink there is has come from the ground, and turns grey')
-ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
-o = ap.parse_args(); purple, keep, plain = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain))
+ap.add_argument('--glow', default='', help='cells with a lamp in them: where its light has fallen on the ground it is pink, and turns yellow')
+ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--row', action='store_true', help='put the cells side by side in the first row of an ordinary sheet of 8 by 4'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
+o = ap.parse_args(); purple, keep, plain, glow = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain, o.glow))
 if o.number is None and not o.out: ap.error('give a sheet number or --out')
 cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
 out_path = o.out or f'icons/sheet{o.number}.webp'
@@ -40,23 +41,36 @@ if hole.any():
 # edge: 3 px next to the ground. Colour comes from the nearest inner pixel, alpha from how much ground is mixed in
 band = N.binary_dilation(bg, iterations=3) & ~bg
 j = N.distance_transform_edt(bg | band, return_distances=False, return_indices=True); near = im[j[0], j[1]]
+lab, n = N.label(~bg); far = np.linalg.norm(im - ground, axis=2)
+for k, q in enumerate(N.find_objects(lab), 1):
+    own = lab[q] == k
+    if own.sum() < 600 and (own & ~band[q]).sum() < own.sum() * .1: near[q][own] = np.median(im[q][own & (far[q] >= np.quantile(far[q][own], .7))], 0)
 d = near - ground; mix = np.clip(((im - ground) * d).sum(2) / np.maximum((d * d).sum(2), 1), 0, 1)
 alpha = np.where(bg, 0, np.where(band, mix, 1)); out = im.copy(); out[band] = near[band]
 
 # crumbs of ground colour left in tight gaps become outline navy
 crumb = (pinkness(out) > 55) & (alpha > 0)
-for c in purple + plain: crumb[square(c)] = False
+for c in purple + plain + glow: crumb[square(c)] = False
 thin = crumb & ~N.binary_dilation(N.binary_erosion(~bg, iterations=4), iterations=5)   # a ray or a drop has no outline to speak of, so there it takes the colour of the stroke instead
 if thin.any(): j = N.distance_transform_edt(bg | crumb, return_distances=False, return_indices=True); out[thin] = out[j[0], j[1]][thin]
 out[crumb & ~thin] = (20, 40, 79)
 for c in plain: a = out[square(c)]; a[..., 1] = np.maximum(a[..., 1], np.minimum(a[..., 0], a[..., 2]) - 4)
 
+for c in glow:   # the light is everything bright that hangs together with the pink, as far as the next outline. What is already yellow in it stays
+    a = out[square(c)]; l, _ = N.label((a[..., 0] > 200) & (alpha[square(c)] > 0)); p = np.isin(l, np.setdiff1d(l[pinkness(a) > 40], [0])) & ~((a[..., 1] > 185) & (a[..., 2] < 90)); a[p] = (255, 226, 128)
+
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
-lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); box = {}; home = np.zeros(n + 1, int) - 1
+lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); home = np.zeros(n + 1, int) - 1
 for k, ((y, x), s) in enumerate(zip(N.find_objects(lab), size), 1):
     if s < o.specks: alpha[lab == k] = 0; continue
-    c = min(rows - 1, int((y.start + y.stop) / 2 / H * rows)) * cols + min(cols - 1, int((x.start + x.stop) / 2 / W * cols))
-    home[k] = c; b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
+    home[k] = min(rows - 1, int((y.start + y.stop) / 2 / H * rows)) * cols + min(cols - 1, int((x.start + x.stop) / 2 / W * cols))
+# a crumb that lies right between two rows goes with the icon it lies closest to
+large = np.isin(lab, [k + 1 for k, s in enumerate(size) if s > 2000]); at = N.distance_transform_edt(~large, return_distances=False, return_indices=True); box = {}
+for k, ((y, x), s) in enumerate(zip(N.find_objects(lab), size), 1):
+    if home[k] < 0: continue
+    m = (y.start + y.stop) // 2, (x.start + x.stop) // 2
+    if s < 600 and abs(m[0] * rows / H - round(m[0] * rows / H)) < .06: home[k] = home[lab[at[0][m], at[1][m]]]
+    c = home[k]; b = box.get(c, [W, H, 0, 0]); box[c] = [min(b[0], x.start), min(b[1], y.start), max(b[2], x.stop), max(b[3], y.stop)]
 missing = [c for c in range(count) if c not in box]
 if missing: raise SystemExit(f'Empty cells: {missing}. The sheet is not a clean {cols} by {rows} grid.')
 
@@ -67,5 +81,9 @@ for c, b in box.items():
     own = rgba.copy(); own[..., 3][whose != c] = 0; g = Image.fromarray(own, 'RGBA').crop([max(0, b[0] - 2), max(0, b[1] - 2), min(W, b[2] + 2), min(H, b[3] + 2)]); s = max(g.size)
     q = Image.new('RGBA', (s, s)); q.paste(g, ((s - g.width) // 2, (s - g.height) // 2))
     sheet.paste(q.resize((inner, inner), Image.LANCZOS), (c % cols * cell + (cell - inner) // 2, c // cols * cell + (cell - inner) // 2))
+if o.row:
+    wide = Image.new('RGBA', (8 * cell, 4 * cell))
+    for c in range(count): wide.paste(sheet.crop([c % cols * cell, c // cols * cell, (c % cols + 1) * cell, (c // cols + 1) * cell]), (c * cell, 0))
+    sheet = wide
 sheet.save(out_path, quality=90, method=6)
 print(f'{out_path} written. Crumbs recoloured: {int(crumb.sum())} px. Holes filled: {int(hole.sum())} px.')

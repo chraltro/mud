@@ -73,13 +73,48 @@ const sheet = n => { const l = ITEMS.slice(n * 32, n * 32 + 32); return `Landsca
 const sheets = (p, a, b) => { const f = ITEMS.findIndex(i => i.at === p) >> 5; return f < 0 ? null : Array.from({ length: b - a + 1 }, (_, k) => [`icons ${p} ${a + k}`, () => sheet(f + a + k - 1)]); };
 const one = k => [k, PIC[k][1]];
 const A = { s: 'sheet1.png', c: 'shutter.png', f: 'faces.png', g: 'figures.png', l: 'land.png', u: 'cellar.png' };
+// what has to be painted once more, and what was drawn in code before it was painted: one sheet, in the order of AGAIN
+Object.assign(PIC, { again: ['', () => `Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheets. Every icon must be readable at 60 pixels.\n${MAGENTA}\n${GRID}\nEvery house stands by itself, seen from the front and a little from the left, with nothing round it: no ground, no fence, no tree, no smoke. The fourteen houses in row 2 and the first six places of row 3 are all the same height and as wide as they are high, with crooked roofs, round corners and one door each, and they differ in colour and in the one thing that is named. Never a cross on anything.\n` + rows([
+  'a car engine out of its car: a square block of grey metal with four silver cylinder heads on top, a red fan with a black belt at the front and two small puffs of smoke from a short bent pipe. No chimney, no boiler, no big wheel, nothing that belongs to a steam engine',
+  'a black car seen from the side, the whole of it from bumper to bumper, both wheels showing, the door in the middle standing open and one green banknote in the air beside it. No speed lines',
+  'a skyscraper: a very tall slim office block with straight sides and rows of blue glass windows all the way from the street to the flat top, one small white cloud across its upper third. No mast, no pod, no point',
+  'a small red family car with rounded corners seen from the side, the whole car, two wheels, light blue windows. No ring and no circle round it',
+  'one single storey of a grey block of flats, cut out like a slice of cake: one row of six windows lit in yellow, a flat bare slab under it and a flat bare slab over it. Nothing on top',
+  'a thick round brass coin, worn, seen flat from the front, with a raised edge and a smaller raised ring in the middle and nothing else on it',
+  'a wooden crate with its lid nailed on, seen straight from the front: light brown planks, darker corner boards, a rope round it and a round blob of red sealing wax where the rope crosses',
+  'a thick coil of tarred rope lying round an iron mooring post',
+  'a boat house of a home: blue boards, a grey roof, an oar hung over the door',
+  'a white plastered house with a red tiled roof and a wide brick chimney, a wooden baker\'s shovel leaning by the door',
+  'a low green house with an orange roof, a very small red door, a swing hanging from the gable',
+  'a narrow dark blue house with tall windows and a much too large golden balcony over the door',
+  'a wine red house with a lilac roof, flowers in both windows and a small table with two glasses by the door',
+  'a white house with a black roof, one round window with coloured glass and a small bell under the gable',
+  'a violet house that leans to the right, ivy up one side and a lit window in the attic',
+  'a low brown log house with grass on its roof and a goat lying up there',
+  'a neat white house with a pale green roof, a brass plate without letters beside the door and a basin under the window',
+  'a grey stone house with a black iron roof, a wide open double door with an orange glow inside and a horseshoe over it',
+  'a long dark timber house with a steep roof whose two beams meet at the gable and end in carved dragon heads, a round shield on the wall',
+  'a dark green house with a white roof edge, lace curtains and a brass music stand to be seen in the window',
+  'a dark grey house with every shutter closed and a pair of large white trainers on the doorstep',
+  'an orange house patched with copper plates, a crooked pipe out through the wall and a weather vane made of a spoon',
+  'the ruin of a small village house that has burnt: black beams, half a wall with an empty window, the chimney still standing, a few small orange embers. No smoke',
+  'a village house that has just been built up again: fresh yellow planks that have not been painted yet, a blue roof, a small yellow flag on the ridge',
+  'the ruin of the narrow red brick city house after a fire: sooty brick front, empty black windows, no roof, two charred beams sticking up. No smoke',
+  'the same narrow red brick city house, built up again: clean new brick, white window frames, a green copper roof and a small yellow flag on it',
+  'the ruin of a red boat house on poles after a fire: black posts, a few charred boards, half a roof frame. No smoke',
+  'the same red boat house on poles, built up again: fresh yellow planks, a red roof, a small yellow flag',
+  'the ruin of a small crooked violet house after a fire: charred black frame, one empty window, a bent stove pipe. No smoke',
+  'the same small crooked violet house, built up again: fresh boards, a dark blue roof, one lit window, a small yellow flag',
+  'an old red barn with a grey roof and a small hatch under the gable that stands ajar, warm light inside',
+  'a small empty wooden shelf with two boards, seen from the front'
+])] });
 const BULK = [
   [[A.s, A.f, A.l, A.c, A.u], ['faces city', 'land city', 'door city', 'under city', 'figures2'].map(one)],
   [[A.s, A.g, A.f], (x => x && [one('soot'), ...x])(sheets('city', 1, 4))],
   [[A.s, 'soot.png, the one from the order before', 'door-city.png', 'faces-city.png', A.c], (x => x && [...x, one('kin city')])(sheets('city', 5, 8))]
 ];
 // the rest have names, and the files are called after them. What is painted in one order is attached to a later one
-const NAMED = { 1: '3', 2: '4', 3: 'village', 4: 'city', 5: 'sea-1', 6: 'sea-2', 7: 'sea-3', 8: 'sea-4', 9: 'night-1', 10: 'night-2', 11: 'night-3', 12: 'night-4', 13: 'last' }, L = 'figures2.png'; BULK[3] = [[A.s, A.f, A.l], ['finds', 'ground', 'bench', 'ruins', 'land home'].map(one)]; // the village, hours 3 to 6
+const NAMED = { 1: '3', 2: '4', 3: 'village', 4: 'city', 5: 'sea-1', 6: 'sea-2', 7: 'sea-3', 8: 'sea-4', 9: 'night-1', 10: 'night-2', 11: 'night-3', 12: 'night-4', 13: 'last', 14: 'again' }, L = 'figures2.png'; BULK[3] = [[A.s, A.f, A.l], ['finds', 'ground', 'bench', 'ruins', 'land home'].map(one)]; // the village, hours 3 to 6
 BULK[4] = [['land-city.png', 'faces-city.png', A.f, A.l, 'finds.png', A.c], ['lit', 'earrings', 'box', 'poster', 'meeting'].map(one)]; // the city: what happens when things begin to work
 const I = (p, a, b, ...m) => (x => x && [...x, ...m.map(one)])(sheets(p, a, b));
 BULK[5] = [[A.s, A.f, A.l, A.c, A.u, L], ['tow', 'faces sea', 'land sea', 'door sea', 'under sea'].map(one)];
@@ -98,8 +133,36 @@ Object.assign(PIC, {
 });
 BULK[11] = [[A.s], I('night', 1, 4)]; BULK[12] = [[A.s, A.c], I('night', 5, 8, 'thirteenth')];
 BULK[13] = [[A.s, A.g, 'table, from night-2'], ['last', 'stone', 'seat', 'lid', 'crate'].map(one)];
+BULK[14] = [[A.s, 'sheet9.png', 'figures2.png', A.l], ['again'].map(one)]; // the last one can be painted at any time
 BULK.forEach(([attach, list], n) => {
-  if (!list || (process.argv[2] && process.argv[2] !== (NAMED[n] || String(n + 1)))) return; const N = ['zero', 'one', 'two', 'three', 'four', 'five'][list.length];
-  const t = `Make ${N} separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".\n\n${STYLE}\n\n` + list.map(([k, f], i) => `=== IMAGE ${i + 1} OF ${list.length} (${k}) ===\n${f()}`).join('\n\n') + '\n';
+  if (!list || (process.argv[2] && process.argv[2] !== (NAMED[n] || String(n + 1)))) return; const N = ['no', 'one', 'two', 'three', 'four', 'five'][list.length];
+  const t = `${list.length === 1 ? 'Make one image, at the largest size you can make.' : `Make ${N} separate images, one after the other, in the order below. Every one is an image of its own, at the largest size you can make. Never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me the number of the next one and I will write "next".`}\n\n${STYLE}\n\n` + list.map(([k, f], i) => `=== IMAGE ${i + 1} OF ${list.length} (${k}) ===\n${f()}`).join('\n\n') + '\n';
   fs.writeFileSync(path.join(root, 'art/bulk', `${NAMED[n] || n + 1}.txt`), t); console.log(n + 1, list.map(x => x[0]).join(', '), t.length, 'characters. Attach:', attach.join(', '));
 });
+
+// Everything that is not painted yet, in one order with one row of numbers: node tools/bulk.js left. A picture is painted when its original lies in art/
+const FIRST = (ITEMS.findIndex(i => i.at === 'sea') >> 5) + 1, NIGHT = (ITEMS.findIndex(i => i.at === 'night') >> 5) + 1;
+const ALLOF = [
+  ...[5, 6, 7, 8].map(n => [`icons sea ${n}`, `sheet${FIRST + n - 1}`, ['sheet1'], () => sheet(FIRST + n - 2)]), ['again', 'again', ['sheet1', 'figures2']],
+  ['faces night', 'faces-night', ['faces']], ['door night', 'door-night', ['shutter', 'door-city']], ['under night', 'cellar-night', ['cellar']], ['street', 'street-night', ['shutter', 'sheet1']], ['window', 'window-night', ['sheet1']],
+  ['lying', 'lying-night', ['faces-night']], ['above', 'above-night', ['sheet1']], ['kin night', 'kin-night', ['door-night', 'faces-night', 'figures2']], ['quay', 'quay', ['shutter', 'door-city', 'door-sea', 'door-night', 'figures', 'figures2']], ['table', 'table', ['quay', 'figures', 'figures2']],
+  ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => [`icons night ${n}`, `sheet${NIGHT + n - 1}`, ['sheet1'], () => sheet(NIGHT + n - 2)]), ['thirteenth', 'thirteenth', ['shutter']],
+  ['last', 'last', ['figures']], ['stone', 'stone', ['last', 'figures']], ['seat', 'seat', ['table', 'last', 'figures']], ['lid', 'lid', ['sheet1']], ['crate', 'crate', ['lid']]
+];
+const SAYS = { sheet1: 'icons', faces: 'faces', shutter: 'closed-shop', cellar: 'cellar', figures: 'figures-1', figures2: 'figures-2', 'door-city': 'black-shop', 'door-sea': 'white-shop', 'door-night': 'violet-shop', 'faces-night': 'night-faces' }, SHOWS = {
+  sheet1: 'a sheet of 32 icons, for the style', faces: 'a sheet of 32 heads, 16 people calm and the same 16 cross', shutter: 'our own closed shop with the blue shutters', cellar: 'the cellar with the round hole in the floor',
+  figures: 'the first sheet of figures, with the brown mud person, the old shopkeeper and the dark blue hooded cloak', figures2: 'the second sheet of figures, with Soot, Salt and Dust', 'door-city': 'the black shop', 'door-sea': 'the white shop', 'door-night': 'the small old shop with the lilac awning, its door open and nobody there', 'faces-night': 'a sheet of 32 heads, the 16 people of the night calm and the same 16 cross' };
+if (process.argv[2] === 'left') {
+  const todo = ALLOF.filter(x => !fs.existsSync(path.join(root, 'art', x[1] + '.png'))), at = f => todo.findIndex(x => x[1] === f) + 1, files = [...new Set(todo.flatMap(x => x[2]).filter(f => !at(f)))];
+  const t = `Paint the ${todo.length} pictures in this list, in order, from number 1. Paint one picture at a time, each as an image of its own at the largest size you can make, and never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me only the number of the next one, and I will write "next". If I write a number, begin there.
+
+I have attached ${files.length} pictures to look at:
+${files.map(f => `- ${SAYS[f] || f}: ${SHOWS[f] || 'painted earlier'}`).join('\n')}
+Every picture in the list says which of them it has to match. Where it says "number" and a number, it means one that you have painted yourself further up in this conversation. Where a text speaks of something attached, it means what is named after "Look at".
+
+${STYLE}
+
+${todo.map(([k, , look, f], i) => `=== NUMBER ${i + 1} OF ${todo.length} ===\nLook at: ${look.map(x => at(x) ? `number ${at(x)}` : SAYS[x] || x).join(', ')}.\n${(f || PIC[k][1])()}`).join('\n\n')}
+`;
+  fs.writeFileSync(path.join(root, 'art/bulk/left.txt'), t); console.log(todo.map((x, i) => `${i + 1} ${x[0]}`).join(', ')); console.log(t.length, 'characters. Attach:', files.join(', '));
+}

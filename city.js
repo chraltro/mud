@@ -1,6 +1,14 @@
 // The city: everything that belongs to it. SPOILERS. Content only, the rules are in engine.js, and places.js says how the places hang together.
 // What each line of RAW holds is explained in data.js. Only ever add things at the very end: saves and icons depend on the order.
 if (typeof module !== 'undefined') Object.assign(globalThis, require('./kin.js'));
+// What anybody would call white, going by its picture. The black shop won't have it on the first evening and asks for it on the second. What isn't in here is dark enough
+const PALE = [
+  'Form', 'Paperwork', 'Laundry', 'Invoice', 'Contract', 'Washing machine', 'Paper jam', 'Permit', 'Laundrette', 'Small print', 'Excuse', 'Headline', 'Electricity bill', 'Complaint', 'CCTV', 'Socket', 'Lift music', 'Ambulance', 'Takeaway', 'Loophole', 'Hospital', 'Doctor', 'Minutes', 'Lap dog',
+  // and what comes in the trunk
+  'Steam', 'Cloud', 'Salt', 'Snow', 'Flour', 'Dough', 'Paper', 'Egg', 'Chicken', 'Sheep', 'Wool', 'Milk', 'Candle', 'Moon', 'Ghost', 'Fog', 'Snowman', 'Window', 'Bath', 'Avalanche', 'Duck', 'Goat', 'Newspaper', 'Sugar', 'Cake', 'Dentist', 'Astronaut', 'Goose', 'Tax', 'Mummy', 'Museum', 'Unicorn', 'Board of teeth', 'Snake with two teeth', 'Wall snout', 'Long tooth',
+  'Sea salt', 'Spray', 'Foam', 'Sea mist', 'Barnacle', 'Pearl', 'Seagull', 'Weather forecast', 'Seashell', 'Albatross', 'A reply', 'Ice floe', 'Iceberg', 'Motorboat', 'Lutefisk', 'Blizzard', 'Sail', 'Sea chart', 'Eiderdown', 'Return ticket', 'Polar bear', 'Farewell',
+  'Fridge', 'Sleepwalker', 'Sheep number 412', 'Pillow', 'Pillow fight', 'Door ajar', 'Clean sheets', 'Missing hour', 'White lady', 'Warm milk', 'Mist', 'Full moon', 'Veil', 'Bone', 'Skeleton', 'Marshmallow', 'Fuse', 'The beep', 'The ward', 'Overtime', "Giant's bowl", 'Space suit', 'The dome'
+];
 grow('city', Object.assign({
 START: ["Asphalt","Crowd","Gossip","Manual"], WIN: "Free parking",
 FAM: {
@@ -96,7 +104,7 @@ Flat battery|c_plug|#c4302a|#d6dade|excuse|Phone+Socket,Electricity+Phone,Phone+
 Traffic jam|c_day|#c4412f|#5a6068|trouble,loud,excuse|Crowd+Motorway,Motorway+Queue,Queue+Car,Motorway+Car,Car+Car,Car+Rush hour,Motorway+Rush hour,Car+Bus,Car+Roadworks,Motorway+Roadworks,Traffic light+Power cut,Motorway+Accident,Protest+Motorway,Queue+Roadworks,Motorway+Drizzle,Car+Commuter,Asphalt+Engine,Engine+Parade|Switch off the engine and put the handbrake on.|five colourful tin cars squeezed bumper to bumper
 Drizzle|c_day|#8fa9bc|#c9d6df|excuse,trouble|Laundry+Balcony,Barbecue+Weekend,Lost umbrella+Weekend|Hold out a hand to see if it can be called rain.|a flat grey cloud with many thin short blue drops
 Café|c_house|#7a4a2e|#f1e0c0|drink,warm,eat,sweet|Coffee+Street,Coffee+Corner,Coffee+Corner shop,Coffee+Square|If a guest has bought one cup he may sit at the table for as long as the café is open.|a small brown café front with a round table and two chairs under an awning
-Car|c_ride|#d8382b|#f6f1e6|travel,shelter|Motorway+Commuter,Money+Motorway,Commuter+Loan,Engine+Money,Engine+Parking space,Loan+Motorway|Family car, grey, with a spare wheel under the mat in the back.|a small round red tin car seen from the side
+Car|c_ride|#d8382b|#f6f1e6|travel,shelter|Motorway+Commuter,Money+Motorway,Commuter+Loan,Engine+Money,Engine+Parking space,Loan+Motorway|Family car, red, with a spare wheel under the mat in the back.|a small round red tin car seen from the side
 Excuse|c_talk|#8fae5a|#e8dcc0|excuse|Delay+Office,Delay+Boss,Telephone+Delay,Traffic jam+Office,Traffic jam+Boss,Telephone+Traffic jam,Power cut+Office,Telephone+Flat battery,Flat battery+Boss,Hangover+Office,Engaged+Monday|Give one only, and give it before anybody asks.|a chewed piece of homework paper with a bite out of the corner
 Argument|c_talk|#d8452b|#3f6fb0|loud,trouble|Neighbour+Neighbour,Parking space+Neighbour,Couple+Flat-pack shelf,Couple+Remote control,Bicycle+Taxi driver,Opinion+Opinion,Neighbour+Opinion,Politician+Television,Opinion+Couple,Awkward silence+Couple,Debt+Couple,Money+Couple,Pothole+Neighbour,Couple+Engaged,Lawnmower+Neighbour|For use between a married couple, in this case about a hedge.|two jagged speech bubbles, red and blue, crashing into each other
 Headline|c_talk|#f4f0e2|#1f1f24|write,loud|Gossip+Scandal,Scandal+Scandal,Scandal+Journalist,Scandal+Printer,Journalist+Burglary,Journalist+Bank robbery,Journalist+Politician,Journalist+Secret,Journalist+Accident,Protest+Journalist,Journalist+Strike,Journalist+Celebrity,Journalist+Election,Journalist+Minutes|Set in the largest type there is, above the fold.|a folded newspaper front page with a big grey picture of a man with a shocked open mouth
@@ -157,11 +165,11 @@ Wrong number|c_talk|#2f7f8a|#f1e3c4|pet,excuse|Telephone+Apology,Telephone+Awkwa
 Pen on a chain|c_office|#2f4f9a|#c9cfd6|write,official|Form+Post office|Chain of 40 cm, for use at the counter only.|a cheap blue ballpoint pen fastened to a desk with a heavy iron chain
 Strike|c_day|#c43a2f|#e6d3a8|excuse,loud|Protest+Boss,Protest+Office,Protest+Colleague,Money+Protest,Crowd+Boss|All work to stop until further notice. Warm clothes are recommended at the gate.|a burning oil barrel with three pairs of hands warming over it
 Traffic warden|c_folk|#4f7a5a|#f0c23a|scary,official,trouble|Parking space+Police officer,Parking meter+Police officer,Street+Fine,Parking space+Fine,Car+Fine|Uniform, notebook, and a pencil on a string.|a thin man in a green uniform with a cap, writing on a small yellow pad
-Photo|c_show|#e8e2d0|#5f8fb8|pretty|Camera+Tourist,Neighbour+Camera,Camera+Couple,Square+Camera,Camera+Celebrity,Camera+Forgotten statue,Camera+Fountain,Camera+Pensioner,CCTV+Celebrity|Black and white, with a white edge. Hold it by the corners.|a white-framed snapshot of three people, one with eyes closed
+Photo|c_show|#e8e2d0|#5f8fb8|pretty|Camera+Tourist,Neighbour+Camera,Camera+Couple,Square+Camera,Camera+Celebrity,Camera+Forgotten statue,Camera+Fountain,Camera+Pensioner,CCTV+Celebrity|Colour print with a white edge. Hold it by the corners.|a white-framed snapshot of three people, one with eyes closed
 Opinion|c_talk|#d8742b|#3f4a5a|loud,trouble|Gossip+Taxi driver,Politician+Taxi driver,Roadworks+Pensioner,Headline+Neighbour,Modern art+Pensioner,Taxi driver+Modern art,Headline+Pensioner,Small talk+Beer,Gossip+Pensioner|Free of charge. Take one and leave the rest for others.|an orange megaphone made out of a rolled up newspaper
 Rush hour|c_day|#e08a2e|#3f4a5a|loud,travel,scary|Commuter+Commuter,Crowd+Commuter,Crowd+Underground,Commuter+Underground,Commuter+Monday,Tram+Commuter,Commuter+Bus,Crowd+Crowd,Engine+Commuter,Crowd+Engine,Crowd+Traffic light,Commuter+Timetable|Twice a day, in both directions. Let people off before you get on.|a round station clock with a squash of hats and briefcases under it
 Nightclub|c_house|#3a2a6a|#3fd0c0|loud,scary,music|Bar+Dance,Crowd+Bar,Loudspeaker+Bar,Queue+Bar,Neon sign+Dance,Queue+Neon sign,Crowd+Neon sign,Concert+Bar|No entry in those shoes.|a dark purple doorway with a velvet rope and turquoise light beams inside
-Suit|c_home|#3f4a5f|#c43a2f|warm,shiny|Laundry+Office,Laundry+Banker,Laundry+Politician,Commuter+Laundry,Boss+Laundry|Grey wool, lined. Spare buttons are in the inside pocket.|a dark blue suit jacket with a red tie on a wooden hanger
+Suit|c_home|#3f4a5f|#c43a2f|warm,shiny|Laundry+Office,Laundry+Banker,Laundry+Politician,Commuter+Laundry,Boss+Laundry|Blue wool, lined. Spare buttons are in the inside pocket.|a dark blue suit jacket with a red tie on a wooden hanger
 Celebrity|c_folk|#e0b03a|#22262b|pretty,shiny,loud|Crowd+Camera,Headline+Film,Camera+Nightclub,Headline+Photo|Signs on the back of anything flat, but asks to be photographed from the left only.|a man in a gold jacket, huge dark glasses and an enormous hat
 Politician|c_folk|#3f5fa0|#e8e2d0|loud,trouble,official|Scandal+Suit,Promise+Suit,Promise+Promise,Lie+Promise,Suit+Town hall|Shakes hands, opens bridges and speaks at length. Put any questions in writing.|a man in a blue suit with a rosette, waving, with a very wide smile
 Park|c_street|#4f9f4f|#8a5a34|pretty,heal,sleep|Dandelion+Dandelion,Square+Potted plant,Square+Bench,Dandelion+Bench,Dandelion+Fountain,Square+Dandelion,Dandelion+Street,Square+Square|Grass, trees and a pond, open until dark.|a round green lawn with one tree and a curved path
@@ -215,7 +223,7 @@ Dance|c_show|#c43a4a|#f4d35a|loud,pretty,heal|Jazz+Couple,Couple+Old record,Conc
 Ambulance|c_ride|#f6f6f2|#e0392f|heal,loud,travel|Doctor+Engine,Engine+Hospital,Accident+Engine,Doctor+Moped|Pull over to the side and let it through, even when you have right of way.|a white ambulance with a red stripe and a blue lamp on the roof
 Post office|c_house|#d8382b|#f0c23a|official,write|Queue+Stamp,Corner shop+Stamp,Stamp+Moving box,Stamp+Office|Parcels kept for a week, for people who were at home when the note said they were out.|a red letter box with a yellow horn emblem in front of a small counter window
 Rat|c_street|#7a6f69|#e0b0a0|scary,pet,trouble|Rubbish+Rubbish,Rubbish+Underground,Dark alley+Rubbish,Rubbish+Tunnel,Street+Rubbish,Dark alley+Crumbs|Brown, long tail. Keep the lid on the bin.|a grey-brown rat sitting up with a slice of cheese in its paws
-Radio|c_plug|#b0573a|#f1e3c4|loud,pet,sleep|Electricity+Jazz,Car+Jazz,Jazz+Taxi,Jazz+Wire,Headline+Loudspeaker|Turn the knob until it hisses. According to the old ones, this is how it used to begin.|a small red table radio with a round cream dial and one antenna
+Radio|c_plug|#b0573a|#f1e3c4|loud,music,pet,sleep|Electricity+Jazz,Car+Jazz,Jazz+Taxi,Jazz+Wire,Headline+Loudspeaker|Turn the knob until it hisses. According to the old ones, this is how it used to begin.|a small red table radio with a round cream dial and one antenna
 Skyscraper|c_house|#5f8fb8|#c9dbe6|scary,shiny|Lift+Office,Lift+Tower block,Tower block+Tower block|Goes up for longer than the ladder does.|a tall slim blue glass tower with a spire and a small cloud at the top
 Television|c_plug|#5a4636|#7fc4e0|light,loud,sleep|Electricity+Film,Electricity+Cinema,Cinema+Sofa,Flat+Cinema,Film+Sofa,Camera+Radio,Sofa+Sofa,Cinema+Wire|For indoor use. There is snow on all of the channels so far.|a small old wooden television with a rounded blue screen and two antennas
 Takeaway|c_food|#f1ead6|#c43a2f|eat,warm|Telephone+Flat,Telephone+Sofa,Telephone+Restaurant,Kebab pizza+Telephone,Flat+Kebab pizza,Moped+Kebab pizza,Moped+Restaurant,Doorbell+Kebab pizza|Delivered hot in a paper bag, with forks for as many people as you look like.|a white folded food carton with a wire handle and two chopsticks
@@ -248,7 +256,7 @@ Sick day|c_day|#d8b04a|#f4efe2|sleep,excuse,heal|Telephone+Monday,Monday+Doctor,
 Loophole|c_office|#c9b98f|#7fd0c0|official,excuse||Between a pair of commas in section 14, until somebody reads it again.|a stiff legal document with a round hole in it and a tiny man climbing through
 Rubbish truck|c_ride|#4f8f3f|#f28a22|clean,loud|Car+Rubbish,Bus+Rubbish,Rubbish+Monday,Engine+Rubbish|Comes before anyone is up. Put the bins out before you go to bed.|a green rubbish truck with an open back and an orange lamp
 Remote control|c_home|#2b2f33|#c43a2f|trouble,sleep|Television+Sofa,Argument+Television,Manual+Television|Point it at the set and press hard. Usually found down the side of the sofa.|a black remote control with colourful buttons and tape over the battery lid
-Sofa|c_home|#b0573a|#7a3f2a|sleep,warm|Flat+Television,Flat+Couple,Couple+Television|Brown, with room for one lying down.|a plump rust red three-seat sofa with a dent in one cushion
+Sofa|c_home|#b0573a|#7a3f2a|sleep,warm|Flat+Television,Flat+Couple,Couple+Television|Red, with room for one lying down.|a plump rust red three-seat sofa with a dent in one cushion
 Hospital|c_house|#f1f4f5|#d8382b|heal,scary|Doctor+Doctor,Accident+Ambulance,Accident+Doctor,Accident+Waiting room,Ambulance+Waiting room|Blue line on the floor for the doctor, red line for the car park.|a white building with a red cross on the front and many windows
 Prison|c_house|#7a7f85|#3a3f45|shelter,scary,sleep|Burglar+Police officer,Police officer+Getaway car,Police officer+Bank robbery|Single room, central, with a view of the yard. Meals are served at fixed hours.|a square grey building with one barred window and two hands holding the bars
 Laundered money|c_money|#8fd0b0|#7fb0d8|clean,money|Money+Washing machine,Bribe+Washing machine,Banker+Washing machine|Wash at a low heat and iron it while it's still damp.|three green banknotes hanging from a washing line with wooden pegs, dripping
@@ -261,7 +269,7 @@ Committee|c_office|#7a6a55|#c9b98f|official,sleep|Form+Meeting,Paperwork+Meeting
 Bench|c_street|#3f7f4a|#a9703f|sleep|Park+Sofa,Square+Sofa,Bus stop+Sofa,Park+Pensioner,Park+Couple|Iron legs and three planks. The brass plate is polished every May.|a green wooden park bench with cast iron legs
 Old magazine|c_home|#e08a5a|#7fae9a|write,sleep|Headline+Waiting room|Some pages missing and the crossword filled in, with ink.|a worn curled magazine with a faded lady in a sun hat on the cover
 Waiting room|c_house|#a8c0b0|#d8b98a|sleep,scary|Queue+Sofa,Queue+Bench,Queue+Doctor,Queue+Old magazine,Queue+Hospital|Take a chair and a magazine. Your name will be called, though not for some time.|a row of three pale green chairs with a small table and a fish tank
-Door|c_home|#3f7a5a|#d9a52e|shelter,build|Flat+Stairwell,Stairwell+Landlord,Flat+Post office,Flat+Street|Oak, painted brown. The handle turns to the left.|a green flat door with a brass letter slot and a peephole
+Door|c_home|#3f7a5a|#d9a52e|shelter,build|Flat+Stairwell,Stairwell+Landlord,Flat+Post office,Flat+Street|Oak, painted green. The handle turns to the left.|a green flat door with a brass letter slot and a peephole
 Weekend|c_day|#ffc83a|#4fa3d0|sleep,heal|Deadline+Beer,Deadline+Sofa,Monday+Loophole|Rest on the first day. The second goes to the ironing.|a sun and a coffee cup side by side on a folded checked blanket
 Engaged|c_talk|#c9252d|#1d2430|excuse,trouble|Telephone+Telephone,Telephone+Small talk,Telephone+Rush hour,Gossip+Switchboard|Short tones. Hang up and try again in a little while.|two black telephone receivers knotted together by their own curly cords
 Refund|c_money|#4fa06a|#f4efe2|money,official|Insurance+Loophole,Invoice+Loophole,Fine+Loophole,Complaint+Loophole,Electricity bill+Loophole|Full amount, on presentation of the receipt.|a hand coming out of a counter window holding a banknote, reluctantly, with two fingers
@@ -282,7 +290,7 @@ Doctor|c_folk|#f1f4f5|#4fa3a0|heal,scary|Student+Hospital,Student+Ambulance,Sick
 Flat-pack shelf|c_home|#dcc08a|#a9834f|build|Moving box+Allen key,Drill+Moving box,Flat+Allen key,Supermarket+Allen key,Flat+Manual,Manual+Moving box,Manual+Supermarket|Put it together as in figures 1 to 9 and screw it to the wall before you load it.|a crooked pale wooden bookshelf with one plank upside down
 Basement|c_house|#4a4f57|#8a6a4a|shelter,sleep|Stairwell+Stairwell,Stairwell+Town hall,Stairwell+Tunnel,Rat+Stairwell|Deep, dry and quiet, with no reception.|a short flight of stone steps going down to a heavy grey door with a small dark window
 Allen key|c_home|#aab2b9|#6f7a85|build,shiny|Flat-pack shelf+Flat-pack shelf|Six-sided and bent at one end. Keep it, as there will be more shelves.|a small bent steel six-sided key shaped like a corner
-Free lunch|c_food|#e0b878|#4fa06a|eat|Restaurant+Loophole,Sandwich+Loophole,Takeaway+Loophole,Hot dog+Loophole,Loophole+Kebab pizza|Soup, bread and a talk about pensions.|a golden tray with a sandwich, an apple and a slip of paper torn in half
+Free lunch|c_food|#e0b878|#4fa06a|eat|Restaurant+Loophole,Sandwich+Loophole,Takeaway+Loophole,Hot dog+Loophole,Loophole+Kebab pizza|Sandwich, apple and a talk about pensions.|a golden tray with a sandwich, an apple and a slip of paper torn in half
 Moped|c_ride|#2f8f8a|#d9a02e|travel,loud,trouble|Bicycle+Engine,Engine+Student,Engine+Takeaway|One seat, and a box behind it for deliveries. A helmet has to be worn.|a small teal moped with a round headlamp and a cloud of blue smoke behind it
 Lawnmower|c_ride|#3a8f4a|#c9252d|loud,clean,build|Engine+Park,Engine+Neighbour,Dandelion+Engine|Keep your feet well back and pick up the stones first.|a green lawnmower with a red motor and a spray of cut grass
 Timetable|c_office|#f3efe4|#3f6fb0|write,travel,official||Written by two men in one night. The times in it are the times it comes.|a tall white board on a blue pole covered in neat rows of small dots, a clock without numbers on top
@@ -301,7 +309,7 @@ Free parking|c_street|#2f6fd0|#ffd45a|shiny,travel,pretty|Parking space+Miracle,
 The plot|lost|#4a4f5a|#c9ccd2|sleep,scary||The man in the coat, from the beginning.|a silver film reel with the black film strip pulled out and tangled into a big knot
 Somebody's patience|lost|#f2c14e|#8a5a34|heal,sleep||Worn so thin that you can see your hand through it.|a yellow rubber band stretched very long and thin between two wooden pegs, about to snap
 The thirteenth floor|lost|#9aa5b1|#ffd76a|shelter,scary||Between twelve and fourteen. The tenants came out when they heard the lift stop.|one single storey of a grey tower block, cut out like a slice of cake, all its small windows lit yellow
-The right exit|lost|#1f6fb5|#f7f9fb|travel||Third on the left, signposted.|a round blue road sign on a post with one white arrow bending off to the side
+The right exit|lost|#1f6fb5|#f7f9fb|travel||Third on the right, signposted.|a round blue road sign on a post with one white arrow bending off to the side
 The third thing|lost|#d9a84a|#2b2b30|light||It was batteries.|a brown paper shopping bag with two small copper and black batteries sticking out at the top
 A whole afternoon|lost|#ffc928|#8fb0c4|warm,pretty||Dry, sunny and unused, from the middle of May.|a big golden sun trapped behind a lowered pale blue window blind, shining out between the slats
 The deposit|lost|#4f9a5a|#cfe6c8|money||Full amount, less the filling of one small hole.|a thick bundle of green banknotes with one small round hole drilled straight through the middle
@@ -315,11 +323,11 @@ That man's name|lost|#f7f9fb|#c9252d|write||Espen, as you'd have known if you ha
 A sense of humour|lost|#e0302a|#1f2f5f|heal||Very dry after so long in a drawer.|a round red clown nose sitting on the front of a flat navy uniform cap
 The short cut|lost|#8f4a34|#ffd76a|travel||Four minutes faster than the square if you mind the bins.|a narrow dark gap between two tall brick walls with warm yellow light at the far end and one round dustbin
 The meaning of life|lost|#fbf7ec|#8a5a34|write||One napkin, legible down to the word therefore and brown from there.|a folded white paper napkin with faint blue scribbles and one big brown ring from a cup across the middle
-An honest day's work|lost|#8a6a4a|#f2b233|build||Used once, on a Monday. The helmet is included.|a spade with a muddy blade standing upright, a pair of worn yellow work gloves hanging over its handle
+An honest day's work|lost|#8a6a4a|#f2b233|build||Used once, on a Monday. The yellow gloves are included.|a spade with a muddy blade standing upright, a pair of worn yellow work gloves hanging over its handle
 The second shoe|lost|#7a4a2c|#3a2418|loud||Brown, a man's, with a heavy heel.|one big heavy brown leather shoe falling heel first, with two short lines in the air above it
 The urgent message|lost|#f3e6c0|#8a93a0|write||Extremely urgent, with breadcrumbs in the fold.|a tiny rolled up paper tied with red string to an orange pigeon leg with a little grey feather at the top
 The punchline|lost|#9a5f34|#f7f9fb|loud,heal||Is funnier when he tells it and does the horse.|the head of a laughing brown horse with big teeth and a white napkin tied round its neck
-The school bag|lost|#d23c2e|#f2c14e|write||Blue, one strap gone. The homework in it is done and was due three years ago.|a small red school bag with brown straps and a spotted old banana sticking out of the pocket
+The school bag|lost|#d23c2e|#f2c14e|write||Red, with both straps. The homework in it is done and was due three years ago.|a small red school bag with brown straps and a spotted old banana sticking out of the pocket
 The true story|lost|#efe6cf|#2b2f38|write,trouble||Handle with care. It's all true and there are names in it.|a thick bundle of yellowed pages tied with string, almost hidden under a very large black hat
 The boiler room key|lost|#6f7780|#f28c1a|warm||The only key on the ring without a label.|one old dark iron key with a round head, its teeth glowing orange as if it were hot
 The blue note|lost|#1e4aa8|#7fb2ea|music,pretty||Hard to find because it lies in between the keys.|one shiny cobalt blue music note with its stem bent over like a tired flower
@@ -499,13 +507,24 @@ The goodbye|lost|#f7f9fb|#9fb4c8|travel||It would have taken less than five minu
   },
 
   RARE: {
-    p: 'inspector', from: 25, every: 22, pays: 90, any: ['Permit', 'Form', 'Stamp', 'Paperwork', 'Contract', 'Insurance', 'Invoice', 'Loophole'],
+    p: 'inspector', from: 25, every: 22, pays: 90, any: ['Permit', 'Form', 'Stamp', 'Paperwork', 'Contract', 'Insurance', 'Invoice', 'Loophole', 'Electricity bill', 'Minutes', 'Small print'],
     text: [
       'It has been noted that this building wasn\'t in the street on Tuesday. Might I be shown a paper about that?',
       'There\'s another shop in this street with the same sign over the door as yours. Papers, please.',
       'The people in here have been counted twice, with a different result each time. Could I see their papers, please?',
       'The line on my form for whoever stands behind the counter is still empty. Would there be any papers?',
-      'I was here last week as well and you didn\'t look up. This time I\'d like to see some documents.'
+      'I was here last week as well and you didn\'t look up. This time I\'d like to see some documents.',
+      'What have you got in the way of papers for the bell over your door?',
+      'I\'ve got this address down as a bus stop and I\'d need to see it in writing if that\'s wrong.',
+      'We\'ve had a letter praising this shop and I\'ve been sent to look into it. May I see a document?',
+      'Is there a paper that lets your awning hang out over the council\'s pavement?',
+      'Don\'t get up. I only need something with a number at the top and a line at the bottom.',
+      'Might I see something that\'s been signed?',
+      'Any paper will do as long as there\'s a stamp on it.',
+      'I\'m looking for the paper that says your chimney may smoke.',
+      'I\'ve been told that you sell things here but I haven\'t seen it on paper.',
+      'This shop came by water, according to the neighbours. There must be a document about that.',
+      'Your doorstep isn\'t on the drawing. What do you have that says it\'s there?'
     ],
     yes: ['This is in order, which I don\'t get to say very often.', 'It\'s correct on every single line, and I\'ll have to go home and think about that.', 'Good. I\'ll put you down as existing.', 'Thank you. I\'ll be reading this again tonight with a biscuit.'],
     no: ['I can\'t file that.', 'I\'ve turned it over and there\'s no stamp on the back either.', 'We\'ll say I haven\'t been shown that.', 'It\'s very nice. I can\'t find any section numbers on it.'],
@@ -709,6 +728,7 @@ Light bulb+Traffic jam,Manual+Television,Loudspeaker+Politician,Loudspeaker+Neig
     no: ['{X}? I\'m sorry, but that isn\'t what I\'ve been queuing for.', 'I\'m not getting on the tram with the {x}!', '{X}? Is there anybody else here I could speak to?', 'I\'ve nowhere to put the {x} and it isn\'t what I asked for.', '{X}? I get quite enough of that at home without paying for it.', 'They tried to give me the {x} at the council too.', 'My parking\'s running out and you want to talk to me about the {x}?', 'Do I look like a person who goes home with the {x}?', 'If it\'s all right with you I\'ll put the {x} back down here.', 'You looked so sure of yourself that I nearly said yes.', '{X}? Then I might as well go back to the post office and ask them again.', 'When I pointed just now it wasn\'t at the {x}.'],
     ok: ['That\'ll do nicely, I\'ve even brought my own bag.', 'That\'s the one. Is it heavy?', 'No receipt, thanks.', 'Yes, I\'ll have that one, thank you very much.', '{X}! I\'ve asked for that at every counter in this street.', '{X}! Next door have had that for years without telling us where they got it.', 'That\'s just what\'s been missing in our hall.', '{X}, thank you. I very nearly gave up and went straight home.', 'Good. I\'d better get it home before it rains.', 'That saves me writing to the council about it.', 'You\'re the first one who hasn\'t asked me what it\'s for.', 'I like it here. Don\'t tell too many people about it or they\'ll put your rent up.'],
     first: ['I didn\'t know you could just buy the {x}. Take double, before I have to fill something in.', '{X}! Let me have it for double, I\'d like to be the first on our stairs.', '{X}? I\'d have paid double for that anywhere else, so I\'d better do it here as well.', 'We\'ll all have the {x} by next month. I\'ll pay double to be the first.', '{X}! They told me it couldn\'t be had this side of the harbour. I\'ll pay double for it.', '{X}! Whatever it says on the ticket, I\'ll give you double.'],
+    plain: ['I\'d get the {x} for nothing at work if I was allowed to carry it home. Let me give you double for it.', 'Here\'s double for the {x}, which I go past every single day without giving it a thought.', 'I\'d sooner pay you double for the {x} than fill in the form to get it from the council.', '{X}! I hadn\'t expected to find that on a counter. You\'d better have double for it.'], // the four that were here from the beginning
     love: ['{X}! That\'s going where they can see it from the tram.', '{X}! I\'ll be walking home the long way round with that on my arm.', 'Nothing as nice as this ever gets as far as our street. Here, you can have the whole purse!', '{X}! Take all I\'ve got, I can walk to work until I\'m paid.', 'No, please don\'t wrap it up. I want to hold it in my hands all the way home.', '{X}! Wait till I tell my sister!'],
     hate: ['{X}. I moved right across town to get away from that. You\'re not having more than half for it.', 'Half, and if anybody asks I found it at the bus stop!', '{X}. You can have half if you put it in a bag they can\'t see through.', 'I only pay half for things I have to hide when people come round.', 'It\'ll do the job, I suppose. I\'ll give you half and sit in another room while it\'s working.', 'So it\'s come to the {x}, has it? I\'m not giving you more than half for that.'],
     bye: ['I\'d rather wait for that shop across the street to open!', 'I gave up my seat on the tram to come in here, and I\'d only just got it.', 'They\'re quicker than this at the town hall!', 'If I\'d applied for it I\'d have been turned down by now.', 'Never mind, I\'ve got to get to work.', 'You\'ll be hearing from me in writing.', 'It\'d be less trouble just to move house.', 'I\'m going outside for a bit of air. Shout if you find something.'],
@@ -1046,7 +1066,7 @@ UNLOCK: [
   ['Allen key', 'So that\'s what it\'s for! The key and the hole in the lid have the same number of sides.'],
   ['', 'You turn the key as far as it goes, and then you can feel the lid being pushed from the other side.', { low: 60 }],
   ['', 'The air\'s warm and smells of wet umbrellas, small change and the insides of pockets. A long way off you can hear humming, the sort people do in lifts.'],
-  ['', 'You count twelve steps on the way down. You\'ve counted them before, under another floor.', { hold: 1500 }]
+  ['', 'There are twelve steps down, and you don\'t have to feel for a single one of them in the dark.', { hold: 1500 }]
 ],
 HATCH: [
   [S => S.low.open, ['The queue down there ends at the bottom step.', 'You leave the lid ajar so as not to be rude.']],
@@ -1206,12 +1226,12 @@ LINES: {
 
   // Somebody asks for just the thing that brings the lights nearer
   ERRANDS: [
-    { p: 'fru_lie', want: 'Socket', when: S => S.sales > 5, pays: 40, text: 'Do you have another small face I can ask? The one in my wall, by the floor, doesn\'t say a thing when I put the plug in.', yes: 'That\'s him. What do you suppose he\'s waiting for?', news: 'She says good morning to the face in her wall now.' },
-    { p: 'milo', want: 'Magnet', when: S => S.sales > 8, pays: 60, text: 'I\'ve got a plan with spoons and I need one of those things on the refrigerator that hold on without hands.', yes: 'It\'s taken my keys. This is going to be good.', news: 'His mother\'s asked for her spoons back.' },
-    { p: 'bosse', want: 'Copper', when: S => S.sales > 11, pays: 60, text: 'How much red, soft stuff have you got? Page twelve wants it by the metre, out of machines I\'m only allowed to dust.', yes: 'Is that what they\'ve got inside? I always thought it was hay.', news: 'He\'s taken the backs off the machines so that he can dust them on the inside.' },
-    { p: 'osman', want: 'Wire', when: S => S.got.Electricity, pays: 90, text: 'What would I carry it home in? I can see from the taxi that it shines at your place, but not in my kitchen.', yes: 'And it runs through there without dripping?', news: 'He\'s looked into both ends of the wire and says it\'s empty.' },
-    { p: 'tariq', want: 'Petrol', when: S => S.got.Electricity && S.got.Car, pays: 110, text: 'Can you find out what\'s left at the bottom of the van\'s tank? It\'s had my eyebrows.', yes: 'Have you eaten? This goes nowhere near the grill, then.', news: 'He\'s moved the grill to the other end of the van.' },
-    { p: 'berit', want: 'Switchboard', when: S => S.got.Telephone, pays: 130, text: 'They have to be kept apart, all those telephones on one wire. I picked up mine and a man asked for fish.', yes: 'One at a time, then. I\'ll let them know.', news: 'She\'s written out queue tickets for the telephone, a set for each household.' }
+    { p: 'fru_lie', want: 'Socket', when: S => S.sales > 5, pays: 40, text: 'Do you have another small face I can ask? The one in my wall, by the floor, doesn\'t say a thing when I put the plug in.', more: ['Is there a small face for the wall that does answer when you put the plug in it?', 'The face by my skirting board must be deaf. What have you got with two small holes for a plug?'], yes: 'That\'s him. What do you suppose he\'s waiting for?', news: 'She says good morning to the face in her wall now.' },
+    { p: 'milo', want: 'Magnet', when: S => S.sales > 8, pays: 60, text: 'I\'ve got a plan with spoons and I need one of those things on the refrigerator that hold on without hands.', more: ['What do they call that thing on the refrigerator that holds the shopping list up?', 'String\'s no good for the spoon plan. I need the thing that metal jumps on to all by itself.'], yes: 'It\'s taken my keys. This is going to be good.', news: 'His mother\'s asked for her spoons back.' },
+    { p: 'bosse', want: 'Copper', when: S => S.sales > 11, pays: 60, text: 'How much red, soft stuff have you got? Page twelve wants it by the metre, out of machines I\'m only allowed to dust.', more: ['I can\'t get on with page twelve until I\'ve got some of that red metal you can bend with your fingers.', 'I\'m not allowed to unwind what\'s inside the machines, so I\'ll have to buy it. It\'s a soft red metal and comes in metres.'], yes: 'Is that what they\'ve got inside? I always thought it was hay.', news: 'He\'s taken the backs off the machines so that he can dust them on the inside.' },
+    { p: 'osman', want: 'Wire', when: S => S.got.Electricity, pays: 90, text: 'What would I carry it home in? I can see from the taxi that it shines at your place, but not in my kitchen.', more: ['I tried to carry some light home in a bucket with a lid on. What does it run in, between one house and the next?', 'I\'d need something long that the light could follow me home in.'], yes: 'And it runs through there without dripping?', news: 'He\'s looked into both ends of the wire and says it\'s empty.' },
+    { p: 'tariq', want: 'Petrol', when: S => S.got.Electricity && S.got.Car, pays: 110, text: 'Can you find out what\'s left at the bottom of the van\'s tank? It\'s had my eyebrows.', more: ['There\'s still something in the tank of my van and it stinks! What is it, and can I grill next to it?', 'What is it they put in the tank of a van that takes your eyebrows off?'], yes: 'Have you eaten? This goes nowhere near the grill, then.', news: 'He\'s moved the grill to the other end of the van.' },
+    { p: 'berit', want: 'Switchboard', when: S => S.got.Telephone, pays: 130, text: 'They have to be kept apart, all those telephones on one wire. I picked up mine and a man asked for fish.', more: ['I rang the fire station and got a wedding. We need a board with a hole for every telephone and cords to put in them.', 'I want every telephone in the street to go through one place, where they can be let on in the right order.'], yes: 'One at a time, then. I\'ll let them know.', news: 'She\'s written out queue tickets for the telephone, a set for each household.' }
   ],
 
   // The wire. want: what they ask for. lit: when the light comes. bad: what came of what you gave them, by its tags, the last one for everything else: [the tag that mends it, the letter, how it ended]
@@ -1278,8 +1298,8 @@ LINES: {
   NOTTHEM: ['They talked about the weather until there wasn\'t any more of it.', 'That was the wrong one, and it took them a while to say so.', 'They didn\'t let on that they know each other from the lift.', 'It rang for a long time, and then a child said that they were all out.', 'It took them half an hour to hang up.'],
   WELL: 'You pull out the cord and the lamp goes dark. You\'re the only one who knows both ends of it.', QUIET: ['There aren\'t any lamps lit. If you put your ear to the holes you can hear the underground and a door that bangs.', 'It\'s quiet on the board just now.'],
   // the first time anybody rings from home
-  FIRSTCALL: ['The lamp says Home. It is for you.', 'You pick it up and say nothing, as you\'ve always done.', '"Hello?" says a voice. "Hello. Who is it?" Then it\'s quiet at both ends.', '"Ah," says Sundry. "There you are."', '"It\'s raining here," he says, "and the goose is well. I only wanted to hear if you were there."'],
-  LASTCALL: ['The lamp says Home. It is for you.', '"I have been thinking," says Sundry. "That meeting. I never went back. Did they get as far as item six?"', 'You say nothing.', '"Good," he says. He sounds like somebody who has put something heavy down. "Good. Then that is all right."', 'He has hung up before you can go on saying nothing.'],
+  FIRSTCALL: ['The lamp that says Home is lit, and there\'s only you to put it through to.', 'You pick it up and say nothing, as you\'ve always done.', '"Hello?" says a voice. "Who\'s that?" There\'s a clock ticking at the other end, and at your end there\'s nothing at all to hear.', '"Ah," says Sundry. "There you are."', '"It\'s raining here and the goose is well," he says. "I only wanted to hear if you were there."'],
+  LASTCALL: ['The lamp that says Home is lit, and it\'s very late.', '"I\'ve been thinking about that meeting," says Sundry. "I never went back, you know. Did they get as far as item six?"', 'You say nothing, and he listens to that for a while.', '"That\'s good to hear," he says, and he sounds like a man who\'s been told he can put down something heavy. "That\'s all right, then."', 'He\'s hung up before you\'ve had time to say nothing again.'],
 
   SELF: 'That\'s their own lamp, and they\'ve wished themselves a good evening.', TALKED: 'Between two people', HUNGUP: 'You hang up. The lamp goes out a little later than the others do.',
   MADEIT: 'It works', PAID: 'People pay to come and see it.', NOWIRE: 'It shines at your place, but it stops at the door. It needs something to run in.', FIRSTWIRE: 'The city begins right outside the door, and you\'ve got a wire.', DOOR: ['A light under a door', 'At the bottom of the cellar steps there\'s a lamp over a door now. You can hear a voice behind it, reading aloud.'], MORELEAVES: 'It stops in the middle of the table. The man with the hat has the rest.', CARRIED: 'It\'s been written down that there were no objections. You didn\'t make a sound.',
@@ -1326,7 +1346,7 @@ LINES: {
     { photo: 'earrings', cam: null, text: 'So they weren\'t earrings, then. The whole village has kept them in.', hold: 2400 }
   ],
   STONE: [
-    { photo: 'box', cam: [.33, .6, 2.6], cls: 'black', text: 'That night there\'s a light behind the counter. It\'s coming out of the crate, where one of the stones is shining and shaking against the others.', hold: 1700, low: 1 },
+    { cls: 'black', text: 'That night there\'s a light behind the counter. It\'s coming out of the crate, where one of the stones is shining and shaking against the others.', hold: 1700, low: 1 },
     { cls: 'black', big: 'Mum', text: 'There\'s writing on it in small square letters. Fourteen missed.', hold: 1900 },
     { cls: 'black', text: 'You hold your thumb on it, the way they do. It gets darker, and then it\'s a stone again.', hold: 1500 },
     { photo: 'poster', cam: [.56, .2, 3], text: 'It had been lying on a sheet of paper that covers the bottom of the crate. There\'s a knight on it, with a hot dog.', hold: 1600 },
@@ -1335,8 +1355,78 @@ LINES: {
 },
 { name: 'The city', short: 'City', to: 'the city', from: 'the city', FIRST: ['osman', 'light'],
   TOW: { from: 'home', need: 60, cost: 500, wants: 'Steam engine', say: 'It\'s a couple of days by rope. He says it smells of sausage there and that none of the lights are on.', not: 'He\'s tried it with oars and got as far as the end of the quay. He needs an engine, and reckons there\'s enough old iron for one out at the empty houses.' },
-  // what will do on the doorstep of the black shop: something dark, something white, something of your own
-  LEAVE: [['Coffee', 'Espresso', 'Cold coffee', 'Asphalt', 'Dark alley', 'Power cut', 'Rat', 'Flat battery', 'Old record', 'Pothole', 'Lost umbrella', 'Hangover', 'Monday', 'Blues', 'Suit', 'Getaway car'], ['Form', 'Paperwork', 'Laundry', 'Invoice', 'Contract', 'Washing machine', 'Paper jam', 'Permit', 'Laundrette', 'Laundered money', 'Small print'], ['Mud'], null],
+  // what will do on the doorstep of the black shop: anything that is not white, then something white, then something of your own
+  LEAVE: [{ not: PALE }, [...PALE, 'Laundered money'], ['Mud'], null],
   // where things stand on the land: pavement 92, road below 80, lawn 60 to 100 between 990 and 1170, canal below 70 from 1190
-  SHOPAT: [720, 40], PLOTS: [[800, 92, 54], [642, 92, 54], [852, 92, 54], [590, 92, 54], [904, 92, 54], [538, 92, 54], [956, 92, 54], [486, 92, 54], [434, 92, 54], [1206, 92, 54], [382, 92, 54], [1258, 92, 54], [330, 92, 54], [278, 92, 54]] }
+  SHOPAT: [720, 40], PLOTS: [[800, 92, 54], [642, 92, 54], [852, 92, 54], [590, 92, 54], [904, 92, 54], [538, 92, 54], [956, 92, 54], [486, 92, 54], [434, 92, 54], [1206, 92, 54], [382, 92, 54], [1258, 92, 54], [330, 92, 54], [278, 92, 54]],
+  /* The same rows as VIEW in view.js, with the extras named at awayHTML there. The pavement in front of the lawn is at 40, and the window hides what is below 16.
+     Some rows lean on another: the arms of the protest end behind the crowd, and the police officer has no legs, so he stands at the very edge of the window */
+  VIEW: [
+    ['Drizzle', 664, 176, 56, 'drift', 'It isn\'t much in the way of rain but it does get in at the collar.', { g: 'sky', more: [[312, 184, 42], [1156, 178, 58]] }],
+    ['Skyscraper', 348, 104, 124, '', 'If you get lost, just walk towards that one.', { g: 'far' }],
+    ['Town hall', 172, 102, 104, '', 'Take something to eat with you if you\'re going in there.', { g: 'far' }],
+    ['Tower block', 560, 104, 94, '', 'Take the stairs up there at six o\'clock and you\'ll know what all of them are having for dinner.', { g: 'far', more: [[454, 104, 82], [1086, 104, 90]] }],
+    ['Car park', 850, 104, 88, '', 'I had to wait until they\'d all gone home before I found mine up there.', { g: 'far' }],
+    ['Hospital', 1232, 100, 90, '', 'Use the side door if you\'re only visiting. They put you to bed if you come in at the front.', { g: 'far', pad: 14 }],
+    ['Motorway', 1380, 96, 120, '', 'That\'s the road out. I\'ve been meaning to see where it goes.', { g: 'far', pad: 20 }],
+
+    ['Neon sign', 280, 144, 34, 'glow', 'That thing turns my whole bedroom orange! I\'ve written to them about it.', { flat: 1 }],
+    ['Burglar', 1040, 129, 30, 'walk', 'He always goes home over the roofs so as not to wake people up.', { d: 60, t: 9 }],
+    ['Bank', 38, 90, 62, '', 'They\'re ever so friendly in there when it\'s you that\'s bringing the money.'],
+    ['Corner shop', 100, 90, 56, '', 'He doesn\'t mind if you feel the oranges first.'],
+    ['Café', 160, 90, 58, '', 'Buy one cup and you can sit there till they close.'],
+    ['Cinema', 222, 90, 64, '', 'Is that crisps I can hear? It must\'ve gone quiet in there.', { pad: 7 }],
+    ['Neighbour', 1078, 102, 34, '', 'Say good morning to him or he\'ll think something\'s happened.'],
+    ['Supermarket', 1314, 90, 64, '', 'The trolley they\'ve left outside is always the one with the wheel.', { pad: 8 }],
+    ['Nightclub', 1366, 90, 50, '', 'Stand still for a second. Can you feel it in the pavement?'],
+    ['Food truck', 1412, 86, 48, '', 'I asked about the big one on the roof but it isn\'t for sale.'],
+
+    ['Street lamp', 356, 84, 42, '', 'That\'s a good one to stand under when you\'re looking for your keys.', { more: [[564, 84, 42], [930, 84, 42], [1232, 84, 42]], off: 'There\'s a man who comes round at dusk to nod to that one.' }],
+    ['Traffic light', 146, 76, 40, '', 'It\'s gone red again. You could\'ve got over if you\'d run.', { off: 'You only have to stop if the man in the red hat\'s there. I think he\'s gone to lunch.' }],
+    ['Parking meter', 304, 84, 28, '', 'Have you got anything smaller? It spits these ones out.', { more: [[408, 84, 28]], off: 'Make sure you\'re back by four minutes past two. It\'s always four minutes past two on that one.' }],
+    ['Ticket machine', 878, 84, 28, '', 'Only press it once, or you\'ll be travelling as two adults.', { off: 'I put a coin in that one and I\'m still waiting for the ticket.' }],
+    ['Tourist', 268, 48, 32, '', 'I\'ve turned his map round for him twice already and he keeps turning it back.'],
+    ['Rubbish', 460, 84, 26, '', 'Don\'t put yours there as well, that\'s how it starts.', { more: [[512, 84, 22]] }],
+    ['Rat', 148, 28, 18, '', 'That\'s good cheese it\'s got, the kind with holes in.'],
+
+    ['Tram', 412, 64, 64, 'walk', 'Don\'t run for it. It\'s the same one that comes back the other way.', { left: 1, d: 510, t: 44, off: 'Go in and sit down for as long as you\'d have been travelling. That\'s what the others do.' }],
+    ['Bus', 484, 46, 58, 'walk', 'Sit anywhere you like except at the front, that seat\'s taken.', { d: -70, t: 22, pad: 29, off: 'He won\'t be going before he\'s had his sandwich.' }],
+    ['Taxi', 868, 47, 46, 'walk', 'I waved at him to stop and he waved back.', { left: 1, d: 80, t: 13, pad: 10, off: 'I took that one home the other day and I\'ve still got a bad back.' }],
+    ['Moped', 990, 22, 34, 'walk', 'There goes somebody\'s dinner! You can smell it from here.', { left: 1, d: 160, t: 9, pad: 9 }],
+    ['Debt', 40, 50, 42, 'walk', 'It was a lot smaller when he signed for it.', { left: 1, d: 70, t: 60, pad: 28 }],
+    ['Roundabout', 205, 20, 84, '', 'He\'s got right of way as long as he never comes out.', { pad: 19 }],
+    ['Accident', 306, 22, 58, '', 'Have you seen the drawings they\'ve done? It\'s the other one\'s fault in both of them.', { pad: 15 }],
+    ['Roadworks', 366, 36, 42, '', 'They can\'t have gone far without the spade.'],
+    ['Pothole', 416, 24, 34, '', 'They filled it in last spring with the same stuff that came out of it.', { flat: 1, pad: 10 }],
+    ['Traffic jam', 530, 22, 66, '', 'Ask the one at the front what it\'s all about. He\'s the only one who can see anything.', { pad: 16 }],
+    ['Square', 600, 18, 88, 'flat', 'Don\'t try to get across it on a market day.', { z: 205 }],
+    ['Fountain', 600, 30, 46, '', 'There\'s a boy who comes by and fishes all the coins out again.'],
+    ['Queue', 644, 38, 46, '', 'You\'d better get in behind them, even if it is your own shop.', { pad: 24 }],
+    ['Dandelion', 686, 22, 20, '', 'I don\'t know how many times they\'ve poured asphalt over that one.', { flat: 1, more: [[1112, 36, 16]] }],
+    ['Parade', 846, 18, 32, 'walk', 'I think the others turned off at the crossing and he hasn\'t looked round yet.', { d: -176, t: 40 }],
+    ['Protest', 816, 62, 40, '', 'Now that I\'ve read all the signs I think I\'m for it.'],
+    ['Crowd', 812, 34, 46, '', 'What are they all looking at? I stood in there for a good while and never found out.', { pad: 14 }],
+    ['Parking space', 880, 20, 62, '', 'You can stand there yourself for an hour if you\'ve paid. I\'ve looked it up.', { flat: 1, pad: 27 }],
+    ['Traffic warden', 922, 26, 34, '', 'He\'ll want to know how long you\'ve been standing there.'],
+    ['Strike', 952, 24, 34, '', 'They\'ll let you warm your hands as long as you don\'t offer to do any work.'],
+    ['Police officer', 464, -1, 46, '', 'I think he means us. We\'d better stay where we are for a bit.'],
+
+    ['Park', 1018, 84, 70, '', 'That\'s where we all go with our sandwiches when it\'s dry.', { more: [[1148, 88, 58]] }],
+    ['Forgotten statue', 1050, 72, 46, '', 'Whatever it is he\'s pointing at must\'ve been pulled down.'],
+    ['Blind date', 1079, 72, 32, '', 'They\'ve both been past to see if the other one was there.', { pad: 8 }],
+    ['Bench', 1130, 72, 34, '', 'Sit at this end, there\'s a nail in the other one.', { pad: 24 }],
+    ['Barbecue', 1167, 76, 28, '', 'You\'d better turn the one at the back. They\'ve all gone off to look for the mustard.'],
+    ['Pensioner', 1105, 56, 32, '', 'Sit down next to her if you\'ve got the time. It was a lovely funeral.'],
+    ['Pigeon', 1136, 57, 15, '', 'It\'ll have the rest of your roll if you put it down for a second.', { more: [[778, 141, 13], [1182, 139, 13]] }],
+    ['Bus stop', 1016, 40, 48, '', 'I sit in there sometimes when it\'s windy without wanting a bus at all.', { pad: 13 }],
+    ['Timetable', 984, 42, 42, '', 'That one\'s right! I\'ve stood here with a watch and checked.'],
+    ['Commuter', 1049, 40, 32, '', 'Leave him, he\'ll wake up when it\'s his stop.'],
+    ['Busker', 1078, 40, 34, '', 'He\'ll play what you ask for if you hum it to him first.'],
+    ['Artist', 1166, 40, 36, '', 'What colour would you say the canal was? He\'s been standing there asking people.'],
+
+    ['Burst pipe', 1316, 44, 46, '', 'You may as well fill your kettle while they\'re looking for the stopcock.', { flat: 1 }],
+    ['Bicycle', 1222, 44, 38, 'bob', 'That looks like my bicycle! I only left it for a minute.', { wet: 1, pad: 52 }],
+    ['Sofa', 1376, 32, 46, 'bob', 'I\'d have had that one if they\'d asked me first.', { wet: 1, pad: 46 }],
+    ['Suitcase', 1268, 28, 26, 'bob', 'I\'d have sent it back to him if he\'d only written his name on the label.', { wet: 1, pad: 30 }]
+  ] }
 ));

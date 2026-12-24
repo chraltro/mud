@@ -1,0 +1,644 @@
+Paint the 24 pictures in this list, in order, from number 1. Paint one picture at a time, each as an image of its own at the largest size you can make, and never put two of them into one image. When one is finished, go on with the next without asking me anything. If you have to stop, tell me only the number of the next one, and I will write "next". If I write a number, begin there.
+
+I have attached 8 pictures to look at:
+- icons: a sheet of 32 icons, for the style
+- figures-2: the second sheet of figures, with Soot, Salt and Dust
+- night-faces: a sheet of 32 heads, the 16 people of the night calm and the same 16 cross
+- violet-shop: the small old shop with the lilac awning, its door open and nobody there
+- closed-shop: our own closed shop with the blue shutters
+- black-shop: the black shop
+- white-shop: the white shop
+- figures-1: the first sheet of figures, with the brown mud person, the old shopkeeper and the dark blue hooded cloak
+Every picture in the list says which of them it has to match. Where it says "number" and a number, it means one that you have painted yourself further up in this conversation. Where a text speaks of something attached, it means what is named after "Look at".
+
+Style for all of them: old painted tin toys. Chunky, simple shapes in glossy enamel paint, flat strong colours, one small highlight at the upper left, slightly darker shading at the lower right, thin dark navy outlines (#14284f), simple round black eyes with a tiny white glint. Everything must look as if it came out of the same toy box as the pictures I have attached: same line weight, same light, same viewing angle.
+
+=== NUMBER 1 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Trawler: a stout blue and red fishing boat with a net hanging from a crane at the back
+2. Anglerfish: a dark brown round fish with huge teeth and a small glowing lamp on its forehead
+3. Seasickness: a round light green face with puffed cheeks leaning over a white railing
+4. Ice floe: a flat white and pale blue slab of ice floating in dark water
+5. Foghorn: a big red and brass horn on a small white tower with sound rings
+6. Pineapple: one golden pineapple with a green leafy crown
+7. Bad omen: a black bird sitting on an empty rocking chair on a ship's deck
+8. Packed lunch: a tin lunch box with two slices of brown bread with brown cheese and greaseproof paper
+Row 2:
+1. Parrot: a red parrot with blue and yellow wings sitting on a wooden perch
+2. Barrel: one brown wooden barrel with dark iron hoops
+3. Motorboat: a small white motorboat with a red stripe, nose up, foam behind
+4. Otter: a brown otter floating on its back with a mussel on its belly
+5. Fishwife: a stout woman with a headscarf and apron holding up a big fish and shouting
+6. Iceberg: a white iceberg with a small tip above the water and a huge blue lump below
+7. Lifebuoy: one orange and white ring lifebuoy with a rope around it
+8. Rescue: a hand in a yellow sleeve pulling another wet hand up over the edge of a boat
+Row 3:
+1. Fishing rod: a bent brown fishing rod with a line and a small red and white float
+2. Old boot: a wet brown leather boot hanging on a fish hook, dripping, with seaweed on it
+3. Blizzard: a swirl of white snow and grey wind around a half buried signpost
+4. Oilskins: an empty yellow raincoat and rain hat hanging on a peg
+5. Buoy: a red and white striped cone buoy with a bell on top, tilting in the water
+6. Diving helmet: a round copper diving helmet with a small round window and bolts
+7. One that got away: a snapped fishing line and a huge blue tail disappearing in the water
+8. Sail: one triangular cream sail full of wind on a short mast
+Row 4:
+1. Dinghy: a small round green rowing dinghy with a white rim
+2. Calculating machine: a big brass and grey machine of cogwheels and pulleys with a crank at the side and a small window with a paper strip coming out
+3. Bait: a shiny fish hook with half a shrimp on it
+4. Log line: a wooden reel of thin rope with knots in it at even distances and a small flat wooden board at the end
+5. Eider: a plump black and white duck with a pale green neck floating on water
+6. Walrus: a big brown walrus with two long white tusks and a thick moustache
+7. Fish story: two hands held very far apart with a tiny silver fish between them
+8. Concertina: a six-sided red and brass concertina, half open
+
+=== NUMBER 2 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Hammock: a striped green and cream hammock hanging between two posts with a round bulge in it
+2. Spyglass: a brass and leather spyglass pulled out to full length
+3. Customs officer: a stern man in a dark blue uniform and cap looking into a suitcase with a torch
+4. Lighthouse keeper: a thin old man in a dark blue jumper with a ring of keys and an oil can
+5. Oars: two crossed wooden oars with red blades
+6. Ship's cat: a grey striped cat with a white chest asleep in a coil of rope
+7. Word from land: a small paper speech bubble cut out of newspaper with a yellow glow round it and no letters
+8. Sailing boat: a small blue sailing boat with one white sail heeling over
+Row 2:
+1. Eiderdown: a thick puffy cream quilt with one small feather sticking out
+2. Narwhal: a grey-blue spotted small whale with one long twisted cream tusk
+3. Sailor: a young sailor in a blue and white striped shirt and round white cap
+4. Deck mop: a mop with a brown handle and grey stringy head in a tin bucket
+5. Rower: a sweating man with his back turned forward, pulling two oars in a narrow boat
+6. Draugen: a dark figure in yellow oilskins with seaweed for a face, rowing half a boat
+7. Headwind: a puffing grey cloud face blowing straight at a tiny rowing boat
+8. North Pole: a red and white striped pole with a gold ball on top standing in white snow
+Row 3:
+1. Rubber duck: one bright yellow rubber duck with an orange beak
+2. Sea serpent: a green sea serpent with three humps above the water and a small surprised head
+3. Cod liver oil: a brown medicine bottle with a yellow oil drop on a big spoon and a small fish beside it
+4. Ferry: a chunky white and green car ferry with an open bow
+5. Harpoon: a long wooden harpoon with a barbed iron tip and a coil of rope
+6. Tall ship: a big brown wooden ship with three masts full of cream sails
+7. Polar explorer: a man in a big brown fur hood with icicles in his beard, holding ski poles
+8. Captain: an old captain with a white beard, a dark blue cap and gold buttons
+Row 4:
+1. Whale song: a blue whale with its mouth slightly open and three soft round sound rings drifting away
+2. Lifeboat: a covered orange lifeboat with a white stripe and a rope along the side
+3. Cabin boy: a small boy in a far too big striped shirt, bare feet, saluting
+4. Ghost ship: a pale green see-through sailing ship with torn sails on a patch of mist
+5. Icebreaker: a heavy red ship with a white top pushing through cracked ice
+6. Tugboat: a small sturdy red tugboat with a black funnel and tyres along the side
+7. Buccaneer: a grinning man with a red headscarf, gold earring and a striped sash
+8. Shanty: three small sailors with open mouths pulling on the same rope in a row
+
+=== NUMBER 3 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Return ticket: a small stiff cream coloured ticket with one corner clipped and a red stripe
+2. Ship's biscuit: one round hard yellow-brown biscuit with holes and a bite mark that failed
+3. Ship's cook: a fat cook with a white hat, a wooden spoon and a tattoo on his arm
+4. Logbook: a thick dark blue book with a brass anchor on the cover and a wet corner
+5. Polar bear: a large white polar bear holding one paw in front of its black nose
+6. Compass: a round brass compass with a red and white needle, lid open
+7. Wooden leg: one turned wooden peg leg with a leather cup on top
+8. Jig: a sailor dancing with folded arms and one leg kicked high, sweat drops flying
+Row 2:
+1. Longing: a small lit window with a curtain and an empty chair turned towards the sea
+2. Sea chart: a rolled out cream chart with blue coastlines, a pair of brass dividers on it
+3. St Elmo's fire: the top of a dark wooden ship's mast with small cold blue flames at the tips
+4. Fiddler crab: an orange crab with one giant claw held like a violin under its chin
+5. Signal flag: a square flag in yellow and blue halves flying from a short stick
+6. Medal: a star-shaped gold medal on a blue and white ribbon
+7. Tattoo: a thick bare upper arm with a blue anchor and a red heart drawn on it
+8. Cutlass: a short wide curved sword with a brass hand guard
+Row 3:
+1. Siren: a woman with long dark green hair sitting on a rock, singing, with bird wings and a golden comb
+2. Grog: a dented tin mug with steaming brown drink and a slice of lime
+3. Swordfish: a blue fish with a very long pointed sword for a nose
+4. Sweetheart: a woman in a red dress and wind-blown brown hair waving a white handkerchief
+5. Lime: one bright green lime with a cut half showing its segments
+6. Scurvy: a yellowish smiling mouth with only three teeth left and one tooth falling
+7. Aquavit: a clear bottle of golden spirit with a sprig of dill and one tiny stemmed glass
+8. Long voyage: a wooden globe with a small ship on it and a dotted line going all the way round
+Row 4:
+1. Homecoming: an open house door with warm yellow light and a sea bag on the step, a brown dog jumping
+2. Figurehead: a carved wooden lady with a blue dress and yellow hair from the bow of a ship
+3. Emigrant: a man in a brown coat and cap sitting on a wooden trunk with a small bundle
+4. Farewell: a white handkerchief waving from a hand over the end of a wooden jetty
+5. Mutiny: a captain's blue hat being lifted off by three raised fists, one holding a spoon
+6. Equator: a small globe wearing a thick golden belt round the middle with a buckle
+7. Edge of the world: a flat disc of blue ocean with water pouring off the rim and a tiny ship turning round
+8. The horizon: a thin glowing golden line between blue sea and pale sky, held in two cupped hands
+
+=== NUMBER 4 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. The innocent shark: a small grey toy shark standing on its tail, fins folded, looking deeply hurt
+2. The best chip: one fat golden chip on a small wooden fork, a little bite out of the top
+3. Day twelve: a loose yellowed logbook page with a big round bite out of the side and three green sucker marks
+4. The plug: a big black rubber bath plug with a heavy rusty anchor chain
+5. The actual length: a very small silver fish lying at one end of a very long plain wooden ruler
+6. The last long summer: one small red child's sandal full of yellow sand, with a daisy stuck in it
+7. The line: a thin red thread wound round a small blue globe, the loose end hanging down
+8. The crew: five small pale blue see-through sailors in a row, each holding a soup spoon
+Row 2:
+1. The eighth sea: a small blue sea with one white wave and one tiny island, inside an enamel washing-up bowl
+2. A heart: a round red tin heart with a brass wind-up key in its side
+3. The pillowcase: a white pillowcase with blue stripes, hanging from a clothes line by two wooden pegs
+4. Good advice: a fat yellow tube of sun cream, quite full, with a small orange sun on it
+5. The other 29 999: a high heap of small yellow rubber ducks, all looking the same way
+6. Verse twenty-three: a rolled up sheet of yellowed paper with a red lobster claw sticking out of the end
+7. The fortieth herring: a silver herring standing on its tail, with a small red bundle on a stick over its shoulder
+8. The last match: one big wooden match with a round red head, standing upright, not lit
+Row 3:
+1. The X: two rough planks nailed together in a slanting cross, painted bright red, sand on them
+2. His dignity: a stiff white shirt collar with a black bow tie, dripping, standing upright on its own
+3. What she said: a white speech bubble with a small steaming plate of dinner in it, water dripping from its edge
+4. The key to room six: an old iron key chained to a shiny brass ball as big as an apple
+5. A pinch of nutmeg: a round brown nutmeg leaning on a tiny silver grater
+6. A reason to stay in: a pair of worn red checked slippers in front of a small black glowing stove
+7. His bearings: a thick shiny ring of steel balls, a ball bearing, with a red compass needle in the middle
+8. A good omen: one very long white feather standing upright, with a small golden sun shining on its tip
+Row 4:
+1. The name of a whale: an enormous blue dog collar with a brass tag in the shape of a whale
+2. The H in Mother: a blue and red tattoo heart with a ribbon across it, and a hole in the middle of the ribbon
+3. Thursday: a brass speaking trumpet with one small white calendar leaf fluttering out of the wide end
+4. Lesson two: one orange blown-up swimming armband with a silver whistle hanging from it
+5. A postscript: a torn strip of yellowed paper with a small drawing of a wooden chair on it
+6. The sixth minute: an old brass pocket watch, open, half covered in a crust of white salt crystals
+7. The other end: the loose end of a thick pale rope, quite clean, bound with blue thread, rising up like a snake
+8. A tear: one big clear blue drop inside a small glass bottle with a cork in it
+
+=== NUMBER 5 OF 24 ===
+Look at: icons, figures-2.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheets. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Every house stands by itself, seen from the front and a little from the left, with nothing round it: no ground, no fence, no tree, no smoke. The fourteen houses in row 2 and the first six places of row 3 are all the same height and as wide as they are high, with crooked roofs, round corners and one door each, and they differ in colour and in the one thing that is named. Never a cross on anything.
+Row 1:
+1. a car engine out of its car: a square block of grey metal with four silver cylinder heads on top, a red fan with a black belt at the front and two small puffs of smoke from a short bent pipe. No chimney, no boiler, no big wheel, nothing that belongs to a steam engine
+2. a black car seen from the side, the whole of it from bumper to bumper, both wheels showing, the door in the middle standing open and one green banknote in the air beside it. No speed lines
+3. a skyscraper: a very tall slim office block with straight sides and rows of blue glass windows all the way from the street to the flat top, one small white cloud across its upper third. No mast, no pod, no point
+4. a small red family car with rounded corners seen from the side, the whole car, two wheels, light blue windows. No ring and no circle round it
+5. one single storey of a grey block of flats, cut out like a slice of cake: one row of six windows lit in yellow, a flat bare slab under it and a flat bare slab over it. Nothing on top
+6. a thick round brass coin, worn, seen flat from the front, with a raised edge and a smaller raised ring in the middle and nothing else on it
+7. a wooden crate with its lid nailed on, seen straight from the front: light brown planks, darker corner boards, a rope round it and a round blob of red sealing wax where the rope crosses
+8. a thick coil of tarred rope lying round an iron mooring post
+Row 2:
+1. a boat house of a home: blue boards, a grey roof, an oar hung over the door
+2. a white plastered house with a red tiled roof and a wide brick chimney, a wooden baker's shovel leaning by the door
+3. a low green house with an orange roof, a very small red door, a swing hanging from the gable
+4. a narrow dark blue house with tall windows and a much too large golden balcony over the door
+5. a wine red house with a lilac roof, flowers in both windows and a small table with two glasses by the door
+6. a white house with a black roof, one round window with coloured glass and a small bell under the gable
+7. a violet house that leans to the right, ivy up one side and a lit window in the attic
+8. a low brown log house with grass on its roof and a goat lying up there
+Row 3:
+1. a neat white house with a pale green roof, a brass plate without letters beside the door and a basin under the window
+2. a grey stone house with a black iron roof, a wide open double door with an orange glow inside and a horseshoe over it
+3. a long dark timber house with a steep roof whose two beams meet at the gable and end in carved dragon heads, a round shield on the wall
+4. a dark green house with a white roof edge, lace curtains and a brass music stand to be seen in the window
+5. a dark grey house with every shutter closed and a pair of large white trainers on the doorstep
+6. an orange house patched with copper plates, a crooked pipe out through the wall and a weather vane made of a spoon
+7. the ruin of a small village house that has burnt: black beams, half a wall with an empty window, the chimney still standing, a few small orange embers. No smoke
+8. a village house that has just been built up again: fresh yellow planks that have not been painted yet, a blue roof, a small yellow flag on the ridge
+Row 4:
+1. the ruin of the narrow red brick city house after a fire: sooty brick front, empty black windows, no roof, two charred beams sticking up. No smoke
+2. the same narrow red brick city house, built up again: clean new brick, white window frames, a green copper roof and a small yellow flag on it
+3. the ruin of a red boat house on poles after a fire: black posts, a few charred boards, half a roof frame. No smoke
+4. the same red boat house on poles, built up again: fresh yellow planks, a red roof, a small yellow flag
+5. the ruin of a small crooked violet house after a fire: charred black frame, one empty window, a bent stove pipe. No smoke
+6. the same small crooked violet house, built up again: fresh boards, a dark blue roof, one lit window, a small yellow flag
+7. an old red barn with a grey roof and a small hatch under the gable that stands ajar, warm light inside
+8. a small empty wooden shelf with two boards, seen from the front
+
+=== NUMBER 6 OF 24 ===
+Look at: night-faces.
+Landscape 2:1. A sprite sheet of 8 separate pictures, 4 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 90 percent of it and never touching another cell. No text, no letters, no lines.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+They are the same people as on the attached sheet of faces, exactly the same faces, each of them lying on a big white pillow, seen from straight above, with the blanket up to the chin and the hair pressed flat. All mouths are straight, nobody smiles. Everybody but the boy has the eyes open and looks at the ceiling.
+Row 1:
+1. a woman of forty with brown skin and black hair in a net, a pale green nurse tunic, a small watch pinned upside down on her chest, dark rings under kind eyes
+2. a strong young man with a blond beard full of flour, a white shirt with rolled up sleeves, flour in the hair
+3. a man of fifty five with a coal black beard and a scar through one eyebrow, a dark red conductor cap with a brass wheel, a black coat with two rows of buttons, still with the cap on
+4. a tall gaunt man of sixty with a long chin and gentle eyes, a dark brown coat with earth on the shoulders, a small white snowdrop in the buttonhole
+Row 2:
+1. a pale teenager with a long black fringe over one eye, a black hoodie, a silver chain, with the eyes squeezed shut much too hard, as when somebody pretends to be asleep
+2. a thin man of forty with completely flat hair on one side and a crease from the pillow on his cheek, purple bags under his eyes, a grey uniform jacket with a pencil behind one ear, a sleep mask on his forehead
+3. a big soft man of fifty with a double chin, a dark blue uniform cap a little too large, a jacket with a shiny badge, holding the edge of the blanket with both hands
+4. the same pillow and the same blanket with nobody there, and a dent in the pillow
+
+=== NUMBER 7 OF 24 ===
+Look at: icons.
+Portrait 2:3, filling the whole picture edge to edge. The land seen from very high up at night, as if somebody had painted it from memory after seeing one photograph. Black sea, black land, a coastline one can just make out, and at the very top the round edge of the earth with a thin blue line. All of it is dark.
+Four small warm lights, each of them alone and far from the others: one inland in the lower left (20, 74), one by a river mouth in the middle (42, 52), one out in the open sea on the right (82, 64), one in the hills at the top (56, 24). The numbers are per cent from the left and from the top.
+By the coast, apart from the four, a small slanting field of the tiniest warm dots in straight rows on a hill (68, 50), together brighter than any of the four.
+Nothing else at all: no roads of light, no other towns, no clouds, no aircraft, no grid, no text and no letters.
+
+=== NUMBER 8 OF 24 ===
+Look at: violet-shop, night-faces, figures-2.
+Portrait 2:3, filling the whole picture edge to edge. An important, tender and slightly ghostly picture in a game. Night, moonlight, seen from inside a shop: along the very top edge one can just see the scallops of our own red and white awning.
+In the middle: the small old shop from the door picture with its open door, dusty lilac awning and blank white sign. Now the lamp over the counter is lit, and its warm light falls out over the doorstep in a cone, full of slowly dancing specks of dust.
+In that cone of light, on the doorstep, stands Dust, exactly as on the attached figure sheet: small, soft, grey lilac, blurry woolly edges, faint round eyes, a small smile, arms a little out as if it were dancing, half made of loose specks. One can almost see the counter through it.
+Outside in the dark, sitting very still on the ground in a half circle so as not to make a draught, are people from the attached sheet of faces: a little girl in star pyjamas, a shaggy blue grey monster with six small eyes under a blanket, a night watchman with his torch turned off, a pale ghost lady, a thin man in a grey uniform jacket with a pencil behind his ear, wide awake. All of them hold their breath and look at Dust. One of them holds his own nose so as not to sneeze.
+The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 9 OF 24 ===
+Look at: closed-shop, black-shop, white-shop, violet-shop, figures-1, figures-2.
+Portrait 2:3, filling the whole picture edge to edge. One of the last pictures of a game. A long stone quay in the evening, soft violet sky, everything calm. Next to each other along the quay, their lights reflected in the still water below, lie four small shops of exactly the same shape: the yellow one with the red and white awning, the black one with the black and charcoal awning, the white one with the white and pale grey awning, and the lilac dusty one, which is a little see-through. All four have the same blank white enamel sign with a cobalt blue rim, and all four are open and lit. A small red boat with a great many ropes lies in front of them. On the quay in front of each shop stands the one who minds it, small: the mud person from the attached figure sheet in yellow rubber boots, Soot, Salt under its umbrella, and Dust in the shelter of a barrel. They look at each other. None of them has moved yet. At the right end of the quay, a little apart, stands an empty dark navy hooded cloak with two glowing eyes looking down. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 10 OF 24 ===
+Look at: number 9, figures-1, figures-2.
+Portrait 2:3, filling the whole picture edge to edge. The warmest picture in the whole game. Night on a stone quay, small coloured paper lanterns on a line, four lit little shops in the background. In the middle a long table with a white cloth, seen slightly from above, with a big blue teapot, a cake with one candle and six cups.
+Round the table sit, exactly as on the attached figure sheets: at the far end the old shopkeeper Sundry with white moustache, round glasses and blue apron, laughing, his cap lying on the table. Beside him the empty dark navy hooded cloak with two happy curved glowing eyes, holding a cup very carefully. On the left the black Soot, with black hand prints all over the white cloth in front of it, delighted. On the right the white Salt, laughing so much that a small heap of salt has gathered under its chair. Next to it the soft grey lilac Dust, wrapped in a scarf against the draught. And nearest to us, seen from behind and a little from the side, the small brown mud person in yellow rubber boots, sitting on a chair, feet not reaching the ground.
+A white goose has its head in the cake. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 11 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Dark: a round dark blue blot of night with two small stars and a soft wobbly edge
+2. Silence: a grey stone garden statue of an old man holding one finger to his lips
+3. Lamplight: a brass table lamp with a green shade throwing a warm yellow cone of light
+4. Bed: a small wooden bed with a white pillow and a blue cover
+5. Pitch dark: a square black wooden box with its lid open and only blackness inside
+6. Creak: a brown wooden door hinge, rusty and bent, with three curved noise lines
+7. Shadow: a small blue tin man with a long dark shadow stretching away from his feet, much taller than him
+8. Child: a small child in blue striped pyjamas holding a corner of a blanket
+Row 2:
+1. Dead silence: a church bell wrapped tightly in grey cloth and tied with string
+2. Under the bed: the lower half of a wooden bed with a black gap beneath it and one lost slipper sticking out
+3. Good book: a thick green book lying open and face down like a small tent on a white pillow
+4. Sleep: a round sleeping face with a blue nightcap and closed eyes
+5. Fear of the dark: two wide white eyes peering over the edge of a dark blue blanket
+6. Woods: a dense clump of tall black-green fir trees with a narrow path leading in
+7. Held breath: a round face with puffed red cheeks and lips pressed tight
+8. Fairy lights: a looped green wire with small yellow, red and blue bulbs glowing
+Row 3:
+1. Night light: a small round glowing yellow lamp shaped like a mushroom house
+2. Heartbeat: a red tin heart with a wind-up key in its side
+3. Stairs: a short wooden staircase with a red runner and a round knob on the banister
+4. Deep sleep: a tiny bed at the bottom of a deep blue well, somebody asleep in it
+5. Once upon a time: an old brown book with a golden clasp, glowing stars and a tiny castle rising from the pages
+6. Dark figure: a tall black silhouette of a man in a hat, standing in an open doorway of pale light
+7. Monster: a round furry green monster with two horns, big yellow eyes and a worried mouth
+8. Torch: a red metal pocket torch with a wide yellow beam
+Row 4:
+1. Bedtime story: a red picture book lying open on a small blue cushion
+2. Just one more: a wobbly tower of nine picture books in red, blue and yellow with a tiny hand on top
+3. Insomnia: a man lying flat in bed with huge round open eyes, blanket up to his chin
+4. Nightmare: a white pillow with a purple thundercloud above it and two orange eyes in the cloud
+5. Bunk bed: a wooden bunk bed with a ladder and two blue blankets
+6. Extra step: a wooden staircase whose bottom step hangs loose in black air with a foot reaching for it
+7. Fridge: a rounded white old refrigerator with the door open and yellow light coming out
+8. Growl: a dark open muzzle with white teeth and three rumbling red noise lines
+
+=== NUMBER 12 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Ghost story: an open dark blue book with a small white ghost rising out of its pages
+2. Shadow puppet: two hands crossed at the thumbs casting a black bird shadow on a yellow circle
+3. Not tired: a child sitting upright in a tiny bed with arms crossed and heavy half-closed eyes
+4. Dust bunny: a fluffy grey ball of dust with two long ears of lint
+5. Rustle: a round green bush with leaves flying off it and one bent twig
+6. Snoring: a sleeping man's big red nose with a saw cutting through a log above it
+7. Eyes in the dark: a black round shape with three pairs of glowing yellow eyes of different sizes
+8. Nap: a man's face hidden under a folded grey newspaper that puffs upwards
+Row 2:
+1. Prowler: a tiptoeing burglar in a striped jersey and black mask, shoes in one hand
+2. Worry: a small grey pebble with a frowning face sitting heavily on a dented white pillow
+3. Loose floorboard: a row of brown floorboards with one plank sticking up and a bent nail
+4. Scream: a wide open red mouth with a wobbling tonsil and jagged yellow noise lines around it
+5. Starry sky: a tall rounded slice of dark blue sky full of small yellow stars over a black hill
+6. Whisper: a hand cupped beside a small mouth with a tiny blue curl of breath
+7. Ceiling stars: a dark blue bedroom ceiling corner with five pale green glowing plastic stars, one peeling off
+8. Wolf on the wall: a black wolf-shaped shadow with open jaws on a patch of flowered cream wallpaper
+Row 3:
+1. Cottage: a tiny crooked cottage with a mossy roof and smoke from the chimney between fir trees
+2. Midnight snack: a cold chicken leg and a wedge of cheese on a plate lit from one side
+3. Sigh: a small pale blue cloud of breath drifting out of an empty armchair
+4. Mouse: a small grey mouse with round ears holding a crumb
+5. Father: a father with a brown beard and round glasses in a checked blue nightshirt
+6. Gravestone: a grey rounded gravestone with green moss, a small carved bird and a crooked lean
+7. Pile of clothes: a messy heap of green, red and blue clothes on the floor with one sleeve sticking up
+8. End of the world: a small blue globe cracked in two with orange fire inside and a tiny library book on top
+Row 4:
+1. Armchair: a big worn green armchair with wooden feet and a deep dent in the seat
+2. Coat on a chair: a dark brown overcoat and hat hung over the back of a wooden chair, looking like shoulders
+3. UFO: a round silver flying saucer with green lights and a pale beam beneath
+4. Fairy: a tiny glowing fairy with green dress, moth-like wings and hands on her hips
+5. Footsteps: a line of four dark shoe prints walking across pale floorboards
+6. Ogre: a big green-brown ogre in a nightshirt holding one foot and hopping
+7. Lost child: a small child in a yellow coat between two huge dark tree trunks, holding a shoe
+8. Mother: a mother in a green dressing gown with messy brown hair and open arms
+
+=== NUMBER 13 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Sleeping beauty: a sleeping blonde lady on a stone bed with green thorny vines growing round it
+2. Sandman: a small old man in a blue cloak sprinkling golden sand from a sack
+3. Black dog: a huge shaggy black dog with glowing red eyes sitting very upright
+4. Teddy bear: a worn brown teddy bear with one button eye and a patched ear
+5. Glass of water: a clear glass of water with small air bubbles
+6. Man in the corner: a hunched dark man-shape with a hat sitting in a room corner, two faint pale eyes
+7. Little brother: a small grinning boy in red pyjamas hanging upside down from a top bunk
+8. Echo: a small tin man shouting into a round stone arch with three fading copies of his open mouth
+Row 2:
+1. Moth: a fat beige moth with feathery antennae and two dark spots on its wings
+2. Moonlight: a pale silver-blue beam falling on a wooden floor in the shape of a window
+3. Imaginary friend: an empty small red chair with a paper party hat floating above it
+4. Bodyguard: a brown teddy bear standing at attention with a wooden sword and a saucepan helmet
+5. Phantom: a see-through pale blue lady-shaped mist with hollow dark eyes and trailing hem
+6. Lit window: a single glowing yellow four-pane window in a dark blue wall
+7. Hole in the floor: a jagged black hole in brown floorboards with splintered edges
+8. Black cat: a sleek black cat with yellow eyes and an arched back
+Row 3:
+1. Sleepwalker: a man in a white nightshirt walking with his arms stretched out and eyes closed
+2. Big secret: a small violet box wrapped in too much string with a big padlock on it
+3. Sheep number 412: a woolly white sheep in mid-jump over a small wooden fence, looking bored
+4. Cellar: a grey stone cellar hatch open in a floor with steps leading down into black
+5. Grandfather: an old man with white whiskers and a brown cardigan holding a pipe
+6. Goodnight kiss: a child's forehead with one red lip mark on it, eyes closed and smiling
+7. Wardrobe: a big brown wooden wardrobe with two doors, one slightly open
+8. Spinning wheel: a wooden spinning wheel with a sharp golden spindle and cream thread
+Row 4:
+1. Cold breath: the back of a man's neck with raised hairs and a pale blue curl of air touching it
+2. Knock: a brown door with an iron door knocker shaped like a ring and three noise lines
+3. Blackout: an old oil lamp that has just been blown out, the wick still red, with a curl of smoke
+4. Empty chair: a plain wooden kitchen chair with a folded brown cardigan over its back, alone
+5. Howl: a small grey dog on a red kennel roof, nose straight up, mouth open, three curved noise lines
+6. Pillow: one plump white pillow with thin blue stripes and a dent in the middle
+7. Baby: a round baby in a pale blue sleepsuit with one curl and a wide open crying mouth
+8. Crumbs in bed: a scatter of golden bread crumbs and a crust on a white wrinkled sheet
+
+=== NUMBER 14 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Old house: a tall narrow grey wooden house, slightly crooked, with one lit window at the top
+2. Giant: a huge man with a red beard holding a tiny church between two fingers
+3. Wet bed: a mattress hanging over a washing line with a round pale blue patch on it
+4. Outer space: a wooden crate with its lid off, full of deep violet-blue space and tiny stars
+5. Face at the window: a pale round face with wide eyes pressed against a dark four-pane window
+6. Door ajar: a cream painted door standing slightly open with a strip of yellow light in the gap
+7. Rocking chair: a brown wooden rocking chair tipped backwards with a small cushion
+8. Clean sheets: a neat stack of folded white bed sheets tied with a blue ribbon
+Row 2:
+1. Magic lamp: a golden oil lamp with a curved spout and a curl of blue smoke
+2. Branch at the window: a bare crooked black branch scratching against a white-framed window
+3. Hoot: a round brown owl leaning out of a hole in a tree trunk, beak wide open, three curved noise lines
+4. Missing hour: a round white clock face with one clean slice missing like a cake
+5. Astronomer: a man in a long scarf and blue coat bent over a big brass telescope
+6. Family secret: a brown family portrait with one face carefully cut out of it
+7. Poltergeist: a pale blue ghost throwing a plate, a spoon and a teapot in all directions
+8. Good dog: a shaggy black dog lying on its back with its tongue out and paws in the air
+Row 3:
+1. Diary: a small blue book with a brass lock and a pencil on a string
+2. Word in the dust: a wooden shelf thick with grey dust and a wavy finger line drawn through it
+3. Pillow fight: two white pillows crashing together with feathers flying out
+4. Grandfather clock: a tall brown wooden standing clock with a round face and a brass pendulum
+5. White lady: a pale woman in a long white gown holding a candlestick, hair floating
+6. Coffin: a brown wooden coffin with brass handles, the lid slightly open
+7. Long fingers: a long thin bony dark hand with twig-like fingers reaching round a window frame
+8. Wardrobe monster: a violet furry monster peeking out between two wardrobe doors, wearing a yellow raincoat
+Row 4:
+1. Draught: a candlestick with its flame bent flat sideways by a pale blue curl of air
+2. Hill: a round green hill like a sleeping back with one small tree on top
+3. Seance: a small round table with a purple cloth, a candle, and four hands laid flat on it
+4. Cave: a grey rocky cave opening like a yawning mouth with a black inside
+5. Grave: a fresh mound of brown earth with a plain stone and one yellow flower
+6. Spell: a rolled parchment tied with violet ribbon, teal sparks escaping from its end
+7. Silent wish: a dandelion clock with small golden star seeds blowing off
+8. Falling star: a yellow star diving down with a long blue and white tail
+
+=== NUMBER 15 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Hall mirror: a tall gold-framed mirror showing a startled man in a nightshirt
+2. Toy chest: a red wooden toy chest with yellow stars and a ball and a tin soldier sticking out
+3. Planet: a striped orange and cream planet with a wide tilted ring
+4. Pyjamas: a pair of folded blue and white striped pyjamas with three buttons
+5. Warm milk: a blue enamel mug of steaming white milk
+6. Mist: three flat bands of white mist lying over a dark green meadow with two treetops poking out
+7. The other you: a gold mirror frame with a grey man inside who faces the wrong way
+8. Attic: a steep triangular attic room with wooden beams, one round window and a trunk
+Row 2:
+1. Matchbox: a small red matchbox half open with wooden matches, one of them burning
+2. Alarm clock: a red wind-up alarm clock with two bells, jumping with small legs
+3. Will-o'-the-wisp: a small floating blue-green flame with a sly face above dark water and reeds
+4. Keyhole: a brass keyhole plate on dark wood with a thin beam of yellow light coming out
+5. Tent: a small orange tent with an open flap and a light glowing inside
+6. Zombie: a green-skinned man in torn pyjamas stretching and yawning beside a gravestone
+7. Werewolf: a brown wolf-man in torn trousers and a tie howling with his head back
+8. Black hole: a black round hole with a glowing orange swirl of light bending into it
+Row 3:
+1. Eclipse: a black disc covering a pale moon with a thin copper-coloured ring of light
+2. Crone: a bent old woman in a green shawl with a long nose, one tooth and a crooked stick
+3. Lantern: a brass hand lantern with glass sides and a small yellow flame
+4. Eye at the keyhole: a brass keyhole plate with a big green human eye looking straight through the hole
+5. Grave candle: a red glass grave candle with a small golden lid and a flame inside
+6. Full moon: a big round pale cream moon with grey craters
+7. Midnight: a dark blue tower clock face with both golden hands pointing straight up
+8. Man in the moon: a pale crescent moon with a kind old face, a long nose and a nightcap
+Row 4:
+1. Cobweb: a silver cobweb stretched in a wooden corner with one dewdrop
+2. Cold feet: two bare pale blue feet sticking out from the end of a white blanket with frost on the toes
+3. Twelve strokes: a big bronze church bell swinging in a small stone tower against dark blue
+4. Big Bang: a burst of yellow, orange and white light with tiny planets and stars flying out
+5. Veil: a long thin white bridal veil hanging from a small ring of dried flowers
+6. Night watchman: a stout night watchman in a long blue coat with a lantern and a grey moustache
+7. Cradle: a small wooden cradle on curved rockers with a white blanket
+8. Mosquito: a skinny long-legged mosquito with a red belly and a very long nose
+
+=== NUMBER 16 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. Milky Way: a tilted spiral of white and pale blue stars like spilt milk on dark blue
+2. Old photograph: a brown old photograph with a scalloped white edge showing a stiff family of four
+3. Spider: a round black spider with long hairy legs and eight shiny eyes
+4. Blanket fort: two wooden chairs with a red checked blanket draped over them and light glowing inside
+5. Broomstick: a crooked witch's broomstick with a bundle of golden twigs, hovering
+6. Snooze: a hand reaching out from under a blue duvet and flattening a red alarm clock
+7. Graveyard: three crooked grey gravestones behind a small black iron gate
+8. Old doll: a porcelain doll in a blue dress with brown curls and a crack in one cheek
+Row 2:
+1. Small hours: three tiny clocks in blue nightshirts tiptoeing in a row
+2. Witching hour: a violet clock face with a witch's hat on top and crooked green hands
+3. Bone: one big cream-white bone with knobbly ends
+4. The one at the back: a brown family photograph with one extra pale blurred figure standing behind the others
+5. Night shift: a tired man at a tiny desk under one lamp, head propped on his hand, big steaming mug
+6. Doll that blinked: a porcelain doll's face with one eye open and the other closed, small smile
+7. Slippers: a pair of red checked felt slippers side by side with worn heels
+8. Last train: the red tail lamps of a small dark blue train leaving an empty platform
+Row 3:
+1. Duvet: a puffy blue and white checked duvet folded in half
+2. Hour of the wolf: a grey wolf with yellow eyes sitting at the foot of a small white bed
+3. Darkest hour: a black clock face with no hands at all and one tiny star far down
+4. Ghost train: a see-through pale green steam locomotive with no wheels, floating
+5. Cocoa: a red mug of brown cocoa with a blob of white cream and steam
+6. Skeleton: a small grinning white skeleton with one hand raised in greeting
+7. Bonfire: a small crackling orange campfire of crossed logs ringed by grey stones
+8. Night nurse: a nurse in a white cap and blue cape holding a small lantern
+Row 4:
+1. Morning star: one bright white-gold star low over a dark blue rooftop with a pale edge of sky
+2. Hope: two cupped hands sheltering one tiny golden glowing spark
+3. Baker: a round baker with a tall white hat, floury arms and a big wooden paddle
+4. Gravedigger: a thin man in a brown coat and flat cap leaning on a spade
+5. Skeleton key: a long old iron key with a tiny skull as its handle
+6. Blackbird: a small black bird with a yellow beak singing on a chimney pot
+7. Marshmallow: a white marshmallow on a stick, toasted brown on one side with a small flame
+8. First light: a dark blue hill with a thin peach and gold stripe of light behind it
+
+=== NUMBER 17 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. First batch: a tray of six golden buns steaming hot
+2. Raven: a glossy blue-black raven with a heavy beak perched on a small stone
+3. Dawn chorus: five small birds in blue, brown and yellow on one branch, all singing
+4. Morning: open white curtains with a huge golden sun rising over blue rooftops
+5. Shift book: a thick worn brown ledger lying open, a pencil on a string, blank ruled pages, one page corner folded
+6. Shift plan: a wall chart on a wooden board with two wide columns, the left one full of small blue marks, the right one completely empty
+7. Uniform: a dark blue uniform jacket on a hanger with brass buttons, sleeves much too long
+8. Lunch box: a dented red tin lunch box, open, with two cheese sandwiches and a small folded blank note
+Row 2:
+1. Thermos: a tall dark green steel flask with a cup for a lid, one thread of steam
+2. Ninth coffee: a white enamel mug of pitch black coffee with a spoon standing straight up in the middle
+3. Time clock: a wall mounted brass and wood time recorder with a slot, a paper card with one single notch sticking out of it
+4. Overtime: a very long strip of paper tape rolling out of a small till and piling up in curls on the floor
+5. Do not wake: a cardboard door hanger on a brass door handle, with a painted sleeping face and a red bar across it, no letters
+6. Blackout curtain: a heavy dark blue double curtain drawn shut on a brass rail, one thin line of light under it
+7. Fuse: a white porcelain fuse with brass ends and a burnt brown mark across the middle
+8. Fire alarm: a round red wall bell with a small hammer beside it, dust on the top
+Row 3:
+1. The beep: a small round white ceiling box with one tiny red lamp and three thin arcs of sound
+2. Wall of lamps: a wide grey steel panel with four straight rows of small round glass lamps and an empty office chair in front of it
+3. Countdown: a brass kitchen timer with one red hand almost back at the top, three sheep jumping backwards round its rim
+4. Crossword: a folded yellowed newspaper square with a black and white crossword grid, no letters, a chewed pencil stub on top
+5. The ward: a row of small white iron beds with folded pale green blankets, seen from the side, one lamp above
+6. Trainee: a small girl with wild red hair in a uniform cap that covers her eyes, both hands round the handle of a brass lamp as big as herself
+7. Real rocket: a tall white and red metal rocket with three fins standing in a round pit, a wooden ladder leaning against it
+8. Satellite: a small silver grey satellite ball with four thin rods and two blue wing panels
+Row 4:
+1. Network: eight small yellow lamps joined in one ring by a thin blue wire
+2. Hold music: a brass music box with an open lid, a curl of the same three notes coming out again and again
+3. Giant's bowl: a huge shallow white bowl standing on edge on a green hill top, a small ladder against it, rain water at the bottom rim
+4. Space suit: a bulky white padded suit with a round glass helmet, red stripes on the sleeves, one arm waving
+5. Boot print: one ribbed boot print pressed into pale grey moon dust, small crater beside it
+6. Star chart: a dark blue round paper chart with fine white star dots joined by thin lines, one dot circled in red
+7. The dome: a small round white house with an open slit in its domed roof and the end of a telescope looking out
+8. Space junk: a loose cloud of small bent metal bits, screws and half a blue wing panel floating
+
+=== NUMBER 18 OF 24 ===
+Look at: icons.
+Landscape 3:2. A sprite sheet of 32 separate game icons in a strict grid, like the attached icon sheet. Every icon must be readable at 60 pixels.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Layout: 8 columns by 4 rows, all cells the same size. Each object is centred in its own cell, fills about 80 percent of it, and never touches or crosses into another cell. No text, no letters, no numbers, no grid lines, no frames.
+Row 1:
+1. The right side: a small wooden bed pushed tight up against a red brick wall, with a patch of yellow sunshine on the wall side
+2. A cool spot: a plump white pillow with a patch of pale blue frost sparkling in the middle
+3. The moral: an open blue storybook lying face down like a little tent, a pair of round glasses resting on top
+4. The end of a dream: a small red door standing by itself on a white cloud, open a crack, golden light coming out
+5. The third wish: a small green tin money box with a brass padlock, blue light and a curl of blue smoke coming out under the lid
+6. The marble: one big shiny glass marble with a green and yellow twist inside
+7. Aunt Inger: a laughing old lady in a big red feather hat, cut out of a brown photograph, a thin white paper edge all round her
+8. Half past two: a round silver pocket watch wearing a small buttoned dark blue coat, standing and waiting
+Row 2:
+1. The best excuse: four small silver spoons lying side by side in a tiny wooden bed under a red blanket
+2. The last slice: one slice of cream cake with a strawberry on top and a silver fork stuck straight down into it
+3. The potatoes: three wrinkled brown potatoes with long white sprouts, sitting close together in a small wooden crate
+4. The trousers: a pair of brown trousers with red braces, standing up by themselves with nobody in them
+5. The fourth farmer: a small farmer in blue overalls and a straw hat, holding out one hand, standing in a cone of green light
+6. The back wall: a thin brown wooden board with one coat peg, white snow blowing through a crack, a green fir twig sticking out
+7. A yawn: a small orange kitten yawning so widely that its face is nearly all mouth, both eyes squeezed shut
+8. The other torch: a green metal pocket torch with a cobweb on the handle, switched on, a strong yellow beam
+Row 3:
+1. The wolf's voice: a glass jam jar with a red lid, a small grey wolf snout with white teeth pressed against the inside
+2. A corner of a duvet: one torn off corner of a blue striped duvet with white feathers coming out
+3. A pair of hands: two white rubber gloves standing up side by side, filled out as if there were hands in them, fingers spread
+4. Sheep number 413: a woolly white sheep waiting patiently behind a closed green gate with her chin on the top bar
+5. A Saturday night: a pair of shiny black dancing shoes with one red carnation lying across them
+6. A smile: a round black tin badge with a crooked white grin on it, one tooth of silver
+7. The ninth planet: a very small pale brown planet wrapped in a knitted blue scarf
+8. An answer: a brass ear trumpet standing in a tuft of green grass with a white snowdrop beside it
+Row 4:
+1. The invitation: a cream white envelope with a gold edge and a round red wax seal, a cobweb over one corner
+2. The hat: a black bowler hat with a grey ribbon and a small yellow train ticket stuck in the band
+3. What she got up for: a small black cat sitting outside a closed green front door with one paw lifted
+4. The pea in a whistle: a shiny brass whistle with one small green pea sitting in its opening
+5. The rest of it: a corked glass jar half full of soft grey dust, one finger trail drawn down the inside of the glass
+6. The reason: an old brown leather trunk with brass corners, its lid wide open, and nothing at all inside
+7. A soft click: an old round brass door knob, worn very shiny, lying on a folded grey cloth like a treasure
+8. A small sorry: a small drooping bunch of blue flowers tied with grey thread, two petals fallen off
+
+=== NUMBER 19 OF 24 ===
+Look at: closed-shop.
+Portrait 2:3, filling the whole picture edge to edge. The last and quietest secret of a game, a little frightening and also tender. Far down in the dark, at the foot of a long wooden staircase that comes down from the upper right, stands a small shop of exactly the same shape as the attached closed shop: red and white striped awning, but the colours are pale and the paint is old, as if it had always stood down here. Above the shutters, where the sign should be, there are only two nails. The shutters are pulled all the way down, and under their lower edge there is a line of warm yellow light, with the shadows of two small feet standing in it. In the middle of the shutters one yellowed paper note hangs on a single nail, completely blank, and it looks new. Around the shop there is nothing but darkness and the dark earth floor with small brown footprints leading to the shutters and none leading away. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 20 OF 24 ===
+Look at: figures-1.
+Landscape 2:1. A sprite sheet of 8 separate pictures, 4 columns by 2 rows, all cells the same size, each picture centred in its cell, filling about 80 percent of it and never touching another cell. No text, no letters, no numbers, no lines.
+Background: one perfectly flat solid magenta (#FF00FF) everywhere, with no gradient, no texture and no shadow on it. No magenta or hot pink inside any object.
+Most of them show the same small creature, the Helper, and it has to be recognised at once every time: a large old light bulb of thin clear glass, shaped like a pear with the thick end up, standing on a small round foot of grey tin. Inside the glass runs one thin glowing thread. On the front of the glass two simple round black eyes with a tiny white glint, and no mouth. A cord with a red and white woven cover comes out of the foot and lies in one loop beside it. It is friendly, a little shy, and made of glass and tin, never of plastic, with no screen, no arms and no legs.
+Row 1:
+1. the Helper awake: the thread glows warm yellow, a soft light in the whole glass, the eyes wide open and curious
+2. the Helper asleep: the thread is dark, the glass a cool grey blue, the eyes two small closed curved lines
+3. another Helper of exactly the same kind, brand new and very correct: the tin foot is painted grey green like office furniture, a small brass plate without letters is screwed to it, the cord is grey, the eyes look sideways, a little shy
+4. the Helper as a fossil: a flat slab of dark grey slate with broken edges, and in it the complete outline of the same bulb, foot, thread and round eyes, pressed into the stone like a prehistoric fish, light grey and worn
+Row 2:
+1. two such fossils side by side in one larger slab, the two bulbs leaning towards each other so that the glass touches at one point, the cords wound round each other
+2. a very big old hand cranked drill on a sturdy three legged iron frame painted red, with two brass cogwheels, a tall straight steel bit and a coil of steel wire
+3. one brown thumbprint of wet clay, seen from straight above: an oval of fine curved ridges, slightly smudged at one side
+4. a bulb of the same kind with a smaller one inside it, and a smaller one inside that, on and on until one cannot see any more, all of them awake with the eyes open, cold white light
+
+=== NUMBER 21 OF 24 ===
+Look at: number 20, figures-1.
+Portrait 2:3, filling the whole picture edge to edge. The most important discovery in a game, and it has to be completely quiet. The bottom of a very deep and narrow shaft in the ground, dug by hand. We stand at the bottom and look straight at the wall. The wall is smooth, very old, nearly black slate with fine level layers, and drops of water running down it.
+In the middle of the wall, a little above the middle of the picture, large and clear, half of the width of the picture: two fossils side by side, light grey, pressed into the stone like prehistoric fish. Both are the second creature on the attached sheet in stone: a bulb of glass shaped like a pear with a small round foot, two round eyes and a cord. They lean towards each other so that the glass touches at one point, and their cords are wound round each other. A hand above the two bulbs one level layer of the stone is wiped clean, and something has been cut into it, half as wide as the two bulbs together: on the left two short groups of strange marks that belong to no alphabet on earth, neat and even, as if a careful person had written them; after them a stretch where somebody has scratched the rest away with many hard strokes; and beside the scratches one single dark round print, like the tip of a wet finger. The marks must not look like letters or numbers of any kind. In the layers over that, very small, lies the print of a fern and the claw of a dinosaur, so that one understands how old they are.
+From the upper right hangs a lantern on a rope and throws warm light on them. The rest is dark. At the very bottom, seen from behind, only the head and shoulders of the small brown mud person from the attached figure sheet, looking up. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 22 OF 24 ===
+Look at: number 10, number 20, figures-1.
+Portrait 2:3, filling the whole picture edge to edge. The last warm picture in a game. The same evening, the same long table with the same white cloth and the same paper lanterns as in the attached picture of the table on the quay, but we have gone round to the short end and see only three chairs, from the front, large.
+On the middle chair sits the empty dark navy hooded cloak from the attached figure sheet, with two happy curved glowing eyes and no face, no skin and no hands: the ends of the sleeves are empty. On the chair to the left of it, on three thick books so that it can see over the edge of the table, stands the Helper from the attached sheet, awake and glowing warm yellow, and on the chair to the right of it, on a tin box, stands the other Helper with the grey green foot, awake as well. Each has a cup in front of it that is far too big. All three look at each other and none of them looks at us. The light of the two bulbs falls into the empty hood and one can see that there is nobody in it.
+In the front at the lower edge, out of focus, the back of the head of the small brown mud person. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.
+
+=== NUMBER 23 OF 24 ===
+Look at: icons.
+Portrait 2:3, filling the whole picture edge to edge. The background of a page in a game. The lid of an old wooden crate, seen from straight above and filling the picture from edge to edge: five wide rough boards, lying across, held together by two boards underneath. It is second-hand: rusty nail holes, one corner is new wood, a ring from a cup, scratches, a pale spot where a label has been. The middle three fifths are calm and light enough for dark handwriting to be read on them afterwards. In the lower right corner lies a thick stub of a carpenter's pencil. Nothing is written on it anywhere: no text, no letters, no stamps, no arrows, no fingerprints.
+
+=== NUMBER 24 OF 24 ===
+Look at: number 23.
+Portrait 2:3, filling the whole picture edge to edge. The very last picture of a game. It has to be simple and stay with you for a long time. A stone quay by the sea a little after sunset, violet and orange sky, quite still water, and nobody there.
+In the middle, large, half of the width of the picture, stands one old wooden crate, nailed shut, seen straight from the front. It is the same crate as in the attached picture of the lid. On the front hangs a big yellowed cardboard label with a brown edge, tied on with string, two fifths of the width of the picture and about half as high as it is wide, seen straight on, its centre at half of the width and at 46 percent of the height. The label is quite blank, dry, clean and evenly light: two lines of handwriting will be laid on it afterwards, and they have to be easy to read.
+Far out on the water, very small, the red boat with a smoking funnel is on its way in to fetch it. On the stones in front of the crate are a few small brown footprints that lead away. The lowest fifth of the picture stays calm and nearly empty, so that text can be placed there. No text and no letters anywhere, the signs stay blank.

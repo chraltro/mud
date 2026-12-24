@@ -20,14 +20,14 @@ function grow(id, d) {
   for (const p in d.QUIP) QUIP[p] = Object.assign(QUIP[p] || {}, d.QUIP[p]);
   for (const k in d.PAIR) { PAIR[k] = d.PAIR[k]; const [a, b] = k.split('+'), q = key(a, b); if (!R[q]) PAIRS[q] = d.PAIR[k]; }
   DEEDS.push(...d.DEEDS.map(q => [q[0], q[1], q[2], q[3] || id]));
-  d.ACROSS = ACROSS[id]; (d.LEAVE || []).forEach((a, n) => { if (a) d.ACROSS.steps[n].any = a; }); // what will do on the doorstep of the closed shop
+  d.ACROSS = ACROSS[id]; (d.LEAVE || []).forEach((a, n) => { const s = d.ACROSS.steps[n]; if (a && a.not) { s.not = a.not; Object.defineProperty(s, 'any', { get: () => [...d.THINGS, ...ITEMS.filter(i => i.at !== id)].filter(i => i.fam !== 'lost' && !a.not.includes(i.id)).map(i => i.id) }); } else if (a) s.any = a; }); // what will do on the doorstep of the closed shop: a list, or { not } for everything but that, also what comes in the trunk from places that are loaded later
   d.SAY = Object.assign({}, SAY, d.SAY); d.DOWN = Object.assign({}, DOWN, d.DOWN); d.id = id; PLACE[id] = d;
   while (SHEETS.length < ITEMS.length / 32) SHEETS.push(sheetPrompt(SHEETS.length));
 }
 
 // What stays behind when the shop is towed away, and is there again when it comes back
 // A place is only for sale when its pictures are painted. ?everywhere in the address opens them all, for trying things out
-const READY = ['home'], openTo = p => READY.includes(p) || READY.all;
+const READY = ['home', 'city'], openTo = p => READY.includes(p) || READY.all;
 if (typeof location !== 'undefined' ? /everywhere/.test(location.search) : true) READY.all = 1; // and so does Node, for the bot
 const LOCAL = ['coins', 'got', 'mixes', 'tried', 'clue', 'hint', 'warm', 'sold', 'fresh', 'rep', 'vis', 'news', 'good', 'sales', 'lost', 'misses', 'turn', 'won', 'ev', 'evNext', 'evLast', 'last', 'low', 'back', 'asked', 'was', 'net', 'rare', 'pit', 'bench', 'trip', 'trips', 'works', 'paper', 'rum', 'told'];
 const TRUNK = 4;

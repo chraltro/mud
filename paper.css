@@ -1,8 +1,8 @@
 /* The paper: a chart on a dark table, a box of words under it */
 #paper{position:fixed;inset:0;max-width:480px;margin:0 auto;z-index:7;background:#12161f;overflow:hidden;opacity:0;transition:opacity .3s;touch-action:none;-webkit-user-select:none;user-select:none;--pen:#1b2740}
 #paper.on{opacity:1}#paper[hidden]{display:none}
-#paper .tbl{position:absolute;inset:0;background:#2a1d16 50% 100%/cover no-repeat}
-#paper .sheet2{position:absolute;left:0;top:0;width:calc(100*var(--px));height:calc(170*var(--px));left:50%;translate:-50% 0;background:#efe4c8;box-shadow:0 8px 30px #0009;transition:background .8s}
+#paper .tbl{position:absolute;inset:0;background:#2a1d16}
+#paper .sheet2{position:absolute;left:0;top:0;width:calc(100*var(--px));height:calc(170*var(--px));left:50%;translate:-50% 0;background:#efe4c8 50%/102% 101%;box-shadow:0 8px 30px #0009;transition:background .8s}
 #paper .sheet2 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #paper .wash circle{fill:#d3dfe0}
 #paper .shore path,#paper .cable,#paper .line,#paper .jetty{fill:none;stroke:var(--pen);stroke-linecap:round;stroke-linejoin:round}

@@ -11,7 +11,7 @@ G.on.floor = () => {
   floor(); const S = G.S, a = $('alone'); if (!home(S)) { a.classList.remove('yard'); return; }
   const on = yard(S), t = S.trip, ready = t && t.left <= 0, up = HELPER.nextUp(S), tool = HELPER.deep(S) ? '*drill' : worn(S) ? 'Spade' : S.got['Spade with a twist'] ? 'Spade with a twist' : S.got.Spade || HELPER.under(S) ? 'Spade' : S.got.Museum ? 'Museum' : 'Map', k = `yard${ready}${tool}`;
   a.hidden = !on; if (on && a.dataset.k !== k) { a.dataset.k = k; a.className = 'yard' + (ready ? ' ready' : ''); a.innerHTML = ready ? face(t.who) : tool === '*drill' ? bulb('drill') : icon(tool); a.setAttribute('aria-label', ready ? `${person(t.who).name} is back` : 'Out the back'); }
-  if (on) a.classList.toggle('dot', !!up && !!up.dot && ['pit', 'spade'].includes(up.id));
+  if (on) a.classList.toggle('dot', !!up && !!up.dot && ['pit', 'spade'].includes(up.id) || !ready && outBack(S));
 };
 G.on.alone = () => { if (!home(G.S)) return alone(); const id = G.sel; if (id) G.drop(); G.show(id && BENCH[id] && G.S.got.Museum && G.S.bench[id] !== 1 ? 'bench' : 'yard', id); };
 
@@ -37,7 +37,7 @@ G.pages.yard = () => {
 // everything on the shelf, to choose from. skip: what is no use here
 const choose = (attr, on, skip) => `<div class="bk">${shelf(G.S).filter(i => i.fam !== 'lost' && i.at === G.S.place && !skip(i.id)).map(i => `<button data-${attr}="${i.id}" class="${on.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
 G.pages.bench = x => {
-  const S = G.S; if (x && x !== lay) { lay = x; put = []; } const B = BENCH[lay], ok = knows(S, lay);
+  const S = G.S; if (x && x !== lay) { lay = x; put = []; } const B = BENCH[lay], ok = knows(S, lay); if (ok && !S.seen['book ' + lay]) { S.seen['book ' + lay] = 1; G.save(); G.on.floor(); }
   return [lay, `<div class="bench"><div class="cloth"><span>${icon(lay)}</span>${ok ? `<div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-put="${put[n]}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div>` : ''}</div><p id="bsay" aria-live="polite">${ok ? B.ask : next('notyet', NOTYET)}</p>${ok ? `<button class="btn red" data-study ${put.length < 3 || S.coins < B.cost ? 'disabled' : ''}>${money()}${B.cost} to try it</button>` : '<p class="sheetrow" style="justify-content:center"><button class="btn" data-yard>Put it back</button></p>'}</div>${ok ? `<p style="margin:14px 0 8px">Find three things of your own that belong with it.</p>` + choose('put', put, i => i === lay) : ''}`];
 };
 G.pages.road = p => { who = p || who; const T = TRIPS[who]; return [person(who).name, `<div class="bench"><span>${head(who, 1)}</span><p id="bsay" aria-live="polite">${G.S.trips[who] ? T.no : `${T.want ? T.want + ' ' : ''}What goes in the bag? There's only room for one thing.`}</p></div><p style="margin:14px 0 8px">They walk faster with something they love in the bag. That may not be what they'll need out there.</p>${choose('bag', [], () => false)}`]; };
@@ -96,7 +96,7 @@ function fall() {
   const to = G.S.pit.at, t0 = performance.now(); if (calm) return; busy = 1; falling = 0; psay(HELP.STONE.fall); tone(180, 0, 3.8, 'sine', .06, 60);
   const go = t => { if (P.hidden || falling === null) return; const q = Math.min(1, Math.max(0, t - t0) / 4000), m = Math.floor(falling); falling = to * (q < .5 ? 2 * q * q : 1 - 2 * (1 - q) * (1 - q)); if (Math.floor(falling / 6) !== Math.floor(m / 6)) tone(150 - falling * .6, 0, .05, 'triangle', .07); if (q >= 1) { falling = null; busy = 0; tone(64, 0, .4, 'triangle', .24, 46); draw(); psay(''); if (thumb) press(); return; } draw(); requestAnimationFrame(go); }; requestAnimationFrame(go);
 }
-const speed = () => far() ? 2.5 : G.S.got['Steam engine'] ? 11 : G.S.got['Spade with a twist'] ? 7.5 : 4.2; // metres a second, when it has got going
+const speed = () => far() ? 2.5 : !G.S.got['Spade with a twist'] ? 4.2 : G.S.got['Steam engine'] ? 11 : 7.5; // metres a second, when it has got going
 function press() { const S = G.S; if (P.hidden) return; thumb = falling === null ? 0 : 1; if (held || busy) return; if (owes) { owes = ''; psay(HELPER.wall(S)); } if (stuck) return release(); if (!digging(S)) return again(); held = 1; v = far() ? 2.5 : 1.5; last = performance.now(); chop = rung = 0; P.classList.add('digging'); raf = requestAnimationFrame(run); }
 function run(t) {
   if (!held) return; const S = G.S, dt = Math.min(.05, (t - last) / 1000), m = Math.floor(S.pit.at); last = t; v = Math.min(speed(), v + dt * speed() * .42); const e = dig(S, v * dt), r = ring(S);

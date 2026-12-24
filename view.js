@@ -141,18 +141,20 @@ function vStars(moon, mx, my) { // plain dots. Where the moon should hang there 
   return o.map((l, i) => `<i class="vw-dots${i ? '' : ' vw-tw'}" style="box-shadow:${l.map(p => `${p[0]}px ${p[1]}px 0 ${i > 1 ? .5 : 0}px rgba(255,255,255,${[.95, .55, .8][i]})`).join()}"></i>`).join('');
 }
 
-// The land of the other places: always the whole of it, two strips, in its own weather. Same rows as in VIEW
+// The land of the other places: always the whole of it, two strips, in its own weather. Same rows as in VIEW, and three extras of their own:
+// pad and left are what VPAD and VLEFT say in the village, off is what a tap says for as long as the machine is asleep. Until then it stands still and is grey
 function awayHTML(S) {
-  const P = here(S), g = S.got, sc = SCENES, a = sc['land_' + S.place], b = sc['shore_' + S.place]; let near = '', sky = '';
+  const P = here(S), g = S.got, sc = SCENES, a = sc['land_' + S.place], b = sc['shore_' + S.place]; const L = { sky: '', far: '', near: '' };
   if (!a) return '';
   (P.VIEW || []).forEach(([id, x, y, s, m, , e = {}], n) => {
-    if (!g[id]) return; [[x, y, s], ...e.more || []].forEach((p, k) => { const h = vPut(icon(id), { v: id, x: p[0], b: p[1], s: p[2], m, n: n + k * 2, d: e.d, t: e.t, z: e.z, f: e.left ? -1 : 1, cls: (e.wet ? 'vw-wet' : '') + (e.sky || e.flat || /fly|float|hop|flat|mist|tilt/.test(m) ? ' vw-noshade' : '') }); if (e.sky) sky += h; else near += h; });
+    if (!g[id]) return; const off = asleep(S, id); if (off) m = '';
+    [[x, y, s], ...e.more || []].forEach((p, k) => { L[e.g || 'near'] += vPut(icon(id), { v: id, x: p[0], b: p[1], s: p[2], m, n: n + k * 2, pad: e.pad, d: e.d, t: e.t, z: e.z, f: e.left ? -1 : 1, cls: (e.wet ? 'vw-wet' : '') + (off ? ' vw-dead' : '') + (e.g || e.flat || /fly|float|hop|flat|mist|tilt/.test(m) ? ' vw-noshade' : '') }); });
   });
-  P.PEOPLE.filter(p => STORIES[p.id]).forEach((p, i) => { const f = S.folk[p.id], q = (P.PLOTS || [])[i]; if (f && f.met && q) near += vPut(house(PEOPLE.indexOf(p), f.home), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 8, cls: 'vw-house' }); });
-  near += vPut(fig('shop'), { v: '*shop', x: P.SHOPAT ? P.SHOPAT[0] : VSHOP, b: P.SHOPAT ? P.SHOPAT[1] : 46, s: 112, pad: 16, cls: 'vw-shop' });
-  if (S.end) near += vPut(fig('mudwalk'), { v: '*you', x: 60, b: 18, s: 46, m: 'walk', d: VW - 120, t: 150, z: 299, pad: 12, cls: 'vw-you' });
+  P.PEOPLE.filter(p => STORIES[p.id]).forEach((p, i) => { const f = S.folk[p.id], q = (P.PLOTS || [])[i]; if (f && f.met && q) L.near += vPut(house(PEOPLE.indexOf(p), f.home), { v: '@' + p.id, x: q[0], b: q[1], s: q[2], pad: 8, cls: 'vw-house' }); });
+  L.near += vPut(fig('shop'), { v: '*shop', x: P.SHOPAT ? P.SHOPAT[0] : VSHOP, b: P.SHOPAT ? P.SHOPAT[1] : 46, s: 112, pad: 16, cls: 'vw-shop' });
+  if (S.end) L.near += vPut(fig('mudwalk'), { v: '*you', x: 60, b: 18, s: 46, m: 'walk', d: VW - 120, t: 150, z: 299, pad: 12, cls: 'vw-you' });
   const strip = (k, u) => `<div class="vw-strip vw-is-${k} vw-pic" style="width:720px;--pic:url(${u})"></div>`;
-  return `<div class="view vw-at-${S.place}${S.end ? ' vw-out' : ''}">${S.end ? '' : '<div class="vw-frame"><i></i><i></i></div>'}<div class="vw-land" style="width:${VW}px"><div class="vw-l vw-sky">${sky}</div>${strip('land', a)}${strip('shore', b)}<div class="vw-l">${near}</div></div></div>`;
+  return `<div class="view vw-at-${S.place}${S.end ? ' vw-out' : ''}">${S.end ? '' : '<div class="vw-frame"><i></i><i></i></div>'}<div class="vw-land" style="width:${VW}px"><div class="vw-l vw-sky">${L.sky}</div><div class="vw-l vw-far">${L.far}</div>${strip('land', a)}${strip('shore', b)}<div class="vw-l">${L.near}</div></div></div>`;
 }
 
 function viewHTML(S, now = new Date()) {
@@ -200,7 +202,7 @@ function viewTap(target, S) {
     '*square': 'There\'s a square up there without any stars in it, about as big as a crate.', '*body': 'That\'s Nobody waving at you.', '*you': 'That\'s you, out walking in your own boots.',
     '*graves': S.folk.birte && S.folk.birte.step > 5 ? 'There are five, and parsley where she\'d had the hole dug for a sixth before she filled it in.' : S.folk.birte && S.folk.birte.step > 2 ? 'She\'s had the ground measured, and there\'s room for one more beside the five that are there.' : 'That\'s four husbands she\'s got lying there. They all said they liked her cooking.',
     Sun: S.got.Ragnarok ? 'I don\'t want to meet whatever took a bite out of that.' : 'I must go over one day and have a look at the place where it goes down every evening.', Moon: 'You put that up there yourself, you know. It\'s a little crooked.'
-  }[v] || VLINE[v] || (here(S).VIEW || []).filter(q => q[0] === v).map(q => q[5])[0] || null;
+  }[v] || VLINE[v] || (here(S).VIEW || []).filter(q => q[0] === v).map(q => asleep(S, v) && (q[6] || {}).off || q[5])[0] || null;
 }
 
 function viewStart(el) {

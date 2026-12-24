@@ -19,9 +19,11 @@
 .vw-s .ic,.vw-s svg,.vw-s img{width:100%;height:100%;filter:var(--tone)}
 .vw-l:not(.vw-sky):not(.vw-far)>.vw-s:not(.vw-noshade):not(.vw-wet)>span::before{content:"";position:absolute;left:18%;right:18%;height:9%;bottom:calc(var(--p) - 4%);border-radius:50%;background:#14284f;opacity:.2}
 .vw-sky [data-v="Moon"] .ic,.vw-sky [data-v="Star"] .ic,.vw-sky [data-v="Comet"] .ic,.vw-sky [data-v="Sun"] .ic,.vw-sky [data-v="Phoenix"] .ic,.vw-sky [data-v="Northern lights"] .ic{filter:none}
+.vw-s[data-v="Motorway"] u{-webkit-mask:linear-gradient(90deg,transparent 6%,#000 30% 74%,transparent 95%);mask:linear-gradient(90deg,transparent 6%,#000 30% 74%,transparent 95%)}
 .vw-s[data-v="Desert"] u{-webkit-mask:linear-gradient(transparent 36%,#000 36%);mask:linear-gradient(transparent 36%,#000 36%)}
 .vw-wet u>*{-webkit-mask:linear-gradient(#000 calc(88% - var(--p)),transparent calc(98% - var(--p)));mask:linear-gradient(#000 calc(88% - var(--p)),transparent calc(98% - var(--p)))}
 .vw-flat u{transform:scaleY(.42)}.vw-tilt u{transform:rotate(68deg)}
+.vw-dead .ic{filter:grayscale(.85) brightness(.85)!important}
 .vw-bite u{-webkit-mask:radial-gradient(circle at 88% 30%,transparent 26%,#000 27%);mask:radial-gradient(circle at 88% 30%,transparent 26%,#000 27%)}
 .vw-s[data-v="Northern lights"] u{-webkit-mask:radial-gradient(50% 46% at 50% 38%,#000 40%,transparent);mask:radial-gradient(50% 46% at 50% 38%,#000 40%,transparent)}
 .vw-s[data-v="Fog"] u{-webkit-mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);mask:linear-gradient(90deg,transparent 4%,#000 34% 66%,transparent 96%);opacity:.65}

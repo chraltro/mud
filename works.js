@@ -17,7 +17,7 @@ G.on.alone = () => {
 };
 
 /* ---------- the wire over the city: a dark strip, and a pool of light for every part that has one ---------- */
-const strip = S => { const u = SCENES['land_' + S.place]; return `<div class="wstrip" role="img" aria-label="The city${lit(S) ? ', partly lit' : ', dark'}"><div${u ? ` style="--u:url(${u})"` : ''}><i></i>${here(S).QUARTERS.map(q => `<b data-q="${q.id}" class="${S.works.q[q.id] && S.works.dark !== q.id ? 'on' : ''}" style="--x:${(q.at[0] / 14.4).toFixed(1)}%"></b>`).join('')}</div></div>`; };
+const strip = S => { const u = SCENES['land_' + S.place], v = SCENES['shore_' + S.place]; return `<div class="wstrip" role="img" aria-label="The city${lit(S) ? ', partly lit' : ', dark'}"><div${u ? ` style="--u:url(${u});--v:url(${v})"` : ''}><i></i>${here(S).QUARTERS.map(q => `<b data-q="${q.id}" class="${S.works.q[q.id] && S.works.dark !== q.id ? 'on' : ''}" style="--x:${(q.at[0] / 14.4).toFixed(1)}%"></b>`).join('')}</div></div>`; };
 const pan = (id, quick) => { const e = $('body').querySelector('.wstrip'), q = id && quarter(G.S, id); if (e && q) e.scrollTo({ left: q.at[0] / 1440 * e.scrollWidth - e.clientWidth / 2, behavior: quick || calm ? 'auto' : 'smooth' }); };
 const wants = (q, t) => `${q} ${TAGNAME[t] ? `<em>${TAGNAME[t][0].toUpperCase() + TAGNAME[t].slice(1)}.</em>` : ''}`;
 function quarterRow(S, q) {
@@ -52,7 +52,7 @@ const speak = (t, id = 'wsay') => { const e = $(id); if (!e) return; e.textConte
 /* ---------- a page out of the manual, and something for ninety families ---------- */
 const choose = (attr, on, skip) => `<div class="bk">${shelf(G.S).filter(i => i.fam !== 'lost' && !skip(i)).map(i => `<button data-${attr}="${i.id}" class="${on.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
 G.pages.page = x => {
-  const S = G.S; if (x && x !== topic) { topic = x; put = []; } const B = here(S).BENCH[topic], ok = knows(S, topic);
+  const S = G.S; if (x && x !== topic) { topic = x; put = []; } const B = here(S).BENCH[topic], ok = knows(S, topic); if (ok && !S.seen['page ' + topic]) { S.seen['page ' + topic] = 1; G.save(); }
   const own = !!here(S).QUARTERS; return [own ? B.page : B.title || 'A question', `<div class="bench leafy${own ? '' : ' asked'}"><b>${own ? B.title : B.page}</b>${ok ? `<ol>${B.ask.map((t, n) => `<li class="${(S.bench['ok' + topic] || []).includes(n) ? 'ok' : ''}">${t}</li>`).join('')}</ol></div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> ${here(S).LAMP && here(S).LAMP.build ? here(S).LAMP.build.toLowerCase() : 'to try it'}</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? own ? 'The names are burnt away, so try three things of your own, in any order.' : 'Put in three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id))) : ''}`];
 };
 G.pages.give = id => {
