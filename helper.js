@@ -87,7 +87,7 @@ const HELP = (() => {
   };
 
   return {
-    CELL: { on: 0, off: 1, city: 2, stone: 3, stones: 4, drill: 5, thumb: 6, rsi: 7 }, // the sheet, icons/last.webp
+    CELL: { on: 0, off: 1, city: 2, stone: 3, stones: 4, drill: 5, thumb: 6, rsi: 7 }, // the sheet, icons/last.webp?v=33b6d2ee
     MOTIF: [[0, .5], [7, .5], [4, 1.5]], // hello: halftones above the note the shop begins on, and beats. The second voice lies a third above
     COST: { make: 1200, drill: 900 },
     WHEN: { mirror: 2, hand: 4, does: 8, told: 3, rest: 8, cord: 8, turns: 24, own: 3, few: 24, ring: 2, side: 12 }, // favours until it asks for a mirror, hands you things, does it itself; sweeps of the counter until it says that nothing is on fire; favours until the rest; favours or turns until the cord speaks, and under how many favours it uses the second line; turns from the table to the call; turns between two sideways lines
@@ -296,7 +296,7 @@ const HELP = (() => {
         { nobody: 1, text: 'There are two of them in here, and he\'s come in all the same.', hold: 1500 },
         S.back && S.back['A small clay hand'] ? { item: 'A small clay hand', text: 'He\'s put his hand between them, the small clay one that he\'s only ever used for waving.', hold: 1800 } : { nobody: 1, text: 'He\'s put his hand between them, and you can feel the cold coming off it.', hold: 1800 },
         { nobody: 1, text: '"There was more on that lid," he says. "I asked a man with a screwdriver to scrape it off, and he did not ask me why."', hold: 1800 },
-        { photo: 'lid', rule: 'old', text: 'He breathes on it.', hold: 4200 }
+        { rule: 'old', text: 'He breathes on it.', hold: 4200 }
       ],
       shut: [{ cls: 'black', low: 1, text: 'The shutters come down, and you\'re on the outside of them.', hold: 1500 }, { photo: 'shutter', note: NOTE, text: 'There\'s a note.', hold: 1800 }],
       new: [
@@ -304,8 +304,8 @@ const HELP = (() => {
         { cls: 'black', nobody: 1, text: '"So that is how long it is," he says.', hold: 3000 }, { cls: 'black', nobody: 1, text: '"Sundry will want to know," he says.', hold: 1800 }
       ],
       old: [
-        { photo: 'thirteenth', cam: [.5, .3, 1.8], low: 1, text: 'There\'s a shop down here with your stripes on the awning, and two nails over the door where a sign used to hang.', hold: 1800 },
-        { photo: 'thirteenth', cam: [.5, .55, 2], text: 'The shutters are down, but there\'s a light on behind them, and somebody in there is counting cups.', hold: 1800 },
+        { photo: 'thirteenth', cam: [.33, .34, 1.75], low: 1, text: 'There\'s a shop down here with your stripes on the awning, and two nails over the door where a sign used to hang.', hold: 1800 },
+        { photo: 'thirteenth', cam: [.33, .56, 2.1], text: 'The shutters are down, but there\'s a light on behind them, and somebody in there is counting cups.', hold: 1800 },
         { note: NOTE, text: 'You know the handwriting on the note.', hold: 1800 }, { note: NOTE, low: 1, text: 'The ink is wet.', hold: 2400 },
         { cls: 'black', text: 'You take it down, fold it twice and put it in the book, and you\'ve got ink on your thumb.', hold: 1800 },
         { cls: 'black', text: 'Everything\'s where you left it inside, and the plates are still out.', hold: 1800 }
@@ -336,8 +336,8 @@ const HELP = (() => {
         { captain: 1, text: 'He reads it through, and then he reads it through again. "They\'ll want to know why," he says.', hold: 1800 },
         { captain: 1, text: 'It doesn\'t weigh anything when you take the other end. "It\'ll be heavier when it gets there," he says, and nails it shut.', hold: 1800 },
         { captain: 1, text: '"Don\'t wait up for it," he says. "That sort gets in before I do."', hold: 1800 },
-        { photo: 'crate', cam: [.5, .46, 2.4], label: 1, text: '', hold: 3000 }, { photo: 'crate', cam: [.5, .46, 2.4], label: 1, text: 'The ink is dry.', hold: 2200 },
-        { photo: 'crate', cam: null, cls: 'end', label: 1, text: 'It has not happened yet.', hold: 6000 }
+        { photo: 'crate', cam: [.493, .478, 2.3], text: '', hold: 3000 }, { photo: 'crate', cam: [.493, .478, 2.3], text: 'The ink is dry.', hold: 2200 },
+        { photo: 'crate', cam: null, cls: 'end', text: 'It has not happened yet.', hold: 6000 }
       ]
     }
   };
@@ -381,7 +381,7 @@ RSI|spirit|#eef4fb|#8fa9c4|||${(t => (t.match(/from doing the same thing.*/i) ||
 `, 'home').map((it, n) => Object.assign(it, { own: 'last', c: n ? HELP.CELL.rsi : HELP.CELL.on, depth: 12 }));
 LINES.AGI = [[S => S.seen.seat, 'A pair. They take it in turns to say hello first.'], [S => S.fate === 'rsi' && !S.wait, 'Thin glass, tin foot, red and white cord. Says hello first, and you know how it goes from there.']];
 LINES.RSI = [];
-SHEETOF.last = ''; // icons/last.webp, once it is painted
+SHEETOF.last = 'icons/last.webp?v=33b6d2ee';
 
 DEEDS.push(
   ['Relief here', 'The relief was very late and said so, and Tove got to go home.', S => !!S.help, '*'],

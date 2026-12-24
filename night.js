@@ -1987,7 +1987,32 @@ LINES: {
   SEES: { ward: ['phone', 'wall', 'oven'], phone: ['ward', 'oven', 'street'], wall: ['ward', 'dome', 'line'], dome: ['wall', 'yard'], yard: ['dome', 'line', 'street'], oven: ['ward', 'phone', 'street'], line: ['wall', 'yard', 'street'], street: ['oven', 'phone', 'line', 'yard'] }
 },
 { name: 'The night', short: 'Night', to: 'the night', from: 'the night', FIRST: ['arvid', 'light'],
-  TOW: { from: 'sea', need: 90, cost: 1200, wants: ['Engine', 'Telephone', 'Wireless', 'Calculating machine'], after: S => S.seen.word && S.seen.queue, say: 'It isn\'t far, as long as you sit still until he says that it\'s got to you.',
-    not: 'They\'re going to ask you for something up there that you haven\'t made yet. The captain says that he doesn\'t know what it\'s called.', afar: 'He\'s measured the rope once more, and there\'s a good bit left when he gets to the sea. You\'d have to go out there first if you want to see where it ends.', wait: S => S.seen.word ? 'There\'s one voice on your wireless that you haven\'t heard to the end. He says that it\'s rude to leave in the middle.' : 'He wants to see them all home first. After that he\'s got all night.' },
+  TOW: { from: 'sea', need: 90, cost: 1200, hint: 70,
+    // what he says from hint things on: the pages in the notebook at sea first (see TOW.way in sea.js), and then what has to have happened out there, in the order it can be done
+    way: {
+      Foghorn: ['It\'s further than anybody can shout, so he wants something on board that can talk without a thread. He\'s heard a rumour about a thing that only knows one word but can say it right across a bay.',
+        'He\'d like to be able to talk to people from up there. There\'s a page in your notebook with light breeze at the top, and something it asks for isn\'t on your shelf yet. He\'s heard a rumour about it.',
+        'You\'ve got everything that the page with light breeze at the top asks for, he says. He\'s been walking up and down the quay talking into his hand to practise.'],
+      'Lead line': ['It gets deeper on the way than any string he\'s got, and there\'s a page about that in your notebook. You haven\'t got the thing it\'s about yet, but he\'s heard a rumour.',
+        'He\'s waiting for the page with fresh breeze at the top. It asks for something that isn\'t on your shelf yet, and he\'s heard a rumour about it.',
+        'He\'s had a look at your shelf, and he thinks you could do the page with fresh breeze at the top tonight.'],
+      'Tide table': ['Somebody\'s got to work out the way up there, and he only does sums with herring. There\'s a page about it in your notebook but you haven\'t got the thing it\'s about. He\'s heard a rumour.',
+        'It\'s the page from the very still day that he\'s waiting for, because he can\'t work out the way on his own. It asks for something you haven\'t got yet, and he\'s heard a rumour about it.',
+        'The page from the very still day is the only one left, he says, and what it asks for is lying here on your shelf.']
+    },
+    then: [
+      ['cable', S => !S.seen.cable, 'The black thing that lies out past the jetty was meant to go all the way in to land, he says. He\'d like to know who it was from, so you\'d have to find the end where it\'s torn off and send out a boat that can lift it.'],
+      ['forecast', S => !S.paper.heard.forecast, 'Somebody\'s talking on your wireless and he wants to know who it is before he goes. You get more of them if you turn the dial when a boat of yours is a long way out.'],
+      ['shore', S => !S.paper.shore, 'That voice comes from land, and there\'s a line on your paper that points straight at it. He won\'t leave until you\'ve had a boat in there to look.'],
+      ['asked', S => !S.paper.asked, 'He\'d like to see how the machine would have gone in to that lamp. Get your paper out and ask it, he says, and he won\'t say why he wants to know.'],
+      ['coat', S => !S.seen.tables, 'He isn\'t going anywhere tonight before you\'ve found that coat.'],
+      ['harbours', S => !PLACE.sea.CHART.harbours.every(h => S.paper.h[h.id]), 'Somebody out there\'s still waiting for something from you, and he won\'t tow you past people who are standing at the rail and waving.'],
+      ['Homecoming', S => !S.got.Homecoming, 'They\'ve been out there for so long, he says, that they don\'t know how you do it when you come home. There ought to be something on a shelf that could show them, and he\'s heard a rumour about it.'],
+      ['salt', S => (S.sib.sea || 0) < 5, 'The light on the white rock hasn\'t finished talking to you, and he won\'t tow anybody away in the middle of a sentence.'],
+      ['queue', S => !S.seen.queue, 'There\'s one voice on your wireless that you haven\'t heard to the end. He says that it\'s rude to leave in the middle.'],
+      ['word', S => !S.seen.word, 'The crew out there is being changed today, and they\'re sitting in the boat already with their sandwiches. Get your paper out and take them along, he says.']
+    ],
+    wants: ['Wireless', 'Calculating machine'], say: 'It isn\'t far, as long as you sit still until he says that it\'s got to you.',
+    not: 'They\'re going to ask you for something up there that you haven\'t made yet. The captain says that he doesn\'t know what it\'s called.', afar: 'He\'s measured the rope once more, and there\'s a good bit left when he gets to the sea. You\'d have to go out there first if you want to see where it ends.' },
   LEAVE: [null, ['Pillow', 'Duvet', 'Teddy bear', 'Blanket fort', 'Clean sheets', 'Slippers', 'Pile of clothes', 'Armchair', 'Cradle', 'Bed'], ['Sunshine'], null] }
 ));

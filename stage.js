@@ -49,10 +49,11 @@ const signed = pic => pic.startsWith('kin_') ? PLACE[pic.slice(4)].ACROSS.name :
 function camera(at, pic = 'finale') {
   const p = $('scene').firstChild.firstChild, W = p.parentNode.clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
   if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); const s = p.querySelector('.onsign'); s.className = 'onsign ' + pic; s.firstChild.textContent = signed(pic); p.querySelector('.four').className = 'four ' + pic; }
+  if (pic === 'crate' && G.cord) p.querySelector('.lab').innerHTML = G.cord.label(G.S.lid || undefined); // what was written on it, laid on the painted label
   const [x, y, z_] = at || [.5, 0, all], z = at ? Math.max(z_, H / (W * 1.5)) : z_, w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
   p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
 }
-let step = null; $('scene').innerHTML = `<div class="photo"><div><b class="onsign"><span>Mud</span> &amp; Sundry</b><b class="four">${['Mud', 'Soot', 'Salt', 'Dust'].map(n => `<i>${n} &amp; Sundry</i>`).join('')}</b></div></div><div class="drops">${Array.from({ length: 60 }, () => `<i style="left:${rnd(-2, 102)}%;animation-delay:${-rnd(0, 2)}s;--d:${rnd(.75, 1.5)}"></i>`).join('')}</div><div class="say"></div>`; // the rain is its own layer, so it does not start over at every line
+let step = null; $('scene').innerHTML = `<div class="photo"><div><b class="onsign"><span>Mud</span> &amp; Sundry</b><b class="four">${['Mud', 'Soot', 'Salt', 'Dust'].map(n => `<i>${n} &amp; Sundry</i>`).join('')}</b><span class="lab hand"></span></div></div><div class="drops">${Array.from({ length: 60 }, () => `<i style="left:${rnd(-2, 102)}%;animation-delay:${-rnd(0, 2)}s;--d:${rnd(.75, 1.5)}"></i>`).join('')}</div><div class="say"></div>`; // the rain is its own layer, so it does not start over at every line
 const LATE = [['black', '#000'], ['warm', '#8a4f1d'], ['wide', '#1b2340'], ['at-city', '#39424c'], ['at-sea', '#14596b'], ['at-night', '#1c1640'], ['whited', '#f4f1e4']];
 function scene(list, done) {
   const el = $('scene'); let i = -1, ready = 0;

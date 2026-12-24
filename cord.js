@@ -29,19 +29,18 @@ function grip(e, down, up) {
 let voice = null; function hum(f) { if (f === null) { if (voice) { const v = voice; voice = null; v.g.gain.setTargetAtTime(0, v.c.currentTime, .05); setTimeout(() => v.o.stop(), 400); } return; } if (G.mute || !G.ac) return; if (!voice) { const c = G.ac, o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; g.gain.value = 0; g.gain.setTargetAtTime(.13, c.currentTime, .08); o.connect(g).connect(c.destination); o.start(); voice = { c, o, g }; } voice.o.frequency.setTargetAtTime(f, voice.c.currentTime, .03); }
 
 /* ---------- scenes: what the other storytellers do not know how to draw ---------- */
-const lamp = (n, cls = '') => `<span class="bulbpic ${cls}">${bulb(n)}</span>`, BARE = { stone: 'black', lid: 'black', thirteenth: 'black', seat: 'warm', table: 'warm', quay: 'late', crate: 'late' };
-const him = () => G.S.body ? icon(G.S.body) : fig('hood'), row_ = (...l) => `<span class="trio n${l.length}">${l.join('')}</span>`;
-const INSTEAD = { table: s => s.quartet === 1 ? row_(him(), fig2('dustsmile')) : s.quartet === 2 ? row_(fig2('sootsmile'), fig2('saltsmile')) : s.quartet ? row_(fig2('sootsmile'), fig('sundrysit'), him(), fig2('saltsmile'), fig('mud'), fig2('dustsmile')) : fig('sundrysit'), stone: () => bulb('stones'), thirteenth: () => fig('shop'), seat: () => row_(bulb('on'), him(), bulb('city')), quay: () => icon('Boat') }; // until it is painted
-const label = (s = day()) => `<span class="lab hand"><b>${HELP.LID.to}</b><i>${dated(s).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</i></span>`, [ONE, ...TWO] = HELP.LID.text.split(' put '), rule = `<span class="rule hand"><b>${ONE}</b> <i>put ${TWO.join(' put ')}</i></span>`;
+const lamp = (n, cls = '') => `<span class="bulbpic ${cls}">${bulb(n)}</span>`;
+const him = () => G.S.body ? icon(G.S.body) : fig('hood');
+const words = (s = day()) => `<b>${HELP.LID.to}</b><i>${dated(s).replace(/\S+-\S+/g, '<span class="nb">$&</span>')}</i>`, label = s => `<span class="lab hand">${words(s)}</span>`, [ONE, ...TWO] = HELP.LID.text.split(' put '), rule = `<span class="rule hand" style="background-image:url(${SCENES.lid})"><b>${ONE}</b> <i>put ${TWO.join(' put ')}</i></span>`;
 function drawn(s) {
-  const o = G.dressUp(s), miss = s.photo && s.photo !== 'shutter' && !SCENES[s.photo]; if (tone_ && !s.cls && !s.photo) o.cls = `${o.cls || ''} ${tone_}`; if (miss) { o.cls = `${tone_ || BARE[s.photo] || ''}${s.cam === null ? ' big' : ''}`; if (!o.pic && !s.rule && INSTEAD[s.photo]) o.pic = INSTEAD[s.photo](s); } if (s.photo === 'shutter') o.cls = 'black';
-  if (s.last) o.pic = lamp(s.last, s.last); if (s.item) o.pic = icon(s.item); if (s.captain) o.pic = cell(FACESHEET, 14); if (s.rule) o.pic = rule; if (o.pic && s.note) o.pic = o.pic.replace('{n}', G.S.at && nights()).replace('note2', 'note2 slip'); if (s.photo === 'crate') o.pic = `<span class="crated ${miss ? 'bare' : 'laid'}">${label(G.S.lid || day())}</span>`; // without the picture it is the label alone
+  const o = G.dressUp(s); if (tone_ && !s.cls && !s.photo) o.cls = `${o.cls || ''} ${tone_}`; if (s.photo === 'shutter') o.cls = 'black';
+  if (s.last) o.pic = lamp(s.last, s.last); if (s.item) o.pic = icon(s.item); if (s.captain) o.pic = cell(FACESHEET, 14); if (s.rule) o.pic = rule; if (o.pic && s.note) o.pic = o.pic.replace('{n}', G.S.at && nights()).replace('note2', 'note2 slip');
   const go = o.go; o.go = () => { go && go(); if (s.motif) { hello(.1); if (s.motif > 1) hello(1.5, 4); } if (s.clock) salt(); }; if (s.clock) o.hold = 1e9; return o;
 }
 const nights = () => { const N = G.S.place === 'night' ? G.S : G.S.at.night; return N ? String(nightNo({ ...N, made: G.S.made, born: G.S.born })).replace(/\B(?=(\d{3})+$)/g, '\u00a0') : ''; };
-// As long as its pictures are missing a scene has one colour behind it from the first card to the last
-const TONE = { table: 'warm', chairs: 'warm', stop: 'black', stone1: 'black', stone2: 'black', old: 'black' }, PHOTO = { chairs: 'seat', stop: 'lid', stone1: 'stone', stone2: 'stone', old: 'thirteenth' }; let tone_ = '';
-const dressed = (name, l) => { tone_ = SCENES[PHOTO[name] || name] ? '' : TONE[name] || ''; const q = l.map(drawn); tone_ = ''; return q; };
+// One colour behind the cards that lie between the paintings, from the first to the last
+const TONE = { stop: 'black', stone1: 'black', stone2: 'black', old: 'black' }; let tone_ = '';
+const dressed = (name, l) => { tone_ = TONE[name] || ''; const q = l.map(drawn); tone_ = ''; return q; };
 // A scene that is owed: it is played, then it has been seen, and then comes the next one that is waiting
 function play(name, then) {
   const S = G.S, l = HELP.SCENES[name]; if (!l) return then && then(); G.drop(); G.hide(); stage(0);
@@ -315,6 +314,6 @@ function resume() {
   const u = HELPER.under(S), dig = u && u.side === 'new' && !u.open, ring = HELPER.rings(S), more = dig ? u.text : ring ? HELP.CALL.rings : ''; if (ring) rang = 1;
   if (hi) { if (more || G.on.still()) G.msg('', hi, dim(more)); } else if (dig) G.msg('', more); else G.on.idle(); // what the shop says when it is opened comes first, and nothing in here takes its place
 }
-G.cord = { draw: cords, open: page, resume, play, flow, stop, run, wait: five, under, write, hello, no, putBack, get mode() { return mode; }, get gap() { return gap; } };
+G.cord = { label: words, draw: cords, open: page, resume, play, flow, stop, run, wait: five, under, write, hello, no, putBack, get mode() { return mode; }, get gap() { return gap; } };
 G.on.draw(); resume(); // the shop has been drawn already, and has said good morning
 }

@@ -63,10 +63,10 @@ function ropeway(S) {
 }
 // The same away from home, where he waits for what is in the manual (TOW.way): the first page that can be done now, otherwise what is missing for the first one that is left. 0: the thing it is about, 1: something that belongs in it, 2: it can be done
 function pageway(S) {
-  const p = nextPlace(S), W = p && p.TOW.way; if (!W || count(S) < p.TOW.hint) return ''; const T = topics(S), has = y => !!S.got[y] || along(S, y), l = Object.keys(W).filter(x => !has(T[x].make)); if (!l.length) return '';
+  const p = nextPlace(S), W = p && p.TOW.way; if (!W || count(S) < p.TOW.hint) return ''; const T = topics(S), has = y => !!S.got[y] || along(S, y), l = Object.keys(W).filter(x => !has(T[x].make)); if (!l.length) return ((p.TOW.then || []).find(q => q[1](S)) || [''])[0]; // then: what has to have happened besides
   const x = l.find(x => has(x) && (!T[x].needs || has(T[x].needs)) && T[x].groups.every(g => g.some(has))); return x ? x + 2 : l[0] + (has(l[0]) ? 1 : 0);
 }
-const wayLine = (S, w) => WAY[w] || nextPlace(S).TOW.way[w.slice(0, -1)][+w.slice(-1)];
+const wayLine = (S, w) => WAY[w] || (T => ((T.then || []).find(q => q[0] === w) || [])[2] || T.way[w.slice(0, -1)][+w.slice(-1)])(nextPlace(S).TOW);
 const RUMOURED = ['spade', 'map', 'museum', 'parts'], hasWord = S => { const w = ropeway(S), p = afar(S); return !!w && S.seen.way !== w && (!S.seen.way || !home(S) || RUMOURED.includes(w)) || !!p && !S.seen['afar ' + p.id]; }; // he has something to say about it that has not been read
 function payTow(S) { const n = nextTow(S); if (!n || n[3] || S.coins < n[1]) return false; S.coins -= n[1]; S.tow.push(n[0]); S.t = Date.now(); return true; }
 const count = S => Object.keys(S.got).length - !!S.got.AGI - !!S.got.RSI; // those two are on no list
@@ -379,7 +379,7 @@ function toward(S, want) {
 function twin(S, id) { const t = (here(S).TWINS || {})[id]; if (!t || S.seen['twin ' + id] || !((S.at.home || {}).got || {})[t[0]]) return ''; S.seen['twin ' + id] = 1; return t[1]; }
 // What the page in the manual still wants that is not on the shelf
 function lacking(S) {
-  const M = HELPER.wanted(S); if (M.length) return M; if (roped(S)) return ['Spade', 'Map', 'Museum'].filter(x => !S.got[x]).concat(['Flat black stone', 'Cage on wheels'].slice(!!S.got.Lens).filter(x => !enough(S, x)).flatMap(x => BENCH[x].right.filter(y => !S.got[y]))); const T = topics(S), x = home(S) ? null : Object.keys(T).find(x => S.bench[x] !== 1); if (!x) return []; const has = y => S.got[y] || along(S, y);
+  const M = HELPER.wanted(S); if (M.length) return M; if (roped(S)) return ['Spade', 'Map', 'Museum'].filter(x => !S.got[x]).concat(['Flat black stone', 'Cage on wheels'].slice(!!S.got.Lens).filter(x => !enough(S, x)).flatMap(x => BENCH[x].right.filter(y => !S.got[y]))); const w = pageway(S); if (w && BY[w] && !S.got[w]) return [w]; const T = topics(S), x = home(S) ? null : Object.keys(T).find(x => S.bench[x] !== 1); if (!x) return []; const has = y => S.got[y] || along(S, y);
   return [...has(x) ? [] : [x], ...T[x].needs && !has(T[x].needs) ? [T[x].needs] : [], ...T[x].groups.filter(g => !g.some(has)).map(g => g[0])];
 }
 function rumour(S) {

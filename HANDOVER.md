@@ -92,6 +92,15 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/icons.py art/sheet22.png 22 --plain 7,9,14,24,27,31
     python3 tools/icons.py art/sheet23.png 23        and the same for 24
     python3 tools/icons.py art/sheet25.png 25 --glow 2,15,29        the first of the night
+    python3 tools/icons.py art/sheet26.png 26
+    python3 tools/icons.py art/sheet27.png 27 --purple 17 --plain 23
+    python3 tools/icons.py art/sheet28.png 28 --purple 12,14,23,26,29 --plain 9,18,20,24,30,31
+    python3 tools/icons.py art/sheet29.png 29
+    python3 tools/icons.py art/sheet30.png 30 --purple 9,30,31 --glow 12 --plain 5,6,8,15,25,29 --mist 19
+    python3 tools/icons.py art/sheet31.png 31 --glow 13 --plain 0,8,9,18,21,26,31
+    python3 tools/icons.py art/sheet32.png 32 --glow 3 --halo 12 --plain 13,15,28        --halo: green light on the ground fades out
+    python3 tools/icons.py art/last.png --grid 4x2 --cell 256 --row --out icons/last.webp        the bulbs of the last hours
+    python3 tools/icons.py art/faces-night.png 0 --out icons/faces-night.webp --purple 14,30
     python3 tools/icons.py art/again.png 0 --out icons/again.webp --purple 12,14,28,29 --plain 8,26 --without 1030,280,1078,311
     python3 tools/icons.py art/lying-night.png --grid 4x2 --cell 352 --out scenes/lying_night.webp
     python3 tools/icons.py art/boats.png --grid 4x2 --row --out icons/boats.webp
@@ -183,13 +192,13 @@ The bot spends about 5,600 coins on the pit, 4,500 on the bench and 1,800 on the
 
 ## The other places
 
-The city and the sea are open. The night is not: its rules, screens and texts are in, but `index.html` does not load its files yet, because seven of its icon sheets are missing. To try it, put `<script src="night.js"></script>` right before `finds.js` in `index.html`, and `night-asks.js` right before `engine.js`, and open the game with `?everywhere`. The browser tests put in whatever is missing by themselves (`places` in `play.py`). Leave them out of what is pushed until the place goes into `READY`.
+All of them are open: the city, the sea, the night, and the last hours after it. `READY` in `places.js` has them in order. `?everywhere` in the address still opens everything at once, for testing.
 
-**Nobody may get stuck between two places.** What the captain needs before he tows is said by him, one step at a time, always the first thing that can be done now. In the village that is `ropeway` and `WAY`. Everywhere else it is `pageway` in `engine.js` and `way` in the row `TOW` of the place he wants to go to: for each page in the manual three lines, you have not got the thing it is about, something is missing for it, you could do it now. It begins at `hint` things. Every new step puts a dot on Boat until it has been read, and as long as there is one, every rumour leads there. A shop that had mixed everything and had two pages left used to be sent back and forth between a crate that could not be bought and a captain who would not say why. `afar` in the same row is what he says to somebody who has gone home and is not standing where the rope starts. The night has no `way` yet: write one before it opens.
+**Nobody may get stuck between two places.** What the captain needs before he tows is said by him, one step at a time, always the first thing that can be done now. In the village that is `ropeway` and `WAY`. Everywhere else it is `pageway` in `engine.js` and `way` in the row `TOW` of the place he wants to go to: for each page in the manual three lines, you have not got the thing it is about, something is missing for it, you could do it now. It begins at `hint` things. Every new step puts a dot on Boat until it has been read, and as long as there is one, every rumour leads there. A shop that had mixed everything and had two pages left used to be sent back and forth between a crate that could not be bought and a captain who would not say why. `afar` in the same row is what he says to somebody who has gone home and is not standing where the rope starts. The night asks for more than pages, so its row has `then` as well: a list of `[name, is it still missing, what he says]`, in the order it can be done, and `pageway` goes through it when the pages are read. When the name is a thing, every rumour leads to it (`lacking`).
 
 When there is nothing left to mix and a page can be read, the tray and the captain say so by name (`bookIn` in `game.js`). A shop across the way with something new to read or to do has a dot (`doorNews`), and the tray mentions it. `play.py way` walks through all of it.
 
-**The edge of the open world.** In the last place in `READY` the captain says that they are still painting the next one (`later` in `game.js`), once there are 80 things on the shelf there. It moves along by itself when a place is opened. No line in an open place may promise something that lies in a shut one.
+**The edge of the open world.** If a place is ever shut again: in the last place in `READY` the captain says that they are still painting the next one (`later` in `game.js`), once there are 80 things on the shelf there. No line in an open place may promise something that lies in a shut one.
 
 There are three besides the village (`home`): `city`, `sea`, `night`. The captain tows the whole shop there on a rope, in that order the first time (`TOW`: from where, how many things, what it costs), then freely. The city needs 60 things and something that pulls, and **not** the ending: when it did, a player was stuck in the village with 140 things. What only happens after the ending still asks for `S.end`.
 
@@ -250,7 +259,7 @@ The bot's numbers in the night: about 540 mixes, the rocket after 240 to 280, th
 
 ### The last hours
 
-What comes when the ring in the night is closed. `STORY.md` has the story, `HELP` in `helper.js` the words, `HELPER` in `engine.js` the rules (`nextUp` says what the one next thing is, and only that has a dot), `cord.js` the screen. `index.html` loads neither `helper.js` nor `cord.js` yet. They go in when the night goes into `READY`: `helper.js` before `engine.js`, `cord.js` last of the scripts, `cord.css` before `wide.css`, and all three into `sw.js`. Without them `HELPER` is a stub, `G.cord` is undefined, and nothing on the screen may show that something is missing.
+What comes when the ring in the night is closed. `STORY.md` has the story, `HELP` in `helper.js` the words, `HELPER` in `engine.js` the rules (`nextUp` says what the one next thing is, and only that has a dot), `cord.js` the screen. `helper.js` comes before `engine.js`, `cord.js` last of the scripts, `cord.css` before `wide.css`.
 
 - **A story that is owed.** `S.help.due` is what has happened and not been shown. `play` in `cord.js` shows it, clears it, and goes on with the next one.
 - **Holds.** `grip(element, begin, end)` in `cord.js` is every press: the bulb, No, the push, the hole, the lid. It answers with a function that lets go, and whatever stops by itself has to call it. With "A tap holds" in Settings (`G.holds`, kept on the phone and not in the save) the first tap holds, and the next one lets go wherever it lands (`gripped`). No takes the thumb off everything else, also with two fingers. The pit does the same in `yard.js`, where only Go up is left alone.
@@ -262,14 +271,14 @@ What comes when the ring in the night is closed. `STORY.md` has the story, `HELP
 - **Money that is lent** for the hole comes out of the other tills, and each of them is named the first time only (`S.pit.lent`, by place).
 - **What they say as they pay** (`SIDE`): `after` is the third field of the line in `TELL` that has to have been read first, `crossed` is said instead when the shift book has been struck out.
 - **Two shops.** `S.other` is the one you are not standing in, and `HELPER.swap` changes them. Emptying in Settings empties the one you stand in.
-- **Pictures.** `stone`, `seat`, `lid`, `crate` and `thirteenth` are not painted. `quay` and `table` are, and the names on their four signs are text (`.four` in `places.css`). Until they are in `SCENES`, `BARE` and `INSTEAD` in `cord.js` say what is shown: a plain colour, and people and things that are painted. The bulbs are one sheet, `icons/last.webp`, in the order of `HELP.CELL`. Until its name is in `SHEETOF.last` at the end of `helper.js`, `STANDIN` in `art.js` borrows from the finds.
+- **Pictures.** `stone`, `seat`, `lid`, `crate`, `thirteenth`, `quay` and `table`. The names on the four signs in `quay`, `table` and `seat` are text (`.four` in `places.css`), and so is what is written on the label of the crate (`.lab` in `cord.css`, laid on the painted label, also in the book) and on the lid (`.rule`, with the painting behind it). `cam` in `helper.js` says where to look. The bulbs are one sheet, `icons/last.webp`, in the order of `HELP.CELL`.
 - None of the presses has been tried on a real phone.
 
-### Opening a place
+### What a place needs
 
 What a place needs before it goes into `READY`: eight icon sheets (add their names to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
 
-The orders are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what used to be drawn in code: five icons of the city, which `--swap` puts into their sheets before the cut, and the village's houses, the houses that have burnt or been built up again, the crate, the coin and the mooring rope (`AGAIN` in `art.js`). Two of the fourteen houses came as a table and a curtain, so they stand in front of the ordinary house (`infront`).
+The orders they were painted from are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what used to be drawn in code: five icons of the city, which `--swap` puts into their sheets before the cut, and the village's houses, the houses that have burnt or been built up again, the crate, the coin and the mooring rope (`AGAIN` in `art.js`). Two of the fourteen houses came as a table and a curtain, so they stand in front of the ordinary house (`infront`).
 
 ## Adding content
 
@@ -307,7 +316,7 @@ Everything is painted with ChatGPT, from the prompts in `art/`. Never draw art i
 
 All eight prompts in `art/PROMPTS.md` are painted. To add another picture: cut it, fill in its path in `art.js`, add the file to `sw.js`, and look at it in light and dark.
 
-All of the sea is cut and fitted. Of the night the first order is in (the street, the window, the faces, the open door and the place under the bed, `python3 tools/icons.py art/faces-night.png 0 --out icons/faces-night.webp --purple 14,30`), and the people in their beds, the view from above, the open shop and the first icon sheet. Seven icon sheets are missing. None of the night is in `sw.js` yet, it goes in there when the night opens. `at` in `POSTS` says where each window is on the painting, in per cent. The two strips of the sea did not meet, so `scene.py` bends the left end of the lower one (`MEET`) and mends a tuft of grass at the seam (`tuft`). The shop stands on top of the rest of it.
+Everything that has been ordered is painted, cut and fitted. `at` in `POSTS` says where each window is on the painting, in per cent. The two strips of the sea did not meet, so `scene.py` bends the left end of the lower one (`MEET`) and mends a tuft of grass at the seam (`tuft`). The shop stands on top of the rest of it.
 
 ## Icons
 
@@ -354,7 +363,7 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 - Tested in Chromium at phone size with simulated touch. Never run on a real iPhone or Android phone, so hold-to-drag and sound need a check there.
 - The bot measures pacing. It cannot tell whether the late game is fun.
 - Offline play was tested in Chromium only.
-- The avalanche icon is cut off straight on its right side in the original painting, and so is Rescue (sheet 21, cell 15). Put it on the next sheet of things to paint again.
+- The avalanche icon is cut off straight on its right side in the original painting, and so is Rescue (sheet 21, cell 15). Long fingers (sheet 28, cell 22) looks almost like Branch at the window (cell 9), and Not tired (sheet 26, cell 2) shows a child asleep. Put them on the next sheet of things to paint again.
 
 ## Hosting
 

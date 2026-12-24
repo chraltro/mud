@@ -15,10 +15,10 @@ from scipy import ndimage as N
 ap = argparse.ArgumentParser(); ap.add_argument('png'); ap.add_argument('number', type=int, nargs='?'); ap.add_argument('--purple', default='')
 ap.add_argument('--keep', default='', help='cells where ground colour that is shut in by the drawing belongs to it, such as a light in a doorway'); ap.add_argument('--plain', default='', help='cells with nothing pink in them: what pink there is has come from the ground, and turns grey')
 ap.add_argument('--glow', default='', help='cells with a lamp in them: where its light has fallen on the ground it is pink, and turns yellow')
-ap.add_argument('--mist', default='', help='cells with snow or mist painted half see-through on the ground: the pink comes out of it, and it turns blue grey'); ap.add_argument('--without', default='', help='x0,y0,x1,y1 on the painting: what stands there is left out')
+ap.add_argument('--mist', default='', help='cells with snow or mist painted half see-through on the ground: the pink comes out of it, and it turns blue grey'); ap.add_argument('--halo', default='', help='cells with a green light painted half see-through on the ground: it stays green and fades out'); ap.add_argument('--without', default='', help='x0,y0,x1,y1 on the painting: what stands there is left out')
 ap.add_argument('--swap', default='', help='22:3 puts cell 3 of art/again.png in the place of cell 22 before the cut. More of them with a comma between')
 ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--row', action='store_true', help='put the cells side by side in the first row of an ordinary sheet of 8 by 4'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
-o = ap.parse_args(); purple, keep, plain, glow, mist, less = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain, o.glow, o.mist, o.without))
+o = ap.parse_args(); purple, keep, plain, glow, mist, halo, less = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain, o.glow, o.mist, o.halo, o.without))
 if o.number is None and not o.out: ap.error('give a sheet number or --out')
 cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
 out_path = o.out or f'icons/sheet{o.number}.webp'
@@ -54,7 +54,7 @@ alpha = np.where(bg, 0, np.where(band, mix, 1)); out = im.copy(); out[band] = ne
 
 # crumbs of ground colour left in tight gaps become outline navy
 crumb = (pinkness(out) > 55) & (alpha > 0)
-for c in purple + plain + glow + mist: crumb[square(c)] = False
+for c in purple + plain + glow + mist + halo: crumb[square(c)] = False
 thin = crumb & ~N.binary_dilation(N.binary_erosion(~bg, iterations=4), iterations=5)   # a ray or a drop has no outline to speak of, so there it takes the colour of the stroke instead
 if thin.any(): j = N.distance_transform_edt(bg | crumb, return_distances=False, return_indices=True); out[thin] = out[j[0], j[1]][thin]
 out[crumb & ~thin] = (20, 40, 79)
@@ -66,6 +66,10 @@ for c in glow:   # the light is everything bright that hangs together with the p
 for c in mist:   # what is pink there is so much ground, so much mist and so much snow. The ground goes, and the mist gets thicker so that it can be seen on white
     a = im[square(c)]; p = pinkness(a) > 25; q = np.linalg.solve(np.stack([ground, (60, 80, 120), (255, 255, 255)]).T, a[p].T).clip(0, 1); q[1] = np.minimum(q[1] * 3, 1); m = q[1] + q[2]
     out[square(c)][p] = ((np.outer(q[1], (104, 128, 172)) + np.outer(q[2], (255, 255, 255))) / np.maximum(m, .01)[:, None]).clip(0, 255); alpha[square(c)][p] = np.where(m > .16, np.minimum(m, 1), 0)
+
+for c in halo:   # between the ground and the green, only the green is kept, as much of it as there is
+    a = im[square(c)]; g = np.array([128., 232., 24.]); d = g - ground; t = (((a - ground) * d).sum(2) / (d * d).sum()).clip(0, 1); p = (np.linalg.norm(a - ground - t[..., None] * d, axis=2) < 70) & (t < .93)
+    out[square(c)][p] = g; alpha[square(c)][p] = t[p]
 
 # every blob belongs to the cell its middle is in, so an icon may stick out of its cell a little
 lab, n = N.label(alpha > .35); size = N.sum(alpha > .35, lab, range(1, n + 1)); home = np.zeros(n + 1, int) - 1

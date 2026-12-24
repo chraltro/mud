@@ -1,7 +1,6 @@
 /* The last hours: the bulb and its cord, the table, the last mix, five minutes, the shop under the shop and the lid */
 .bulb{display:block;position:relative;width:100%;height:100%}.bulb .ic{height:100%}
-.bulb.on .ic,.bulb.rsi .ic{filter:brightness(1.08) drop-shadow(0 0 5px #ffd45a)}.bulb.off .ic{filter:saturate(.12) brightness(.72)}.bulb.city .ic{filter:hue-rotate(150deg) saturate(.7) brightness(1.06)}
-.bulb.rsi .ic+.ic{position:absolute;inset:16% auto auto 27%;width:46%;height:46%}.bulb.rsi .ic+.ic+.ic{inset:25% auto auto 39%;width:22%;height:22%}
+.bulb.on .ic,.bulb.rsi .ic{filter:drop-shadow(0 0 5px #ffd45a)}
 /* beside the families */
 #bulb,#cord{flex:none;position:relative;margin:9px 0 4px 8px;width:46px;height:44px;border-radius:12px;padding:4px;touch-action:none;transition:transform .15s,background .3s,box-shadow .3s;-webkit-touch-callout:none}#bulb .ic,#cord .ic{width:36px;height:36px;margin:auto}#bulb .bulb{width:36px;height:36px;margin:auto}#bulb .bulb.rsi .ic{width:46%}
 #bulb.on{background:#ffe9a6;box-shadow:0 0 0 2.5px #fff inset,0 0 16px #ffd45a99}#bulb.off{background:#14284f;box-shadow:0 0 0 2.5px #ffffff59 inset}#cord{background:var(--enamel);box-shadow:0 0 0 2.5px var(--rim) inset}#cord.out .ic{filter:saturate(.15) opacity(.75)}
@@ -9,7 +8,7 @@
 #body .btn.dot{position:relative}#bulb.dot::before,#cord.dot::before,#body .btn.dot::before{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#ffc928;box-shadow:0 0 0 2.5px #14284f}
 .t.lit{background:#ffe08a;color:#14284f;box-shadow:0 0 0 3px #ffc928,0 3px 0 3px var(--wall2)}.t.rings>span:first-child{animation:ringing 1.9s infinite}@keyframes ringing{0%,34%,100%{transform:none}4%,12%,20%,28%{transform:rotate(-9deg)}8%,16%,24%,32%{transform:rotate(9deg)}}
 .t.rings{background:#ffe08a;color:#14284f}
-#msg .two{display:flex;flex-wrap:wrap;gap:6px}#msg .two .tip{padding-left:10px}#msg .ask{font-weight:700}.t.asks{box-shadow:0 0 0 3px var(--rim),0 0 0 6px #ffc928}#msg .tip .bulb{width:100%;height:100%}#msg .tip .bulb .ic{position:static;width:100%}#msg .tip .bulb.rsi .ic+.ic{position:absolute;width:46%}
+#msg .two{display:flex;flex-wrap:wrap;gap:6px}#msg .two .tip{padding-left:10px}#msg .ask{font-weight:700}.t.asks{box-shadow:0 0 0 3px var(--rim),0 0 0 6px #ffc928}#msg .tip .bulb{width:100%;height:100%}#msg .tip .bulb .ic{position:static;width:100%}
 /* No. It is stiff */
 .stiff{--in:0;display:grid;place-items:center;background:var(--enamel);color:var(--red);border-radius:14px;box-shadow:0 0 0 3px var(--red) inset,0 calc(6px*(1 - var(--in))) 0 #8f1820;transform:translateY(calc(6px*var(--in)));touch-action:none;-webkit-touch-callout:none;position:relative;overflow:hidden}.stiff b{font:400 20px/1 "Bowlby One","Arial Black",sans-serif;position:relative}
 .stiff::before{content:"";position:absolute;inset:auto 0 0;height:calc(100%*var(--in));background:#f3c4c6}
@@ -26,8 +25,9 @@
 .leaf .hw,.leaf .hw.hw{font-family:"Reenie Beanie",cursive;font-size:27px;line-height:1}
 /* scenes */
 #scene .bulbpic{display:block}#scene .bulbpic.on,#scene .bulbpic.rsi{filter:drop-shadow(0 0 34px #ffd45a88)}#scene .trio{display:flex;justify-content:center;gap:10px;width:auto}#scene .pic:has(.trio){width:min(300px,84vw);height:96px}#scene .trio>*{width:92px;height:92px;flex:none}#scene .trio.n6{display:grid;grid-template-columns:repeat(3,92px)}#scene .pic:has(.n6){height:194px}
-#scene .rule{display:grid;gap:0;justify-items:center;align-content:center;background:#e9ddbf;color:#1b2a5c;border-radius:6px;transform:rotate(-2deg);box-shadow:0 8px 16px #0007;width:100%;height:100%;font-size:30px;line-height:.95;padding:10px}#scene .rule b{font-weight:400;font-size:44px}#scene .rule i{font-style:normal}#scene .pic:has(.rule),#app #scene .pic:has(.rule){width:min(300px,80vw);height:130px}
-.crated{display:block;position:relative;width:100%;height:100%}.lab .nb{white-space:nowrap}.crated.bare{display:grid;place-items:center}.crated.bare .lab{position:static;transform:rotate(-2deg);font-size:33px;padding:16px 20px 14px;max-width:min(80vw,330px)}.note2.slip{width:min(240px,74vw)!important;padding:30px 12px;font-size:min(43px,6.8vh)}.crated.laid .lab{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotate(-2deg)}.lab{display:block;background:#f4ead0;color:#1b2a5c;border-radius:4px;padding:6px 10px 5px;font-size:21px;line-height:.95;width:max-content;max-width:min(80vw,236px);text-wrap:balance;box-shadow:0 3px 7px #0006;text-align:center}.lab b,.lab i{display:block;font-weight:400;font-style:normal}#scene .pic:has(.crated){width:210px;height:210px}#app #scene .pic:has(.bare){width:auto;height:auto}.hung .lab{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-2deg)}
+#scene .rule{display:grid;gap:0;justify-items:center;align-content:center;background:#d9a867 50% 46%/cover;color:#1a1410;border-radius:6px;transform:rotate(-2deg);box-shadow:0 8px 16px #0007;width:100%;height:100%;font-size:27px;line-height:.95;padding:10px}#scene .rule b{font-weight:400;font-size:44px}#scene .rule i{font-style:normal}#scene .pic:has(.rule),#app #scene .pic:has(.rule){width:min(300px,80vw);height:130px}
+.lab .nb{white-space:nowrap}.note2.slip{width:min(240px,74vw)!important;padding:30px 12px;font-size:min(43px,6.8vh)}.lab{color:#1b2a5c;text-wrap:balance;text-align:center}.lab b,.lab i{display:block;font-weight:400;font-style:normal}/* on the painting of the crate the writing lies on the painted label */
+.photo .lab{display:none}.photo .four.crate+.lab,.hung .lab{display:block;position:absolute;left:49.3%;top:47.7%;transform:translate(-50%,-50%);width:35cqw;font-size:3.3cqw;line-height:1.08}
 #scene .hand,.hand .hand{font-family:"Reenie Beanie",cursive}.lab.hand,.rule.hand,.board .hand,.note.hand{font-family:"Reenie Beanie",cursive}
 #scene.big .pic:not(:has(.trio)){width:min(260px,60vw);height:min(260px,60vw)}
 /* a clock made of salt */
@@ -71,5 +71,5 @@
 /* on their side, and low: the paper and what is said about it stand beside each other, and everybody at the table in one row */
 @media (orientation:landscape) and (max-height:560px){
 #app #scene:has(.note2){flex-direction:row;gap:30px}#app #scene:has(.note2) .pic{flex:none;max-height:100%;width:auto;height:auto}#app #scene:has(.note2) p{max-width:26ch;text-align:left}#app .note2.slip{width:min(250px,40vw)!important;font-size:min(34px,9vh);padding:18px 12px}
-#app #scene .pic:has(.trio){width:auto;height:92px}#app #scene .trio.n6{grid-template-columns:repeat(6,min(92px,12vw))}#app #scene .trio.n6>*{width:100%;height:100%}#app #scene .trio.n6{height:100%}#app #scene .pic:has(.n6){height:min(92px,12vw)}.crated.bare .lab{font-size:28px;padding:12px 16px 10px}
+#app #scene .pic:has(.trio){width:auto;height:92px}#app #scene .trio.n6{grid-template-columns:repeat(6,min(92px,12vw))}#app #scene .trio.n6>*{width:100%;height:100%}#app #scene .trio.n6{height:100%}#app #scene .pic:has(.n6){height:min(92px,12vw)}
 .salt em{right:auto;left:100%;bottom:6%}#app:has(#shopsign[data-all]) #sign{left:calc(50% + 72px);height:32px;top:calc(4px + env(safe-area-inset-top,0px));flex-direction:column;gap:0;font-size:11.5px;line-height:1.15}#last.lid{gap:14px;padding:12px 18px}.board{width:min(100% - 22px,620px);height:56cqh;padding:12px 18px}.board p{font-size:min(17cqh,8.6cqw,62px)}}
