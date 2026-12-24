@@ -2,39 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!localStorage.getItem('mud-and-sundry')){document.documentElement.className='first';for(const [as,href] of [['image','scenes/shutter.webp'],['font','fonts/reenie-beanie.woff2']]){const l=document.createElement('link');l.rel='preload';l.as=as;l.href=href;l.fetchPriority='high';if(as==='font')l.crossOrigin='';document.head.append(l)}}}catch(e){}</script>
 <title>Mud and Sundry</title>
 <meta name="claude:search" content="Mud and Sundry is a single player phone game about combining things. You start with earth, water, fire and air, mix pairs to discover new things, sell them to villagers with odd problems, answer a stranger's riddles, and buy sealed crates from a boat. It looks like a striped market stall with enamel trays on a yellow wall. There is a note on the shutters. It says five minutes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Familjen+Grotesk:wght@500;700&family=Reenie+Beanie&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bowlby-one.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/familjen-grotesk-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/familjen-grotesk-700.woff2" crossorigin>
+<meta name="description" content="A shop with four things on the shelf. Mix them, sell them, and live with what they do.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mud and Sundry">
+<meta property="og:title" content="Mud and Sundry">
+<meta property="og:description" content="There is a note on the shutters. It says five minutes.">
+<meta property="og:url" content="https://mud.demant.app/">
+<meta property="og:image" content="https://mud.demant.app/icons/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A closed shop with blue shutters. The note on them says: Back in 5 minutes. S.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#c9252d">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/app-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mud">
-<link rel="stylesheet" href="view.css?v=59ea33f9">
-<link rel="stylesheet" href="stage.css?v=440bb8b5">
-<link rel="stylesheet" href="places.css?v=32565141">
-<link rel="stylesheet" href="yard.css?v=b679baf0">
-<link rel="stylesheet" href="works.css?v=5c01118c">
-<link rel="stylesheet" href="street.css?v=f23067ee">
+<link rel="stylesheet" href="view.css?v=b10d6df5">
+<link rel="stylesheet" href="stage.css?v=43c211fc">
+<link rel="stylesheet" href="places.css?v=5313b902">
+<link rel="stylesheet" href="yard.css?v=baa7d219">
+<link rel="stylesheet" href="works.css?v=74550bb5">
+<link rel="stylesheet" href="street.css?v=d8a0e6ca">
 <link rel="stylesheet" href="paper.css?v=337e769a">
 <style>
+/* The lettering lies beside the game, so that nothing waits for anybody else. Licences in fonts/ */
+@font-face{font-family:"Bowlby One";font-weight:400;font-display:swap;src:url(fonts/bowlby-one.woff2) format("woff2")}
+@font-face{font-family:"Reenie Beanie";font-weight:400;font-display:swap;src:url(fonts/reenie-beanie.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:500;font-display:swap;src:url(fonts/familjen-grotesk-ext-500.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-weight:500;font-display:swap;src:url(fonts/familjen-grotesk-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Source: a village grocer's stall. Enamel signs and trays (white, cobalt rim), a yellow painted wall, a red striped awning. */
-:root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#69c410;--veil2:0;--tint:#0000}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99}}
-:root[data-theme=dark]{color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99}
+:root{color-scheme:light;--wall:#f3b933;--wall2:#e0a31f;--on:#14284f;--ink:#14284f;--enamel:#f7f9fb;--rim:#1e4aa8;--red:#c9252d;--dim:#55637f;--sky:#a9d8ec;--hill:#69c410;--veil2:0;--tint:#0000;
+ --ring:#1e4aa8;--line:#dde5ee;--plate:#e6edf4;--head:#1e4aa8;--btn:#1e4aa8;--pane:#e6edf4;--pane2:#c3d0df;
+ --pg:#f7f9fb;--pg-ink:#14284f;--pg-dim:#55637f;--pg-line:#dde5ee;--pg-plate:#e6edf4;--pg-head:#1e4aa8;--pg-btn:#1e4aa8} /* pg: the enamel of a page. In the dark it is night blue, while the things on the shelf stay white */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99;--ring:#8fb4ff;--pane:#f7f9fb;--pane2:#dbe4ee;--pg:#14224a;--pg-ink:#eef3fa;--pg-dim:#a9b8d4;--pg-line:#2a3b6c;--pg-plate:#22325f;--pg-head:#9dbcff;--pg-btn:#2f62cf}}
+:root[data-theme=dark]{color-scheme:dark;--wall:#1c2c5e;--wall2:#152249;--on:#f7f9fb;--sky:#34508f;--hill:#2f5a45;--veil2:.62;--tint:#101c4a99;--ring:#8fb4ff;--pane:#f7f9fb;--pane2:#dbe4ee;--pg:#14224a;--pg-ink:#eef3fa;--pg-dim:#a9b8d4;--pg-line:#2a3b6c;--pg-plate:#22325f;--pg-head:#9dbcff;--pg-btn:#2f62cf}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%}html{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--wall);color:var(--on);font:500 15px/1.35 "Familjen Grotesk",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--rim);outline-offset:2px}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 [hidden]{display:none!important}
 svg,img{display:block;width:100%;height:100%}
 img{object-fit:contain;-webkit-touch-callout:none}
 .ic{display:block;width:100%;aspect-ratio:1;background-size:800% 400%;background-repeat:no-repeat}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:"Bowlby One","Arial Black",sans-serif;font-weight:400;line-height:1.05}
-#app{height:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;position:relative;overflow:hidden;overflow:clip}
+#app{background:var(--wall);height:100%;max-width:540px;margin:auto;display:flex;flex-direction:column;position:relative;overflow:hidden;overflow:clip}
+#app.still,#app.still *,#app.still *::before,#app.still *::after{transition:none!important}
+.first header{z-index:9}.first #app::after{content:"";position:absolute;inset:42px 0 0;z-index:8;background:#0a3aa0} /* before the shutters are there, on the very first visit */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,18 +82,18 @@ header h1{font-size:16px}
 #stall.ev{height:246px}
 #sign{position:absolute;top:20px;left:10px;right:10px;height:29px;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:#fff;border-radius:8px;font-size:14px;white-space:nowrap;transform:translateY(-60px);transition:transform .4s cubic-bezier(.2,.8,.25,1)}
 #stall.ev #sign{transform:none}
-.v.special .say{box-shadow:inset 0 0 0 3px var(--rim)}
-.v.over .face{transform:scale(1.12)}.v .face{transition:transform .15s}
+.v.special .say{box-shadow:inset 0 0 0 3px var(--ring)}
+.v.over .face{transform:scale(1.12)}.v .face{transition:transform .15s}.v:active .face{transform:scale(.94)}
 #stall{background:linear-gradient(var(--sky) 60%,var(--hill) 60%)}
-#hills{position:absolute;left:0;right:0;bottom:22px;height:96px;background:url(scenes/land.webp) 52% 0/432px 144px no-repeat;background-position:100% 100%;filter:brightness(calc(1 - var(--veil2)*.62)) saturate(calc(1 - var(--veil2)*.4))}
-@media(min-width:432px){#hills{background-size:auto 180px}}
-#folk{position:absolute;inset:18px 6px 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;transition:top .35s cubic-bezier(.2,.8,.25,1)}
+#hills{position:absolute;left:0;right:0;bottom:22px;height:96px;--k:.18;background:url(scenes/land.webp) 100% 100%/auto calc(800px*var(--k)) no-repeat;filter:brightness(calc(1 - var(--veil2)*.62)) saturate(calc(1 - var(--veil2)*.4))}
+@media(min-width:432px){#hills{--k:.225}} /* how large the land is drawn, and what stands on it with it */
+#folk{position:absolute;inset:18px 6px 22px;display:grid;grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));gap:6px;transition:top .35s cubic-bezier(.2,.8,.25,1)}
 #app:not(.fold) #stall.ev #folk{top:52px}
 .v{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:100%;text-align:left}
 .v .say{background:#fff;color:var(--ink);font-size:13px;line-height:1.2;border-radius:11px;padding:7px 8px;width:100%;position:relative;margin-bottom:5px;transition:background .15s}
-.v .say.much{font-size:12.5px;line-height:1.17}
-@media(max-width:374px){.v .say{padding:6px 6px}.v .say.much{font-size:11.5px;line-height:1.16;letter-spacing:-.1px}}
-.v .say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.v .say.much{font-size:12.5px;line-height:1.17}.v .say.much.most{font-size:11.5px;line-height:1.15;letter-spacing:-.1px;padding:6px}
+@media(max-width:374px){.v .say{padding:6px 6px}.v .say.much{font-size:11.5px;line-height:1.16;letter-spacing:-.1px}.v .say.much.most{font-size:11px;line-height:1.12;letter-spacing:-.2px;padding:5px}}
+.v .say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}.v.special .say::after{border-top-color:var(--ring)}
 .v .back{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:4px}
 .v .face{width:68px;height:62px;flex:none;overflow:hidden}
 .v .face svg{height:68px}
@@ -78,7 +104,7 @@ header h1{font-size:16px}
 @keyframes come{from{transform:translateY(64px);opacity:0}}
 .v.no .face{animation:shake .34s}
 @keyframes shake{20%{transform:translateX(-5px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
-.v.talk .say{background:#ffe9a6}.v.talk .say::after{border-top-color:#ffe9a6}
+.v.talk .say{background:#ffe9a6}.v.talk .say::after{border-top-color:#ffe9a6}.v.special.talk .say::after{border-top-color:var(--ring)}
 .blink{animation:blink 5s infinite;transform-origin:50px 51px}.v:nth-child(2) .blink{animation-delay:1.7s}.v:nth-child(3) .blink{animation-delay:3.1s}
 @keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
 #sill{position:absolute;left:0;right:0;bottom:0;height:22px;background:#14284f;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 6px;z-index:2;pointer-events:none}
@@ -86,7 +112,7 @@ header h1{font-size:16px}
 .pips i{width:8px;height:8px;border-radius:50%;background:#ffc928;transition:background .3s,transform .3s}
 .pips i.x{background:#3c507e;transform:scale(.7)}
 .pips.low i:not(.x){background:#ff6a5e}
-.pips b{position:absolute;inset:1px 14px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;transform:translateY(24px);transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.pips b{position:absolute;inset:1px 6px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;transform:translateY(24px);transition:transform .2s cubic-bezier(.2,.8,.3,1)}
 #app.held .pips b{transform:none}
 </style>
 <header><h1 id="shopsign"><span id="nMud">Mud</span>&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span></h1><div id="purse" aria-live="polite"></div></header>
@@ -116,8 +142,8 @@ header h1{font-size:16px}
 #msg .tip{display:inline-flex;align-items:center;gap:6px;text-align:left;min-height:32px;margin-top:5px;background:#ffe08a;border-radius:9px;padding:3px 10px 3px 6px;font-weight:700;font-size:14px;line-height:1.15}
 #msg .tip span{width:22px;height:22px;flex:none;position:relative}
 #msg .tip em{font-style:normal}
-#msg.tight h2{font-size:16px;margin-bottom:1px}#msg.tight p{font-size:13px;line-height:1.2}#msg.tight .tip{font-size:12.5px;margin-top:3px;line-height:1.1}#msg.bare>:not(.tip){display:none}
-.no::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);box-shadow:0 0 0 1.5px #ffe08a;transform:rotate(-45deg)}
+#msg.tight h2{font-size:16px;margin-bottom:1px}#msg.tight p{font-size:13px;line-height:1.2}#msg.tight .tip{font-size:12.5px;margin-top:3px;line-height:1.1}#msg.bare>:not(.tip){display:none}#msg.terse .dim{display:none}#msg.tiny p{font-size:12px;line-height:1.15}
+.clue.no::after,#msg .tip .no::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--red);box-shadow:0 0 0 1.5px #ffe08a;transform:rotate(-45deg)}
 .spark{position:absolute;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:6}
 .fly{position:fixed;z-index:20;pointer-events:none;left:0;top:0}
 </style>
@@ -127,18 +153,20 @@ header h1{font-size:16px}
 </section>
 
 <style>
-#fams{flex:none;display:flex;gap:6px;overflow-x:auto;padding:9px 10px 4px;scrollbar-width:none}
+#fams{flex:none;display:flex;gap:6px;overflow-x:auto;padding:9px 24px 4px 10px;scrollbar-width:none;--fade:linear-gradient(90deg,#000 calc(100% - 22px),#0000);-webkit-mask:var(--fade);mask:var(--fade)}
 #fams::-webkit-scrollbar{display:none}
 #fams button{flex:none;height:44px;min-width:44px;border-radius:12px;background:var(--wall2);display:grid;place-items:center;font-weight:700;padding:0 9px;transition:background .15s}
 #fams button span{width:26px;height:26px}
-#fams button.on{background:var(--enamel);color:var(--ink);box-shadow:0 0 0 3px var(--rim) inset}
+#fams button.on{background:var(--enamel);color:var(--ink);box-shadow:0 0 0 3px var(--ring) inset}
 #shelf{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 10px 14px;scrollbar-width:none}
 #shelf::-webkit-scrollbar{display:none}
+#app.lifting #shelf{overflow-y:hidden} /* a thing in the air must not roll the shelf away under itself */
 #grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-.t{position:relative;background:var(--enamel);color:var(--ink);border-radius:13px;height:82px;display:flex;flex-direction:column;align-items:center;padding:6px 1px 0;font-size:12px;line-height:1.02;text-align:center;box-shadow:0 3px 0 var(--wall2);transition:transform .13s,opacity .18s,box-shadow .13s}
+.t{position:relative;background:var(--enamel);color:var(--ink);border-radius:13px;min-height:82px;display:flex;flex-direction:column;align-items:center;padding:6px 1px 5px;font-size:12px;line-height:1.02;text-align:center;box-shadow:0 3px 0 var(--wall2);transition:transform .13s,opacity .18s,box-shadow .13s}
 .t>span:first-child{width:46px;height:46px;margin-bottom:4px;flex:none;pointer-events:none}
+.t.long{font-size:10.5px;letter-spacing:-.2px}@media(max-width:374px){.t{font-size:11.5px}.t.long{font-size:9.5px;letter-spacing:-.3px}}
 .t:active{transform:scale(.93)}
-.t.on{box-shadow:0 0 0 4px var(--rim);transform:translateY(-3px)}
+.t.on{box-shadow:0 0 0 4px var(--ring);transform:translateY(-3px)}
 .t.was{opacity:.36}
 .t.may{background:#ffe08a;color:#14284f}
 .t.over{box-shadow:0 0 0 4px var(--red);transform:scale(1.05)}.t.lifted{opacity:.35}
@@ -149,11 +177,17 @@ header h1{font-size:16px}
 .t.pop{animation:pop .4s cubic-bezier(.2,.9,.3,1)}
 .t .clue{position:absolute;right:3px;top:3px;width:20px;height:20px;background:#ffe08a;border-radius:6px;padding:2px}
 .t.fresh::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--red)}
-.t.done::after{content:"";position:absolute;right:7px;top:6px;width:10px;height:5px;border:solid var(--dim);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.t.done::after{content:"";position:absolute;right:6px;top:5px;width:8px;height:4px;border:solid #8b98a5;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:#14284f;color:#fff;padding:0 6px env(safe-area-inset-bottom,0px)}
 nav button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700;position:relative}
 nav svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width:11px;height:11px;border-radius:50%;background:#ffc928}
+/* what is pressed gives a little. scale and not transform, because some of them are moved already */
+#fams button,#fold,#keep,.well,#msg .tip,#x,#across,#alone,nav svg{transition-property:scale,transform,background,box-shadow;transition-duration:.12s,.18s,.15s,.15s}
+#fams button:active,#fold:active,#keep:active,.well:active,#msg .tip:active,#x:active,#across:active,#alone:active,nav button:active svg{scale:.92}
+/* a finger that lands outside the shelf must not drag the whole page along, which Safari does */
+header,#stall,#tray,nav,#veil{touch-action:none}#fams{touch-action:pan-x}#shelf{touch-action:pan-y}
+@media(max-height:700px){nav button{height:46px;font-size:12px;gap:1px}nav svg{width:22px;height:22px}nav .dot::after{top:4px}}
 </style>
 <div id="row"><button id="alone" hidden></button><div id="fams" role="group" aria-label="Show one family"></div><button id="fold" hidden aria-label="More shelf" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 11.5l7-7 7 7M5 19l7-7 7 7"/></svg></button></div>
 <main id="shelf"><div id="grid"></div><div id="floor"><button id="hatch" aria-label="A hatch in the floor"></button><button id="across" hidden aria-label="The closed shop across the street"></button><button id="parcel" aria-label="A parcel"></button></div></main>
@@ -167,24 +201,27 @@ nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width
 
 <style>
 #veil{position:absolute;inset:0;background:#0c1a36;opacity:0;pointer-events:none;transition:opacity .25s;z-index:8}
-#sheet{position:absolute;left:0;right:0;bottom:0;height:88%;background:var(--enamel);color:var(--ink);border-radius:22px 22px 0 0;border-top:6px solid var(--rim);transform:translateY(102%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.25,1),visibility 0s .32s;z-index:9;display:flex;flex-direction:column}
+#sheet{--enamel:var(--pg);--ink:var(--pg-ink);--dim:var(--pg-dim);--line:var(--pg-line);--plate:var(--pg-plate);--head:var(--pg-head);--btn:var(--pg-btn);position:absolute;left:0;right:0;bottom:0;height:88%;background:var(--enamel);color:var(--ink);border-radius:22px 22px 0 0;border-top:6px solid var(--btn);transform:translateY(102%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.25,1),visibility 0s .32s;z-index:9;display:flex;flex-direction:column}
 #app.open #veil{opacity:.6;pointer-events:auto}
 #app.open #sheet{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.25,1)}
-#sheet>div:first-child{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px 18px}
-#sheet h2{font-size:25px;color:var(--rim)}
-#x{height:44px;padding:0 14px;font-weight:700;color:var(--rim)}
-#body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px calc(26px + env(safe-area-inset-bottom,0px))}
+#sheet>div:first-child{flex:none;display:flex;justify-content:space-between;align-items:center;padding:12px 10px 8px 18px;position:relative;z-index:3}
+#sheet>div:first-child::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:linear-gradient(var(--enamel),transparent)}
+#sheet h2{font-size:25px;color:var(--head)}
+#x{height:44px;padding:0 14px;font-weight:700;color:var(--head)}
+#body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 18px calc(26px + env(safe-area-inset-bottom,0px))}
 #body h3{font-size:17px;margin:22px 0 8px}
-#body p{max-width:60ch}
-.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:2px solid #dde5ee}
+#body p{max-width:60ch}#body p,#msg p{text-wrap:pretty}#win p,#reveal p,#scene p{text-wrap:balance}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:2px solid var(--line)}
 .row>span{width:52px;height:52px}.row b{display:block;font-size:17px}.row small,.dim{font-size:14px;color:var(--dim)}
-.btn{background:var(--rim);color:#fff;font-weight:700;height:44px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s;white-space:nowrap}
+.btn{background:var(--btn);color:#fff;font-weight:700;height:44px;padding:0 14px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s;white-space:nowrap}
 .btn:active{transform:scale(.95)}.btn svg{width:18px;height:18px}
-.btn[disabled]{background:#dde5ee;color:var(--dim);cursor:default}
-.btn.red{background:var(--red)}
+.btn[disabled]{background:var(--line);color:var(--dim);cursor:default}
+.btn.red{background:var(--red)}.btn.red[disabled]{background:var(--line)}
 .bk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.bk button{aspect-ratio:1;border-radius:10px;background:#e6edf4;padding:6px;display:block}
-.bk button.on{box-shadow:0 0 0 3px var(--rim)}
+.bk button{aspect-ratio:1;border-radius:10px;background:var(--plate);padding:6px;display:block}
+.bk button.on{box-shadow:0 0 0 3px var(--ring)}
+#card,.bench,.mem{--ink:#14284f;--dim:#55637f;color:var(--ink)} /* what is yellow keeps its dark letters */
+#card,.bench{box-shadow:0 0 0 12px var(--enamel)}
 #card{position:sticky;top:0;z-index:2;background:#ffe08a;border-radius:16px;padding:12px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
 #card>span{width:72px;height:72px}#card h3{margin:0 0 3px}
 .home{padding:14px 0}.home b{font-size:17px}
@@ -192,11 +229,11 @@ nav .dot::after{content:"";position:absolute;top:8px;left:calc(50% + 10px);width
 .plot>*{position:absolute}.plot .hs{width:100px;height:100px;left:4px;bottom:10px}.plot .who{width:58px;height:58px;left:27%;bottom:0;z-index:3}.plot span{width:10.5%;aspect-ratio:1}
 .smoke{animation:smoke 4s ease-in-out infinite alternate}@keyframes smoke{to{transform:translate(6px,-5px)}}
 summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
-.deed{padding:9px 0;border-bottom:2px solid #dde5ee}.deed b{font-size:16px}
+.deed{padding:9px 0;border-bottom:2px solid var(--line)}.deed b{font-size:16px}
 .sheetrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
-.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px solid #dde5ee;font-size:16px}.stat b{font-size:18px}
-#win{text-align:center}#win>span{display:block;width:130px;height:130px;margin:4px auto 10px}
-#pre{white-space:pre-wrap;font-size:13px;background:#e6edf4;border-radius:10px;padding:10px;user-select:text;-webkit-user-select:text;max-height:200px;overflow:auto}
+.stat{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:2px solid var(--line);font-size:16px}.stat b{font-size:18px}
+#win{text-align:center;margin-bottom:14px}#win>span{display:block;width:130px;height:130px;margin:4px auto 10px}
+#pre{white-space:pre-wrap;font-size:13px;background:var(--plate);border-radius:10px;padding:10px;user-select:text;-webkit-user-select:text;max-height:200px;overflow:auto}
 </style>
 <style>
 #reveal{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 34px 40px;text-align:center;background:var(--rim);color:#fff;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s;overflow:hidden}
@@ -225,7 +262,7 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><div><h2 id="st"></h2><button id="x">Close</button></div><div id="body"></div></div>
 </div>
 <script src="data.js?v=f3d4c715"></script>
-<script src="below.js?v=6bc461e4"></script>
+<script src="below.js?v=6156d099"></script>
 <script src="places.js?v=dfbc6dd4"></script>
 <script src="kin.js?v=92675c79"></script>
 <script src="finds.js?v=ee52b7ac"></script>
@@ -234,9 +271,9 @@ summary{font-weight:700;font-size:16px;padding:22px 0 10px;cursor:pointer}
 <script src="art.js?v=2510a90f"></script>
 <script src="view.js?v=6ebfc467"></script>
 <script src="game.js?v=7332b69d"></script>
-<script src="stage.js?v=b7474e68"></script>
+<script src="stage.js?v=b29480c9"></script>
 <script src="roam.js?v=6cade8b7"></script>
-<script src="yard.js?v=ea2f334e"></script>
+<script src="yard.js?v=2e658677"></script>
 <script src="works.js?v=f2b58d9b"></script>
 <script src="street.js?v=39ce9bf2"></script>
 <script src="paper.js?v=b91cf1ab"></script>

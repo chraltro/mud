@@ -41,7 +41,7 @@
 .tape{font-weight:700;letter-spacing:.01em;line-height:1.5}.tape i{font-style:normal;display:inline-block;min-width:.32em;white-space:pre;color:#0000;border-bottom:2px solid #c4d0de}.tape i.h{color:inherit;border-color:#0000}.tape u{text-decoration:none;white-space:nowrap}
 .scoin{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top,0px));background:var(--enamel);color:var(--ink);border:3px solid var(--rim);border-radius:7px;height:36px;padding:0 11px;display:flex;align-items:center;gap:6px;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;z-index:2}.scoin svg,.scoin .money,.scoin .ic{width:20px;height:20px}
 .shiftbook .hw{margin:0 0 12px}.shiftbook .hw1{font-variation-settings:"wght" 600;letter-spacing:.02em}.shiftbook .hw2{font-variation-settings:"wght" 420;letter-spacing:-.01em}.hw3{font-weight:700;margin:0 0 6px}.struck{text-decoration:line-through}
-.tiny{font-size:13px!important;color:var(--dim)}.btn.no{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 3px var(--rim)}.picks .btn{height:54px}
+.tiny{font-size:13px!important;color:var(--dim)}.btn.no{background:var(--enamel);color:var(--ink);box-shadow:inset 0 0 0 3px var(--btn)}.picks .btn{height:54px}
 @media (max-height:640px){#street{--bh:168px}#ssay{font-size:15px}}
 @media (max-width:340px){#street{--bh:204px}}
 @media (max-width:360px){#sgo{gap:6px}#sgo .btn{padding-left:9px;padding-right:9px;font-size:14px}}
@@ -52,4 +52,4 @@
 .nightland{display:block;position:relative;width:100%;height:240px;border-radius:16px;overflow:hidden;background:#0b1330;isolation:isolate}.nightland .sp{position:absolute;left:0;right:0;top:58%;aspect-ratio:2/3;transform:translateY(-58%)}
 .selma{position:relative}.selma .flour{position:absolute;right:6px;top:18px;width:60px;height:60px}.selma .flour .ic{width:100%;height:100%;display:block}.asked>b{font:700 18px/1.3 "Familjen Grotesk",sans-serif!important;text-align:left;display:block}
 /* two buttons, the same size and the same white enamel. No is the lower one */
-.same{display:grid;gap:12px;margin-top:16px}.same button{height:60px;border-radius:12px;background:var(--enamel);color:var(--ink);border:4px solid var(--rim);font:400 19px "Bowlby One",sans-serif;box-shadow:inset 0 -5px 0 #dbe4ee}.same button:active{transform:translateY(2px)}
+.same{display:grid;gap:12px;margin-top:16px}.same button{height:60px;border-radius:12px;background:var(--enamel);color:var(--ink);border:4px solid var(--btn);font:400 19px "Bowlby One",sans-serif;box-shadow:inset 0 -5px 0 var(--line)}.same button:active{transform:translateY(2px)}

@@ -1,25 +1,26 @@
 // Offline support. Online you always get the newest files; offline you get the last ones seen.
 const CACHE = 'mud-v5';
-const CODE = ['view.css?v=59ea33f9', 'stage.css?v=440bb8b5', 'places.css?v=32565141', 'yard.css?v=b679baf0', 'works.css?v=5c01118c', 'street.css?v=f23067ee', 'paper.css?v=337e769a', 'data.js?v=f3d4c715', 'below.js?v=6bc461e4', 'places.js?v=dfbc6dd4', 'kin.js?v=92675c79', 'finds.js?v=ee52b7ac', 'asks.js?v=3ac9f474', 'engine.js?v=ef35e843', 'art.js?v=2510a90f', 'view.js?v=6ebfc467', 'game.js?v=7332b69d', 'stage.js?v=b7474e68', 'roam.js?v=6cade8b7', 'yard.js?v=ea2f334e', 'works.js?v=f2b58d9b', 'street.js?v=39ce9bf2', 'paper.js?v=b91cf1ab']; // written by tools/stamp.js
+const CODE = ['view.css?v=b10d6df5', 'stage.css?v=43c211fc', 'places.css?v=5313b902', 'yard.css?v=baa7d219', 'works.css?v=74550bb5', 'street.css?v=d8a0e6ca', 'paper.css?v=337e769a', 'data.js?v=f3d4c715', 'below.js?v=6156d099', 'places.js?v=dfbc6dd4', 'kin.js?v=92675c79', 'finds.js?v=ee52b7ac', 'asks.js?v=3ac9f474', 'engine.js?v=ef35e843', 'art.js?v=2510a90f', 'view.js?v=6ebfc467', 'game.js?v=7332b69d', 'stage.js?v=b29480c9', 'roam.js?v=6cade8b7', 'yard.js?v=2e658677', 'works.js?v=f2b58d9b', 'street.js?v=39ce9bf2', 'paper.js?v=b91cf1ab']; // written by tools/stamp.js
 const FILES = ['manifest.webmanifest',
   ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => `icons/sheet${n}.webp`),
   'icons/faces.webp', 'icons/figures.webp', 'icons/finds.webp', 'icons/grown.webp', 'scenes/bench.webp', 'scenes/ground.webp', 'scenes/ruins.webp', 'scenes/shutter.webp', 'scenes/cellar.webp', 'scenes/finale.webp', 'scenes/land.webp', 'scenes/shore.webp', 'icons/app-192.png', 'icons/apple-touch-icon.png'];
-const FONTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+const FONTS = ['bowlby-one', 'familjen-grotesk-500', 'familjen-grotesk-700', 'familjen-grotesk-ext-500', 'familjen-grotesk-ext-700', 'reenie-beanie'].map(n => `fonts/${n}.woff2`);
 const WAIT = 3000; // ms before a slow network gives way to the cache
 
 self.addEventListener('install', e => {
   self.skipWaiting();
   // The code first, all of it, and then the page that asks for it, so that the copy kept for offline always fits together. If a file is missing the old worker stays and this one tries again.
-  // A mark in the address says which version a file is, so what is there already is not fetched again. Pictures one at a time: a missing one does not matter.
+  // A mark in the address says which version a file is, so what is there already is not fetched again. Then the letters, and then the pictures one at a time, so that the page that is open gets there first. A missing one does not matter.
   e.waitUntil(caches.open(CACHE).then(async c => {
-    const have = async f => !!(await c.match(f)), put = f => c.add(new Request(f, { cache: 'reload' }));
+    const have = async f => !!(await c.match(f)), put = f => c.add(new Request(f, { cache: 'no-cache' }));
     await Promise.all(CODE.map(async f => (await have(f)) || put(f)));
     await Promise.all(['./', 'index.html'].map(put));
-    await Promise.allSettled(FILES.map(async f => (await have(f)) || put(f)));
+    await Promise.allSettled(FONTS.map(async f => (await have(f)) || put(f)));
+    for (const f of FILES) if (!(await have(f))) await put(f).catch(() => {});
   }));
 });
 
-const lapsed = req => { const u = new URL(req.url); return u.origin === location.origin && /\.(js|css)$/.test(u.pathname) && !CODE.some(f => u.pathname + u.search === new URL(f, location.href).pathname + new URL(f, location.href).search); };
+const lapsed = req => { const u = new URL(req.url); return u.origin !== location.origin || /\.(js|css)$/.test(u.pathname) && !CODE.some(f => u.pathname + u.search === new URL(f, location.href).pathname + new URL(f, location.href).search); };
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(keys => Promise.all(keys.filter(k => k.startsWith('mud-') && k !== CACHE).map(k => caches.delete(k))))
@@ -27,10 +28,10 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
-// Fetch, and keep a copy of what worked. Font CSS comes back opaque, which is fine to keep.
+// Fetch, and keep a copy of what worked.
 async function fresh(req, init) {
   const res = await fetch(req, init);
-  if (res.status === 200 || res.type === 'opaque') {
+  if (res.status === 200) {
     const copy = res.clone();
     const c = await caches.open(CACHE);
     await c.put(req, copy).catch(() => {}); // a full disk must not break the page
@@ -38,14 +39,21 @@ async function fresh(req, init) {
   return res;
 }
 
+// The page is only kept, and only given out, when every script and stylesheet it asks for is here too. If the line goes halfway the old page is used, with its own scripts, and the new one comes next time
+async function page(req) {
+  const res = await fetch(req, { cache: 'no-cache' }); if (res.status !== 200) return res;
+  const need = [...(await res.clone().text()).matchAll(/"([\w-]+\.(?:js|css)\?v=\w+)"/g)].map(m => m[1]); if (!need.length) return res; // somebody else's page, the kind that asks for a password to the network
+  const c = await caches.open(CACHE); await Promise.all(need.map(async f => (await c.match(f)) || c.add(f)));
+  await Promise.all(['./', 'index.html'].map(f => c.put(f, res.clone()))).catch(() => {}); return res;
+}
+
 const saved = req => caches.open(CACHE).then(c => c.match(req, { ignoreSearch: req.mode === 'navigate' }));
 
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
-  const font = FONTS.includes(url.hostname);
-  if (req.method !== 'GET' || (url.origin !== location.origin && !font)) return;
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
 
-  if (font) { // cache first: these never change
+  if (url.pathname.endsWith('.woff2')) { // the letters never change
     e.respondWith(saved(req).then(hit => hit || fresh(req)));
     return;
   }
@@ -58,7 +66,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // 'no-cache' makes the browser ask the server, not trust its own HTTP cache.
-  const net = fresh(req, { cache: 'no-cache' });
+  const net = req.mode === 'navigate' ? page(req) : fresh(req, { cache: 'no-cache' });
   e.waitUntil(net.catch(() => {}));
 
   if (req.destination === 'image') { // cache first, refreshed in the background
