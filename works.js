@@ -91,6 +91,7 @@ function wake(l) {
   setTimeout(() => e.forEach(b => b.classList.remove('wake')), (e.length * at + 1.2) * 1000);
 }
 // the picture it sends down: first one light, then all four, then the fifth, and the whole of it at last
+const PAID = 'People paid to come and look at it, so it didn\'t cost you anything.';
 const aboveScene = l => { const u = SCENES.above_night, cam = [0, [.5, .5, 1.5], [.2, .76, 2.4], [.68, .5, 2.4], [.68, .5, 3.4], null, null, null]; return l.map((t, n) => ({ text: t, ...(u && n ? { photo: 'above_night', cam: cam[n], cls: 'low above' } : {}), hold: 800 })); };
 function invented(r) {
   const S = G.S, P = here(S), x = r.item, woke = r.woke; G.hide(); G.drawFams(); G.drawPurse();
@@ -101,12 +102,12 @@ function invented(r) {
 $('body').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || home(G.S) || !here(G.S).BENCH) return; const q = b.dataset, S = G.S, P = here(S);
   if (q.wpage) { snd.pick('old'); G.show('page', q.wpage); }
-  else if (q.wput) { const n = put.indexOf(q.wput); if (n >= 0) put.splice(n, 1); else if (put.length < 3) put.push(q.wput); else return snd.no(); snd.pick(BY[q.wput].fam); again('page'); }
+  else if (q.wput) { const n = put.indexOf(q.wput); if (n >= 0) put.splice(n, 1); else if (put.length < 3) put.push(q.wput); else return snd.no(); snd.pick(BY[q.wput].fam); again('page'); if (put.length) speak(put.join(', ') + '.'); }
   else if ('wtry' in q) {
     const was = put, r = study(S, topic, put); if (r.type === 'poor') return snd.no(); if (r.ok) S.bench['ok' + topic] = [...new Set([...(S.bench['ok' + topic] || []), ...r.ok.map((n, i) => n >= 0 ? i : -1).filter(i => i >= 0)])]; G.save(); G.drawPurse();
     if (r.type === 'new') { topic = null; put = []; return invented(r); }
     put = r.ok ? was.filter((_, i) => r.ok.includes(i)) : []; again('page'); // what belongs there stays
-    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID}` : '')); } snd.miss(); speak(r.text + (r.fam ? ` It makes you think of something ${FAM[r.fam][1]}.` : ''));
+    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID || PAID}` : '')); } snd.miss(); speak(r.text + (r.fam ? ` It makes you think of something ${FAM[r.fam][1]}.` : ''));
   }
   else if ('wlay' in q) {
     const r = layWire(S); if (!r || r.type === 'poor') return snd.no(); G.save(); G.drawPurse(); G.on.dots(); told = r.q.lit; again('works'); const el = $('body').querySelector(`[data-q=${r.q.id}]`); el.classList.remove('on'); $('body').scrollTop = 0; $('body').querySelector('.wstrip').scrollIntoView({ block: 'center' }); pan(r.q.id); void el.offsetWidth; setTimeout(() => el.classList.add('on'), calm ? 0 : 350);

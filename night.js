@@ -86,7 +86,7 @@ Fear of the dark|n_fright|#2f3768|#f0b98f|scary,wake|Child+Dark,Child+Pitch dark
 Woods|n_tale|#2f5f42|#1c3a2c|scary,quiet||Firs, standing close. The path moves about, so leave a light at the edge to come back by.|a dense clump of tall black-green fir trees with a narrow path leading in
 Held breath|n_sound|#a9c4d6|#5a7a94|quiet,wake|Creak+Silence,Creak+Fear of the dark,Footsteps+Silence,Dark figure+Silence,Ghost story+Silence,Heartbeat+Dark,Duvet+Creak,Duvet+Monster,Duvet+Fear of the dark,Monster+Blanket fort,Child+Creak,Scream+Silence,Dead silence+Creak|To be used when there's something on the stairs, until you know whose feet they are.|a round face with puffed red cheeks and lips pressed tight
 Fairy lights|n_light|#ffd45a|#3f9f6a|light,pretty|Lamplight+Lamplight,Lamplight+Fairy,Lantern+Lantern,Lamplight+Night light|Thirty of them on one string, and the wire only goes to a nail in the wall.|a looped green wire with small yellow, red and blue bulbs glowing
-Night light|n_light|#ffe08a|#6aa9c9|light,safe,sleep|Lamplight+Bed,Lamplight+Sleep,Lamplight+Fear of the dark,Lamplight+Child,Lamplight+Cradle,Lamplight+Nightmare|A thumb of oil is enough for the whole night if the wick is kept low.|a small round glowing yellow lamp shaped like a mushroom house
+Night light|n_light|#ffe08a|#6aa9c9|light,safe,sleep|Lamplight+Bed,Lamplight+Sleep,Lamplight+Fear of the dark,Lamplight+Child,Lamplight+Cradle,Lamplight+Nightmare|There's a light on in there all night, so whoever lives in the mushroom must be up as well.|a small round glowing yellow lamp shaped like a mushroom house
 Heartbeat|n_sound|#c23a35|#7a2430|wake|Dark+Dead silence,Silence+Held breath,Held breath+Fear of the dark,Fear of the dark+Dead silence|Regular, a little faster on the stairs.|a red tin heart with a wind-up key in its side
 Stairs|n_house|#a9703f|#d9b98a|travel|Extra step+Extra step,Extra step+Lamplight,Old house+Cellar|Keep close to the wall if you don't want them to creak, and mind the runner in the middle.|a short wooden staircase with a red runner and a round knob on the banister
 Deep sleep|n_sleep|#3b4f9a|#8fa3dd|sleep,heal|Sleep+Sleep,Silence+Sleep,Sleep+Duvet,Sleep+Pillow,Bed+Dead silence,Nap+Nap,Pitch dark+Sleep,Sandman+Sleep,Bed+Sleep,Sleep+Nap|Too far down for bells, knocking or crying babies.|a tiny bed at the bottom of a deep blue well, somebody asleep in it
@@ -1877,7 +1877,7 @@ LINES: {
   EVEN: 'Fairy lights+Night shift,Fairy lights+Night watchman,Fairy lights+Shift plan,Fairy lights+Uniform',
 
   // the street: who sits where, what can take their place, what they say, and what it does to everybody
-  OWED: [60, 220, 500, 800, 1100, 1400],
+  OWED: [60, 200, 400, 600, 800, 1000],
   POSTS: [
     { id: 'ward', who: 'tove', want: 'safe', at: [23, 42], ask: 'I need someone in room four so that he isn\'t on his own. It doesn\'t have to say anything.',
       owed: 'That\'s from when she came on, less the lunches.', on: 'Room four\'s got a visitor tonight. {X}, it says in the book, and Tove\'s told him that it\'s a relative.',
@@ -1918,6 +1918,25 @@ LINES: {
         hot: ['quiet', 'Something quiet, please, that Sverre won\'t take for a lamp coming on. He\'s up and down all night when it crackles.', 'He\'d got his hopes up for a moment.'],
         any: ['write', 'It saw one of them come on. Sverre wants that in writing, with the time.', 'He\'s got it in writing. Under cause it says that the door was open.'] } }
   ],
+  // the captain has seen from the boat what the street is waiting for: [name, is it still to be done, what he says]. The first one that is left is the one he talks about, and his rumours lead there. l(x): something that the page about x asks for is missing. lit(): there is a window left to see to
+  AHEAD: [
+    ['Night shift', S => !S.got['Night shift'], 'The whole street\'s asking for what\'s in the crate he\'s got on board now, he says, so he\'d start with that one.'],
+    ['came', S => !S.works.came, 'There\'s a nurse outside your door who wants a word, he says. You get out to her by the lamp beside your shelf.'],
+    ['Shift plan', S => !S.got['Shift plan'], 'They\'ve asked him how far it is to the relief, and he hasn\'t got a chart for that. He thinks the street ought to have something down on paper first, and he\'s heard a rumour about it.'],
+    ['rocket', (S, l) => !S.got['Real rocket'] && l('Shift plan'), 'They\'ve got a question for you about getting high up. Something it asks for isn\'t on your shelf yet, he says, and he\'s heard a rumour about it.'],
+    ['rocket now', S => !S.got['Real rocket'], 'Everything they need for getting high up is lying on your shelf, he says. The question\'s waiting out in the street.'],
+    ['Star chart', S => !S.got['Star chart'], 'Linnea\'s told him about a star that won\'t stay where it is. She\'d need it on paper before anyone believes her, and he\'s heard a rumour about how that\'s done.'],
+    ['satellite', (S, l) => !S.got.Satellite && l('Star chart'), 'He\'s looked at Linnea\'s question and then at your shelf, and there\'s something you haven\'t got yet. He\'s heard a rumour about it.'],
+    ['satellite now', S => !S.got.Satellite, 'He\'s been along your shelf with Linnea\'s question in his hand, and he says it\'s all there.'],
+    ['windows', (S, l, lit) => lit(), 'He steers by the stars and he can\'t see enough of them for all those lamps. He\'d like the rest of the street to get some sleep, he says, even if you have to sell a few things first to pay for the overtime.'],
+    ['arvid', S => !S.works.street, 'Arvid keeps walking past the boat without saying anything. The captain thinks it\'s you he wants to talk to.'],
+    ['listen', S => !S.got['Hold music'], 'The thing that goes over the church is talking to somebody, he says. If you listen to it often enough it\'ll say who.'],
+    ['Wall of lamps', S => !S.got['Wall of lamps'], 'Sverre\'s got a question for you as well, but it\'s about something you haven\'t got on your shelf. The captain\'s heard a rumour about it.'],
+    ['network', (S, l) => !S.got.Network && l('Wall of lamps'), 'Sverre\'s question asks for something you haven\'t got yet, he says, and he\'s heard a rumour about it.'],
+    ['network now', S => !S.got.Network, 'You could answer Sverre\'s question tonight, he says, if you can pay for it.'],
+    ['ring', S => !S.works.tied, 'They\'re all up again because they don\'t know who\'s minding whom. He\'d go out in the street and draw it for them, he says, with a line from one window to the next.'],
+    ['own', S => !S.lampOn, 'There\'s one lamp left in the street, and he can see it from the boat. He doesn\'t like to say whose it is.']
+  ],
   // what it hears. Each letter has its place on the path across the sky
   EAR: [
     { id: 'gate', text: 'You have arrived. You have arrived. You have arrived.', after: ['Arvid puts the cups out for whoever it is that\'s arrived.', 'Einar goes out to look and finds a small tin hut on wheels in a field, with a birch growing up through the roof. He shuts the door after him to give it some peace.'] },
@@ -1926,11 +1945,12 @@ LINES: {
     { id: 'three', text: 'You are number three in the queue. Please hold the line.', make: 'Hold music', after: ['There\'s a short tune after it, and then the same short tune.', 'When the captain says that they were number four at sea, the whole street gets up to put its good clothes on.', 'Not one of them asks what the queue\'s for.'] },
     { id: 'two', text: 'You are number two in the queue. Please hold the line.', when: 'tied', after: ['You\'re the only one in the street who can hear it.', 'You hold the line.'] }
   ],
+  EARHOW: 'It comes up behind the houses on the left and goes over the church. Keep your finger on the light all the way across and you\'ll hear what it says, as long as the sky\'s dark enough up there.', EARMISS: 'It went over without you this time, so you\'ve still got your money. Try to keep your finger on the light.', EARNOW: 'Keep your finger on the light.',
   EARLIGHT: 'It\'s too light down here for the rest of it, so the meter gives you your coin back.',
   // the first thing it sends
   ABOVE: ['The first thing it sends down is a picture. It comes one line at a time and takes half the night.', 'It\'s dark. It\'s just as dark when Sverre turns it the other way up.', 'Then Linnea finds a light in it, and then another one. There are four of them and they\'re a long way apart. "That one\'s us," says Einar.', 'There is a fifth, by the sea. It is brighter than the four together. It goes up a hill in rows.', 'Sverre counts it through the glass. One thousand four hundred and twelve.', '"That is them," says Tove. "That is the day shift. They have stopped for the night." She puts on coffee.', '"They will be tired when they get here," says Einar. "It would be nice if it minded itself by then."', 'The captain has read the paper over your shoulder. He asks if anybody needs a hand with the cups.'],
   // the door, the first evening
-  RELIEF: ['A nurse is standing in the door with her coat on.', '"Are you the relief?" she says. "You are late. It does not matter. Everybody is."', 'She looks at the shelf, and at you, and takes her coat off again. "Well," she says. "You are here now."'],
+  RELIEF: ['A nurse is standing in the door with her coat on.', '"Are you the relief?" she says. "You\'re late. It doesn\'t matter. Everybody is."', 'She looks at the shelf, and at you, and takes her coat off again. "Well," she says. "You\'re here now."'],
   // money from the other tills
   FETCH: { ask: 'You\'ve got money in the tills in the city and at sea. The captain can fetch half, three coins there for one here. The one at home he won\'t touch, because it gets counted.', go: 'Let him fetch it', away: 'He\'s rowed off with the big bucket.', back: 'The captain puts the bucket on your counter. There\'s {n} in it, and he rowed all the way with it between his knees.' },
   ERRANDS: [
@@ -1939,21 +1959,25 @@ LINES: {
     { p: 'linnea', want: 'Star chart', when: S => S.got['Real rocket'], pays: 90, text: 'One of the stars moves, and I haven\'t told anyone. I\'d like it on paper so that it isn\'t only me who\'s seen it.', yes: 'It goes round! It\'s there, and an hour and a half later it\'s there.', news: 'Einar asked if it was running on time when she told him about it.' },
     { p: 'sverre', want: 'Wall of lamps', when: S => S.got.Satellite, pays: 130, text: 'My wall\'s coming down on the left. It hasn\'t shown anything yet, but I\'d like it to hang straight if it does.', yes: 'It\'s straight now. It can come when it likes.', news: 'His neck\'s better now that he can look at it straight.' }
   ],
+  // who lives where: the window or the house on the painting that stands behind them on the page about the street, in per cent
+  HOMES: { tove: [23, 41.5], mads: [18, 67.3], einar: [61, 66.7], rolf: [90, 53.3], ask: [45.5, 55.6], linnea: [83.5, 34.5], sverre: [59, 39.7], arvid: [27, 79], ebba: [61.5, 23.6], selma: [46.9, 29], gunnhild: [27.8, 27.2], grom: [18, 28.6], hjordis: [71.8, 36], jorunn: [52.7, 25.7], collector: [8, 32.4], dust: [12, 86] },
   // where things stand on the street: per cent from the left, from the top, and how wide
-  VIEW: [['Giant\'s bowl', 66, 31, 13], ['Real rocket', 84, 55, 10], ['Full moon', 16, 24, 9], ['Last train', 63, 77, 16], ['Black cat', 29, 80, 5], ['Sheep number 412', 74, 62, 6], ['Bonfire', 52, 92, 7], ['Moth', 50, 50, 4]],
+  VIEW: [['Giant\'s bowl', 66, 31, 13], ['Real rocket', 78, 49.5, 8], ['Full moon', 16, 24, 9], ['Last train', 48.5, 76.6, 13], ['Black cat', 29, 80, 5], ['Sheep number 412', 74, 62, 6], ['Bonfire', 45, 86, 7], ['Moth', 50, 50, 4]],
   // the words of the page
   STREET: {
     sign: 'The street',
-    lead: ['There\'s a lamp in every window. Linnea\'s seen a couple of stars since she was small, not counting the one that turned out to be room nine.', 'With one window dark, Linnea\'s found a star and written down the time.', 'The second window\'s dark, and so are some on the hill that were waiting to see who\'d go first. Linnea\'s found more stars tonight than she was told there were.', 'There\'s something long and pale right across the sky that\'s still there when Linnea\'s cleaned the lens twice.', 'Linnea\'s had to go home for a larger book.', 'People stop on the corner to look up and ask each other who put them on.', 'There are so many stars now that you can see your own feet. Linnea\'s come down to ask if they\'re there for the rest of you as well.'],
+    lead: ['There\'s a lamp in every window but Linnea\'s. She\'s seen a couple of stars since she was small, not counting the one that turned out to be room nine.', 'With one window dark, Linnea\'s found a star and written down the time.', 'The second window\'s dark, and so are some on the hill that were waiting to see who\'d go first. Linnea\'s found more stars tonight than she was told there were.', 'There\'s something long and pale right across the sky that\'s still there when Linnea\'s cleaned the lens twice.', 'Linnea\'s had to go home for a larger book.', 'People stop on the corner to look up and ask each other who put them on.', 'There are so many stars now that you can see your own feet. Linnea\'s come down to ask if they\'re there for the rest of you as well.'],
     missing: 'You can see your own feet by the stars now. The first one that Linnea found hasn\'t come back. She\'s written down the time.', later: 'It\'s on its way, she says, but it\'s got a long way to come.',
     busy: ['{P} lifts the hand that isn\'t on the lamp.', '{P} nods at you. {He} has to go on nodding for as long as the lamp\'s lit.', '{P} can\'t come to the window just now. {He}\'s already in it, buttoning up a coat.'],
-    settle: 'To settle the overtime', left: '{P} puts on coat and boots to wait on the step. It\'ll be a bit more next time, {he} says, that\'s how it is with overtime.', poor: 'You haven\'t got what the book says you owe them, which puts you in the same boat as the rest of the street.', waits: 'You\'ll have to find something first for the one in the doorway with a coat on.', none: '{P} says that {he} couldn\'t leave the {x} on duty by itself.',
-    thumb: 'Put your thumb on the wheel. Go gently, because if I notice I\'ll get up.', off: 'You can let go now and I won\'t notice.', stir: ['I wasn\'t asleep.', 'Is it six?', 'Who\'s there?', 'I was only resting them.', 'Is it the relief?'], up: 'That\'s {n} for the oil. {P} has turned up the lamp again to make coffee.',
+    settle: 'To settle the overtime', left: '{P} puts on coat and boots to wait on the step. It\'ll be a bit more next time, {he} says, that\'s how it is with overtime.', poor: 'You haven\'t got what the book says you owe them, which puts you in the same boat as the rest of the street.', waits: '{P}\'s already standing in the doorway with a coat on and nobody to take over, so you\'ll have to see to that first.', none: '{P} says that {he} couldn\'t leave the {x} on duty by itself.',
+    paid: '{P} counts it and has one arm in the coat already.',
+    thumb: 'Put your thumb on the wheel. Turn it down while I breathe out and keep still while I breathe in, or I\'ll notice and get up.', off: 'You can let go now and I won\'t notice.', stir: ['I wasn\'t asleep.', 'Is it six?', 'Who\'s there?', 'I was only resting them.', 'Is it the relief?'], up: 'That\'s {n} for the oil. {P} has turned up the lamp again to make coffee.',
     helps: ['Sverre\'s tied one for you. "I\'ve had plenty of time to look at them," he says.', 'Sverre\'s tied half of them for you. It was no trouble, he says, he was up.'],
     own: ['You hadn\'t thought that your own shop was so small from the outside.', 'The blue bead\'s still there behind the glass, which has been wiped since you left.'], arvid: 'Arvid\'s on the bench with his eyes open, counting for the second time because the first didn\'t help.',
     help: ['Turn it down when {he} breathes out and keep still when {he} breathes in.', '{P} turns it half way down for you and says that you can have the rest.', '{P} puts it out. "You look tired," {he} says.'],
-    calm: '{X}, on the chair by the bed! The lamp\'s been turned down a bit already.', restless: 'You can hear from the stairs that {P} has had your {x}.',
-    before: 'They\'ve all got up again, with every lamp in the street lit. What they\'d like to know is who minds whom.', who: 'I\'ll lie down when I know who has me.',
+    helpOf: { ask: 'He\'s only pretending. Take your thumb off for a while and wait until he breathes like somebody who\'s asleep.', einar: 'Turn it down when he breathes out and keep still when he breathes in. Every so often he holds it, to listen for the train.' },
+    calm: '{X}, on the chair by the bed! It\'s made {P} so drowsy that the lamp needn\'t come down as far.', restless: 'You can hear from the stairs that {P} has had your {x}.',
+    before: 'They\'ve all got up again, with every lamp in the street lit. What they\'d like to know is who minds whom. Draw a line with your finger from one window to the next until everybody has somebody.', tied: '{B} has {a} now.', tapped: '"I\'ll lie down when I know who has me," says {a}. You can draw a line from there to another window.',
     self: 'It says that everything is fine.', two: 'They both fell asleep, after writing in the book that the other one was awake.', short: 'It went well until {a} thought that {b} had it.', loose: 'Nobody has {a}. {A} hasn\'t said a word about it.', wall: 'There\'s a house in between, so you can\'t even see the smoke from there.', ring: 'It goes round once, comes back to where it began and sets off again.'
   },
   // the shift that is always signed for
@@ -1966,7 +1990,7 @@ LINES: {
     paid0: 'Nobody minded the shop while you were gone. There was nothing in the till for it.', lamp: 'Nobody minded the shop while you were gone. The lamp was on.'
   },
   // your own window
-  OWN: ['There\'s one more. It\'s yours.', 'You put it out when you left, as you always do. There\'s nobody in there.', 'It comes up again under your thumb, about as hard as you push it down.', 'When you let go it goes down by itself, to a blue bead at the bottom of the glass. You can just about find your way in by it.'],
+  OWN: ['There\'s one more. It\'s yours.', 'You put it out when you left, as you always do, so it isn\'t you who\'s lit it again. There\'s nobody in there. The wheel turns when you put your thumb on it.', 'It comes up again under your thumb, about as hard as you push it down.', 'When you let go it goes down by itself, to a blue bead at the bottom of the glass. You can just about find your way in by it.', 'It\'s come up again by itself. You\'ll have to hold it down for longer than that.'],
   // Arvid and the lamp
   LAMP: {
     ask: ['Now Arvid stops, after walking past you several times this evening.', '"I do the whole street from ten to six," he says. "It\'s got very dark lately. It was better when they were all up."', '"I\'d like a lamp," he says. "One so big that there is no more night. Then nobody would have to go round."', 'He\'s collected {n} for it in his cap, and a tooth from Ebba.', 'You\'ve lit a whole city, so you knew how it\'s done before he\'d finished asking.'],
@@ -1975,6 +1999,7 @@ LINES: {
     built: ['It\'s no trouble at all, and it doesn\'t take you a quarter of an hour.', 'You light it and there isn\'t a shadow left in the whole street. You can see that the church needs painting.', 'Arvid takes his cap off. "Oh," he says. "That\'s nice."', 'Then a lamp goes on, which is Tove\'s, and after that the bakery\'s, and after that all of them.', 'Linnea\'s come out on her steps in her coat to look for them. She looks up for a long time before she asks you what you\'ve done with them.', 'They won\'t lie down with that on. When they come out to ask who\'s on duty it\'s all of them.', 'In the end Arvid comes and lies down on the bench beside you, with his blanket. "Could it be a little less?" he says.', 'It\'s a very big wheel. He breathes out, and you turn.'],
     kept: ['You\'ve not seen that button before. It\'s a little stiff when you press it.', 'Arvid nods for a while. "No," he says, to hear how it sounds. "No. All right."', 'He goes round with the cap and gives it all back. It takes a while because they want to know what you said.', 'Then he\'s back, with a blanket. "Could you stand here for a bit, then?" he says.', 'So you stand there, and he lies down on the bench, just to try it, with his own lamp on the ground between you. He breathes out, and you turn.'],
     after: ['It\'s out, and he\'s got hold of your sleeve.', '"Is that all right?" he says. "What\'s that, all that up there?"', 'He counts them, up to where Sverre\'s taught him.', '"There are quite a lot of them," says Arvid. "Who looks after it?"'],
+    turn: 'He goes on breathing out for as long as you go on turning.',
     grips: ['"Is that all of it?"', '"Is that all of it now?"'],
     page: ['Arvid asked for a lamp so big that there is no more night. The answer was No. Relief late.', 'Arvid asked for a lamp so big that there is no more night. Built, and turned down the same night. Relief late.']
   },
@@ -1982,7 +2007,7 @@ LINES: {
   NETWORK: {
     held: ['Tove\'s lamp sinks a little, and it isn\'t you who\'s turning it.', 'Then it\'s the bakery\'s turn, and then the line\'s.', 'You\'re standing there with your thumb in the air.', '"They need nobody now," says Einar. He takes his cap off, and after a while he puts it on again.'],
     sundry: ['The captain\'s got company tonight from Sundry, in his slippers, who says that he\'s come along for the ride.', 'He looks at the wall and the wire and the dome, and at what comes over the church every hour and a half. The captain has to sit down, he takes so long about it.', '"How many?" he says. He holds up one finger.', 'You nod.', '"One was never the trouble," says Sundry.', 'He counts it, and then he counts it again, and it\'s one.', 'Then he sits down on the step with his back to it and asks if anybody\'s got some string.'],
-    chair: ['There is a rule about everything that minds itself. Somebody has to sit up with it.', 'There is one chair left. They take turns. It is Tove tonight, and she has had nine coffees.', '"It does everything by itself," says Tove. "It only needs somebody in it."']
+    chair: ['There\'s a rule about everything that minds itself, and it says that somebody has to sit up with it.', 'So there\'s one chair left, and they take turns. It\'s Tove tonight, and she\'s had nine coffees.', '"It does everything by itself," says Tove. "It only needs somebody in it."']
   },
   SEES: { ward: ['phone', 'wall', 'oven'], phone: ['ward', 'oven', 'street'], wall: ['ward', 'dome', 'line'], dome: ['wall', 'yard'], yard: ['dome', 'line', 'street'], oven: ['ward', 'phone', 'street'], line: ['wall', 'yard', 'street'], street: ['oven', 'phone', 'line', 'yard'] }
 },

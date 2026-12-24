@@ -60,10 +60,10 @@ const ACROSS = {
   },
   night: {
     who: 'dust', name: 'Dust', sign: 'the open shop', nobody: 'There\'s one letter in the dust on the counter, with room for the rest of the word behind it.',
-    first: ['There\'s another shop at the end of the quay. The odd thing about this one is that it\'s open, with the lamp out and not a soul in there.', 'It has the same sign as yours, with the first word dusted off. On the door frame there\'s a note so faded that you have to read it with your fingers: Back in 5 minutes.'],
+    first: ['There\'s another shop at the end of the quay. The odd thing about this one is that it\'s open, with the lamp out and not a soul in there.', 'It has the same sign as yours, with so much dust on it that you can\'t read the first word. On the door frame there\'s a note so faded that you have to read it with your fingers: Back in 5 minutes.'],
     idle: ['Everything in there is covered in dust, which is the same thickness all over, right out to the edges.', 'When you breathe out, the dust in the corner moves a little further in, out of your way.', 'Shh, it says in very small letters in the dust on the counter.', 'The door swings halfway shut in the draught that comes in with you.', 'For a moment after you\'ve said hello you think you\'re going to get an answer.'],
     steps: [
-      { when: shelf3(45), touch: 'still', ms: 9000, say: 'In the dust on the counter it says: STAND STILL.', after: 'The dust comes down and something\'s being written on the counter. It takes a long time to get from HELL to the O.' },
+      { when: shelf3(45), touch: 'still', ms: 9000, wrote: 'HELLO', say: 'In the dust on the counter it says: STAND STILL.', after: 'The dust comes down and something\'s being written on the counter. It takes a long time to get from HELL to the O.' },
       { when: given3(2), say: 'On the counter it says: SOMEWHERE SOFT TO', any: [], no: 'It\'s still clean the next night, and the letters have been drawn once more, a little deeper: SOFT', yes: 'The next night it\'s grey all over, with a dent in the middle where something very light has lain down and turned over once.', pays: 60 },
       { when: given3(5), say: 'Now it says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine'], no: 'You wait until the letters have blown away and the same ones are written again.',
         yes: 'You put the sunshine on the counter. The dust gets up to dance in it, slowly, because it thinks that nobody is watching. He is.', pays: 90 },
@@ -90,9 +90,9 @@ const TOWALL = 'He\'s been out on the quay all morning measuring rope, and there
 const TABLE = S => [
   { photo: 'quay', cam: [.2, .42, 2.2], low: 1, text: 'The captain borrows some rope and tows the other three in, very slowly because of the dust. "But I only painted one," says Sundry when he sees the signs.', hold: 1800 },
   { nobody: 1, text: '"That was me," says Nobody. "I went to find somebody who could hold the rope, and breathed on whatever I came across. Then I said what you said."', hold: 1500 },
-  { photo: 'table', cam: [.5, .62, 1.9], text: 'Sundry takes off his cap and can\'t find anywhere to put it. Then he pours the tea, and there are six cups, which he counts twice.', hold: 1500 },
+  { photo: 'table', cam: [.5, .62, 1.9], text: 'Nobody has put the old cloak on for the occasion. Sundry pours the tea, and there are six cups, which he counts twice.', hold: 1500 },
   { fig: 'salt', clock: 1, text: '"Five minutes is five minutes," says Soot. Salt has a list with it that says something else, and draws a clock on the tablecloth, in salt.', hold: 1200 },
-  { fig: 'string', text: 'Sundry takes the string out of his pocket and puts it on the table. It was round your boots once, and it\'s got two small teeth at one end.', hold: 2600 },
+  { item: 'Snake with two teeth', text: 'Sundry takes the string out of his pocket and puts it on the table. It was round your boots once, and it\'s got two small teeth at one end.', hold: 2600 },
   { fig: 'sundry', text: '"I gave it a pull and it went dark," he says, "and when I came up again that was what I had in my hand. I thought I was too late."', hold: 1500 },
   { fig: 'salt', text: '"The note said five," says Salt. "You gave it four."', hold: 3000 },
   { nobody: 1, text: 'It takes a while before Nobody says anything. "I talked to everybody, all day long, and I had nobody to talk to. I asked for one more, and that one asked too."', hold: 2200 },

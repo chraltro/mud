@@ -49,7 +49,7 @@ const signed = pic => pic.startsWith('kin_') ? PLACE[pic.slice(4)].ACROSS.name :
 function camera(at, pic = 'finale') {
   const p = $('scene').firstChild.firstChild, W = p.parentNode.clientWidth, H = $('scene').clientHeight, all = Math.min(1, H / (W * 1.2));
   if (p.dataset.pic !== pic) { p.dataset.pic = pic; p.style.backgroundImage = `url(${SCENES[pic]})`; p.classList.toggle('other', pic !== 'finale'); const s = p.querySelector('.onsign'); s.className = 'onsign ' + pic; s.firstChild.textContent = signed(pic); p.querySelector('.four').className = 'four ' + pic; }
-  if (pic === 'crate' && G.cord) p.querySelector('.lab').innerHTML = G.cord.label(G.S.lid || undefined); // what was written on it, laid on the painted label
+  if (['crate', 'thirteenth'].includes(pic) && G.cord) p.querySelector('.lab').innerHTML = pic === 'crate' ? G.cord.label(G.S.lid || undefined) : HELP.UNDER.note.map(l => `<i>${l}</i>`).join(''); // what was written on it, laid on the painted label or note
   const [x, y, z_] = at || [.5, 0, all], z = at ? Math.max(z_, H / (W * 1.5)) : z_, w = W * z, h = w * 1.5, edge = (v, room) => room > 0 ? room / 2 : Math.max(room, Math.min(0, v));
   p.style.transform = `translate(${edge(W / 2 - x * w, W - w)}px,${at ? edge(H * .42 - y * h, H - h) : 0}px) scale(${z})`;
 }

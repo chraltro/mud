@@ -4,6 +4,7 @@
 const G = window.__game, { $, app, calm, tone, snd, buzz, next, scene } = G, T = $('street');
 const person = p => PEOPLE.find(q => q.id === p), money = () => $('purse').querySelector('svg,.money').outerHTML, btn = (k, t, red, off) => `<button class="btn${red ? ' red' : ''}" data-s="${k}"${off ? ' disabled' : ''}>${t}</button>`;
 const HE = { tove: ['she', 'her'], mads: ['he', 'him'], einar: ['he', 'him'], rolf: ['he', 'him'], ask: ['he', 'him'], sverre: ['he', 'him'], linnea: ['she', 'her'], arvid: ['he', 'him'] };
+const trio = l => `<div class="trio${l.length > 3 ? ' n6' : ''}">${l.join('')}</div>`; // a few of them next to each other in a big scene
 const purse = () => { G.drawPurse(); const c = T.querySelector('.scoin'); if (c) c.innerHTML = money() + G.S.coins; };
 const up1 = t => t[0].toUpperCase() + t.slice(1), fill = (t, who, x) => { t = t.replaceAll('{P}', person(who).name.split(' ').pop()).replaceAll('{he}', HE[who][0]).replaceAll('{He}', up1(HE[who][0])); return x ? say(t, x) : t; };
 let mode = '', W = null, B = null, raf = 0, last = 0; // which part of it is on the screen, the lamp in your hand, whoever breathes beside it
@@ -24,7 +25,8 @@ G.on.alone = () => {
 const at = ([x, y]) => `left:${x}%;top:${y}%`, HAZE = [.92, .74, .56, .38, .2, .08, 0];
 // The painting with what the lamps do to it: the haze over the sky, a dark patch for each window that is out, and one for each piece of the hill
 const HILL = [[38, 45, 17], [69, 43, 15], [30, 54, 13], [72, 53, 14], [50, 38, 16], [14, 39, 15]], outs = S => here(S).POSTS.filter(p => p.bad && ['down', 'well'].includes(post(S, p.id)));
-const dusk = (S, l = outs(S), n = low(S)) => `<i class="paint" style="background-image:url(${SCENES.street_night || ''})"></i><i class="haze" style="opacity:${HAZE[n]}"></i>${S.no === 2 ? '<i class="gap"></i>' : ''}${HILL.map(([x, y, s], k) => `<i class="hill${n > k + 1 || (k === 5 && S.works.street) ? ' out' : ''}" style="${at([x, y])};width:${s}%"></i>`).join('')}`;
+const missing = S => S.no === 2 && low(S) === 6 && !ringing(S), sixth = S => !!S.works.street && !ringing(S); // the hole in the sky, and the bit of the hill that went out with Arvid
+const dusk = (S, l = outs(S), n = low(S)) => `<i class="paint" style="background-image:url(${SCENES.street_night || ''})"></i><i class="haze" style="opacity:${HAZE[n]}"></i>${missing(S) ? '<i class="gap"></i>' : ''}${HILL.map(([x, y, s], k) => `<i class="hill${n > k + 1 || (k === 5 && sixth(S)) ? ' out' : ''}" style="${at([x, y])};width:${s}%"></i>`).join('')}`;
 const patches = S => outs(S).map(p => `<i class="hill win out" style="${at(p.at)}"></i>`).join('');
 function hills() { // the same street behind the customers, with the same windows dark
   const S = G.S, h = $('hills'), k = street(S) ? `n${outs(S).map(p => p.id)}${S.no || 0}${S.works.street || 0}` : ''; if ((h.dataset.n || '') === k) return; h.dataset.n = k; if (!k) { if (h.querySelector('.sp')) h.innerHTML = ''; return; } h.innerHTML = `<div class="sp">${dusk(S)}${patches(S)}</div>`;
@@ -33,29 +35,29 @@ G.nightLand = S => `<button class="nightland" data-street aria-label="${here(S).
 // what stands in the street because you have made it
 function things(S) {
   const P = here(S), h = new Date(), m = h.getHours() % 12 * 60 + h.getMinutes(), gone_ = S.works.tied && m >= 340 && m < 360, l = outs(S), last = l.sort((a, b) => (slot(S, b.id).when || 0) - (slot(S, a.id).when || 0))[0], lit_ = P.POSTS.filter(p => p.bad && !l.includes(p)).sort((a, b) => a.at[1] - b.at[1])[0];
-  return (S.no === 2 && S.works.sundry ? '<button class="there" data-there="*gap" style="left:24%;top:36%;width:9%" aria-label="An empty place in the sky"></button>' : '') + (P.VIEW || []).map(([id, x, y, w]) => { let pic = id; if (id === 'Black cat' && last) [x, y] = [last.at[0] + 8, last.at[1] + 5]; if (id === 'Moth') { if (!lit_) return ''; [x, y] = [lit_.at[0] - 7, lit_.at[1] - 2]; } if (id === 'Last train' && gone_) { if (!S.got['Ghost train']) return ''; pic = 'Ghost train'; } return S.got[id] ? `<button class="there" data-there="${pic}" style="left:${x}%;top:${y}%;width:${w}%" aria-label="${pic}">${icon(pic)}</button>` : ''; }).join('');
+  return (missing(S) && S.works.sundry ? '<button class="there" data-there="*gap" style="left:24%;top:19%;width:10%" aria-label="An empty place in the sky"></button>' : '') + (P.VIEW || []).map(([id, x, y, w]) => { let pic = id; if (id === 'Black cat' && last) [x, y] = [last.at[0] + 8, last.at[1] + 5]; if (id === 'Moth') { if (!lit_) return ''; [x, y] = [lit_.at[0] - 7, lit_.at[1] - 2]; } if (id === 'Last train' && gone_) { if (!S.got['Ghost train']) return ''; pic = 'Ghost train'; } return S.got[id] ? `<button class="there" data-there="${pic}" style="left:${x}%;top:${y}%;width:${w}%" aria-label="${pic}">${icon(pic)}</button>` : ''; }).join('');
 }
 function enter2() {
   const S = G.S; G.drop(); G.hide(); G.backs(back); T.innerHTML = `<div class="sp far"><div class="dusk">${dusk(S)}</div><svg class="threads" viewBox="0 0 100 150" aria-hidden="true"></svg><div class="put"></div><i class="sat"></i></div><div class="sp near" hidden></div><span class="scoin"></span><div class="sbox"><p id="ssay" aria-live="polite"></p><div id="sgo"></div></div>`;
   T.hidden = false; void T.offsetWidth; T.classList.add('on'); purse(); look(); cancelAnimationFrame(raf); last = performance.now(); raf = requestAnimationFrame(frames);
 }
 function goIn() { stopAll(); G.backs(); cancelAnimationFrame(raf); raf = 0; T.classList.remove('on'); setTimeout(() => { T.hidden = true; T.innerHTML = ''; T.className = ''; }, calm ? 0 : 300); G.save(); G.draw(); if (G.later) { G.msg('', G.later); G.later = ''; } }
-let spoke = 0; const speak = (t, go) => { spoke = performance.now(); const e = $('ssay'); e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('sgo').innerHTML = go; };
+let spoke = 0; const speak = (t, go, ...more) => { spoke = performance.now(); const e = $('ssay'); e.textContent = t; for (const m of more) if (m) { const s = document.createElement('span'); s.className = m[0] === '*' ? 'more is' : 'more'; s.textContent = m.replace('*', ''); e.append(' ', s); } e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; if (go !== undefined) $('sgo').innerHTML = go; };
 const far = () => T.querySelector('.far'), near = () => T.querySelector('.near');
 // How the street looks now. was: how many windows were dark a moment ago, so that the sky opens while one looks at it
 function paint(was) {
-  const S = G.S, P = here(S), all = ringing(S), n = all ? 0 : low(S), sky = far().querySelector('.dusk'), show = k => { sky.querySelector('.haze').style.opacity = HAZE[k]; sky.querySelectorAll('.hill').forEach((e, i) => e.classList.toggle('out', k > i + 1 || (i === 5 && !!S.works.street))); }, doors = asking(S), wants = S.coins;
+  const S = G.S, P = here(S), all = ringing(S), n = all ? 0 : low(S), sky = far().querySelector('.dusk'), show = k => { sky.querySelector('.haze').style.opacity = HAZE[k]; sky.querySelectorAll('.hill').forEach((e, i) => e.classList.toggle('out', k > i + 1 || (i === 5 && sixth(S)))); }, doors = asking(S), wants = S.coins;
   sky.innerHTML = dusk(S, outs(S), was === undefined ? n : was);
   far().querySelector('.put').innerHTML = (all ? '' : things(S)) + P.POSTS.map(p => {
     const st = post(S, p.id), w = slot(S, p.id), on = all ? !!p.bad : p.bad && !['down', 'well'].includes(st), door = doors.includes(p), ask = ['open', 'lamp', 'wrong'].includes(st) || (door && wants >= owed(S, p));
     return `<button data-post="${p.id}" class="${on ? 'lit' : 'out'}${p.bad ? '' : ' dome'}${ask ? ' ask' : ''}${door ? ' door' : ''}" style="${at(p.at)}" aria-label="${person(p.who).name}${on ? '' : ', dark'}">${(on || !p.bad) && !all ? `<span>${head(p.who)}</span>` : ''}${w && w.id ? `<b>${icon(w.id)}</b>` : ''}${w && w.ok && w.ok !== w.id ? `<b class="two">${icon(w.ok)}</b>` : ''}</button>`;
   }).join('') + `<button data-own style="${at([80, 84])}" class="${S.works.tied && !S.lampOn ? 'ask last' : S.lampOn ? 'bead' : ''}" aria-label="Your own shop"></button>` + (arvidWaits(S) || S.works.street ? `<button data-arvid class="who${arvidWaits(S) ? ' ask' : ''}" style="${at([32, 79])}" aria-label="Arvid">${head('arvid')}</button>` : '')
-    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) && !HELPER.slippers(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([58, 80])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
+    + (S.works.bucket && !S.works.bucket.done || fetchable(S) || sundry(S) ? `<button data-quay class="who${sundry(S) && !HELPER.slippers(S) || (S.works.bucket && !S.works.bucket.done && S.turn >= S.works.bucket.turn) ? ' ask' : ''}" style="${at([50, 93.2])}" aria-label="The captain">${cell(FACESHEET, 14)}</button>` : '');
   if (was !== undefined && was !== n) void T.offsetWidth; show(n); threads();
 }
 function look(was) {
-  const S = G.S, P = here(S).STREET; stopAll(); G.save(); mode = 'look'; T.className = 'on'; far().hidden = false; near().hidden = true; near().innerHTML = ''; paint(was); if (ringing(S)) return tieMode();
-  speak(S.works.tied && !S.lampOn ? here(S).OWN[0] : S.no === 2 && low(S) === 6 ? P.missing : P.lead[low(S)], goes(S)); purse();
+  const S = G.S, P = here(S).STREET; stopAll(); G.save(); mode = 'look'; T.className = 'on'; far().hidden = false; near().hidden = true; near().innerHTML = ''; paint(was); purse(); if (ringing(S)) return tieMode();
+  speak(S.works.tied && !S.lampOn ? here(S).OWN[0] : S.no === 2 && low(S) === 6 ? P.missing : P.lead[low(S)], goes(S));
 }
 function goes(S) {
   const q = onBench(S).find(x => knows(S, x)), e = earOpen(S), book = S.got['Shift book'];
@@ -64,7 +66,7 @@ function goes(S) {
 function tap(id) {
   const S = G.S, p = spot(S, id), st = post(S, id), N = here(S).STREET; snd.pick();
   const chair = p.who === 'tove' && !asking(S).includes(p) && HELPER.chair(S); if (chair) return speak(chair); // somebody is sitting in it
-  if (st === 'up' && !asking(S).includes(p)) return speak(here(S).POSTS.some(o => post(S, o.id) === 'open') ? N.waits : fill(next('busy', N.busy), p.who));
+  if (st === 'up' && !asking(S).includes(p)) return speak((o => o && fill(N.waits, o.who))(here(S).POSTS.find(o => post(S, o.id) === 'open')) || fill(next('busy', N.busy), p.who));
   if (st === 'down' || st === 'well') return speak(st === 'well' && p.bad ? amiss(S, id)[2] : p.bad ? p.dark.replace('{N}', S.works.at || 'Four hundred and six') : say(p.on, slot(S, id).id)); visit(id);
 }
 
@@ -76,12 +78,13 @@ function frame(id, who, up) {
   const S = G.S, w = id && slot(S, id); mode = 'sill'; T.className = 'on close'; far().hidden = true; near().hidden = false;
   near().innerHTML = `<i class="paint" style="background-image:url(${SCENES.window_night || ''})"></i>${room[id] ? `<b class="room">${icon(room[id])}</b>` : ''}<span class="bed">${up ? head(who) : lying(who)}</span><span class="lampx">${lamp3()}</span>${w && w.id ? `<b class="on1">${icon(w.id)}</b>` : ''}${w && w.ok ? `<b class="on1 on2">${icon(w.ok)}</b>` : ''}<i class="shade"></i><i class="shade full"></i><i class="flame"></i><i class="wheel" role="slider" tabindex="0" aria-label="The wheel on the lamp"></i>`;
 }
-function visit(id) {
+const tagged = t => '*' + up1(TAGNAME[t]) + '.'; // the star makes it bold
+function visit(id, ...first) { // first: what is said before anything else, when something has just been paid
   const S = G.S, p = spot(S, id), st = post(S, id), N = here(S).STREET, w = slot(S, id); frame(id, p.who, st !== 'lamp'); T.style.setProperty('--h', 1); T.style.setProperty('--k', 0); near().classList.toggle('up', st !== 'lamp');
-  if (st === 'up') { const c = owed(S, p); return speak(`${p.ask} ${p.owed}`, btn('settle:' + id, `${money()}${c} ${N.settle.toLowerCase()}`, 1, S.coins < c) + btn('street', 'Back')); }
-  if (st === 'open') return speak(p.ask, btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'));
-  if (st === 'wrong') return speak(say(amiss(S, id)[1], w.id), btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'));
-  const b = bed(S, id); speak(`${b.how ? fill(b.how === 'up' ? N.restless : N.calm, p.who, b.x) + ' ' : ''}"${p.rest}"`, btn('street', 'Back')); hand(id, p.who, { h: w.h || b.from, waked: w.woke || 0, quick: b.quick });
+  if (st === 'up') { const c = owed(S, p); return speak(p.ask, btn('settle:' + id, `${money()}${c} ${N.settle.toLowerCase()}`, 1, S.coins < c) + btn('street', 'Back'), tagged(p.want), p.owed); }
+  if (st === 'open') { const go = btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'); return first.length ? speak(first[0], go, p.ask, tagged(p.want), first[1]) : speak(p.ask, go, tagged(p.want)); }
+  if (st === 'wrong') return speak(say(amiss(S, id)[1], w.id), btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'), tagged(amiss(S, id)[0]));
+  const b = bed(S, id); b.how ? speak(fill(b.how === 'up' ? N.restless : N.calm, p.who, b.x), btn('street', 'Back'), `"${p.rest}"`) : speak(`"${p.rest}"`, btn('street', 'Back')); hand(id, p.who, { h: w.h || b.from, waked: w.woke || 0, quick: b.quick });
 }
 // what can sit in the window
 G.pages.watch = id => {
@@ -114,7 +117,7 @@ function puff(out, len) { // air, and nothing else
 const reach2 = () => { const r = T.querySelector('.wheel').getBoundingClientRect(); return Math.max(140, Math.min(260, innerHeight - r.top - r.height / 2 - 56)); }; // clear of the strip at the bottom that belongs to the phone
 function hand(id, who, o = {}) {
   W = { id, who, h: 1, top: o.waked > 1 ? .5 : 1, H: reach2(), up: 0, waked: 0, held: 0, trail: [], deaf: 0, turned: 0, tock: 0, moved: 0, t: 0, trace: [], grip: 0, ...o }; W.h = Math.min(W.top, W.h); B = lungs(who, W.quick); if (W.waked) { B.slow = 1.2; T.classList.add('helped'); } if (who === 'sverre') B.turn = p => { if (p === 'out' && W && !W.done) { W.n = 412 - B.n; if (/^\d+\.$/.test($('ssay').textContent) || performance.now() - spoke > 5000) speak(`${W.n}.`); } };
-  if (id === 'ward' && !G.S.seen.wheel) { G.S.seen.wheel = 1; speak(here(G.S).STREET.thumb); } T.classList.add('live'); wheelNow();
+  if (id === 'ward' && !G.S.seen.wheel) { G.S.seen.wheel = 1; speak(`"${here(G.S).STREET.thumb}"`); } T.classList.add('live'); wheelNow();
 }
 const wheelNow = () => { if (!W) return; T.style.setProperty('--h', W.h.toFixed(3)); T.style.setProperty('--turn', W.turned.toFixed(0) + 'px'); };
 function turn(d, now) { // the thumb has gone d px down since last time
@@ -129,7 +132,7 @@ function stir(awake) {
   const S = G.S, N = here(S).STREET; W.trail = []; tone(210, 0, .16, 'sawtooth', .05, 140); tone(150, .12, .2, 'sawtooth', .04, 190); buzz([14, 30, 14]); T.classList.remove('stirs'); void T.offsetWidth; T.classList.add('stirs'); wheelNow();
   if (!awake) return speak(`"${next('stir', N.stir)}"`);
   const n = Math.min(S.coins, oil(S)); S.coins -= n; slot(S, W.id).woke = W.waked; G.save(); purse(); tone(330, .1, .1, 'triangle', .12); tone(880, .3, .05, 'square', .03); B.slow = 1.2; T.classList.add('helped'); wheelNow();
-  speak(`${fill(N.up.replace('{n}', n), W.who)} ${fill(N.help[W.waked - 1], W.who)}`);
+  speak(`${fill(N.up.replace('{n}', n), W.who)} ${fill(W.waked === 1 && N.helpOf[W.who] || N.help[W.waked - 1], W.who)}`);
 }
 const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'], TEENS = ['thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const words = n => { const h = Math.floor(n / 100), r = n % 100; return `${up1(WORDS[h])} hundred${r ? ' and ' + (r < 13 ? WORDS[r] : r < 20 ? TEENS[r - 13] : TENS[Math.floor(r / 10)] + (r % 10 ? '-' + WORDS[r % 10] : '')) : ''}`; };
@@ -146,21 +149,21 @@ function frames(t) {
 }
 
 /* ---------- the finger ---------- */
-let y0 = 0, keys = 0, from = null;
+let y0 = 0, keys = 0, from = null, went = null; // went: where the finger came down on a window, and how far it has been
 T.addEventListener('pointerdown', e => {
   if (e.target.closest('.sbox')) return; const b = T.getBoundingClientRect();
   if (mode === 'sill' && W && !W.done) { e.preventDefault(); if (W.held && W.grip >= 8) return; W.finger = e.pointerId; W.held = 1; W.grip = 0; W.trail = []; if (W.stuck) { W.stuck = 0; if (++W.no > 1) speak(''); } y0 = e.clientY; if (W.own) W.since = performance.now(); return; }
   if (pass0) { pass0.at = [e.clientX - b.left, e.clientY - b.top]; return; }
-  if (mode === 'ring') { const p = e.target.closest('[data-post],[data-arvid]'); if (p) { e.preventDefault(); from = p.dataset.post || 'street'; } }
+  if (mode === 'ring') { const p = e.target.closest('[data-post],[data-arvid]'); if (p) { e.preventDefault(); from = p.dataset.post || 'street'; went = [e.clientX, e.clientY, 0]; } }
 });
 T.addEventListener('pointermove', e => {
   const b = T.getBoundingClientRect(); if (W && W.held) { if (e.pointerId !== W.finger) return; const d = e.clientY - y0; y0 = e.clientY; if (d) turn(d, performance.now()); return; }
-  if (pass0 && pass0.at) pass0.at = [e.clientX - b.left, e.clientY - b.top]; if (from) threads(where(e));
+  if (pass0 && pass0.at) pass0.at = [e.clientX - b.left, e.clientY - b.top]; if (from) { if (went) went[2] = Math.max(went[2], Math.hypot(e.clientX - went[0], e.clientY - went[1])); threads(where(e)); }
 });
 const lift = e => {
   if (W && W.held && e.pointerId !== undefined && W.finger !== undefined && e.pointerId !== W.finger) return;
   if (W && W.held) { W.held = 0; if (W.own) W.free = 1; } if (pass0) pass0.at = null;
-  if (from) { const a = from, q = e.clientX === undefined ? null : where(e); from = null; if (q) { const n = nodes().map(([id, x, y]) => [Math.hypot(x - q[0], (y - q[1]) * 1.5), id]).sort((a, b) => a[0] - b[0])[0]; if (n[0] < 13) return bind(a, n[1]); } threads(); }
+  if (from) { const a = from, q = e.clientX === undefined ? null : where(e); from = null; if (went && went[2] < 14 && q) { went = null; threads(); snd.pick(); return speak(here(G.S).STREET.tapped.replace('{a}', the(a))); } if (q) { const n = nodes().map(([id, x, y]) => [Math.hypot(x - q[0], (y - q[1]) * 1.5), id]).sort((a, b) => a[0] - b[0])[0]; if (n[0] < 13) return bind(a, n[1]); } threads(); }
 };
 for (const x of ['pointerup', 'pointercancel', 'blur']) addEventListener(x, lift); document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!T.hidden) purse(); return; } lift({}); if (W && W.id && !W.done) { slot(G.S, W.id).h = Math.round(W.h * 1000) / 1000; G.save(); } }); T.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => { if (T.hidden || $('reveal').className || $('scene').className || app.classList.contains('open')) return; if (e.key === 'Escape') { e.preventDefault(); away(); } else if (e.key === 'ArrowDown' && W && !W.done) { e.preventDefault(); if (!keys && W.stuck) { W.stuck = 0; W.no++; } keys = 1; W.held = 1; W.grip = 9; } else if (e.key === ' ' && pass0) { e.preventDefault(); pass0.key = 1; } }, true);
@@ -172,16 +175,16 @@ let pass0 = null; const LONG14 = 14, REACH2 = 44;
 const tape = (E, m) => `<span class="tape"><u>${[...E.text].map((c, i) => c === ' ' ? '</u><i class="h"> </i><u>' : `<i class="${m[i] === '1' ? 'h' : ''}">${c}</i>`).join('')}</u></span>`; // a word is never broken in two
 function sky() {
   const S = G.S, E = earOpen(S), n = E.text.length, had = (S.works.ear || {})[E.id] || ''; if (!adds(S, E)) { snd.no(); return speak(here(S).EARLIGHT); }
-  if (S.coins < passCost(S)) return snd.no(); S.coins -= passCost(S); G.save(); purse(); snd.coin(); mode = 'pass'; T.classList.add('passing'); const m = [...E.text].map((c, i) => had[i] === '1' ? '1' : '0'); $('ssay').innerHTML = tape(E, m); $('sgo').innerHTML = ''; pass0 = { t: 0, n, E, m, sees: i => seen_(S, i, n), at: null, on: 0, off: 0, i: -1 };
+  if (S.coins < passCost(S)) return snd.no(); if (!S.seen.sky) { S.seen.sky = 1; G.save(); return speak(here(S).EARHOW, btn('sky', `${money()}${passCost(S)} to listen`, 1) + btn('street', 'Back')); } snd.pick(); mode = 'pass'; T.classList.add('passing'); const m = [...E.text].map((c, i) => had[i] === '1' ? '1' : '0'); $('ssay').innerHTML = tape(E, m); $('sgo').innerHTML = `<p class="now">${here(S).EARNOW}</p>`; pass0 = { t: 0, n, E, m, sees: i => seen_(S, i, n), at: null, on: 0, off: 0, i: -1 };
 }
 function fly(dt) {
   const P = pass0, s = T.querySelector('.sat'), f = far(), r = f.getBoundingClientRect(), b = T.getBoundingClientRect(); P.t += dt; const q = P.t / LONG14, step = calm ? Math.floor(q * 12) / 12 : q, x = 4 + step * 92, top = Math.max(10, (T.querySelector('.scoin').getBoundingClientRect().bottom + 24 - r.top) / r.height * 100), y = Math.max(31, top + 5) - Math.sin(step * Math.PI) * (Math.max(31, top + 5) - top); s.style.left = x + '%'; s.style.top = y + '%'; const i = Math.min(P.n - 1, Math.floor(q * P.n)), sees = P.sees(i); s.classList.toggle('faint', !sees);
   const px = r.left - b.left + r.width * x / 100, py = r.top - b.top + r.height * y / 100, hit = sees && (P.key || (P.at && Math.hypot(P.at[0] - px, P.at[1] - py) < REACH2)); s.classList.toggle('held', !!hit);
-  if (hit) { P.on = 1; P.off = 0; if (P.m[i] !== '1') { P.m[i] = '1'; const e = $('ssay').querySelectorAll('i')[i]; e && e.classList.add('h'); } if (i !== P.i) { P.i = i; if (P.E.text[i] !== ' ') tone(420 + (P.E.text.charCodeAt(i) * 37 % 9) * 44, 0, .05, 'sine', .05); } } else P.off += dt;
+  if (hit) { if (!P.on) { const S = G.S; S.coins = Math.max(0, S.coins - passCost(S)); G.save(); purse(); snd.coin(); } P.on = 1; P.off = 0; if (P.m[i] !== '1') { P.m[i] = '1'; const e = $('ssay').querySelectorAll('i')[i]; e && e.classList.add('h'); } if (i !== P.i) { P.i = i; if (P.E.text[i] !== ' ') tone(420 + (P.E.text.charCodeAt(i) * 37 % 9) * 44, 0, .05, 'sine', .05); } } else P.off += dt;
   if (q >= 1 || (P.on && !P.at && !P.key && P.off > 2)) landed();
 }
 function landed() {
-  const S = G.S, P = pass0, r = hear(S, P.E.id, P.m.join('')); pass0 = null; T.classList.remove('passing'); G.save();
+  const S = G.S, P = pass0; if (!P.on) { pass0 = null; T.classList.remove('passing'); mode = 'look'; return speak(here(S).EARMISS, goes(S)); } const r = hear(S, P.E.id, P.m.join('')); pass0 = null; T.classList.remove('passing'); G.save();
   if (r.type !== 'all') { mode = 'look'; return $('sgo').innerHTML = goes(S); } snd.good && snd.good(); $('ssay').innerHTML = tape(P.E, '1'.repeat(P.n));
   setTimeout(() => scene([{ text: `"${P.E.text}"`, cls: 'black', hold: 900 }, ...P.E.after.map(t => ({ text: t, cls: 'black', hold: 700 }))], () => { if (P.E.id === 'three' || P.E.id === 'two') { S.seen.queue = P.E.id === 'three' ? 3 : 2; G.save(); } const on = () => { if (!T.hidden) look(); }; if (r.item) { G.drawFams(); G.reveal({ id: r.item, title: 'It goes on and on', name: r.item, line: BY[r.item].line, then: on }); } else on(); }), calm ? 200 : 1300);
 }
@@ -197,7 +200,7 @@ function threads(end) {
 function tieMode() { const S = G.S; mode = 'ring'; T.classList.add('ringing'); threads(); speak(here(S).STREET.before, ringGo()); }
 const ringGo = () => { const S = G.S, r = S.works.ring || {}; return btn('round', 'Go round once', 1, nodes().some(n => !r[n[0]])) + btn('out', 'Go in'); };
 function bind(a, b) {
-  const S = G.S, N = here(S).STREET, r = thread(S, a, b); if (r.type === 'wall') { snd.no(); threads(); return speak(N.wall); } G.save(); threads(); tone(300, 0, .12, 'triangle', .1, 520); buzz(8); if (a === b) speak(N.self, ringGo()); else $('sgo').innerHTML = ringGo();
+  const S = G.S, N = here(S).STREET, r = thread(S, a, b); if (r.type === 'wall') { snd.no(); threads(); return speak(N.wall); } G.save(); threads(); tone(300, 0, .12, 'triangle', .1, 520); buzz(8); speak(a === b ? N.self : N.tied.replace('{B}', up1(the(b))).replace('{a}', the(a)), ringGo());
 }
 async function goRound() {
   const S = G.S, N = here(S).STREET, r = round(S), wait = ms => new Promise(f => setTimeout(f, calm ? ms / 4 : ms)), R = S.works.ring, el = id => far().querySelector(id === 'street' ? '[data-arvid]' : `[data-post=${id}]`); G.save(); if (r.type === 'loose') return speak(N.loose.replace('{a}', the(r.x)).replace('{A}', up1(the(r.x))));
@@ -220,26 +223,26 @@ function held() {
 /* ---------- the last lamp ---------- */
 function own() {
   const S = G.S, O = here(S).OWN; if (!S.works.tied || S.lampOn) return speak(S.lampOn ? here(S).STREET.own[1] : here(S).STREET.own[0], btn('lamp', `${money()}${lampCost(S)} to turn it down`) + btn('street', 'Back'));
-  frame('', ''); near().classList.add('mine'); T.style.setProperty('--h', 1); T.style.setProperty('--k', 0); speak(O[1], ''); W = { own: 1, h: 1, top: 1, H: reach2(), grip: 9, held: 0, turned: 0, moved: 0, push: 0, t: 0 }; B = lungs(''); T.classList.add('live');
+  frame('', ''); near().classList.add('mine'); T.style.setProperty('--h', 1); T.style.setProperty('--k', 0); speak(O[1], btn('street', 'Back')); W = { own: 1, h: 1, top: 1, H: reach2(), grip: 9, held: 0, turned: 0, moved: 0, push: 0, t: 0 }; B = lungs(''); T.classList.add('live');
 }
 function ownTurn(d) { if (W.free === 2) return; W.push = Math.min(2.2, W.push + Math.abs(d) / 60); W.h = Math.max(.12, Math.min(1, W.h - d / W.H)); W.turned += d; wheelNow(); if (d > 0 && Math.floor(W.turned / 13) !== W.tock) { W.tock = Math.floor(W.turned / 13); tone(1250, 0, .02, 'square', .02); buzz(3); } }
 function ownTick(dt) { // whoever holds the other side pulls about as hard as you do
   const O = here(G.S).OWN; B.step(dt); T.style.setProperty('--k', calm ? 0 : B.k.toFixed(3)); T.style.setProperty('--g', calm ? 0 : B.k.toFixed(3));
   if (W.free && W.said) { W.free = 2; W.h = Math.max(.05, W.h - dt * (.2 + W.h * .1)); T.classList.remove('live'); wheelNow(); if (W.h <= .05) { W.done = 1; const S = G.S; S.lampOn = 1; G.save(); T.classList.add('bead'); speak(O[3], btn('street:6', 'Back to the street', 1)); } return; }
-  if (W.free) W.free = 0; if (W.held) W.t += dt; W.push = Math.max(0, W.push - dt * .5); if (W.h < 1) { const up = dt * (.05 + W.push * .34); W.h = Math.min(1, W.h + up); W.turned -= up * W.H; wheelNow(); }
-  if (!W.said && W.t > 5) { W.said = 1; speak(O[2]); buzz([20, 80, 20]); }
+  if (W.free) { W.free = 0; if (W.t > .4 && !W.short) { W.short = 1; speak(O[4]); } } if (W.held) W.t += dt; W.push = Math.max(0, W.push - dt * .5); if (W.h < 1) { const up = dt * (.05 + W.push * .34); W.h = Math.min(1, W.h + up); W.turned -= up * W.H; wheelNow(); }
+  if (!W.said && W.t > 3.5) { W.said = 1; speak(O[2]); buzz([20, 80, 20]); }
 }
 
 /* ---------- Arvid ---------- */
 const CAP = 800;
-function asks2() { const S = G.S, L = here(S).LAMP; G.save(); scene(L.ask.map((t, n) => ({ text: t.replace('{n}', CAP), pic: n < 4 ? head('arvid') : '', hold: 700 })), () => G.show('biglamp')); }
+function asks2() { const S = G.S, L = here(S).LAMP; G.save(); scene(L.ask.map((t, n) => ({ text: t.replace('{n}', CAP), pic: n < 4 ? head('arvid') : trio(L.parts.map(x => icon(x))), hold: 700 })), () => G.show('biglamp')); }
 G.pages.biglamp = () => { const S = G.S, L = here(S).LAMP; return ['A question', `<div class="bench leafy asked"><b>${L.title}</b><div class="slots">${L.parts.map(x => `<span>${icon(x)}</span>`).join('')}</div><p class="tiny">${L.small}</p><p>${L.pays.replace('{n}', CAP)}</p></div><div class="same"><button data-big="2">${L.build}</button><button data-big="1">${L.no}</button></div>`]; };
 function answered(n) {
-  const S = G.S, L = here(S).LAMP; S.no = n; S.works.street = 0; if (n === 2 && !S.works.cap) { S.coins += CAP; S.works.cap = 1; snd.coin(); } G.save(); G.hide(); purse(); const go = () => { if (T.hidden) enter2(); frame('', 'arvid'); T.classList.add('corner'); T.style.setProperty('--h', 1); speak('', ''); hand('', 'arvid', n === 2 ? { H: reach2() * 1.6, grips: 1, no: 0 } : {}); };
-  if (n === 1) return scene(L.kept.map(t => ({ text: t, hold: 600 })), go);
-  T.classList.add('white'); far().querySelectorAll('[data-post].out:not(.dome)').forEach(b => { b.className = 'lit'; }); $('sgo').innerHTML = ''; speak(''); setTimeout(() => scene(L.built.map((t, i) => ({ text: t, cls: i && i < 7 ? 'whited' : '', hold: 700 })), go), calm ? 200 : 1500);
+  const S = G.S, L = here(S).LAMP; S.no = n; S.works.street = 0; if (n === 2 && !S.works.cap) { S.coins += CAP; S.works.cap = 1; snd.coin(); } G.save(); G.hide(); purse(); const go = () => { if (T.hidden) enter2(); frame('', 'arvid'); T.classList.add('corner'); T.style.setProperty('--h', 1); speak(L.turn, ''); hand('', 'arvid', n === 2 ? { H: reach2() * 1.6, grips: 1, no: 0 } : {}); };
+  if (n === 1) return scene(L.kept.map((t, i) => ({ text: t, pic: i ? i === 4 ? fig2('alone-night') : head('arvid') : '', hold: 600 })), go);
+  T.classList.add('white'); far().querySelectorAll('[data-post].out:not(.dome)').forEach(b => { b.className = 'lit'; }); $('sgo').innerHTML = ''; speak(''); setTimeout(() => scene(L.built.map((t, i) => { const p = i === 1 || i === 4 ? { photo: 'street_night', cam: i === 1 ? null : [.8, .34, 2.2] } : { pic: [trio(L.parts.map(x => icon(x))), 0, head('arvid'), trio(['tove', 'mads', 'einar'].map(w => head(w))), 0, trio(['tove', 'mads', 'einar', 'rolf', 'ask', 'sverre'].map(w => head(w, -1))), lying('arvid'), fig2('alone-night')][i] }; return { text: t, ...p, cls: `${i && i < 7 ? 'whited' : ''}${i === 1 || i === 4 ? ' low' : ''}`, hold: 700 }; }), go), calm ? 200 : 1500);
 }
-function arvidDone() { const S = G.S, L = here(S).LAMP; S.works.street = 1; const back = S.works.cap; if (back) { S.coins -= Math.min(S.coins, CAP); delete S.works.cap; } G.save(); scene([...back ? [{ text: L.oil, hold: 700 }] : [], ...L.after.map(t => ({ text: t, hold: 700 }))], () => { if (!T.hidden) { look(0); purse(); } }); }
+function arvidDone() { const S = G.S, L = here(S).LAMP; S.works.street = 1; const back = S.works.cap; if (back) { S.coins -= Math.min(S.coins, CAP); delete S.works.cap; } G.save(); scene([...back ? [{ text: L.oil, hold: 700 }] : [], ...L.after.map((t, i) => ({ text: t, ...(i === 1 || i === 2 ? { photo: 'street_night', cam: [.3, .1, 1.9 + i * .5], cls: 'low' } : { pic: head('arvid', i ? 1 : 0) }), hold: 700 }))], () => { if (!T.hidden) { look(0); purse(); } }); }
 
 /* ---------- the captain and the others on the quay ---------- */
 let wished = 0;
@@ -266,7 +269,7 @@ T.addEventListener('click', e => {
   if (b.dataset.post && mode === 'look') return tap(b.dataset.post); if ('own' in b.dataset && mode === 'look') return own(); if ('quay' in b.dataset && mode === 'look') return quay(); if (mode === 'ring' && (b.dataset.post || 'arvid' in b.dataset)) { if (e.detail) return; const x = b.dataset.post || 'street'; if (!from) { from = x; return snd.pick(); } const a = from; from = null; bind(a, x); return; } if (b.dataset.there && mode === 'look') { snd.pick(); if (b.dataset.there === '*gap') return speak(here(S).STREET.later); if (b.dataset.there === "Giant's bowl" && S.got.Satellite) { b.turn_ = (b.turn_ || 0) + 8; b.firstChild.style.rotate = b.turn_ + 'deg'; } return speak(lineOf(S, b.dataset.there)); }
   if ('arvid' in b.dataset && mode === 'look') return arvidWaits(S) ? asks2() : speak(here(S).STREET.arvid); if (!b.dataset.s) return; const [k, id] = b.dataset.s.split(':');
   if (k === 'out') goIn(); else if (k === 'make') G.show('make'); else if (k === 'street') look(id === undefined ? undefined : +id);
-  else if (k === 'settle') { const other = asking(S).find(p => p.id !== id && p.bad), r = settle(S, id); if (!r || r.type === 'poor') { snd.no(); return speak(here(S).STREET.poor); } snd.coin(); G.save(); purse(); visit(id); if (other) speak(`${fill(here(S).STREET.left, other.who)} ${r.p.ask}`); }
+  else if (k === 'settle') { const other = asking(S).find(p => p.id !== id && p.bad), r = settle(S, id); if (!r || r.type === 'poor') { snd.no(); return speak(here(S).STREET.poor); } snd.coin(); G.save(); purse(); visit(id, fill(here(S).STREET.paid, r.p.who), other && fill(here(S).STREET.left, other.who)); }
   else if (k === 'give') G.show('watch', id); else if (k === 'ask') { const x = onBench(S).find(x => knows(S, x)); if (x) G.show('page', x); } else if (k === 'sky') sky(); else if (k === 'book') G.show('shift');
   else if (k === 'round') goRound(); else if (k === 'lamp') { goIn(); alone(); } else if (k === 'fetch') { sendFor(S); G.save(); paint(); speak(here(S).FETCH.away, goes(S)); }
 });
@@ -274,7 +277,7 @@ $('body').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !street(G.S)) return; const q = b.dataset, S = G.S; if ('street' in q) { if (open(S)) { G.hide(); G.drop(); return G.on.alone(); } $('viewsay').textContent = here(S).STREET.lead[0].split('. ')[0] + '.'; return; }
   if (q.sit) {
     const [id, x] = q.sit.split('|'), r = watch(S, id, x); if (!r) return; if (r.type === 'no') { snd.no(); const w = $('wsay'), p = person(spot(S, id).who); w.textContent = fill(here(S).STREET.none, p.id, x); $('body').scrollTop = 0; return; }
-    (S.good[r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want] ||= {})[x] = 1; G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c} "${p.rest}" ${here(S).STREET.thumb}`, btn('street', 'Back')); }
+    (S.good[r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want] ||= {})[x] = 1; G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c}`, btn('street', 'Back'), `"${p.rest} ${here(S).STREET.thumb}"`); }
   } else if (q.big) answered(+q.big);
   else if (q.wage !== undefined) { const H = here(S).SHIFT, was = S.wage; if (q.wage === '2') { $('wsay').textContent = H.stood; return; } if (+q.wage) delete S.wage; else S.wage = 0; G.save(); G.show('shift'); $('wsay').textContent = was === 0 ? H.again : H.struck; }
   else if ('flour' in q) { S.works.flour = 1; G.save(); const t = here(S).SHIFT.flour; G.show('shift'); $('wsay').textContent = t; }

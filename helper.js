@@ -139,7 +139,7 @@ const HELP = (() => {
       on: 'The chair\'s taken, and the lamp over it is lit.', off: 'Tove\'s back in the chair. It\'s no trouble, she says, she\'d only just got warm.', after: 'They take turns at the night shift, so one of them sits up, and the other one sits up with it.'
     },
     MINDED: { on: 'It minded the shop while you were gone, and everything\'s in its place. There\'s a ring of damp on the outside of the window.', after: 'Nobody minded the shop while you were gone, and the other two helped.' },
-    CAPTAIN: { slippers: '"He\'d have liked to come along," says the captain, "only he says he\'s stuck behind a hatch."', have: '"You\'ve got what you came for," he says, and casts off.' },
+    CAPTAIN: { slippers: '"He\'d have liked to come along," says the captain, "only he says he\'s stuck behind a hatch."', have: '"You\'ve got what you came for," he says, and casts off.', pack: 'He\'s seen it standing on your shelf, the one Tove wants for her chair. It only has to go in the trunk before he casts off.', list: 'He\'s got Tove\'s list in the lining of his cap, and he reads you the bit about this place. "{ask}"' },
     // somebody says it as they pay, once each, while he stays away. crossed: when the player has struck him out of the shift book. after: the line in TELL that has to have been read, and then it does not matter whether he stays away
     SIDE: [
       { p: 'gudrun', text: 'There was one who got on in the dark every night and never got off! He\'s stopped coming, and she\'s riding too high!' },
@@ -192,9 +192,10 @@ const HELP = (() => {
     // What the tray says now and then when nothing else is going on and something is waiting: by the place it is waiting in (id in nextUp)
     NEXT: {
       cord: 'The cord\'s swinging a little, and there isn\'t any draught in here.', boat: 'The captain\'s standing on the quay with the rope over his shoulder.', crate: 'The boat\'s in, and the captain\'s got a crate with him that he won\'t sit on.',
-      pit: 'The drill\'s standing by the back door with its nose down.', chair: 'There\'s a light on across the street. Tove\'s in her chair again.', door: 'There\'s a chair put out for somebody who\'s still behind a door.'
+      pit: 'The drill\'s standing by the back door with its nose down.', chair: 'There\'s a light on across the street. Tove\'s in her chair again.', door: 'There\'s a chair put out for somebody who\'s still behind a door.', cup: 'Sundry won\'t say what he wanted to borrow a tablecloth for.', captain: 'The captain\'s brought somebody with him tonight who wants to have a look at your street.',
+      hatch: 'You can hear somebody moving boxes under the hatch.', shelf: 'There\'s one on Tove\'s list that you ought to be able to make here. The captain\'s heard a rumour about it.', two: 'There are two of them on your shelf, and they\'ve been put next to each other.', old: 'The two of them are still sitting next to each other on the shelf.'
     },
-    STOP: { slips: ['It slides back.', 'It slides back, and the air\'s cold in between.', 'It\'s slid back again. He hasn\'t taken his hand away.'], held: ['It slides back. He\'s standing in the door with his hands in his pockets.', 'He shakes his head from the door and holds up five fingers, and it slides back.'] },
+    STOP: { tap: 'It rolls a little way towards the other one, and back again when you let go.', slips: ['It slides back.', 'It slides back, and the air\'s cold in between.', 'It\'s slid back again. He hasn\'t taken his hand away.'], held: ['It slides back. He\'s standing in the door with his hands in his pockets.', 'He shakes his head from the door and holds up five fingers, and it slides back.'] },
 
     /* ---------- the push ---------- */
     RUN: {
@@ -225,8 +226,8 @@ const HELP = (() => {
     UNDER: {
       depth: 9, spade: 'There\'s a spade leaning by the back door, worn down on one side.',
       dig: ['Grass.', 'Earth.', 'Loose earth.', 'A button.', 'A spoon.', 'A cup.', 'Five more cups.', 'Cloth.', 'Stripes.'],
-      go: 'Go in', back: 'Go up', nod: 'He nods to you from the door.',
-      five: '"How long was I away?" it says, and you hold up five fingers.' // the helper, the first time its cord goes in again down there
+      note: ['Back in', '5 minutes', 'M.'], go: 'Go in', back: 'Go up', nod: 'He nods to you from the door.',
+      five: '"How long was I away?" says one of the two on the shelf, and you hold up five fingers.' // the helper, the first time its cord goes in again down there
     },
     HOLDS: ['A tap holds', 'Where something has to be held down, one tap takes hold of it and the next one lets go.'], // Settings
     EMPTY: 'This only empties the shop you\'re standing in. The other one is left as it is.', // Settings, as long as there are two
@@ -258,7 +259,7 @@ const HELP = (() => {
         { last: 'on', motif: 1, text: '"Hello," it says.', hold: 1500 },
         { fig: 'tove', text: 'Tove\'s got her coat over her arm. "Are you the relief?" she says.', hold: 1200 },
         { last: 'on', text: 'It takes a moment. "Yes," it says. "I\'m sorry I\'m late."', hold: 1800 },
-        { fig: 'tove', text: '"It does not matter," says Tove, with one arm in the coat already. "Everybody is."', hold: 1200 },
+        { fig: 'tove', text: '"It doesn\'t matter," says Tove, with one arm in the coat already. "Everybody is."', hold: 1200 },
         { note: 'Night {n}.' + N + 'Relief here.' + N + 'Went home.', text: 'She hunts for the pencil so that she can write it in before she goes.', hold: 2400 },
         { last: 'on', text: 'Then there\'s only the two of you. You don\'t say anything.', hold: 1200 },
         { last: 'on', text: '"That\'s all right," it says. "I can do that part."', hold: 1200 },
@@ -321,14 +322,14 @@ const HELP = (() => {
         { fig: 'string', text: 'Sundry comes up with the string, sees the two of them sitting there, and puts it back in his pocket.', hold: 1800 },
         { fig: 'mud', text: 'You sit down. You\'ve never told anybody anything, so you begin with the string.', hold: 1500 },
         ...early ? [{ nobody: 1, text: '"I had the rest of that lid scratched off," he says. "I had better tell that part."', hold: 1500 }] : [],
-        { cls: 'warm', text: 'They are told about a Saturday.', hold: 1800 }, ...S.fate === 'rsi' ? [{ cls: 'warm', text: 'Then they are told about the other time.', hold: 1800 }] : []
+        { photo: 'ruins', cam: null, text: 'They are told about a Saturday.', hold: 1800 }, ...S.fate === 'rsi' ? [{ photo: 'thirteenth', cam: null, text: 'Then they are told about the other time.', hold: 1800 }] : []
       ],
       // the fourth question has been answered with nothing
       chairs: [
         { fig: 'sundry', text: '"Nobody," says Sundry.', hold: 1500 }, { nobody: 1, text: '"Yes," says Nobody.', hold: 2200 },
-        { photo: 'seat', cam: [.5, .45, 1.8], text: 'They get a chair each, and he sits down between them.', hold: 2200 },
+        { photo: 'seat', cam: [.5, .42, 1.2], text: 'They get a chair each, and he sits down between them in the old cloak.', hold: 2200 },
         { photo: 'seat', cam: null, cls: 'end', motif: 2, text: 'They have Nobody to talk to.', hold: 4000 },
-        { photo: 'table', cam: [.5, .62, 1.9], text: 'There are eight cups on the table now, and Sundry only has to count them once.', hold: 2200 }
+        { photo: 'table', cam: [.5, .62, 1.9], text: 'There\'s a cup for everybody on the table now, and Sundry only has to count them once.', hold: 2200 }
       ],
       // the captain, and then the lid is written
       lid: [{ captain: 1, text: 'The captain comes in with an empty crate. He\'s washed it, and it still smells of herring.', hold: 1200 }, { captain: 1, text: '"There ought to be something on the lid," he says, and finds you a pen.', hold: 1200 }],

@@ -11,9 +11,10 @@ G.on.floor = () => {
   const S = G.S, a = $('alone'), x = $('across'), P = here(S), w = NAMES[S.place], net = S.net, state = net ? net.left > 0 ? 'out' : 'ready' : '';
   a.hidden = !w || (S.place === 'sea' && !BOATS.open(S)); if (w && a.dataset.k !== S.place + state) { a.dataset.k = S.place + state; a.className = state; a.innerHTML = (pic2('alone-' + S.place + (state && has2('alone-' + S.place + '-' + state) ? '-' + state : '')) || `<b>${state === 'ready' ? 'Haul in' : w}</b>`); a.setAttribute('aria-label', w); }
   x.hidden = !P.ACROSS; if (P.ACROSS) { const n = kin(S).includes(S.place), k = S.place + n; if (x.dataset.k !== k) { x.dataset.k = k; x.className = (pic2('across-' + S.place + (n ? '-open' : '')) ? 'pic ' : 'plain ') + S.place + (n ? ' open' : ''); x.innerHTML = pic2('across-' + S.place + (n ? '-open' : '')) || `<b><s>${n ? P.ACROSS.name : ''}</s> &amp; Sundry</b><i></i>`; } }
-  x.classList.toggle('dot', !x.hidden && doorNews(S));
+  x.classList.toggle('dot', !x.hidden && doorNews(S)); if (P.ACROSS) x.setAttribute('aria-label', up2(kin(S).includes(S.place) ? P.ACROSS.name : P.ACROSS.sign));
   const T = $('shopsign'), all = S.table ? '1' : ''; if ((T.dataset.all || '') !== all) { if (all) T.dataset.all = 1; else delete T.dataset.all; T.innerHTML = `<span id="nMud">Mud</span>${all ? '<em>, Soot, Salt, Dust</em>' : ''}&nbsp;&amp;&nbsp;<span id="nSun">Sundry</span>`; } // the captain had it repainted
 };
+const up2 = t => t[0].toUpperCase() + t.slice(1);
 const clunk = () => { for (let i = 0; i < 5; i++) tone(120 - i * 9, i * .11, .08, 'square', .09); tone(60, .6, .4, 'triangle', .28, 40); buzz([30, 40, 30, 40, 80]); };
 G.on.alone = async () => {
   const S = G.S, id = G.sel, A = here(S).ALONE; if (working) return;
@@ -109,7 +110,7 @@ function quartet(n) {
 
 /* ---------- three ways of touching somebody ---------- */
 function play(step) { stop && stop(); $('dbtn').innerHTML = '<button class="btn" data-home>Back to the shop</button>'; ({ wipe, signal, still })[step.touch](step); }
-function done(step) { stop && stop(); stop = null; const S = G.S; stepOver(S); G.save(); if (S.sib[S.place] >= here(S).ACROSS.steps.length) return setTimeout(() => out(), 500); dsay(step.after); bar(S.sib[S.place], .3, .3, { dark: 1, vol: .1 }); }
+function done(step) { stop && stop(); stop = null; const S = G.S; stepOver(S); G.save(); if (S.sib[S.place] >= here(S).ACROSS.steps.length) return setTimeout(() => out(), 500); dsay(step.after); if (step.wrote) { $('pane').innerHTML = `<span class="under says hand">${step.wrote}</span>`; $('pane').classList.add('live'); } bar(S.sib[S.place], .3, .3, { dark: 1, vol: .1 }); }
 function wipe(step) {
   const p = $('pane'), c = document.createElement('canvas'), W = c.width = p.clientWidth * 2, H = c.height = p.clientHeight * 2, x = c.getContext('2d', { willReadFrequently: true }); $('dsay').textContent = 'Use your finger.';
   p.innerHTML = `<span class="under hand">${step.under}</span><span class="palm">${pic2('blackhand') || icon('A small clay hand')}</span>`; p.append(c); p.classList.add('live'); x.fillStyle = '#0b0b0e'; x.fillRect(0, 0, W, H); for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(${60 + i % 40},${58 + i % 30},${64},.16)`; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 6 + Math.random() * 30, 0, 7); x.fill(); }
@@ -137,7 +138,7 @@ function signal(step) { // short and long, the way the light does it
   k.addEventListener('pointerdown', down); addEventListener('pointerup', up); k.addEventListener('contextmenu', e => e.preventDefault()); $('dsay').textContent = 'Watch the light.'; show(); stop = () => { dead = 1; removeEventListener('pointerup', up); p.innerHTML = ''; p.classList.remove('live'); };
 }
 function still(step) { // hands off
-  const p = $('pane'); let t = performance.now(), raf, said = 0; p.classList.add('live'); p.innerHTML = `<div class="motes">${Array.from({ length: 70 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--y:${Math.random() * 100}%;--tx:${50 + Math.sin(i * 2.4) * 17 * Math.sqrt(i / 70)}%;--ty:${58 + Math.cos(i * 2.4) * 34 * Math.sqrt(i / 70)}%;--k:${i / 70}"></i>`).join('')}</div><span class="grown">${step.ms > 15000 ? G.kinface('dust') : ''}</span>`; $('dbtn').style.visibility = 'hidden'; const LINES = ["Don't touch anything.", 'Good.', "Something's settling.", 'Try not to breathe on it.'];
+  const p = $('pane'); let t = performance.now(), raf, said = 0; p.classList.add('live'); p.innerHTML = `<div class="motes">${Array.from({ length: 70 }, (_, i) => `<i style="--x:${Math.random() * 100}%;--y:${Math.random() * 100}%;--tx:${50 + Math.sin(i * 2.4) * 17 * Math.sqrt(i / 70)}%;--ty:${58 + Math.cos(i * 2.4) * 34 * Math.sqrt(i / 70)}%;--k:${i / 70}"></i>`).join('')}</div><span class="grown">${step.ms > 15000 ? G.kinface('dust') : ''}</span>${step.wrote ? `<span class="under says hand wrote">${step.wrote}</span>` : ''}`; $('dbtn').style.visibility = 'hidden'; const LINES = ["Don't touch anything.", 'Good.', "Something's settling.", 'Try not to breathe on it.'];
   const el = p.firstChild, tick = () => { const q = Math.min(1, (performance.now() - t) / step.ms); p.style.setProperty('--q', q); const n = Math.min(3, Math.floor(q * 4)); if (n !== said) { said = n; $('dsay').textContent = LINES[n]; tone(196 + n * 40, 0, 1.4, 'sine', .05); } if (q >= 1) return done(step); raf = requestAnimationFrame(tick); };
   const moved = e => { if (performance.now() - t < 700) return; t = performance.now(); said = 0; p.style.setProperty('--q', 0); tone(900, 0, .3, 'sine', .05, 200); $('dsay').textContent = "It's all over the floor again because you moved."; el.classList.remove('blown'); void el.offsetWidth; el.classList.add('blown'); };
   $('dsay').textContent = LINES[0]; for (const ev of ['pointerdown', 'pointermove', 'keydown']) addEventListener(ev, moved, true); tick();
