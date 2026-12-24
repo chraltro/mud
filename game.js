@@ -96,7 +96,7 @@ const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x
 const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new left in these. Still good to sell.';
 function tile(id) {
   if (tiles[id]) return tiles[id];
-  const b = document.createElement('button'); b.className = 't' + (/\S{11}/.test(id) ? ' long' : ''); b.dataset.id = id;
+  const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : ''); b.dataset.id = id;
   b.innerHTML = span(id) + `<span>${id}</span>`; return tiles[id] = b;
 }
 // What lies under the line is only worked out when nobody is about to tap (sift). In between the shelf stands still: a thing that jumps would give the answer away, and lie under the wrong thumb.
@@ -272,26 +272,27 @@ const unveil = () => { $('reveal').className = ''; const f = after; after = null
 $('reveal').addEventListener('click', () => performance.now() < shut || unveil());
 
 /* ---------- playing ---------- */
-function describe(id) {
-  const [now, all] = left(S, id), c = S.clue[id], P = here(S);
-  if (along(S, id)) return msg(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return msg(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} all the same.</p>` : '');
-  if (BY[id].at !== S.place) return msg(id, `From ${PLACE[BY[id].at].from}. It does not mix with anything here, but nobody has seen one before.`);
-  if (S.dim) return msg(id, 'Tap it again in the dark.');
-  if (BY[id].fam === 'lost') return msg(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here is missing this.' : ' Somebody is missing this. They will come in and ask.'));
-  if (id === 'Crystal ball') return msg(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
-  if (id === 'Mirror' && S.low.open) return msg(id, lineOf(S, id));
+function describe(id, also) {
+  const [now, all] = left(S, id), c = S.clue[id], P = here(S), tell = (h, p, tip) => msg(h, p, (tip || '') + dim('', also));
+  if (along(S, id)) return tell(id, P.ALONG || lineOf(S, id)); if (asleep(S, id)) return tell(id, lineOf(S, id), c && now ? tipFor([id, c], 1) : now ? `<p class="dim">${now} new ${now === 1 ? 'mix' : 'mixes'} all the same.</p>` : '');
+  if (BY[id].at !== S.place) return tell(id, `From ${PLACE[BY[id].at].from}. It does not mix with anything here, but nobody has seen one before.`);
+  if (S.dim) return tell(id, 'Tap it again in the dark.');
+  if (BY[id].fam === 'lost') return tell(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here is missing this.' : ' Somebody is missing this. They will come in and ask.'));
+  if (id === 'Crystal ball') return tell(id, 'It is cloudy. It clears if you ask nicely.', '<button class="tip" data-ask>Ask it</button>');
+  if (id === 'Mirror' && S.low.open) return tell(id, lineOf(S, id));
   const itch = itches(S, id) && !S.was[id] ? ` ${P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} right now.${itch}` : puzzle(id) || (all ? 'Nothing new with this shelf. Later.' : 'It has given all it has.');
-  msg(id, n, c ? tipFor([id, c], 1) : '');
+  tell(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery
+const passed = () => lately && performance.now() - lately.t < 1600 ? `You made: ${lately.id}.` : ''; // the hand was quicker than the tray
 let born = null, lately = null, tale = null; // born: the discovery that lies in the tray. lately: one that nobody has had time to read about. tale: what the captain said, for as long as it lies in the tray
 function flush() { mid = 0; if (stale) sift(); drawPurse(); G.on.floor?.(); if (!pending) return; const p = pending; pending = null; lately = { id: p[0], t: performance.now() }; snd.hit(S.streak); sparks(p[0], 8); drawFams(); drawShelf(p[0]); }
 const itchy = id => app.classList.toggle('itchy', S.place !== 'night' && BY[id].at === S.place && itches(S, id));
 function grab(id, el) {
-  flush(); const from = where(el); if (result === id) born = null; shelve(); deed = 0; lately = tale = null;
+  flush(); const from = where(el), made = passed(); if (result === id) born = null; shelve(); deed = 0; tale = null;
   run++; sel = id; snd.pick(BY[id].fam); buzz(6); app.classList.add('held'); itchy(id);
   if (el === $('w0')) wells(id); else { wells(null); const r = run; fly(from, $('w0'), icon(id), 44, 130, () => { if (r === run) wells(id); }); }
-  describe(id); drawShelf();
+  describe(id, made === `You made: ${id}.` ? '' : made); drawShelf();
 }
 function drop() { run++; sel = tale = null; app.classList.remove('held'); wells(); drawShelf(); }
 function tap(id, el, at) { // at: where the finger let go of the first one
@@ -307,10 +308,10 @@ function tap(id, el, at) { // at: where the finger let go of the first one
 }
 function finish(r, a, b, res) {
   if (r !== run) return; mid = 0; if (stale) sift(); G.on.floor?.();
-  const was = lately && performance.now() - lately.t < 1600 && lately.id, made = was ? `You made: ${was}.` : '', note = more(); lately = null; // the hand was quicker than the tray
+  const made = passed(), note = more(); lately = null;
   if (res.type === 'new') {
     const n = count(S), lost = !S.sales && n > 5 && (n < 10 || n % 5 === 0); // lost: somebody who mixes and mixes, and has not seen that there are people
-    pending = null; lately = { id: res.item, t: performance.now() };
+    pending = null; lately = { id: res.item, t: performance.now() - 1000 };
     if (famByClue) { fam = null; famByClue = false; sift(); }
     result = born = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first || res.won ? [14, 40, 14] : res.streak > 3 ? 24 : 14);
     G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), dim(`+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}.`, lost ? PROBLEMS : res.first && firstOf(res.item), note) + aha(res.item)); if (lost && (n === 6 || n > 9) && $('msg').matches('.terse')) msg(res.item, PROBLEMS);
