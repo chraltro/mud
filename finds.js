@@ -4,7 +4,7 @@ if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.j
 { const last = FAMS.pop(); FAM.old = ['Old things', 'that nobody understands', 'metal']; FAMS.push('old', last); }
 
 // Sheets of their own, not in the row of eight for each place. An empty name keeps all of it closed to players
-const SHEETOF = { finds: 'icons/finds.webp?v=066ff9eb', more: 'icons/more.webp?v=957dc4ce' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
+const SHEETOF = { finds: 'icons/finds.webp?v=066ff9eb', more: 'icons/more.webp?v=83648a2a' }, yardOpen = () => typeof document === 'undefined' || !!SHEETOF.finds || !!READY.all;
 
 // One line each, the same way as in data.js. Their icons are a sheet of their own, icons/finds.webp?v=066ff9eb, in this order
 const FINDS = plant(`
@@ -42,9 +42,9 @@ Steam engine|metal|#2f6d4d|#c9252d|loud,warm,hot||Strong as a team of horses, an
 Spade with a twist|metal|#c3ced8|#c9252d|sharp,loud|Spade+Clockwork,Clockwork+Knife|Goes through stone, clay and most kinds of floor.|a big hand-cranked drill with a red frame, a brass cog and a long spiral steel bit
 `, 'home').map((it, n) => Object.assign(it, { own: 'finds', c: n, depth: 8 })); // own: the sheet they are painted on. c: the cell
 FINDS[0].depth = 5;
-// Found later than the 32: icons/more.webp?v=957dc4ce, in this order
+// Found later than the 32: icons/more.webp?v=83648a2a, in this order
 FINDS.push(...plant(`
-Iron goat|old|#2aa6a6|#d9c49a|shiny,pretty||Saddle for one, one eye in front, and it won't go however hard you pull.|an old moped, dusty, with a round headlamp, two round mirrors on stalks and a worn saddle, not running
+Iron goat|old|#6cc0ae|#b4581a|scary,pet||Saddle for one, one eye in front, and it won't go however hard you pull.|a very old moped just dug out of the ground, faded turquoise with brown rust, a cracked round headlamp, two round mirrors on stalks, a torn brown saddle, flat tyres and lumps of earth on it
 `, 'home').map((it, n) => Object.assign(it, { own: 'more', c: n, depth: 8 })));
 
 // What they do with things the village already has. Result: the pairs
@@ -72,7 +72,7 @@ const WONDER = {
   'Blind turtle+Cat': 'The cat\'s sitting on top of it, looking straight ahead, waiting for it to go somewhere.', 'Blind turtle+Lightning': 'It turned round by itself, set off across the floor and bumped into the wall over there.', 'Blind turtle+Dust': 'It moved a little just then, I\'m almost sure it did.',
   'Three-eyed lantern+Lightning': 'The whole street\'s come to a standstill in front of it now it\'s red, waiting for it to change.', 'Three-eyed lantern+Person': 'What\'s he waiting for? There\'s nothing coming from either side!', 'Cloth drum+Lightning': 'It said it was sorry, but it didn\'t quite catch that.', 'Cloth drum+Hollow stone': 'It fits perfectly in there. Why did you take it out again so quickly?', 'Cloth drum+Drum': 'You tried them both and only got a drum sound out of the one.',
   'Cage on wheels+Goat': 'The goat got in by itself and wants to be pushed.', 'Cage on wheels+Toddler': 'There\'s a little seat in it, just the right size! They must\'ve had children as well.', 'Cage on wheels+Coin': 'Oh, it took the coin and let go of something! I didn\'t know it was holding on to anything.', 'Bent key+Key': 'Well, at least one of them opens something!', 'Bent key+Family': 'Half of them aren\'t speaking after they put up a shelf with it and had screws left over.',
-  'Iron goat+Goat': 'They\'ve run at each other twice now and the goat\'s had to sit down.', 'Iron goat+Lightning': 'It coughed! Only the once, and it left a smell that I\'ve never smelled before.', 'Iron goat+Horse': 'The horse has walked all the way round it and gone to stand next to it.',
+  'Iron goat+Goat': 'The goat\'s run at it twice now and had to go and sit down.', 'Iron goat+Lightning': 'It coughed! Only the once, and it left a smell that I\'ve never smelled before.', 'Iron goat+Horse': 'The horse has walked all the way round it and gone to stand next to it.',
   'Elk shield+Bear': 'The bear walked straight past it. Well, that is an elk on there.', "Giant's coin+Tax": 'He says it\'s good money, he just hasn\'t found anyone who\'d help him carry it to the shop.', "Wizard's hat+Wizard": 'He stood in the road with it on, and people walked round him.', 'Rainbow with a hole+Tune': 'Turn it over. No, turn it back again! There\'s something on it, we just can\'t hear where.',
   'Clock with a belt+Clock': 'One of them must be right, if we only knew which.', 'Clock with two faces+Clock with a belt': 'Hold it up beside the big one. It\'s four minutes past two on both of them, and neither one\'s going.', 'Clock with a belt+Iron flower': 'They both stopped at four minutes past two, the little one and the one on the post.', 'Clock with two faces+Iron flower': 'They stopped at the same time, in spite of lying such a long way from each other in the ground.',
   'Smallest brick+Smallest brick': 'It clicked! Do it again. No, give me one, I want to try.', 'Smallest brick+Person': 'He stepped on it and said a word I hadn\'t heard before.', 'Broken door+Wall': 'You put it up against the wall. It still doesn\'t lead anywhere.', 'Loud vest+Night': 'I can still see you from over here! Maybe that\'s what it\'s for.', 'Print in slate+Dinosaur': 'Its foot fits right in there! Whose is the other one, then?', 'Golden tear+Fire': 'You can smell a forest, and it isn\'t any of ours.', 'Rune stone+Viking': 'According to him, and he read the whole stone out to us, Ulf paid far too much for it.'

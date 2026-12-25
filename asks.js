@@ -1292,6 +1292,7 @@ PLACE.home.STRETCH = {
     Salt: 'Rub that in hard and it takes anything off. We do the pans with it at home.'
   },
   scary: {
+    'Iron goat': 'It\'s got horns and one cracked eye, and it hasn\'t blinked once since I came in.',
     Smoke: 'People see smoke and run. I won\'t even have to light the fire.',
     Forest: 'It\'s black in there in the middle of the day. I don\'t go in myself unless I have to.',
     Bee: 'I\'ve seen a grown man jump in the river to get away from one of those.',
@@ -1411,6 +1412,7 @@ PLACE.home.STRETCH = {
     'Gingerbread house': 'That\'s food for a month, if I start with the roof and the rain keeps off.'
   },
   pet: {
+    'Iron goat': 'It\'s the first goat I\'ve had that stays where I put it and leaves the washing alone.',
     Person: 'I\'d thought of a dog, but a person can tell me when he\'s hungry.',
     Snowman: 'He\'s good company and he doesn\'t eat, as long as I keep him away from the stove.',
     Penguin: 'He\'ll feel at home in my kitchen. It\'s never been warm in there.',

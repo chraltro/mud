@@ -42,7 +42,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new picture must be added to `FILES` in `sw.js`. Scripts and stylesheets are taken from `index.html` by `tools/stamp.js` |
 | `icons/sheet1-8.webp`, `icons/sheet9-16.webp` | Built icons of the village and of the city, 8 by 4 cells of 176 px, in the order of the lists in `data.js` and `city.js` |
-| `icons/finds.webp`, `icons/more.webp` | The 32 finds, in the order of `FINDS` in `finds.js`, and the ones that came later. The first cell of `more` is the moped of the city without its smoke, until it gets a picture of its own |
+| `icons/finds.webp`, `icons/more.webp` | The 32 finds, in the order of `FINDS` in `finds.js`, and the ones that came later. The first cell of `more` is the old moped |
 | `icons/grown.webp` | Six buildings the village puts up, in the order of `GROWN` in `view.js` |
 | `icons/figures.webp` | 32 figures and props for the scenes, in the order of `FIGS` in `art.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
@@ -107,6 +107,7 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/icons.py art/again.png 0 --out icons/again.webp --purple 12,14,28,29 --plain 8,26 --without 1030,280,1078,311
     python3 tools/icons.py art/mend1.png --grid 4x3 --into 26:2,21:15,4:19,28:22,31:17,30:12,17:22,21:18,30:19,32:12,30:9,27:7
     python3 tools/icons.py art/mend2.png --grid 4x3 --into 14:28,31:18,4:1,4:18,4:17,3:15,7:23,6:28,30:31,31:15,again:12,again:19
+    python3 tools/icons.py art/goat.png --grid 1x1 --into more:0        one picture for one icon
     python3 tools/icons.py art/lying-night.png --grid 4x2 --cell 352 --out scenes/lying_night.webp
     python3 tools/icons.py art/boats.png --grid 4x2 --row --out icons/boats.webp
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
@@ -352,7 +353,7 @@ When a new sheet is added, write its name in `PAINTED` in `art.js`.
 
 **The edges.** For every pixel next to the ground `icons.py` looks for the one close by that explains it best. It used to take the colour 3 px further in, and since an outline on a painting of 1536 px is thinner than that, it jumped over it: drops, rays, steam and whole top edges came out as dashes in the city, the sea and the night, although the paintings were clean. So look at the painting beside the cut before ordering anything again.
 
-**One icon that came out wrong** does not need its sheet cut again. Order it on a sheet of 4 by 3 (`node tools/bulk.js mend` is the last such order), and `--into sheet:cell,...` puts every cell straight into the finished sheet, `-` for one to leave out. The two `mend` commands above have to be run again after any of those sheets has been cut. `art/mend1.png` is put together from two versions that were painted of the same order, whichever picture was the better one.
+**One icon that came out wrong** does not need its sheet cut again. Order it alone on a square (`--grid 1x1`), or several on a sheet of 4 by 3 (`node tools/bulk.js mend` is the last such order), and `--into sheet:cell,...` puts every cell straight into the finished sheet, `-` for one to leave out. The two `mend` commands above have to be run again after any of those sheets has been cut. `art/mend1.png` is put together from two versions that were painted of the same order, whichever picture was the better one.
 
 **What you pick up has its picture at once.** A browser throws unpacked pictures away when it likes, and then has to unpack 32 icons to show one. So `fetchArt` in `game.js` keeps the sheets of the place unpacked (`INK`), and `ink(element)` draws the icons in it from there. Call it after putting an icon where somebody is waiting for it. Before the sheets are in, the picture comes the ordinary way.
 

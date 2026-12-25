@@ -331,7 +331,7 @@ const WANTS = {
 const AFTER = {
   hot:['shelter','You never said a word about the {x}, and it\'s burnt my house down. Where am I supposed to live?','burned down a house'],
   booze:['heal','My head. What do you have for the morning after the {x}?','caused a headache'],
-  pet:['eat','I\'m starving. I can\'t say no to the {x}, so there went my breakfast, and my dinner.','emptied a pantry', '', ['Snowman', 'Snail', 'Snake with two teeth', 'Wall snout', 'Blind turtle', 'Gingerbread man']],
+  pet:['eat','I\'m starving. I can\'t say no to the {x}, so there went my breakfast, and my dinner.','emptied a pantry', '', ['Iron goat', 'Snowman', 'Snail', 'Snake with two teeth', 'Wall snout', 'Blind turtle', 'Gingerbread man']],
   scary:['pet','People don\'t come round any more since I got the {x}, so I\'ve been thinking of a pet.','scared off the guests', '', ['Lightning']],
   loud:['sleep','I can\'t sleep for the {x}, and it doesn\'t help to put a pillow over my head.','kept the street awake', '', ['Avalanche', 'Hammer', "Giant's coin", "Wizard's hat", 'Cannon', 'Cage on wheels', 'Pot', 'Firework', 'Lightning', 'Spade with a twist', 'Ragnarok']],
   sharp:['heal','What\'ll close a cut I got from the {x}?','caused a small accident', '', ['Cactus']],
