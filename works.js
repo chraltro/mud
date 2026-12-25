@@ -50,10 +50,11 @@ const unread = S => here(S).NOTYET.filter((_, i) => i !== 1 || dark(S)); // the 
 const speak = (t, id = 'wsay') => { const e = $(id); if (!e) return; e.textContent = t; e.style.animation = 'none'; void e.offsetWidth; e.style.animation = 'sw .25s'; };
 
 /* ---------- a page out of the manual, and something for ninety families ---------- */
-const choose = (attr, on, skip) => `<div class="bk">${shelf(G.S).filter(i => i.fam !== 'lost' && !skip(i)).map(i => `<button data-${attr}="${i.id}" class="${on.includes(i.id) ? 'on' : ''}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
+const choose = (attr, on, skip, x) => G.tried(shelf(G.S).filter(i => i.fam !== 'lost' && !skip(i)), attr, on, x);
+const held = (S, x) => here(S).BENCH[x].groups.map(g => stays(S, x).find(y => g.includes(y))).filter(Boolean); // one thing for each question that has been answered
 G.pages.page = x => {
-  const S = G.S; if (x && x !== topic) { topic = x; put = []; } const B = here(S).BENCH[topic], ok = knows(S, topic); if (ok && !S.seen['page ' + topic]) { S.seen['page ' + topic] = 1; G.save(); }
-  const own = !!here(S).QUARTERS; return [own ? B.page : B.title || 'A question', `<div class="bench leafy${own ? '' : ' asked'}"><b>${own ? B.title : B.page}</b>${ok ? `<ol>${B.ask.map((t, n) => `<li class="${(S.bench['ok' + topic] || []).includes(n) ? 'ok' : ''}">${t}</li>`).join('')}</ol></div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> ${here(S).LAMP && here(S).LAMP.build ? here(S).LAMP.build.toLowerCase() : 'to try it'}</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? own ? 'The names are burnt away, so try three things of your own, in any order.' : 'Put in three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id))) : ''}`];
+  const S = G.S; if (x && x !== topic) { topic = x; put = held(S, x); } const B = here(S).BENCH[topic], ok = knows(S, topic); if (ok && !S.seen['page ' + topic]) { S.seen['page ' + topic] = 1; G.save(); }
+  const own = !!here(S).QUARTERS; return [own ? B.page : B.title || 'A question', `<div class="bench leafy${own ? '' : ' asked'}"><b>${own ? B.title : B.page}</b>${ok ? `${G.asks(S, topic)}</div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" class="${known(S, topic)[put[n]] ? 'ok' : ''}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> ${here(S).LAMP && here(S).LAMP.build ? here(S).LAMP.build.toLowerCase() : 'to try it'}</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? own ? 'The names are burnt away, so try three things of your own, in any order.' : 'Put in three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? (G.legend(topic) ? `<p style="margin:14px 0 8px">${G.legend(topic)}</p>` : '') + choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id)), topic) : ''}`];
 };
 G.pages.give = id => {
   const S = G.S; where = id || where; const q = quarter(S, where), st = state(S, where), b = st === 'trouble' && bad(S, where), want = b ? b[0] : q.want, good = S.good[want] || {};
@@ -104,10 +105,10 @@ $('body').addEventListener('click', e => {
   if (q.wpage) { snd.pick('old'); G.show('page', q.wpage); }
   else if (q.wput) { const n = put.indexOf(q.wput); if (n >= 0) put.splice(n, 1); else if (put.length < 3) put.push(q.wput); else return snd.no(); snd.pick(BY[q.wput].fam); again('page'); if (put.length) speak(put.join(', ') + '.'); }
   else if ('wtry' in q) {
-    const was = put, r = study(S, topic, put); if (r.type === 'poor') return snd.no(); if (r.ok) S.bench['ok' + topic] = [...new Set([...(S.bench['ok' + topic] || []), ...r.ok.map((n, i) => n >= 0 ? i : -1).filter(i => i >= 0)])]; G.save(); G.drawPurse();
+    const r = study(S, topic, put); if (r.type === 'poor') return snd.no(); G.save(); G.drawPurse();
     if (r.type === 'new') { topic = null; put = []; return invented(r); }
-    put = r.ok ? was.filter((_, i) => r.ok.includes(i)) : []; again('page'); // what belongs there stays
-    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID || PAID}` : '')); } snd.miss(); speak(r.text + (r.fam ? ` It makes you think of something ${FAM[r.fam][1]}.` : ''));
+    put = held(S, topic); again('page'); // what belongs there stays
+    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID || PAID}` : '')); } snd.miss(); speak(r.text + G.thought(topic, r));
   }
   else if ('wlay' in q) {
     const r = layWire(S); if (!r || r.type === 'poor') return snd.no(); G.save(); G.drawPurse(); G.on.dots(); told = r.q.lit; again('works'); const el = $('body').querySelector(`[data-q=${r.q.id}]`); el.classList.remove('on'); $('body').scrollTop = 0; $('body').querySelector('.wstrip').scrollIntoView({ block: 'center' }); pan(r.q.id); void el.offsetWidth; setTimeout(() => el.classList.add('on'), calm ? 0 : 350);

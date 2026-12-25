@@ -103,6 +103,8 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 tools/icons.py art/last.png --grid 4x2 --cell 256 --row --out icons/last.webp        the bulbs of the last hours
     python3 tools/icons.py art/faces-night.png 0 --out icons/faces-night.webp --purple 14,30
     python3 tools/icons.py art/again.png 0 --out icons/again.webp --purple 12,14,28,29 --plain 8,26 --without 1030,280,1078,311
+    python3 tools/icons.py art/mend1.png --grid 4x3 --into 26:2,21:15,4:19,28:22,31:17,30:12,17:22,21:18,30:19,32:12,30:9,27:7
+    python3 tools/icons.py art/mend2.png --grid 4x3 --into 14:28,31:18,4:1,4:18,4:17,3:15,7:23,6:28,30:31,31:15,again:12,again:19
     python3 tools/icons.py art/lying-night.png --grid 4x2 --cell 352 --out scenes/lying_night.webp
     python3 tools/icons.py art/boats.png --grid 4x2 --row --out icons/boats.webp
     python3 tools/icons.py art/faces.png 0 --out icons/faces.webp --purple 6,22
@@ -179,7 +181,10 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - **An old shop** carries on. Whoever already has the telescope, the newspaper, the train or the robot keeps them. A nearly full shop from the version before still finds all 32, and nobody has to start again.
 - **The first look at the ruins** plays when Ragnar comes home with something (`ruins` in `yard.js`), and hangs in the book afterwards.
 - **The pit** (Spade). Hold to dig, let go when it rings. It is counted in spades, about a hand each, so that a road can lie two metres down. Every spade costs. Within `NEAR` it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), three of them behind a better tool, and nobody gets into one before all above it are open. What stands first in a layer is what is found first in it, because the way to the rope hangs on it. The hole stays as it was when you leave.
-- **The bench** (Museum). Put three of your own things beside a find. All three right makes something new. Three that share a wrong idea become a belief, and each one pays once (`thought`). Otherwise it says how many belong and names a family. When there are not three on the shelf that belong it says that instead (`SHORT`), so that nobody pays for guesses that cannot be right. The order is stone, then the cage (150) and the board of teeth (300), then the clock (600). The cage used to be the last one and cost 600, and the city opened at 180 things.
+- **The bench** (Museum). Each thing on it says what could be made of it, and lists three plain things that are needed for that (`BENCH`: `tell`, `ask`, `groups`). It used to be a riddle, what would they have wished for, and a player who had tried three sensible things was told that it made them think of something airy. Two readers who were asked beforehand had found it clear, so **do not trust a reader who writes riddles the same way you do**: here the rule is that every answer is true word for word, also for somebody who has no idea what is being made. Something hot takes anything hot.
+- **What the bench remembers** (`known`, `settled`, `stays`, `thinks` in `engine.js`, kept in `S.bench['known ' + x]` and `S.bench['miss ' + x]`). What is right stays on the cloth, its line gets a green dot. After one miss up to four things for each line that is still open are lit on the shelf, the plainest first, so the order inside a group matters: the first four have to look right as pictures too. What has been tried and was wrong is pale and stands last. Nobody pays for the same wrong thing twice, for a guess that cannot be right (`LACKS`), or for a wrong idea that all three share (`else`). A thing may answer two of the lines, but only one at a time (`match`).
+- **The pages in the other places** go by the same rules and use the same chooser (`G.tried`, `G.legend`, `G.asks` in `yard.js`). They are still riddles, so there the first miss names a family, and the second one lights what will do.
+- The order on the bench is stone, then the cage (150) and the board of teeth (300), then the clock (600). The cage used to be the last one and cost 600, and the city opened at 180 things.
 - **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
 - **The chain** (`BEHIND`). When the gate is open the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
 - **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience. A thing is not called finished while one of these is left (`stirs`) or the bench has not settled it (`puzzle` in `game.js`).
@@ -189,7 +194,7 @@ Three ways to find things that no mix makes. They are what the money is for. The
 - The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
 - `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
 
-The bot spends about 5,600 coins on the pit, 4,500 on the bench and 1,800 on the road, and has between 2,000 and 13,000 left at the end, 6,400 in the middle. The spade turns up after 60 to 130 mixes. The captain offers the rope after about 97 mixes and has his engine at 102 things and 169 mixes (90 to 124 things, 141 to 205 mixes, never above 133 in 30 games). It was 182 things and 365 mixes before. A bot that never buys a rumour (`ASK=0 node tools/sim.js`) needs 132 things (103 to 172, 192 at most). That is the number to protect here: a player was stuck in the village with 140 things, twice.
+The bot spends about 5,700 coins on the pit, 3,000 on the bench and 1,800 on the road, and has 6,000 to 8,600 left at the end. While the bench was a riddle it took 4,500. The spade turns up after 60 to 130 mixes. The captain offers the rope after about 97 mixes and has his engine at about 90 things and 155 mixes (75 to 110 things, 105 to 189 mixes, in 8 games). While the bench was a riddle it was 102 things and 169 mixes. It was 182 things and 365 mixes before. A bot that never buys a rumour (`ASK=0 node tools/sim.js`) needs 132 things (103 to 172, 192 at most). That is the number to protect here: a player was stuck in the village with 140 things, twice.
 
 ## The other places
 
@@ -199,7 +204,7 @@ All of them are open: the city, the sea, the night, and the last hours after it.
 
 **And nobody may get stuck in the last one.** There is nowhere to tow to from there, so `AHEAD` in `night.js` is the same kind of list for the whole of it, from the first crate to the last lamp, and it stands on the page The boat under From the boat. `tools/night.js` goes through it from end to end.
 
-**Nobody pays for a guess that cannot be right.** When nothing on the shelf would answer one of the three questions on a page, `page` says which one it is (`LACKS` in `finds.js`), gives the money back and names a family.
+**Nobody pays for a guess that cannot be right.** When nothing on the shelf would answer one of the three questions on a page, `study` says which one it is (`LACKS` in `finds.js`), gives the money back and names a family.
 
 When there is nothing left to mix and a page can be read, the tray and the captain say so by name (`bookIn` in `game.js`). A shop across the way with something new to read or to do has a dot (`doorNews`), and the tray mentions it. `play.py way` walks through all of it.
 
@@ -217,7 +222,7 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 ### The city
 
 - **It is dark when you arrive.** The machines are there and nobody knows what they were for. `BY[x].wakes` names the invention that wakes a thing; until then `asleep(S, x)` is true, it is grey on the shelf, nobody buys it (`offer` answers `dead`, and it costs no patience), and mixing it only makes you wonder. `INVENT` in `places.js` holds the four inventions. They go along to every place without taking up room in the trunk (`along`).
-- **The manual** (`BENCH` in `city.js`, `page` in `engine.js`). A page with three holes. Three things from three different groups, one from each. What is right stays in its hole, a near miss says something of its own (`else`), and otherwise you get a family. Electricity, then the Telephone and the Engine.
+- **The manual** (`BENCH` in `city.js`, `study` in `engine.js`). A page with three holes. Three things from three different groups, one from each. What is right stays in its hole, a near miss says something of its own (`else`), and otherwise you get a family. Electricity, then the Telephone and the Engine.
 - **The wire** (`QUARTERS`, `layWire`, `supply`). Six parts of the city, one after the other. Each wants one thing for everybody, and complains afterwards about what you gave (the third rule). The fourth is too much for the wheel: one part has to be dark, or you pay for a bigger wheel (`darken`). When the first four are lit you can run a wire home.
 - **The exchange** (`CALLS`, `connect`). Somebody rings and says what is missing, you decide who they shall talk to. Three wrong ones and they hang up and try again later. A right one leaves something behind.
 - **The minutes** (`MINUTES`). The inspector leaves a page for every form he gets. After the last quarter the door under the town hall is open.
@@ -286,7 +291,7 @@ What comes when the ring in the night is closed. `STORY.md` has the story, `HELP
 
 What a place needs before it goes into `READY`: eight icon sheets (add their names to `PAINTED` in `art.js`), faces (`FACESOF`), and `land_`, `shore_`, `door_`, `kin_` and `cellar_` in `SCENES` (the night has `street_night` instead of `land_` and `shore_`), for the sea also `chart`, `laid`, `lamps`, `fleet` and the eight boats (put in the first row of an ordinary sheet of 8 by 4, `BOATSHEET`), for the night `window_night`, `lying_night` and `above_night`, plus the second figure sheet (`FIGSHEET2`), `tow` and all of it in `sw.js`. Then set where things stand on the land: `VIEW`, `PLOTS` and `SHOPAT` in the place file. `VIEW` in `night.js` is in per cent of the painting.
 
-The orders they were painted from are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what used to be drawn in code: five icons of the city, which `--swap` puts into their sheets before the cut, and the village's houses, the houses that have burnt or been built up again, the crate, the coin and the mooring rope (`AGAIN` in `art.js`). Two of the fourteen houses came as a table and a curtain, so they stand in front of the ordinary house (`infront`).
+The orders they were painted from are in `art/bulk/`: `3`, `4` and `city-again` for the city, `sea-1` to `sea-4`, `night-1` to `night-4`, in that order. `sea-3` and `night-2` need pictures from the order before. `again` is one sheet of 32 with what came out wrong in the city and what used to be drawn in code: five icons of the city, which `--swap` puts into their sheets before the cut, and the village's houses, the houses that have burnt or been built up again, the crate, the coin and the mooring rope (`AGAIN` in `art.js`). Two of the fourteen houses came as a table and a curtain, and were painted again in `mend`.
 
 ## Adding content
 
@@ -334,6 +339,8 @@ When a new sheet is added, write its name in `PAINTED` in `art.js`.
 
 **The edges.** For every pixel next to the ground `icons.py` looks for the one close by that explains it best. It used to take the colour 3 px further in, and since an outline on a painting of 1536 px is thinner than that, it jumped over it: drops, rays, steam and whole top edges came out as dashes in the city, the sea and the night, although the paintings were clean. So look at the painting beside the cut before ordering anything again.
 
+**One icon that came out wrong** does not need its sheet cut again. Order it on a sheet of 4 by 3 (`node tools/bulk.js mend` is the last such order), and `--into sheet:cell,...` puts every cell straight into the finished sheet, `-` for one to leave out. The two `mend` commands above have to be run again after any of those sheets has been cut. `art/mend1.png` is put together from two versions that were painted of the same order, whichever picture was the better one.
+
 **What you pick up has its picture at once.** A browser throws unpacked pictures away when it likes, and then has to unpack 32 icons to show one. So `fetchArt` in `game.js` keeps the sheets of the place unpacked (`INK`), and `ink(element)` draws the icons in it from there. Call it after putting an icon where somebody is waiting for it. Before the sheets are in, the picture comes the ordinary way.
 
 `figures.webp` had hand repairs too: the rope is taken out because it reads as a noose (never use `fig('rope')`), and pink crumbs by the first figure were recoloured.
@@ -373,15 +380,6 @@ A village grocer's stall: enamel signs and trays, white with a cobalt rim, on a 
 - Tested in Chromium at phone size with simulated touch. Never run on a real iPhone or Android phone, so hold-to-drag and sound need a check there.
 - The bot measures pacing. It cannot tell whether the late game is fun.
 - Offline play was tested in Chromium only.
-- 22 icons and two village houses are ordered once more, in `art/bulk/mend.txt`: `node tools/bulk.js mend`. The table below says where each of them goes. Two pictures of 4 by 3, so that everything is twice as large as on an icon sheet, and `art/bulk/mend-example.png` is attached. Until they come, the old ones are in the game.
-
-| `mend 1` | goes to sheet:cell | `mend 2` | goes to sheet:cell |
-| --- | --- | --- | --- |
-| Not tired, Rescue, Avalanche, Long fingers | 26:2, 21:15, 4:19, 28:22 | Weekend, Countdown, Fog, Mirage | 14:28, 31:18, 4:1, 4:18 |
-| Wall of lamps, Night shift, Sea mist, Blizzard | 31:17, 30:12, 17:22, 21:18 | Desert, Firework, Tomorrow, Northern lights | 4:17, 3:15, 7:23, 6:28 |
-| Ghost train, The fourth farmer, Witching hour, Echo | 30:19, 32:12, 30:9, 27:7 | First light, Fire alarm, two houses | 30:31, 31:15, `again.webp` 12 and 19 |
-
-  They are best put straight into the finished `icons/*.webp`, cell by cell, so that no sheet has to be cut again. When the two houses are whole, `infront` in `art.js` can go.
 
 ## Hosting
 

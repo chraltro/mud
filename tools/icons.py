@@ -4,6 +4,7 @@
   python3 tools/icons.py art/sheet8.png 8            writes icons/sheet8.webp
   python3 tools/icons.py art/sheet8.png 8 --purple 3,18   cells (0-31) that are meant to be purple
   python3 tools/icons.py heads.png --grid 5x3 --cell 176 --out icons/heads.webp   another grid (columns x rows)
+  python3 tools/icons.py art/mend1.png --grid 4x3 --into 26:2,21:15,-   puts every cell into a finished sheet, at sheet:cell, and leaves the rest of that sheet alone
 
 Needs: pip install pillow numpy scipy. Always look at the result, on light and on dark:
 image models leave magenta crumbs in tight gaps and sometimes cut purple out of the drawing itself.
@@ -17,9 +18,9 @@ ap.add_argument('--keep', default='', help='cells where ground colour that is sh
 ap.add_argument('--glow', default='', help='cells with a lamp in them: where its light has fallen on the ground it is pink, and turns yellow')
 ap.add_argument('--mist', default='', help='cells with snow or mist painted half see-through on the ground: the pink comes out of it, and it turns blue grey'); ap.add_argument('--halo', default='', help='cells with a green light painted half see-through on the ground: it stays green and fades out'); ap.add_argument('--without', default='', help='x0,y0,x1,y1 on the painting: what stands there is left out')
 ap.add_argument('--swap', default='', help='22:3 puts cell 3 of art/again.png in the place of cell 22 before the cut. More of them with a comma between')
-ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--row', action='store_true', help='put the cells side by side in the first row of an ordinary sheet of 8 by 4'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
+ap.add_argument('--grid', default='8x4', help='columns x rows'); ap.add_argument('--cell', type=int, default=176); ap.add_argument('--out', help='default icons/sheetN.webp'); ap.add_argument('--into', help='26:2,again:12,- for each cell in turn the finished sheet and the cell there. - leaves one out'); ap.add_argument('--row', action='store_true', help='put the cells side by side in the first row of an ordinary sheet of 8 by 4'); ap.add_argument('--specks', type=int, default=30, help='loose blobs smaller than this many pixels are thrown away')
 o = ap.parse_args(); purple, keep, plain, glow, mist, halo, less = ([int(x) for x in l.split(',') if x] for l in (o.purple, o.keep, o.plain, o.glow, o.mist, o.halo, o.without))
-if o.number is None and not o.out: ap.error('give a sheet number or --out')
+if o.number is None and not o.out and not o.into: ap.error('give a sheet number or --out')
 cols, rows = map(int, o.grid.lower().split('x')); count, cell = cols * rows, o.cell; inner = cell - cell // 22   # 4 px margin at 176
 out_path = o.out or f'icons/sheet{o.number}.webp'
 im = np.asarray(Image.open(o.png).convert('RGB')).astype(float); H, W, _ = im.shape
@@ -95,6 +96,15 @@ for c, b in box.items():
     own = rgba.copy(); own[..., 3][whose != c] = 0; g = Image.fromarray(own, 'RGBA').crop([max(0, b[0] - 2), max(0, b[1] - 2), min(W, b[2] + 2), min(H, b[3] + 2)]); s = max(g.size)
     q = Image.new('RGBA', (s, s)); q.paste(g, ((s - g.width) // 2, (s - g.height) // 2))
     sheet.paste(q.resize((inner, inner), Image.LANCZOS), (c % cols * cell + (cell - inner) // 2, c // cols * cell + (cell - inner) // 2))
+if o.into:   # one finished sheet after the other, so that each is only packed once
+    goes = {}
+    for c, w in enumerate(o.into.split(',')):
+        if w != '-': f, k = w.split(':'); goes.setdefault(f'icons/sheet{f}.webp' if f.isdigit() else f'icons/{f}.webp', []).append((c, int(k)))
+    for f, l in goes.items():
+        old = Image.open(f).convert('RGBA'); assert old.width == 8 * cell, f'{f} has other cells'
+        for c, k in l: old.paste(sheet.crop((c % cols * cell, c // cols * cell, (c % cols + 1) * cell, (c // cols + 1) * cell)), (k % 8 * cell, k // 8 * cell))
+        old.save(f, quality=95, method=6)
+    raise SystemExit(f'{sum(map(len, goes.values()))} icons put into {len(goes)} sheets. Crumbs recoloured: {int(crumb.sum())} px. Holes filled: {int(hole.sum())} px.')
 if o.row:
     wide = Image.new('RGBA', (8 * cell, 4 * cell))
     for c in range(count): wide.paste(sheet.crop([c % cols * cell, c // cols * cell, (c % cols + 1) * cell, (c // cols + 1) * cell]), (c * cell, 0))
