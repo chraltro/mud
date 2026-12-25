@@ -208,5 +208,5 @@ function viewTap(target, S) {
 function viewStart(el) {
   const v = el && (el.matches('.view') ? el : el.querySelector('.view')); if (!v) return;
   v.scrollLeft = VSHOP - v.clientWidth / 2;
-  if (window.IntersectionObserver) new IntersectionObserver(e => v.classList.toggle('vw-off', !e[e.length - 1].isIntersecting)).observe(v); // nothing moves while nobody is looking
+  if (window.IntersectionObserver) setTimeout(() => v.isConnected && new IntersectionObserver(e => v.classList.toggle('vw-off', !e[e.length - 1].isIntersecting)).observe(v), 700); // nothing moves while nobody is looking. Not while the page is still on its way up: stopping and starting it all took two frames
 }

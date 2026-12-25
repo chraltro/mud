@@ -793,6 +793,29 @@ with sync_playwright() as p:
         for w in (320, 360, 375, 390): g.set_viewport_size({'width': w, 'height': 760}); wait(200); shop(400); r += ev("w=>[...document.querySelectorAll('#grid .t')].filter(t=>{const s=t.lastElementChild.matches('.clue')?t.children[1]:t.lastElementChild,d=document.createRange();d.selectNodeContents(s);const a=d.getBoundingClientRect(),b=t.getBoundingClientRect();return a.left<b.left-.5||a.right>b.right+.5||a.bottom>b.bottom}).map(t=>w+' '+t.dataset.id)", w)
         [print('      ', x) for x in r[:4]]; ok('no name is wider than its tile', not r)
         ev("localStorage.removeItem('mud-and-sundry-fold')"); shop(150); ev('__game.save()'); g.set_viewport_size({'width': 375, 'height': 553}); g.reload(); wait(500); a = ev("__game.app.classList.contains('fold')&&localStorage.getItem('mud-and-sundry-fold')===null"); g.tap('#fold'); wait(500); g.reload(); wait(500); ok('a short screen starts folded until somebody has touched the arrow', a and not ev("__game.app.classList.contains('fold')")); g.set_viewport_size({'width': 390, 'height': 760}); wait(300)
+    def feel():
+        # nothing gives way because something else has turned up, and the way about is always there
+        ev = g.evaluate; wait = g.wait_for_timeout
+        def shop(n): ev("n=>{const s=newGame();s.seen.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').slice(0,n).forEach(i=>s.got[i.id]=1);s.sales=30;s.coins=3000;fix(s);newDeeds(s);s.seen.deeds=Object.keys(s.deeds).length;document.querySelector('#grid').textContent='';__game.reset();__game.load(s)}", n); wait(400)
+        STAND = "()=>JSON.stringify([...document.querySelectorAll('#w0,#w1,#plus,#tray,#row,#shelf,nav,.v .say,#sill')].concat([...document.querySelectorAll('.t:not(.on)')].slice(0,12)).map(e=>[e.offsetLeft,e.offsetTop,e.offsetHeight]).concat([['#w0','#w1'].map(q=>Math.round(document.querySelector(q).getBoundingClientRect().top))]))"
+        ev("localStorage.removeItem('mud-and-sundry-fold')")
+        for w, h in ((390, 780), (320, 568), (844, 390), (1280, 800)):
+            g.set_viewport_size({'width': w, 'height': h}); wait(200); shop(150); a = ev(STAND); g.tap('.t[data-id="Air"]'); wait(500); ok(f'picking something up moves nothing else, {w} by {h}', ev(STAND) == a and ev("!document.querySelector('#keep').hidden")); ok('the tag covers neither the wells nor the buttons under it', ev("()=>{const r=q=>document.querySelector(q).getBoundingClientRect(),k=r('#keep'),o=b=>Math.max(0,Math.min(k.right,b.right)-Math.max(k.left,b.left))*Math.max(0,Math.min(k.bottom,b.bottom)-Math.max(k.top,b.top)),w=r('#w0');return o(w)<w.width*w.height*.2&&o(r('#w1'))===0&&[...document.querySelectorAll('#alone,#fams button')].every(e=>o(e.getBoundingClientRect())<60)}"))
+            g.tap('#w0'); wait(300)
+            # one page after another without closing any of them, and the same button once more to get out
+            here = lambda: ev("[document.querySelector('#st').textContent,[...document.querySelectorAll('nav .here')].map(b=>b.dataset.open).join(),document.querySelectorAll('nav [aria-current=page]').length,__game.app.classList.contains('open')]")
+            g.tap('nav [data-open=boat]'); wait(500); x = here(); g.tap('nav [data-open=village]'); wait(500); y = here(); g.tap('nav [data-open=more]'); wait(500); z = here(); g.tap('nav [data-open=more]'); wait(500); ok('from page to page, and out where you came in', x == ['The boat', 'boat', 1, True] and y[1:] == ['village', 1, True] and z[1:] == ['more', 1, True] and here()[1:] == ['', 0, False])
+            g.tap('nav [data-open=boat]'); wait(500); ok('the page ends where the buttons begin', ev("()=>{const s=document.querySelector('#sheet').getBoundingClientRect(),n=document.querySelector('nav').getBoundingClientRect(),v=document.querySelector('#veil').getBoundingClientRect(),side=n.height>n.width;return side?s.right<=n.left+1&&s.bottom>=innerHeight-1&&v.bottom>=innerHeight-1:Math.abs(s.bottom-n.top)<1.5&&Math.abs(v.bottom-n.top)<1.5}")); g.tap('#x'); wait(500)
+        # a mix: the two go together, and nothing is left standing in the wrong place afterwards
+        g.set_viewport_size({'width': 390, 'height': 780}); shop(60); a = ev("()=>openMixes(__game.S).map(k=>k.split('+')).find(([a,b])=>a!==b)"); n = ev('count(__game.S)')
+        for x in a: ev("x=>document.querySelector('.t[data-id=\"'+x+'\"]').click()", x); wait(700)
+        gone(); wait(700); ok('something new comes out in the middle', ev('count(__game.S)') == n + 1 and ev("()=>{const o=document.querySelector('#out');return !o.hidden&&getComputedStyle(o).opacity==='1'}")); ok('and every tile stands where it belongs', ev("[...document.querySelectorAll('.t')].every(t=>!t.getAnimations().some(a=>a.playState==='running'&&!(a instanceof CSSTransition)))"))
+        ok('a row is as high before it has been seen as after', ev("async()=>{const s=document.querySelector('#shelf');let b=s.scrollHeight;for(let y=0;y<b;y+=300){s.scrollTop=y;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))}const a=s.scrollHeight;s.scrollTop=0;return a===b}"))
+        # folded away and out again: the arrow turns, a new request shows, and what they say fits when it is back
+        shop(150); long = "If I tell the truth about the hole in the boat, I'd like to have something in my hand to point at while I am doing it, and it can't be the boat."
+        ev("t=>{for(const v of __game.S.vis)Object.assign(v,{text:t});__game.draw()}", long); wait(300); g.tap('#fold'); wait(600); ok('the arrow says that the shop is folded away', ev("document.querySelector('#fold').getAttribute('aria-pressed')==='true'&&document.querySelector('#fold').getAttribute('aria-label')==='Show the whole shop'"))
+        ev("()=>{__game.S.vis[1].text='Something nobody has read.';__game.draw()}"); wait(300); ok('and who has something new to say', ev("document.querySelectorAll('.v.unread').length===1")); g.tap('#fold'); wait(700); ok('the arrow turns back', ev("document.querySelector('#fold').getAttribute('aria-pressed')==='false'&&!document.querySelector('.v.unread')")); ok('and everything they say has room', ev("[...document.querySelectorAll('.v .say')].every(s=>s.offsetTop>=0&&s.scrollHeight<=s.offsetHeight+8)"))
+        ev("()=>{localStorage.removeItem('mud-and-sundry-fold');__game.save()}")
     GROWN = "()=>{const s=newGame();s.seen.open=1;s.sales=400;s.coins=9000;s.riddles=8;s.low.open=1;ITEMS.filter(i=>i.at==='home'&&i.fam!=='lost').forEach(i=>s.got[i.id]=1);__game.load(fix(s));__game.save()}"
     SKIP = """async until=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),s=document.querySelector('#scene'),p=performance.now;for(let i=0;i<90&&s.className;i++){if(until&&s.querySelector('.say').textContent.includes(until))break;performance.now=()=>window.__n=(window.__n||1e12)+1e5;if(document.querySelector('#app').classList.contains('naming'))document.querySelector('#nMud').click();else s.click();await W(40)}delete performance.now;await W(300)}"""
     def looks():
@@ -914,6 +937,7 @@ with sync_playwright() as p:
     if PART in ('', 'shop'): upstairs(); page_()
     if PART in ('', 'read'): readable()
     if PART in ('', 'asks'): requests(); counter()
+    if PART in ('', 'feel'): feel()
     if PART in ('', 'shelf'): shelf(); tray()
     if PART in ('', 'cellar'): cellar()
     if PART in ('', 'yard'): yard()

@@ -77,6 +77,7 @@ function tone(f, at = 0, len = .12, type = 'triangle', vol = .16, to) {
   } catch (e) {}
   if (f < 200 && type === 'triangle') { tone(f * 4.2, at, Math.min(.16, len * .6), 'triangle', vol * .55, f * 2.4); tone(f * 11, at, .03, 'square', vol * .12); } // the speaker of a phone cannot play what is that low, so it gets a knock on top that it can
 }
+setTimeout(() => (window.requestIdleCallback || setTimeout)(() => { if (!mute) try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }), 900); // set up while nobody is waiting. The first tap wakes it
 const buzz = p => { if (!mute) try { navigator.vibrate?.(p); } catch (e) {} }; // and the hand feels what the ear hears
 // a small music box: one bright pluck
 function box(f, at = 0, len = .9, vol = .13) { tone(f, at, len, 'sine', vol); tone(f * 2, at, len * .5, 'sine', vol * .35); tone(f * 5.4, at, .07, 'sine', vol * .25); }
@@ -92,15 +93,21 @@ const snd = {
 /* ---------- drawing ---------- */
 const span = id => `<span>${icon(id)}</span>`;
 // What you take in your hand has its picture at once. The browser throws an unpacked sheet away when it likes, and then unpacks all 32 icons again to show one of them. So the sheets of this place are kept unpacked here (fetchArt), and the one icon is drawn from there. Until they are in, the picture comes the ordinary way
-const INK = {}, ink = el => { el.querySelectorAll('i.ic[data-u]').forEach(i => { const s = INK[i.dataset.u]; if (!s) return; const c = document.createElement('canvas'), n = +i.dataset.c, z = s.width / 8, w = Math.min(z, Math.round(i.clientWidth * devicePixelRatio)) || z, x = c.getContext('2d'); c.className = 'ic'; c.width = c.height = w; x.imageSmoothingQuality = 'high'; x.drawImage(s, n % 8 * z, (n >> 3) * z, z, z, 0, 0, w, w); i.replaceWith(c); }); return el; };
+const INK = {}, ink = el => { el.querySelectorAll('i.ic[data-u]').forEach(i => { const s = INK[i.dataset.u]; if (!s) return; const c = document.createElement('canvas'), n = +i.dataset.c, z = s.width / 8, w = i.closest('#msg') ? Math.min(z, Math.round(22 * devicePixelRatio)) : z, x = c.getContext('2d'); c.className = 'ic'; c.width = c.height = w; x.imageSmoothingQuality = 'high'; x.drawImage(s, n % 8 * z, (n >> 3) * z, z, z, 0, 0, w, w); i.replaceWith(c); }); return el; };
 // something out of the ground that still has something to say, or that the bench has not settled
 const puzzle = x => { const b = yard(S) && S.got.Museum && BENCH[x] && S.bench[x] !== 1; return stirs(S, x) ? 'Something on this shelf goes with it.' + (b ? ' You could try the bench out the back too.' : '') : b ? 'Nobody knows what it was for. Try the bench out the back.' : readable(S, x) ? "There's a page about it in the manual." : ''; };
 const tiles = {}, rule = document.createElement('p'); rule.className = 'rule'; rule.textContent = 'Nothing new to make with these, but they still sell.';
 function tile(id, n = 0) { // n: the second of two that are alike has a tile of its own
   if (tiles[id + (n || '')]) return tiles[id + (n || '')];
-  const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : ''); b.dataset.id = id; if (n) b.dataset.n = n;
+  const b = document.createElement('button'); b.className = 't' + ((innerWidth < 340 ? /\S{9}/ : /\S{11}/).test(id) ? ' long' : '') + (/\S \S+ \S|.{14}/.test(id) ? ' high' : ''); b.dataset.id = id; if (n) b.dataset.n = n;
   b.innerHTML = (n ? `<span>${bulb('city')}</span>` : span(id)) + `<span>${id}</span>`; return tiles[id + (n || '')] = b;
 }
+// Movement. Everything that moves by itself goes through here, and nothing does for whoever has asked for that
+const EASE = 'cubic-bezier(.2,.8,.25,1)', POP = [{ transform: 'scale(.2) rotate(-14deg)' }, { transform: 'scale(1.14) rotate(4deg)', offset: .6 }, { transform: 'none' }], SHAKE = [0, -5, 5, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), move = (el, how, ms, easing = EASE, more) => calm || !el ? null : el.animate(how, { duration: ms, easing, ...more });
+// Where the tiles stand is worked out from the first of them. Asking for each of two hundred was what made a discovery stutter
+let GRID = null; addEventListener('resize', () => { GRID = null; });
+const plan = () => { if (GRID) return GRID; const g = $('grid'), t = g.querySelector('.t'); if (!t || !t.offsetHeight) return null; const c = getComputedStyle(g), gap = parseFloat(c.columnGap) || 0; return GRID = { cols: c.gridTemplateColumns.split(' ').length, h: t.offsetWidth + gap, v: t.offsetHeight + gap, line: 32 + gap, tall: $('shelf').clientHeight }; };
+const spot = (n, r) => { const a = r < 0 || n < r, k = a ? n : n - r - 1; return n === r ? [0, Math.ceil(r / GRID.cols) * GRID.v] : [k % GRID.cols * GRID.h, Math.floor(k / GRID.cols) * GRID.v + (a ? 0 : Math.ceil(r / GRID.cols) * GRID.v + GRID.line)]; }; // r: where the line is
 // What lies under the line is only worked out when nobody is about to tap (sift). In between the shelf stands still: a thing that jumps would give the answer away, and lie under the wrong thumb.
 // mid: a mix is on its way and the tray has not said what came of it
 let below = null, mid = 0, stale = 0, shown = null; const sift = () => { below = null; stale = 0; };
@@ -108,7 +115,7 @@ const spent = i => !((left(S, i.id)[1] || puzzle(i.id)) && !(seen && seen.has(i.
 function drawShelf(fresh) {
   if (fam && !shelf(S).some(i => fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam)) { fam = null; famByClue = false; drawFams(); } // the last one in there has gone home
   if (!below) { below = new Set(shelf(S).filter(spent).map(i => i.id)); rule.textContent = kept ? `Already tried with ${kept}, or nothing new in them.` : 'Nothing new to make with these, but they still sell.'; }
-  const g = $('grid'), at = fresh && !calm && shown === fam ? new Map([...g.children].map(b => [b, [b.offsetLeft, b.offsetTop]])) : null, own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
+  const g = $('grid'), at = fresh && !calm && shown === fam && plan() ? new Map([...g.children].map((b, n) => [b, n])) : null, was = at && (at.has(rule) ? at.get(rule) : -1), y = at && $('shelf').scrollTop, own = shelf(S).filter(i => !(pending && pending.includes(i.id)) && (!fam || (fam[0] === '@' ? (S.good[fam.slice(1)] || {})[i.id] : i.fam === fam))).sort((a, b) => FAMS.indexOf(a.fam) - FAMS.indexOf(b.fam) || a.i - b.i);
   // things with something left to give come first, the finished ones wait below a line, still for sale
   const on = [], off = []; own.forEach(i => (below.has(i.id) ? off : on).push(i)); if (HELPER.rings(S)) on.sort((a, b) => (b.id === 'Flat black stone') - (a.id === 'Flat black stone')); const all = off.length && on.length ? [...on, null, ...off] : off.length ? off : on; shown = fam;
   HELPER.shelf(S).map((id, n) => ({ ...BY[id], two: n })).reverse().forEach(t => (!fam || fam === t.fam) && all.unshift(t)); // these two stand first, whatever else is there
@@ -124,10 +131,10 @@ function drawShelf(fresh) {
     b.classList.toggle('fresh', !!S.fresh[it.id]);
     b.classList.toggle('may', !lit.length && !!sel && could(S, sel, it.id));
     if ((b._c || '') !== mark && !mid) { b._c = mark; b.querySelector('.clue')?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<span class="clue${no ? ' no' : ''}">${famIcon(c)}</span>`); }
-    if (fresh === it.id) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    if (fresh === it.id) move(b, POP, 400, 'cubic-bezier(.2,.9,.3,1)');
   });
   while (g.children.length > all.length) g.lastChild.remove();
-  if (at) { const y = $('shelf').scrollTop, h = $('shelf').clientHeight; for (const b of g.children) { const p = at.get(b), x = b.offsetLeft, z = b.offsetTop; if (p && (p[0] !== x || p[1] !== z) && z + 90 > y && z < y + h + 90) b.animate([{ transform: `translate(${p[0] - x}px,${p[1] - z}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.3,1)' }); } } // the others move up for the new one
+  if (at) { const r = all.indexOf(null); [...g.children].forEach((b, n) => { const o = at.get(b); if (o === undefined || o === n && was === r) return; const p = spot(o, was), q = spot(n, r); if ((p[0] !== q[0] || p[1] !== q[1]) && q[1] + 2 * GRID.v > y && q[1] < y + GRID.tall + GRID.v) move(b, [{ transform: `translate(${p[0] - q[0]}px,${p[1] - q[1]}px)` }, { transform: 'none' }], 260); }); } // the others move up for the new one
   $('floor').hidden = !!fam; foldKnob();
 }
 // the shelf shows one family, what has worked before (@ and what it was for), or everything. clue: it was the clue that led there
@@ -147,8 +154,8 @@ function drawVisitor(i, come) {
   el.setAttribute('aria-label', titled(v.p).name + ': ' + v.text); snug(el); drawPips(i); unread(i);
 }
 // what they say gets smaller letters when there is no room for it over the head it belongs to
-function snug(el) {
-  const s = el.querySelector('.say'); s.classList.remove('much', 'most'); s.style.fontSize = ''; for (const c of ['much', 'most']) if (s.offsetTop < 0) s.classList.add(c); for (let z = 11; z > 9 && s.offsetTop < 0; z -= .5) s.style.fontSize = z + 'px';
+function snug(el, room) { // room: how high it may be, when that is known
+  const s = el.querySelector('.say'), out = () => room ? s.offsetHeight > room : s.offsetTop < 0; s.classList.remove('much', 'most'); s.style.fontSize = ''; for (const c of ['much', 'most']) if (out()) s.classList.add(c); for (let z = 11; z > 9 && out(); z -= .5) s.style.fontSize = z + 'px';
 }
 function drawEvent() {
   const e = S.ev && here(S).EVENTS[S.ev.i]; $('stall').classList.toggle('ev', !!e);
@@ -175,12 +182,13 @@ function drawPurse() {
   const from = shownCoins < 0 ? S.coins : shownCoins, to = S.coins, t0 = performance.now(); shownCoins = to;
   const p = $('purse'); if (!p.firstChild) p.innerHTML = COIN + '<span></span>';
   const step = t => { if (shownCoins !== to) return; const q = calm ? 1 : Math.min(1, Math.max(0, (t - t0) / 420)); p.lastChild.textContent = Math.round(from + (to - from) * q); if (q < 1) requestAnimationFrame(step); };
-  step(from === to ? t0 + 999 : t0); if (to > from) { p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }
+  step(from === to ? t0 + 999 : t0); if (to > from) move(p, [{ transform: 'none' }, { transform: 'scale(1.1)', offset: .4 }, { transform: 'none' }], 320);
 }
+let told = '';
 function msg(h, p, tip) {
   const m = $('msg'), q = G.on.still?.(p, tip) || ''; m.innerHTML = (h ? `<h2>${h}</h2>` : '') + (p ? `<p>${p}</p>` : '') + (tip || '') + q; ink(m); // q: what somebody has asked and is still waiting to hear
   m.className = ''; const room = $('tray').clientHeight - 14; if (m.offsetHeight > room) { m.classList.add('tight'); const tall = () => m.offsetHeight > room, c = m.classList; if (tall() && m.querySelector('[data-told]')) { c.add('tiny'); if (tall()) c.remove('tiny'); } if (tall()) c.add(m.querySelector('[data-clue]') ? 'bare' : m.querySelector('[data-says]') ? 'spoken' : 'terse'); if (tall()) c.add('tiny'); if (tall()) c.add('wee'); if (tall() && m.querySelector('.aha')) c.add('named'); } // what is long gets smaller letters. A clue goes before everything else, and otherwise what is said goes before what is counted. What somebody says while they hand it over goes before what is written about the thing, which is in the book as well
-  void m.offsetWidth; m.classList.add('sw');
+  if (told !== (told = (h || '') + (p || '')) || tip) move(m, [{ opacity: .15, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], 220);
 }
 // a thing that goes with itself says so; a first letter would send people looking for something they do not have
 const tipFor = ([x, f, y], short) => {
@@ -208,8 +216,8 @@ function keep() {
 }
 const heard = new Set(); // requests that have been read, so that the folded shop can show who has a new one
 function fold(on) {
-  folded = on ? 1 : 0; put(FOLD, chosen = '' + folded); if (!on) { app.classList.add('still'); app.classList.remove('fold'); for (const el of $('folk').children) snug(el); app.classList.add('fold'); void app.offsetWidth; app.classList.remove('still'); } // the letters are measured as they will stand when it is open
-  app.classList.toggle('fold', !!folded); foldKnob(); [0, 1, 2].forEach(unread);
+  GRID = null; folded = on ? 1 : 0; put(FOLD, chosen = '' + folded); app.classList.toggle('fold', !!folded); if (!on && !wide.matches) { const c = getComputedStyle($('stall')), f = $('folk').firstElementChild.lastElementChild, px = k => parseFloat(c.getPropertyValue(k)), room = px('--open') - px('--from') - 26 - f.offsetHeight - 5; for (const el of $('folk').children) snug(el, room); } // the letters are measured for the room there will be when it has opened
+  foldKnob(); [0, 1, 2].forEach(unread);
 }
 wide.addEventListener('change', () => [0, 1, 2].forEach(unread));
 const unread = i => { const v = S.vis[i], el = $('folk').children[i]; if (!v || !el) return; if (!tucked()) heard.add(v.p + v.text); el.classList.toggle('unread', !!tucked() && !heard.has(v.p + v.text)); };
@@ -217,7 +225,9 @@ const unfold = () => { if (folded) fold(0); chosen = null; bin(FOLD); }; // for 
 function foldKnob() {
   const n = shelf(S).length, k = $('fold'); k.hidden = n < 16 && !folded; k.setAttribute('aria-pressed', !!folded); k.setAttribute('aria-label', folded ? 'Show the whole shop' : 'Show more of the shelf');
 }
-function showOut(id) { const o = $('out'); o.hidden = !id; if (id) { o.innerHTML = span(id); ink(o); o.classList.remove('pop'); void o.offsetWidth; o.classList.add('pop'); } }
+function showOut(id) { const o = $('out'); o.hidden = !id; o.classList.remove('late'); if (id) { o.innerHTML = span(id); ink(o); } }
+// two things that go together meet in the middle, and what comes of it stands there
+const meet = () => { const a = $('w0'), b = $('w1'), d = (b.offsetLeft - a.offsetLeft) / 2; $('out').classList.add('late'); [[a, d], [b, -d]].forEach(([w, x]) => move(w.firstElementChild, [{ transform: 'none' }, { transform: `translateX(${x}px) scale(.72)` }], 130, 'cubic-bezier(.5,0,.9,.5)', { fill: 'forwards' })); };
 const PROBLEMS = 'Your customers have problems, so pick something up and tap whoever should get it.';
 function idle() {
   if (G.on.idle?.()) return;
@@ -247,8 +257,9 @@ function fly(from, to, html, size, ms, then) {
   if (calm || !from || !to) return then && then();
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), e = document.createElement('div');
   e.className = 'fly'; e.style.width = e.style.height = size + 'px'; e.innerHTML = html; document.body.append(e); ink(e);
-  const at = r => `translate(${r.left + r.width / 2 - size / 2}px,${r.top + r.height / 2 - size / 2}px)`;
-  const an = e.animate([{ transform: at(a) }, { transform: at(b) }], { duration: ms, easing: 'cubic-bezier(.3,.7,.3,1)' });
+  const x = r => `${r.left + r.width / 2 - size / 2}px 0`, y = r => ({ transform: `translateY(${r.top + r.height / 2 - size / 2}px)` });
+  e.animate({ translate: [x(a), x(b)] }, { duration: ms, easing: 'cubic-bezier(.35,.2,.45,1)', fill: 'forwards' }); // sideways and upwards at a different pace, which makes a throw of it
+  const an = e.animate([y(a), y(b)], { duration: ms, easing: 'cubic-bezier(.2,.75,.35,1)', fill: 'forwards' });
   an.onfinish = an.oncancel = () => { e.remove(); then && then(); };
 }
 const where = el => { const r = el.getBoundingClientRect(); return { getBoundingClientRect: () => r }; }; // where something was, for when it is gone
@@ -267,7 +278,7 @@ function sparks(id, n) {
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i'), a = i / n * 6.28, d = 48 + Math.random() * 34; s.className = 'spark';
     s.style.cssText = `left:${66 + 6}px;top:52px;background:${[it.a, it.b, '#ffc928', '#1e4aa8'][i % 4]}`; $('tray').append(s);
-    s.animate([{ transform: 'translate(0,0) scale(1.2)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(200deg) scale(.4)`, opacity: 0 }], { duration: 460 + Math.random() * 200, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove();
+    s.animate([{ transform: 'translate(0,0) scale(1.2)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(200deg) scale(.4)`, opacity: 0 }], { duration: 460 + Math.random() * 200, delay: 90, fill: 'backwards', easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove();
   }
 }
 
@@ -329,15 +340,15 @@ function finish(r, a, b, res) {
     const n = count(S), lost = !S.sales && S.tow.length < 2 && n > 5 && (n < 10 || n % 5 === 0); // lost: somebody who mixes and mixes, and has not seen that there are people
     pending = null; lately = { id: res.item, t: performance.now() - 1000 };
     if (famByClue) { fam = null; famByClue = false; sift(); }
-    result = born = res.item; showOut(res.item); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first || res.won ? [14, 40, 14] : res.streak > 3 ? 24 : 14);
+    result = born = res.item; showOut(res.item); meet(); snd[res.won ? 'big' : 'hit'](res.streak); sparks(res.item, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first || res.won ? [14, 40, 14] : res.streak > 3 ? 24 : 14);
     G.on.made?.(res.item); msg(res.item, lineOf(S, res.item), dim(`+${res.bonus}${res.streak > 1 ? `, ${res.streak} in a row` : ''}.`, lost ? PROBLEMS : res.first && firstOf(res.item), note) + aha(res.item)); if (lost && (n === 6 || n > 9) && $('msg').matches('.terse')) msg(res.item, PROBLEMS);
     drawFams(); drawShelf(res.item); drawPurse();
-  } else if (res.type === 'other') { result = res.item; showOut(res.item); snd.coin(); buzz(10); msg(res.item, `${res.text || "That's another way to make it."} +1`, dim('', note)); drawPurse(); drawShelf(); }
-  else if (res.type === 'known') { result = res.item; showOut(res.item); msg(res.item, lineOf(S, res.item), dim('', note)); drawPurse(); drawShelf(); }
+  } else if (res.type === 'other') { result = res.item; showOut(res.item); meet(); snd.coin(); buzz(10); msg(res.item, `${res.text || "That's another way to make it."} +1`, dim('', note)); drawPurse(); drawShelf(); }
+  else if (res.type === 'known') { result = res.item; showOut(res.item); meet(); msg(res.item, lineOf(S, res.item), dim('', note)); drawPurse(); drawShelf(); }
   else if (res.type === 'wonder') { tone(392, 0, .5, 'sine', .1); tone(523, .16, .7, 'sine', .08); msg('', res.text, dim('', made, note)); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 1400); }
   else if (res.type === 'lost') { snd.no(); msg('', res.text || "You'd better leave that alone, it belongs to somebody.", dim('', note)); drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700); }
   else {
-    snd.miss(); buzz([8, 50, 8]); const w = $('wells'); w.classList.remove('miss'); void w.offsetWidth; w.classList.add('miss');
+    snd.miss(); buzz([8, 50, 8]); move($('wells'), SHAKE, 340, 'linear');
     msg('', made || (res.type === 'again' ? 'You got nothing out of that last time either.' : res.text), res.clue ? tipFor(res.clue) + dim(note) : dim(res.stir ? `${res.stir[0]} is waiting for something ${FAM[res.stir[1]][1]}.` : "There's nothing new on this shelf for either of them.", note));
     drawPurse(); drawShelf(); setTimeout(() => { if (r === run) sel ? wells(sel) : wells(a, b, 1); }, 700);
   }
@@ -392,7 +403,7 @@ function give(i, at) { // at: where the finger let go of it
   if (res.type === 'no') { // what they did not want is put back, so that the next thing you pick up is a new try and not a mix
     drop(); const n = since[i] = performance.now(), r = run; drawPips(i); busy[i] = 2; if (res.gone) { busy[i] = 1; leave(S, i); save(); }
     return fly(from, face, icon(id), 44, 170, () => {
-      if (since[i] !== n || !busy[i]) return; snd.no(); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); if (r === run) { msg(name, res.text, dim('', res.about, note)); if (res.about && $('msg').matches('.terse')) msg(name, res.about); } // the joke stands over the customer as well
+      if (since[i] !== n || !busy[i]) return; snd.no(); move(face, SHAKE, 340, 'linear'); if (r === run) { msg(name, res.text, dim('', res.about, note)); if (res.about && $('msg').matches('.terse')) msg(name, res.about); } // the joke stands over the customer as well
       fly(face, homeOf(id), icon(id), 44, 200); if (res.gone) return goodbye(i);
       buzz([12, 40, 12]); bubble(i, res.text, -1); hold[i] = setTimeout(() => { busy[i] = 0; drawVisitor(i); }, dwell(res.text));
     });
@@ -501,7 +512,9 @@ const ONE_FROM = id => { const a = Object.keys(here(S).ONE || {}).find(a => S.wa
 let watch = null, way = null, under = null; const backs = f => { watch?.destroy(); watch = null; way = f || null; if (f) try { watch = new CloseWatcher(); watch.onclose = () => { watch = null; if ($('scene').className) return backs(f); if (!$('reveal').className) return f(); backs(f); performance.now() < shut || unveil(); }; } catch (e) {} }; // a big moment on top of it goes first, and a story is told to the end
 const paper = open => [294, 392][open ? 'slice' : 'reverse']().forEach((f, n) => tone(f, n * .05, .08, 'triangle', .065)); // a page that opens, and the same two notes the other way when it is closed
 let backTo, opened = 0;
-function show(p, arg) { if (!open) { backTo = document.activeElement; opened = performance.now(); if (!locked) { under = way; backs(shutPage); if (p !== 'win') paper(1); } } const same = open === p, y = $('body').scrollTop; open = p; const [h, b] = pages[p](arg); $('st').textContent = h; $('body').innerHTML = b; $('body').scrollTop = same ? y : 0; app.classList.add('open'); if (p === 'village') lookAround(); if (!same) $('x').focus({ preventScroll: true }); }
+function show(p, arg) { if (!open) { backTo = document.activeElement; opened = performance.now(); if (!locked) { under = way; backs(shutPage); if (p !== 'win') paper(1); } } const same = open === p, on = open, y = same ? $('body').scrollTop : 0; open = p; const [h, b] = pages[p](arg); if (!on) app.classList.toggle('tabs', !locked && OVER.every(x => !$(x) || $(x).hidden)); $('st').textContent = h; $('body').innerHTML = b; app.classList.add('open'); here_(p); $('body').scrollTop = y; if (p === 'village') lookAround(); if (!same) { $('x').focus({ preventScroll: true }); if (on) move($('body'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 240); } }
+// The buttons at the bottom stay where they are while a page is open, and say which one it is. Only when nothing else lies over the shop
+const OVER = ['shut', 'pit', 'street', 'paper', 'cellar', 'door', 'last'], here_ = p => { for (const b of document.querySelectorAll('nav [data-open]')) { b.classList.toggle('here', b.dataset.open === p); b.setAttribute('aria-current', b.dataset.open === p ? 'page' : 'false'); } };
 function shutPage() { if (locked) return; paper(0); hide(); }
 // The shop that was here before this one, if there is one worth having back. The two change places, so it can be done again
 const before = () => { try { const s = JSON.parse(read(COPY[0])); return s && s.v === 1 && !(s.ed > EDITION) && count(s) > 4 && (s.made !== S.made || count(s) > count(S)) ? s : null; } catch (e) { return null; } };
@@ -522,7 +535,7 @@ function lastPage(then) {
   G.scene([{ pic, text: `${him ? 'He' : 'The captain'} has your book open. He turns one page and then another.` }, { pic, text: him ? '"It\'s full," he says. "I never got past page four myself."' : all ? '"It\'s full," he says. "I\'ve only ever seen the front half of one of these."' : '"It\'s full," he says. "Almost. There\'s one line left at the bottom where somebody has already written five minutes."' },
     ...all ? [{ ...him ? { photo: 'finale', cam: null, cls: 'low' } : {}, text: `Everything there is here has been through your hands${home(S) ? ', most of it as mud' : ''}.` }] : []], then);
 }
-function hide() { if (locked) return; if (open) { sift(); drawShelf(); if (way === shutPage) backs(under); under = null; } open = null; sure = 0; painting = false; app.classList.remove('open'); backTo?.focus?.({ preventScroll: true }); if (due) setTimeout(won, 300); }
+function hide() { if (locked) return; if (open) { sift(); drawShelf(); if (way === shutPage) backs(under); under = null; } open = null; sure = 0; painting = false; app.classList.remove('open'); here_(); backTo?.focus?.({ preventScroll: true }); if (due) setTimeout(won, 300); }
 
 /* ---------- painted icon sheets ---------- */
 const idb = () => new Promise((ok, no) => { const r = indexedDB.open(SAVE, 1); r.onupgradeneeded = () => r.result.createObjectStore('s'); r.onsuccess = () => ok(r.result); r.onerror = no; });
@@ -609,7 +622,7 @@ $('folk').addEventListener('click', e => { const v = e.target.closest('.v'); if 
 $('fams').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { snd.pick(b.dataset.f || undefined); look(b.dataset.f || null); $('shelf').scrollTop = 0; } });
 $('msg').addEventListener('click', e => { if (e.target.closest('[data-try]')) return tale && obey(); if (e.target.closest('[data-ask]')) { snd.pick('spirit'); G.asked = (G.asked || 0) + 1; return msg('Crystal ball', G.asked % 5 === 0 ? "It says it told you you'd be asking again." : fortune(S), '<button class="tip" data-ask>Ask it again</button>'); }
   if (e.target.closest('[data-all]')) return look(null); const b = e.target.closest('[data-clue]'); if (!b) return; const id = b.dataset.clue; if (!S.clue[id]) return; look(S.clue[id], 1); { const f = $('fams'), o = f.querySelector('.on'); if (o) f.scrollTo({ left: o.offsetLeft - f.clientWidth / 2 + 22, behavior: calm ? 'auto' : 'smooth' }); } if (sel !== id) grab(id, b.firstChild); $('shelf').scrollTop = 0; });
-document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-open]'), p = b && b.dataset.open; if (p === 'book' && full(S) > turned(S)) lastPage(() => show(p)); else if (p) show(p); });
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('[data-open]'), p = b && b.dataset.open; if (p && p === open) return shutPage(); if (p) snd.pick(); if (p === 'book' && full(S) > turned(S)) lastPage(() => show(p)); else if (p) show(p); });
 $('x').addEventListener('click', shutPage); $('veil').addEventListener('click', () => open === 'win' && performance.now() - opened < 600 || shutPage()); // the last page comes by itself, in the middle of a tap
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('reveal').className || open) { e.preventDefault(); e.stopImmediatePropagation(); } $('reveal').className ? unveil() : open ? shutPage() : sel && (drop(), idle()); });
 // a page can be pulled down by its head
