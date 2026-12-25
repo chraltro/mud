@@ -116,8 +116,8 @@ function happens(r, n) {
 }
 const harbourGo = (S, id) => id === 'pilots' && U.nearRock(S) && !S.got['Calculating machine'] ? btn('rock', `${money()}60 ${W0().ROCK60[0].toLowerCase()}`) : '';
 const there = (S, id) => { if (id === 'shore') return W0().THERE; const q = U.wants(S, id), h = W0().HARBOURS[id], w = S.paper.h[id]; return q ? wish2(S, id, q) : w.n === 2 && w.ok ? next('well' + id, h.well) : say(h.given, w.id); };
-function wish2(S, id, q) { const h = W0().HARBOURS[id]; if (!q.mend) return `${U.hState(S, id) === 'again' ? h.again : h.ask} ${tagWord(q.tag)}`; const f = W0().HARBOURS[q.mend], w = S.paper.h[q.mend]; return `${say(U.trouble(S, q.mend)[1], w.id)} ${tagWord(q.tag)}`; }
-const tagWord = t => `${TAGNAME[t][0].toUpperCase() + TAGNAME[t].slice(1)}.`;
+function wish2(S, id, q) { const h = W0().HARBOURS[id]; if (!q.mend) return `${U.hState(S, id) === 'again' ? h.again : h.ask}${tagWord(q)}`; const f = W0().HARBOURS[q.mend], w = S.paper.h[q.mend]; return `${say(U.trouble(S, q.mend)[1], w.id)}${tagWord(q)}`; }
+const tagWord = q => q.only ? '' : ` ${TAGNAME[q.want][0].toUpperCase() + TAGNAME[q.want].slice(1)}.`;
 function handed(r, n) { const S = G.S, b = S.paper.b[n]; held = null; G.save(); draw(); snd.coin(); purse(); const t = say(r.text, r.item) + ` +${r.c}` + (r.rocks ? ` ${W0().ROCKPAY} +${25 * r.rocks}` : ''); if (!r.gift) return psay(t, ''); G.drawFams(); G.reveal({ id: r.gift, title: r.giftText, name: r.gift, line: BY[r.gift].line, then: () => psay(t, '') }); }
 function woken(l) { draw(); if (l && l.length) { woke0 = l; psay('', btn('woke', W0().WOKEN)); } else psay(next('home', W0().HOME)); }
 

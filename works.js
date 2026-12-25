@@ -19,11 +19,11 @@ G.on.alone = () => {
 /* ---------- the wire over the city: a dark strip, and a pool of light for every part that has one ---------- */
 const strip = S => { const u = SCENES['land_' + S.place], v = SCENES['shore_' + S.place]; return `<div class="wstrip" role="img" aria-label="The city${lit(S) ? ', partly lit' : ', dark'}"><div${u ? ` style="--u:url(${u});--v:url(${v})"` : ''}><i></i>${here(S).QUARTERS.map(q => `<b data-q="${q.id}" class="${S.works.q[q.id] && S.works.dark !== q.id ? 'on' : ''}" style="--x:${(q.at[0] / 14.4).toFixed(1)}%"></b>`).join('')}</div></div>`; };
 const pan = (id, quick) => { const e = $('body').querySelector('.wstrip'), q = id && quarter(G.S, id); if (e && q) e.scrollTo({ left: q.at[0] / 1440 * e.scrollWidth - e.clientWidth / 2, behavior: quick || calm ? 'auto' : 'smooth' }); };
-const wants = (q, t) => `${q} ${TAGNAME[t] ? `<em>${TAGNAME[t][0].toUpperCase() + TAGNAME[t].slice(1)}.</em>` : ''}`;
+const wants = (q, w) => { const t = !w.only && TAGNAME[w.want]; return t ? `${q} <em>${t[0].toUpperCase() + t.slice(1)}.</em>` : q; };
 function quarterRow(S, q) {
   const w = S.works.q[q.id], st = state(S, q.id), b = st === 'trouble' && bad(S, q.id);
-  if (st === 'open') return row(icon('Wire'), q.name, wants(q.ask, q.want), `<button class="btn red" data-wgive="${q.id}">Choose</button>`);
-  if (st === 'trouble') return row(icon(w.id), q.name, wants(say(b[1], w.id), b[0]), `<button class="btn red" data-wgive="${q.id}">Help</button>`);
+  if (st === 'open') return row(icon('Wire'), q.name, wants(q.ask, q), `<button class="btn red" data-wgive="${q.id}">Choose</button>`);
+  if (st === 'trouble') return row(icon(w.id), q.name, wants(say(b[1], w.id), theyWant(S, q.id)), `<button class="btn red" data-wgive="${q.id}">Help</button>`);
   if (st === 'given') return row(icon(w.id), q.name, q.took); return row(icon(w.ok), q.name, w.end ? q.bad[w.end][2] : q.took);
 }
 G.pages.works = () => {
@@ -57,8 +57,8 @@ G.pages.page = x => {
   const own = !!here(S).QUARTERS; return [own ? B.page : B.title || 'A question', `<div class="bench leafy${own ? '' : ' asked'}"><b>${own ? B.title : B.page}</b>${ok ? `${G.asks(S, topic)}</div><div class="bench leafy try"><div class="trow"><div class="slots">${[0, 1, 2].map(n => put[n] ? `<button data-wput="${put[n]}" class="${known(S, topic)[put[n]] ? 'ok' : ''}" aria-label="Take ${put[n]} away">${icon(put[n])}</button>` : '<i></i>').join('')}</div><button class="btn red" data-wtry aria-label="Try it for ${B.cost}" ${put.length < 3 ? 'disabled' : off(B.cost)}>${price(B.cost)}<span class="wide"> ${here(S).LAMP && here(S).LAMP.build ? here(S).LAMP.build.toLowerCase() : 'to try it'}</span></button></div>` : ''}<p id="wsay" aria-live="polite">${ok ? own ? 'The names are burnt away, so try three things of your own, in any order.' : 'Put in three things of your own, in any order.' : next('notyet', unread(S))}</p></div>${ok ? (G.legend(topic) ? `<p style="margin:14px 0 8px">${G.legend(topic)}</p>` : '') + choose('wput', put, i => i.id === topic || (i.at !== S.place && !INVENT.includes(i.id)), topic) : ''}`];
 };
 G.pages.give = id => {
-  const S = G.S; where = id || where; const q = quarter(S, where), st = state(S, where), b = st === 'trouble' && bad(S, where), want = b ? b[0] : q.want, good = S.good[want] || {};
-  const own = shelf(S).filter(i => i.fam !== 'lost' && i.at === S.place && !asleep(S, i.id)), first = own.filter(i => good[i.id]), rest = own.filter(i => !good[i.id]), bk = l => `<div class="bk">${l.map(i => `<button data-wthis="${i.id}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
+  const S = G.S; where = id || where; const q = quarter(S, where), st = state(S, where), b = st === 'trouble' && bad(S, where), want = theyWant(S, where) || q, good = S.good[want.want] || {};
+  const own = shelf(S).filter(i => i.fam !== 'lost' && i.at === S.place && !asleep(S, i.id)), first = own.filter(i => good[i.id] && willDo(want, i.id)), rest = own.filter(i => !first.includes(i)), bk = l => `<div class="bk">${l.map(i => `<button data-wthis="${i.id}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
   return [q.name, `<div class="bench">${b ? `<span>${icon(S.works.q[where].id)}</span>` : ''}<p id="wsay" aria-live="polite">${wants(b ? say(b[1], S.works.q[where].id) : q.ask, want)}</p></div>${first.length ? `<p class="lead">These have worked for that before.</p>${bk(first)}` : ''}${rest.length ? `<p class="lead">${first.length ? "And here's the rest of the shelf." : here(S).GIVE}</p>${bk(rest)}` : ''}`];
 };
 
@@ -108,7 +108,7 @@ $('body').addEventListener('click', e => {
     const r = study(S, topic, put); if (r.type === 'poor') return snd.no(); G.save(); G.drawPurse();
     if (r.type === 'new') { topic = null; put = []; return invented(r); }
     put = held(S, topic); again('page'); // what belongs there stays
-    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID || PAID}` : '')); } snd.miss(); speak(r.text + G.thought(topic, r));
+    if (r.type === 'belief') { r.c ? snd.coin() : snd.no(); return speak(r.text + (r.c ? ` ${P.PAID || PAID}` : '')); } snd.miss(); speak(r.text);
   }
   else if ('wlay' in q) {
     const r = layWire(S); if (!r || r.type === 'poor') return snd.no(); G.save(); G.drawPurse(); G.on.dots(); told = r.q.lit; again('works'); const el = $('body').querySelector(`[data-q=${r.q.id}]`); el.classList.remove('on'); $('body').scrollTop = 0; $('body').querySelector('.wstrip').scrollIntoView({ block: 'center' }); pan(r.q.id); void el.offsetWidth; setTimeout(() => el.classList.add('on'), calm ? 0 : 350);

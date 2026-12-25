@@ -17,8 +17,8 @@ const ACROSS = {
         yes: 'It\'s gone in the morning, and on the step there are some black fingerprints and a black coin.', pays: 30 },
       { when: given3(2), say: 'Now it says on the glass: I TOUCHED IT AND NOTHING HAPPENED. NOW BRING SOMETHING I CAN RUIN.', any: [], no: 'It\'s back on the step with a note: THAT IS RUINED ALREADY. BRING SOMETHING WHITE.',
         yes: 'It\'s back on the step and black all over, apart from one small white spot in the middle where whoever it was managed to stop.', pays: 60 },
-      { when: given3(5), say: 'The letters are smaller today: WHERE DO YOU COME FROM. LEAVE SOME OF IT.', any: ['Mud'], no: 'In the morning it\'s still on the step, just as you left it. Under the letters it says: NO. WHERE YOU COME FROM. WHAT IS ON THE FLOOR THERE.',
-        yes: 'You leave a lump of mud on the step. In the morning it\'s been patted, and the handprint\'s still in it. Yours is the same size.', pays: 90 },
+      { when: given3(5), say: 'The letters are smaller today: WHERE DO YOU COME FROM. LEAVE SOME OF IT.', any: ['Mud', 'Clay', 'Earth'], no: 'In the morning it\'s still on the step, just as you left it. Under the letters it says: NO. WHERE YOU COME FROM. WHAT IS ON THE FLOOR THERE.',
+        yes: 'You leave a lump of it on the step. In the morning it\'s been patted, and the handprint\'s still in it. Yours is the same size.', pays: 90 },
       { when: given3(8), touch: 'wipe', say: 'You could wipe the glass, which is black all over tonight. There\'s a tapping on the inside of it, quite low down.', under: 'HERE', hold: 'There\'s a hand against the glass on the other side. Put yours where it is.' }
     ],
     scene: S => [
@@ -46,7 +46,7 @@ const ACROSS = {
       { when: given3(5), say: 'It says: I HAVE READ ABOUT STREETS. IS THERE ONE YOU DO NOT NEED?', any: ['Street'], no: 'It comes back in the basket. Thank you, says the note, but the one I read about was in the city and had a tram in it.',
         yes: 'It goes over in the basket, rolled up. All that week at night you can see a lamp being carried up one side of the street and down the other.', pays: 90 },
       { when: given3(8), touch: 'signal', rounds: [[1, 1, 0], [0, 1, 0, 0, 1], [1, 0, 1, 1, 0, 0]], say: 'The light takes its time tonight so that you\'ll be sure to get all of it.', after: 'This is why it can\'t come down to the door: I MUST NOT GET WET. And after a rest there\'s one more: YOU MUST NOT EITHER, I THINK.' },
-      { when: S => given(S) >= 9 && !!S.seen.tables && !!S.got['Calculating machine'], say: 'It says: ONCE A YEAR THE WATER GOES AWAY. WHICH DAY IS IT?', any: [], no: 'The basket brings it back nice and dry, with a note: Thank you. This does not say when the water goes.', yes: 'The basket stays over there a long while. The light goes out, for the first time anyone here can remember, and comes on again when it\'s found its umbrella.', pays: 0 }
+      { when: S => given(S) >= 9 && !!S.seen.tables && !!S.got['Calculating machine'], say: 'It says: ONCE A YEAR THE WATER GOES AWAY. WHICH DAY IS IT?', any: [], no: 'The basket brings it back nice and dry, with a note: Thank you. This does not say when the water goes. Is there not a table for it?', yes: 'The basket stays over there a long while. The light goes out, for the first time anyone here can remember, and comes on again when it\'s found its umbrella.', pays: 0 }
     ],
     scene: S => [
       { text: 'The water goes out, and goes on going out, until you can see the sand all the way over to the white shop.', hold: 1500, low: 1 }, { text: 'Then someone\'s coming across it, very upright, holding an umbrella up although there isn\'t a cloud.', hold: 1200 },
@@ -65,8 +65,8 @@ const ACROSS = {
     steps: [
       { when: shelf3(45), touch: 'still', ms: 9000, wrote: 'HELLO', say: 'In the dust on the counter it says: STAND STILL.', after: 'The dust comes down and something\'s being written on the counter. It takes a long time to get from HELL to the O.' },
       { when: given3(2), say: 'On the counter it says: SOMEWHERE SOFT TO', any: [], no: 'It\'s still clean the next night, and the letters have been drawn once more, a little deeper: SOFT', yes: 'The next night it\'s grey all over, with a dent in the middle where something very light has lain down and turned over once.', pays: 60 },
-      { when: given3(5), say: 'Now it says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine'], no: 'You wait until the letters have blown away and the same ones are written again.',
-        yes: 'You put the sunshine on the counter. The dust gets up to dance in it, slowly, because it thinks that nobody is watching. He is.', pays: 90 },
+      { when: given3(5), say: 'Now it says: I SAW SOME ONCE. THROUGH THE SKYLIGHT. IT WAS WARM. WHAT WAS IT', any: ['Sunshine', 'Sun', 'Morning', 'First light', 'Fine weather'], no: 'The letters blow away and new ones come: THERE IS NONE IN THIS STREET. YOU WOULD HAVE TO BRING IT WITH YOU.',
+        yes: 'You put it on the counter. The dust gets up to dance in it, slowly, because it thinks that nobody is watching. He is.', pays: 90 },
       { when: given3(8), touch: 'still', ms: 21000, say: 'The whole counter this time: SIT DOWN. DO NOT SNEEZE. THIS TAKES A WHILE.' }
     ],
     scene: S => [

@@ -2,7 +2,7 @@
 if (typeof module !== 'undefined') { Object.assign(globalThis, require('./data.js'), require('./below.js'), require('./places.js'), require('./kin.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}.js`)) Object.assign(globalThis, require(`./${p}.js`)); Object.assign(globalThis, require('./asks.js')); for (const p of ['city', 'sea', 'night']) if (require('fs').existsSync(__dirname + `/${p}-asks.js`)) require(`./${p}-asks.js`); if (!process.env.NOHELP && require('fs').existsSync(__dirname + '/helper.js')) Object.assign(globalThis, require('./helper.js')); }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 // A name inside a sentence: "The {x}" becomes "The kettle", but also "The pea", "Tomorrow" and "Under the bed" instead of "The the pea"
-const OWN = /^(The|A|An) /, BARE = new Set(['Tomorrow', 'Yesterday', 'Sundry', 'Monday', 'Thursday', 'Midnight', 'Father', 'Mother', 'Aunt Inger', 'Under the bed', 'Once upon a time', 'Not tired', 'Half past two', 'Page four', 'Two cups', 'Another meeting', 'One percent', 'One that got away', "St Elmo's fire", "Davy Jones' locker", "That man's name", "An honest day's work", 'His dignity', 'His bearings', 'What she said', 'What she got up for', 'Do not wake']);
+const OWN = /^(The|A|An) /, BARE = new Set(['Tomorrow', 'Yesterday', 'Sundry', 'Monday', 'Thursday', 'Midnight', 'Father', 'Mother', 'Aunt Inger', 'Under the bed', 'Once upon a time', 'Not tired', 'Half past two', 'Page four', 'Two cups', 'Another meeting', 'One percent', 'One that got away', "St Elmo's fire", "Davy Jones' locker", "That man's name", "An honest day's work", 'His dignity', 'His bearings', 'What she said', 'What she got up for', 'Do not wake', 'Time', 'History', 'Ragnarok', 'Ring number one', 'Engaged', 'Out of order', "Somebody's patience", 'Day twelve', 'Good advice', 'Verse twenty-three', 'Lesson two', 'Just one more', 'Outer space', 'Sleep', 'Hope', 'Sheep number 412', 'Sheep number 413']);
 const NAME = /^(Monday|Thursday|Father|Mother|Sundry|Aunt Inger|North Pole|St Elmo|Davy Jones|Big Bang|Milky Way|[A-Z]{2})/, small = x => NAME.test(x) ? x : x[0].toLowerCase() + x.slice(1);
 const say = (s, x) => s.replace(/\b([Tt]he) \{x\}/g, (m, t) => OWN.test(x) || BARE.has(x) ? (t === 'The' ? x : small(x)) : `${t} ${small(x)}`)
   .replace(/\b([Yy]our|[Mm]y|[Hh]er|[Hh]is|[Tt]hat|[Tt]his|[Aa]n?) \{x\}/g, (m, t) => `${t} ${small(OWN.test(x) ? x.replace(OWN, '').replace(/^./, c => c.toUpperCase()) : x)}`).replace(/\{x\}/g, () => small(x)).replace(/\{X\}/g, () => x);
@@ -29,6 +29,9 @@ function fix(S) {
   if (here(S).CHART) { S.paper = Object.assign(BOATS.fresh(), S.paper); for (const b of S.paper.b) { b.due = (b.due || 0) % 1; if (b.cab) b.cab %= 1; } } // the boats, and what they have drawn
   S.rum = S.rum || 0; S.told = S.told && unmade(S, S.told) ? S.told : ''; // how often the captain has been asked, and the last thing he said
   S.how = S.how || {}; for (const x in S.got) if (!S.how[x]) S.how[x] = 'o'; // how each thing came and after how many sales: m12. The letters are at enter()
+  if (home(S)) { // the engine used to come out of the cage on wheels, and the clockwork out of the clock with two faces. Whoever had fetched the cage for it gets the goat, once
+    if (S.got['Steam engine']) S.bench['Iron goat'] = 1; else if (!S.seen.goat && S.got['Cage on wheels'] && !S.got['Iron goat']) { enter(S, 'Iron goat', 'x'); S.fresh['Iron goat'] = 1; } if (S.got.Clockwork) S.bench['Clock with a belt'] = 1; S.seen.goat = 1;
+  }
   reps(S); HELPER.fix(S);
   return S;
 }
@@ -58,7 +61,7 @@ function nextTow(S) { // where he will tow the shop next, what it costs, what he
 // What has to be done at home before the captain gets his engine: the first step that can be taken now, by its name in WAY. Nothing once he has it, or before he asks
 const enough = (S, x) => match(BENCH[x].groups, Object.keys(S.got)).every(n => n >= 0), roped = S => home(S) && yardOpen() && !S.got['Steam engine'] && !!PLACE.city && openTo('city') && !S.tow.includes('city') && count(S) >= PLACE.city.TOW.need; // enough: there is something on the shelf for each of the three questions
 function ropeway(S) {
-  if (!roped(S)) return pageway(S); const G = S.got, t = S.trip, ask = G.Lens ? 'Cage on wheels' : 'Flat black stone'; if (t && t.left <= 0) return 'back'; if (!G.Spade) return 'spade'; if (!G.Map) return 'map'; if (!G['Cage on wheels'] && !t) return 'send';
+  if (!roped(S)) return pageway(S); const G = S.got, t = S.trip, ask = G.Lens ? 'Iron goat' : 'Flat black stone'; if (t && t.left <= 0) return 'back'; if (!G.Spade) return 'spade'; if (!G.Map) return 'map'; if (!G['Iron goat'] && !t) return 'send';
   if (!G.Museum) return 'museum'; if (!G.Lens && !G[ask]) return 'dig'; return !G[ask] ? 'wait' : !enough(S, ask) ? 'parts' : G.Lens ? 'last' : 'lens';
 }
 // The same away from home, where he waits for what is in the manual (TOW.way): the first page that can be done now, otherwise what is missing for the first one that is left. 0: the thing it is about, 1: something that belongs in it, 2: it can be done
@@ -236,11 +239,12 @@ function gain(S, r, how = 'm') {
   const first = ITEMS.filter(i => i.fam === BY[r].fam && S.got[i.id]).length === 1, won = r === here(S).WIN; if (won && !S.won) S.won = Date.now();
   return { bonus, streak: S.streak, won, first, ...woke.length && { woke } };
 }
-// One thing alone: the machine in the city, the net at sea, the lamp in the night
+// One thing alone: the machine in the city, the net at sea, the lamp in the night. People are not taken apart, they get their pockets emptied (folk)
+const aloneWords = (S, id) => { const A = here(S).ALONE; return id && A.folk && BY[id].fam === 'c_folk' ? { ...A, ...A.folk } : A; };
 const aloneCost = S => S.place === 'city' ? 3 + Math.floor(count(S) / 10) : 0, lampCost = S => 2 + Math.floor(count(S) / 14); // the net is free, the lamp costs oil every time it is turned down
 const itches = (S, id) => BY[id].at === S.place && (ONE[id] || []).some(r => !S.got[r]); // it has something in it, and says so when you hold it
 function alone(S, id) {
-  const A = here(S).ALONE, out = BY[id].at === S.place && ONE[id], c = aloneCost(S); S.t = Date.now();
+  const A = aloneWords(S, id), out = BY[id].at === S.place && ONE[id], c = aloneCost(S); S.t = Date.now();
   if (BY[id].at !== S.place) return { type: 'no', text: pick(A.abroad) };
   if (S.was[id] && S.place !== 'night' && !itches(S, id) || out && out.every(x => S.got[x])) return { type: 'no', text: pick(A.again) }; // what is in it can have come some other way
   if (S.coins < c) return { type: 'poor', text: A.poor };
@@ -331,7 +335,7 @@ function offer(S, i, id) {
   }
   if (v.job) {
     const J = jobOf(S, v); if (!v.any.includes(id)) { v.left--; v.no = (v.no || 0) + 1; return { type: 'no', text: v.no === 1 && J[2] || say(unsaid(S, SAY.notit), id), gone: v.left <= 0 }; } // the first wrong thing gets an answer that helps
-    const c = 22 + it.depth * 6; S.jobs[v.job] = 1; S.coins += c; S.sales++; S.turn++; S.last = v.p; delete S.fresh[id]; f.bag.push(id); if (f.bag.length > 12) f.bag.shift(); f.news = J[4]; tick(S); S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c, why: 'job', text: J[3] || pick(SAY.ok) };
+    const c = 22 + it.depth * 6; S.jobs[v.job] = 1; S.coins += c; S.sales++; S.turn++; S.last = v.p; delete S.fresh[id]; f.bag.push(id); if (f.bag.length > 12) f.bag.shift(); f.news = J[4]; tick(S); S.vis[i] = null; S.vis[i] = visitor(S); return { type: 'sold', c, why: 'job', text: J[3] };
   }
   if (v.any) {
     if (!v.any.includes(id)) { v.left--; v.no = (v.no || 0) + 1; return { type: 'no', text: say(unsaid(S, SAY.notit), id), about: v.no > 1 ? about(S, v) : '', gone: v.left <= 0 }; }
@@ -346,12 +350,13 @@ function offer(S, i, id) {
   const p = PEOPLE.find(q => q.id === v.p);
   if (it.tags.includes(p.love)) f.love = 1; if (it.tags.includes(p.hate)) f.hate = 1;
   f.bag.push(id); if (f.bag.length > 12) f.bag.shift();
-  const t = ['hot', 'booze'].find(q => it.tags.includes(q)) || as, af = (l => { const o = orElse(l.filter(a => may(S, v.p, a[1])), l), s = unsaid(S, o.map(a => a[1])); return o.find(a => a[1] === s); })([P.AFTER[t], P.AFTER2[t], ...(P.AFTERS || {})[t] || []]), guest = p.at !== S.place;
+  const t = ['hot', 'booze'].find(q => it.tags.includes(q)) || as, af = (l => { const o = orElse(l.filter(a => may(S, v.p, a[1]) && follows(a, id)), l), s = unsaid(S, o.map(a => a[1])); return o.find(a => a[1] === s); })([P.AFTER[t], P.AFTER2[t], ...(P.AFTERS || {})[t] || []]), guest = p.at !== S.place;
   if (guest) ; else if (af === P.AFTER.hot) { f.home = 'burnt'; S.seen.look = v.p; } else if (f.home === 'burnt' && (it.tags.includes('shelter') || v.tag === 'shelter')) { f.home = 'new'; S.seen.look = v.p; } // look: somebody has something new to show in the village
   f.news = `${say('The {x}', id)} ${af[2]}.`; S.news[t] = (S.news[t] || 0) + 1;
   f.next = !guest && P.WANTS[af[0]] && Math.random() < .8 ? { tag: af[0], text: say(af[1], id), item: id, turn: S.turn + 1, ...af[3] && { or: af[3] } } : null;
   S.last = v.p;
-  const text = q(say(pick(why === 'first' && !it.depth ? SAY.plain : SAY[why]), id)); tick(S);
+  const odd = !['love', 'hate', 'far'].includes(why) && !S.seen['odd ' + as + id] && ((P.STRETCH || {})[as] || {})[id]; if (odd) S.seen['odd ' + as + id] = 1; // a thing that will do, but that nobody would have thought of: they say so the first time, and only then
+  const text = q(odd || say(unsaid(S, SAY[why]), id)); tick(S);
   S.vis[i] = null; S.vis[i] = visitor(S);
   return { type: 'sold', c, why, text };
 }
@@ -380,7 +385,7 @@ function toward(S, want) {
 function twin(S, id) { const t = (here(S).TWINS || {})[id]; if (!t || S.seen['twin ' + id] || !((S.at.home || {}).got || {})[t[0]]) return ''; S.seen['twin ' + id] = 1; return t[1]; }
 // What the page in the manual still wants that is not on the shelf
 function lacking(S) {
-  const M = HELPER.wanted(S); if (M.length) return M; if (roped(S)) return ['Spade', 'Map', 'Museum'].filter(x => !S.got[x]).concat(['Flat black stone', 'Cage on wheels'].slice(!!S.got.Lens).filter(x => !enough(S, x)).flatMap(x => BENCH[x].groups.filter(g => !g.some(y => S.got[y])).flat())); const w = pageway(S); if (w && BY[w] && !S.got[w]) return [w]; const T = topics(S), x = home(S) ? null : Object.keys(T).find(x => S.bench[x] !== 1); if (!x) return []; const has = y => S.got[y] || along(S, y);
+  const M = HELPER.wanted(S); if (M.length) return M; if (roped(S)) return ['Spade', 'Map', 'Museum'].filter(x => !S.got[x]).concat(['Flat black stone', 'Iron goat'].slice(!!S.got.Lens).filter(x => !enough(S, x)).flatMap(x => BENCH[x].groups.filter(g => !g.some(y => S.got[y])).flat())); const w = pageway(S); if (w && BY[w] && !S.got[w]) return [w]; const T = topics(S), x = home(S) ? null : Object.keys(T).find(x => S.bench[x] !== 1); if (!x) return []; const has = y => S.got[y] || along(S, y);
   return [...has(x) ? [] : [x], ...T[x].needs && !has(T[x].needs) ? [T[x].needs] : [], ...T[x].groups.filter(g => !g.some(has)).map(g => g[0])];
 }
 function rumour(S) {
@@ -465,9 +470,8 @@ const match = (G, l) => { let best = G.map(() => -1), most = 0; const T = l.map(
 // What has been beside x is remembered, 1 when it belongs there and 0 when it does not. settled: for each question the thing that has answered it, or nothing. stays: those things
 const known = (S, x) => S.bench['known ' + x] || {}, owns = (S, y) => !!S.got[y] || along(S, y), settled = (S, x) => { const l = Object.keys(known(S, x)).filter(y => known(S, x)[y] && owns(S, y)); return match(topics(S)[x].groups, l).map(n => l[n]); }, stays = (S, x) => settled(S, x).filter(Boolean);
 function learn(S, x, three) { const K = S.bench['known ' + x] = known(S, x), old = three.find(y => K[y] === 0); three.forEach(y => { K[y] = topics(S)[x].groups.some(g => g.includes(y)) ? 1 : 0; }); return old; } // answers with something that had been tried before and was wrong then too
-// After a miss the shelf helps. In the village it lights what will do, at most four for each question, so the plainest answers come first in every group. The pages elsewhere are riddles: there it is a family first (fam), and what will do the next time
-const missed = (S, x) => S.bench['miss ' + x] || 0, fitting = (S, x) => { const T = settled(S, x); return [...new Set(topics(S)[x].groups.flatMap((g, n) => T[n] ? [] : g.filter(y => owns(S, y) && !T.includes(y)).slice(0, 4)))]; };
-const thinks = (S, x) => { const l = missed(S, x) ? fitting(S, x) : []; if (!l.length || home(S) || missed(S, x) > 1) return { lit: l }; const fam = BY[l[0]].fam; return { fam, lit: Object.keys(BY).filter(y => y !== x && owns(S, y) && known(S, x)[y] === undefined && BY[y].fam === fam) }; };
+// After a miss it says in plain words what is meant, and after two the shelf lights up with what will do: at most four for each question, so the plainest answers come first in every group
+const missed = (S, x) => S.bench['miss ' + x] || 0, thinks = (S, x) => { const T = missed(S, x) > 1 ? settled(S, x) : null; return !T ? [] : [...new Set(topics(S)[x].groups.flatMap((g, n) => T[n] ? [] : g.filter(y => owns(S, y) && !T.includes(y)).slice(0, 4)))]; };
 const pageLacks = (S, x) => topics(S)[x].groups.findIndex(g => !g.some(y => S.got[y] || along(S, y))); // the first of the three questions that nothing here would answer, or -1
 // three: what you put beside it. In the village three things that are needed for something on the bench, in the other places a page with three questions
 function study(S, x, three) {
@@ -477,11 +481,11 @@ function study(S, x, three) {
   const n = B.else.findIndex(e => H ? three.every(y => e[0].includes(y)) : e[0].every(g => ok[g] >= 0) && three.some((y, i) => !ok.includes(i) && e[1].includes(y))); // people pay to see it, so a wrong idea costs nothing
   if (n >= 0) { const again = thought(S, x, n); S.bench[x] = 'e' + n; if (H) S.seen.wrong = 1; S.coins += B.cost; learn(S, x, three); return { type: 'belief', text: B.else[n][H ? 1 : 2], c: again ? 0 : B.cost, ok }; }
   const old = learn(S, x, three), lack = B.groups.findIndex((g, i) => ok[i] < 0 && !g.some(y => owns(S, y))); if (lack >= 0 || old) S.coins += B.cost; else S.bench['miss ' + x] = missed(S, x) + 1; // nobody pays for a guess that cannot be right, nor for the same wrong thing twice
-  return { type: 'no', hits, text: lack >= 0 ? P.HITS[hits] + ' ' + LACKS.replace('{ask}', B.ask[lack]) : old ? say(BEFORE, old) : P.HITS[hits], ok, short: lack >= 0, old, fam: lack >= 0 ? !H && BY[B.groups[lack][0]].fam : thinks(S, x).fam };
+  return { type: 'no', hits, text: lack >= 0 ? P.HITS[hits] + ' ' + LACKS.replace('{ask}', (B.plain || B.ask)[lack]) : old ? say(BEFORE, old) : P.HITS[hits], ok, short: lack >= 0, old };
 }
 
 // Something out the back can be done now: a question nobody has looked at, or the next step on the way to the rope
-const outBack = S => { if (!yard(S)) return false; const w = ropeway(S), ask = { lens: 'Flat black stone', last: 'Cage on wheels' }[w]; return w === 'send' ? S.coins >= TRIPS.solveig.cost : w === 'dig' ? S.coins >= 60 : ask ? S.coins >= BENCH[ask].cost : benchOpen(S) && onBench(S).some(x => knows(S, x) && !S.seen['book ' + x] && S.coins >= BENCH[x].cost); };
+const outBack = S => { if (!yard(S)) return false; const w = ropeway(S), ask = { lens: 'Flat black stone', last: 'Iron goat' }[w]; return w === 'send' ? S.coins >= TRIPS.solveig.cost : w === 'dig' ? S.coins >= 60 : ask ? S.coins >= BENCH[ask].cost : benchOpen(S) && onBench(S).some(x => knows(S, x) && !S.seen['book ' + x] && S.coins >= BENCH[x].cost); };
 const goers = S => Object.keys(TRIPS).filter(p => (S.folk[p].met || p === 'solveig' && roped(S)) && !S.got[TRIPS[p].find]).slice(0, 3);
 function send(S, who, id) {
   const T = TRIPS[who], p = PEOPLE.find(q => q.id === who), t = BY[id].tags; S.t = Date.now(); if (S.trip) return { type: 'out' };
@@ -502,10 +506,14 @@ const lit = S => Object.keys(S.works.q).length, pull = S => lit(S) >= 4 && !S.wo
 const nextWire = S => S.got.Wire && !pull(S) ? here(S).QUARTERS.find(q => !S.works.q[q.id]) : null;
 function layWire(S) { const q = nextWire(S); S.t = Date.now(); if (!q) return null; if (S.coins < q.cost) return { type: 'poor' }; S.coins -= q.cost; S.works.q[q.id] = {}; return { type: 'lit', q }; }
 const bad = (S, id) => { const q = quarter(S, id), t = BY[S.works.q[id].id].tags, k = q.bad && Object.keys(q.bad).find(k => k === 'any' || t.includes(k)); return k && q.bad[k]; };
+// What will do. A tag lets in too much now and then, so a wish can have a list of its own (only), or a list of what makes no sense there (not)
+const follows = (a, x) => !(a[4] || []).includes(x) && (!a[5] || a[5].includes(x)); // can this come of having bought that: the fifth value of a row is what it is nonsense for, the sixth is all it is about
+const willDo = (w, x) => w.only ? w.only.includes(x) : BY[x].tags.includes(w.want) && !(w.not || []).includes(x), mendBy = b => ({ want: b[0], only: b[3] });
+const theyWant = (S, id) => { const st = state(S, id); return st === 'open' ? quarter(S, id) : st === 'trouble' ? mendBy(bad(S, id)) : null; };
 // one of yours, and everybody there gets one. The same again when it has gone wrong
 function supply(S, id, x) {
-  const q = quarter(S, id), w = S.works.q[id], st = state(S, id), it = BY[x], b = st === 'trouble' && bad(S, id), want = st === 'open' ? q.want : b && b[0]; S.t = Date.now(); if (!want) return null;
-  if (asleep(S, x) || !it.tags.includes(want)) return { type: 'no', text: asleep(S, x) ? pick(here(S).SAY.dead) : pick(here(S).WRONG) };
+  const q = quarter(S, id), w = S.works.q[id], it = BY[x], b = state(S, id) === 'trouble' && bad(S, id), want = theyWant(S, id); S.t = Date.now(); if (!want) return null;
+  if (asleep(S, x) || !willDo(want, x)) return { type: 'no', text: asleep(S, x) ? pick(here(S).SAY.dead) : pick(here(S).WRONG) };
   const c = Math.round(q.cost * (b ? .15 : .3) + (4 + it.depth * 3) * (b ? 3 : 6)); S.coins += c; if (b) { w.ok = x; w.end = Object.keys(q.bad).find(k => q.bad[k] === b); return { type: 'well', c, text: b[2] }; }
   w.id = x; w.turn = S.turn + LATER; if (!q.bad) w.ok = x; return { type: 'given', c, q };
 }
@@ -540,9 +548,10 @@ const asking = S => { const P = here(S).POSTS; return P.every(o => !slot(S, o.id
 const owed = (S, p) => p.cost || here(S).OWED[here(S).POSTS.filter(o => o.bad && slot(S, o.id)).length]; // it is the same for both of them, and more for whoever you leave standing
 function settle(S, id) { const p = asking(S).find(p => p.id === id), c = p && owed(S, p); S.t = Date.now(); if (!p) return null; if (S.coins < c) return { type: 'poor' }; S.coins -= c; S.works.q[id] = { c }; return { type: 'open', p }; }
 const amiss = (S, id) => { const p = spot(S, id), t = BY[slot(S, id).id].tags, k = Object.keys(p.bad).find(k => k === 'any' || t.includes(k)); return p.bad[k]; };
+const sitsHere = (S, id) => { const st = post(S, id); return st === 'open' ? spot(S, id) : st === 'wrong' ? mendBy(amiss(S, id)) : null; };
 function watch(S, id, x) { // one of yours takes over, or minds what took over
-  const p = spot(S, id), w = slot(S, id), st = post(S, id), b = st === 'wrong' && amiss(S, id), want = st === 'open' ? p.want : b && b[0]; S.t = Date.now(); if (!want) return null;
-  if (asleep(S, x) || !BY[x].tags.includes(want)) return { type: 'no' }; const c = Math.round(w.c * (b ? .08 : .15) + (4 + BY[x].depth * 3) * (b ? 2 : 4)); S.coins += c;
+  const p = spot(S, id), w = slot(S, id), b = post(S, id) === 'wrong' && amiss(S, id), want = sitsHere(S, id); S.t = Date.now(); if (!want) return null;
+  if (asleep(S, x) || !willDo(want, x)) return { type: 'no' }; const c = Math.round(w.c * (b ? .08 : .15) + (4 + BY[x].depth * 3) * (b ? 2 : 4)); S.coins += c;
   if (b) { w.ok = x; w.low = 0; return { type: 'minds', c, text: b[2] }; } w.id = x; if (!p.bad) { w.low = 1; w.ok = x; } return { type: 'on', c };
 }
 // What they have bought in the shop decides how they lie. from: where the flame stands when you come. quick: how much faster they breathe. x: what it is about, and how
@@ -655,9 +664,9 @@ const BOATS = (() => {
   const harbour = id => C.harbours.find(h => h.id === id), of = (S, id) => S.paper.h[id];
   function hState(S, id) { const w = of(S, id); return !w ? 'unseen' : !w.id ? 'open' : w.ok ? (w.n === 1 && S.paper.shore && S.paper.now >= S.paper.shore + harbour(id).after ? 'again' : 'well') : S.turn >= w.turn ? 'trouble' : 'given'; }
   const trouble = (S, id) => { const h = T.HARBOURS[id], w = of(S, id), t = BY[w.id].tags; if (w.n === 2) return h.again2; return h.bad[Object.keys(h.bad).find(x => t.includes(x))] || h.bad.any; }; // [the tag that mends it, the letter, how it ended]
-  function wants(S, id) { const f = C.harbours.find(h => h.next === id && hState(S, h.id) === 'trouble'); if (f) return { tag: trouble(S, f.id)[0], mend: f.id }; const s = hState(S, id), h = T.HARBOURS[id]; return s === 'open' ? { tag: h.want } : s === 'again' ? { tag: h.want2 } : null; }
+  function wants(S, id) { const f = C.harbours.find(h => h.next === id && hState(S, h.id) === 'trouble'); if (f) return { ...mendBy(trouble(S, f.id)), mend: f.id }; const s = hState(S, id), h = T.HARBOURS[id]; return s === 'open' ? { want: h.want, only: h.only, not: h.not } : s === 'again' ? { want: h.want2, only: h.only2 } : null; }
   const letters = S => C.harbours.filter(h => hState(S, h.id) === 'trouble').map(h => h.next);
-  function land(S, n, id) { const Q = S.paper, b = Q.b[n]; let e = { type: 'there' }; if (!of(S, id)) { Q.h[id] = { n: 1 }; e = { type: 'found' }; } if (id === 'pilots') { const k = Object.values(Q.r).filter(Boolean).length - Q.sold; if (k > 0) { Q.sold += k; S.coins += 25 * k; e.rocks = k; } } const q = wants(S, id); if (!b.id || !q || !BY[b.id].tags.includes(q.tag)) return e; return e.type === 'found' ? { ...e, more: 1 } : { ...give(S, n, id), rocks: e.rocks }; }
+  function land(S, n, id) { const Q = S.paper, b = Q.b[n]; let e = { type: 'there' }; if (!of(S, id)) { Q.h[id] = { n: 1 }; e = { type: 'found' }; } if (id === 'pilots') { const k = Object.values(Q.r).filter(Boolean).length - Q.sold; if (k > 0) { Q.sold += k; S.coins += 25 * k; e.rocks = k; } } const q = wants(S, id); if (!b.id || !q || !willDo(q, b.id)) return e; return e.type === 'found' ? { ...e, more: 1 } : { ...give(S, n, id), rocks: e.rocks }; }
   // the pilots know every rock there is, and sell them one at a time
   const nearRock = S => { const Q = S.paper, a = Q.wet !== null && Q.wet !== undefined ? C.rocks[Q.wet] : C.quay; return C.rocks.map((r, i) => [span(r, a), i]).filter(([, i]) => Q.r[i] === undefined).sort((x, y) => x[0] - y[0])[0]; };
   function askRock(S) { const r = nearRock(S); if (!r || S.coins < 60) return null; S.coins -= 60; S.paper.r[r[1]] = ''; return r[1]; }
@@ -912,4 +921,4 @@ const HELPER = (() => {
     told, make, missing, mind, rest, mirror, stones, pull: pull_, sit, answer, drill, pay, stone, take, seen, tried, no, push, hold, lid, show, tap, reopen, digUnder, swap, empty: empty_, pass: pass_, clear, fix: fix_ };
 })();
 if (typeof module !== 'undefined') Object.assign(globalThis, { BOATS, nextCrate }); // kin.js asks these two, and in Node it cannot see them by itself
-if (typeof module !== 'undefined') module.exports = { HELPER, afar, doorNews, pageway, wayLine, nextPlace, served, sells, suits, about, unmade, firstCost, toldOf, jobOf, plea, unsaid, BOATS, visitor, guesses, holdsOn, listening, onward, wasDown, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, known, settled, stays, thinks, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, enough, ropeway, hasWord, outBack, sack, sendSack, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };
+if (typeof module !== 'undefined') module.exports = { may, aloneWords, follows, willDo, theyWant, sitsHere, HELPER, afar, doorNews, pageway, wayLine, nextPlace, served, sells, suits, about, unmade, firstCost, toldOf, jobOf, plea, unsaid, BOATS, visitor, guesses, holdsOn, listening, onward, wasDown, all8, amiss, bucket, earOpen, fetchable, hear, helpTie, lights, low, oil, passCost, post, round, sendFor, settle, slot, spot, street, tills, watch, wick, twin, nextCrate, crateWaits, toward, lacking, asleep, runs, along, topics, benchOpen, works, quarter, state, lit, pull, nextWire, layWire, bad, supply, darken, canHome, wireHome, lamps, exchange, calling, hangUp, putThrough, meetable, waiting, yard, hole, digging, ring, dig, letGo, nextGround, openGround, onBench, knows, study, goers, send, back, aside, known, settled, stays, thinks, EDITION, enter, gone, say, small, lampCost, gain, alone, aloneCost, itches, cast, haul, across, stepOver, empty, travel, nextTow, payTow, enough, ropeway, hasWord, outBack, sack, sendSack, openOnes, lostHere, reps, fits, wrong, could, nothing, shelf, ropeCost, ready, asks, lower, ending, away, today, wish, fix, newGame, count, left, openMixes, mix, offer, leave, buy, rumour, rumourCost, reach, price, asking, owed, bed, six, arvidWaits, thread, share, adds, shifts, shiftOpen, nightNo, costly, dotted, costOf, crateSays };

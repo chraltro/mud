@@ -42,7 +42,7 @@ The player must never see how much there is: no totals, no empty slots, no names
 | `index.html` | Markup and the shop's CSS |
 | `sw.js`, `manifest.webmanifest` | Offline play and home screen install. A new picture must be added to `FILES` in `sw.js`. Scripts and stylesheets are taken from `index.html` by `tools/stamp.js` |
 | `icons/sheet1-8.webp`, `icons/sheet9-16.webp` | Built icons of the village and of the city, 8 by 4 cells of 176 px, in the order of the lists in `data.js` and `city.js` |
-| `icons/finds.webp` | The 32 finds, in the order of `FINDS` in `finds.js` |
+| `icons/finds.webp`, `icons/more.webp` | The 32 finds, in the order of `FINDS` in `finds.js`, and the ones that came later. The first cell of `more` is the moped of the city without its smoke, until it gets a picture of its own |
 | `icons/grown.webp` | Six buildings the village puts up, in the order of `GROWN` in `view.js` |
 | `icons/figures.webp` | 32 figures and props for the scenes, in the order of `FIGS` in `art.js` |
 | `icons/faces.webp` | The villagers, 16 calm and the same 16 cross, in the order of `PEOPLE` |
@@ -62,6 +62,8 @@ The scripts are plain scripts that share globals and load in the order data, bel
     python3 -m http.server 8000      run it
     node tools/stamp.js              after every change to a script or a stylesheet, before anything else
     node tools/check.js              content check, instant
+    node tools/talk.js               looks for answers that cannot follow from what was asked and given. check.js runs it too
+    node tools/talk.js home 40       prints 40 whole conversations, to be read. `sea trouble 20` and `night Spell` narrow it down
     node tools/night.js              the rules of the street, one by one, instant
     node tools/last.js               the last hours rule by rule, and six people who play them to both endings, half a minute
     node tools/last.js --save two    prints a shop at that point of them, for `__game.load` in the browser. The names are in `STAGES`
@@ -133,7 +135,8 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 - **Nobody says the same thing twice** before everything else that fits has been said (`unsaid`, `mark`, `S.heard`). The village has about 1,300 lines. In 400 customers 370 say something new, and the rest are stories that are still waiting for what they need.
 - **In their own words** (`PLEAS` in `asks.js`). Two lines for each person and tag that nobody else could have said. They come first, four times in five, until both have been said. While something goes on in the village, a stranger's line about that (`SEASON`).
 - **Small jobs** (`JOBS`). Nine for each person, from the third sale. No tag: a problem, and a list of everything a sensible person would try. The first wrong thing gets a hint, and then it can be heard again by tapping them with empty hands. The list has to be generous: when a reader says something sensible that is not on it, put it on. Jobs are remembered by person and number (`S.jobs`), so only add at the end of somebody's list.
-- **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`, and five more for each tag in `AFTERS`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
+- **What they say when they get it.** `SAY.ok`, `first`, `far`, `love` and `hate` are drawn blind: whoever says the line may have asked for the thing by name, and it may be a soup or a volcano. So they are only about the money, the errand and the way home, and never about surprise or what the thing is like. Somebody asked for trouble once, got it, and said they would never have thought of that. When a thing will do but an ordinary person would laugh, there is a line for just that thing and purpose in `STRETCH`, said the first time. A thing that would not do the job does not have the tag.
+- **Aftermath.** A sale has an 80 percent chance of bringing the villager back with a problem the thing caused (`AFTER`, `AFTER2`, and five more for each tag in `AFTERS`). A fifth value in a row is the things it is nonsense for, and a sixth is the only ones it is about: no tooth gets stuck in a cider, and only somebody with legs comes to stay (`follows` in `engine.js`). Fire can burn the house down (`f.home`), and selling them something with `shelter` later rebuilds it.
 - **Stories.** Fourteen villagers, three requests each (`STORIES`), then a rest, and three more with another ending (`end2`). A request only comes up when the shelf can answer it within two mixes. Jonas's second half answers what Old Tore's asks, so it waits for it (`waits`).
 - **Asked again in other words.** Whoever had to leave in the middle of their story says it another way the next time (`again` in `STORIES`, one line for each step). A small job that was not solved waits 30 sales (`S.seen['job ' + id]`).
 - **Whoever has just been in stays away for a while** (`rest`), and an errand that cannot be done yet waits 14 sales and then says it another way (`more` in `ERRANDS`). One person used to come back 31 times in 200 customers with the same sentence.
@@ -144,7 +147,16 @@ Run `check.js` after any change to `data.js`, `sim.js` after changing recipes, p
 - **A fourth value in a row of `AFTER`** and the table `EITHER` say which other tag will do as well, for a line where a sensible person hesitates between two.
 - **Ending.** The Philosopher's stone. The shop stays open afterwards.
 
-New lines are tested on somebody who has not seen them. Which of the 21 tags does this line want: 1,142 of 1,145 on the first guess. What would you hand over: 204 of 210. What was missed has been rewritten since.
+**How content is tested.** Every line had been read and found fine, one at a time, by readers who write the way it was written. They will say yes to nearly anything when they are asked whether it is clear, or whether it makes sense. So:
+
+1. Read the whole exchange and never the line alone: what was asked, what was handed over, what was said to it, what came of it (`tools/talk.js`).
+2. Say in plain words what would really happen, with these very things. If the reason needs the word because twice, it does not hold.
+3. Never ask for a verdict. Ask for the worst tenth of the pile, in order, with the reason and a mend for each, and set a least number.
+4. Go through every thing that is accepted for a request, and not just the one the line was written for.
+
+**A wish can have a list of its own.** The parts of the city, the windows in the night and the harbours ask for a purpose, and that let in too much: electricity for a street lamp, a night light to sit with somebody ill. So a row in `QUARTERS`, `POSTS` or `HARBOURS` can have `only` (these and nothing else, and then the page does not name the purpose either) or `not` (the purpose, but not these), and a harbour `only2` for what it asks for the second time. `willDo` in `engine.js` is the one place that decides, and the pages use it too. What they complain about afterwards has its list as the fourth value of the row in `bad`. `check.js` wants at least three things that will do in an `only`, and six otherwise.
+
+What is still measured on somebody who has not seen it: which of the 21 tags does this line want, and what would you hand over.
 
 The bot's numbers, for comparison after a change: about 540 to 620 mixes for a full run, a hit rate that falls from about 55 percent at the start to a little under 40, and at most 7 misses in a row on average. The longest dry spell is the number to protect.
 
@@ -178,23 +190,23 @@ The bot finishes the ending in every game, at about the time the shelf is full, 
 Three ways to find things that no mix makes. They are what the money is for. The words, prices and tables are in `finds.js`, the rules in `engine.js` (`dig`, `letGo`, `study`, `send`, `back`), the screens in `yard.js`. The sign beside the families opens the page once there is a Spade, a Museum or a Map.
 
 - **The gate.** Open to everybody since its pictures were painted. It hangs on `SHEETOF.finds` in `finds.js`: with an empty name there the recipes are taken out when the game loads, and nobody meets any of it.
-- **An old shop** carries on. Whoever already has the telescope, the newspaper, the train or the robot keeps them. A nearly full shop from the version before still finds all 32, and nobody has to start again.
+- **An old shop** carries on. Whoever already has the glasses, the telescope, the newspaper, the train or the robot keeps them. A nearly full shop from the version before still finds all 32, and nobody has to start again.
 - **The first look at the ruins** plays when Ragnar comes home with something (`ruins` in `yard.js`), and hangs in the book afterwards.
 - **The pit** (Spade). Hold to dig, let go when it rings. It is counted in spades, about a hand each, so that a road can lie two metres down. Every spade costs. Within `NEAR` it rings, within `REACH` you have it, further and you go through it: it can be found again in the next hole, and its depth is chalked on the wall. Five layers (`GROUND`), three of them behind a better tool, and nobody gets into one before all above it are open. What stands first in a layer is what is found first in it, because the way to the rope hangs on it. The hole stays as it was when you leave.
-- **The bench** (Museum). Each thing on it says what could be made of it, and lists three plain things that are needed for that (`BENCH`: `tell`, `ask`, `groups`). It used to be a riddle, what would they have wished for, and a player who had tried three sensible things was told that it made them think of something airy. Two readers who were asked beforehand had found it clear, so **do not trust a reader who writes riddles the same way you do**: here the rule is that every answer is true word for word, also for somebody who has no idea what is being made. Something hot takes anything hot.
-- **What the bench remembers** (`known`, `settled`, `stays`, `thinks` in `engine.js`, kept in `S.bench['known ' + x]` and `S.bench['miss ' + x]`). What is right stays on the cloth, its line gets a green dot. After one miss up to four things for each line that is still open are lit on the shelf, the plainest first, so the order inside a group matters: the first four have to look right as pictures too. What has been tried and was wrong is pale and stands last. Nobody pays for the same wrong thing twice, for a guess that cannot be right (`LACKS`), or for a wrong idea that all three share (`else`). A thing may answer two of the lines, but only one at a time (`match`).
-- **The pages in the other places** go by the same rules and use the same chooser (`G.tried`, `G.legend`, `G.asks` in `yard.js`). They are still riddles, so there the first miss names a family, and the second one lights what will do.
-- The order on the bench is stone, then the cage (150) and the board of teeth (300), then the clock (600). The cage used to be the last one and cost 600, and the city opened at 180 things.
+- **The bench** (Museum). Each old thing on it has an idea in it that something can be made of (`BENCH`: `tell`, `ask`, `plain`, `groups`). `tell` says what has been found out about it, `ask` is three riddles, one for each thing that is needed, and `plain` is the same three without the riddle. **The idea has to be in the old thing for real.** A shopping trolley once led to the steam engine, and a village that had always had clocks learnt clockwork from one it had dug up. Whoever knows what the old thing was has to say of course: there is an engine in a moped, a spring in a wristwatch and a letter on every key. `plain` has to be true word for word of everything in its group: something hot takes anything hot.
+- **What the bench remembers** (`known`, `settled`, `stays`, `thinks` in `engine.js`, kept in `S.bench['known ' + x]` and `S.bench['miss ' + x]`). What is right stays on the cloth, its line gets a green dot. After one miss the riddles that are left are said in plain words, and after two up to four things for each of them are lit on the shelf, the plainest first, so the order inside a group matters: the first four have to look right as pictures too. What has been tried and was wrong is pale and stands last. Nobody pays for the same wrong thing twice, for a guess that cannot be right (`LACKS`), or for a wrong idea that all three share (`else`). A thing may answer two of the lines, but only one at a time (`match`).
+- **The pages in the other places** go by the same rules, with riddles, plain words and light in the same order, and use the same chooser (`G.tried`, `G.legend`, `G.asks` in `yard.js`).
+- The order on the bench is the stone (60), then the iron goat (150) and the board of teeth (300), then the clock with a belt (600). Whoever had fetched the cage on wheels for its engine before that was changed got the goat for it (`S.seen.goat` in `fix`).
 - **The road** (Map). One person at a time goes to look at the empty houses, with one thing in the bag. What they hate they will not carry. What they love brings something home after twelve mixes, anything else brings them home with nothing and a hint (`no`).
-- **The chain** (`BEHIND`). When the gate is open the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
+- **The chain** (`BEHIND`). When the gate is open the glasses, the telescope, the newspaper, the train and the robot can only be made with what the bench has made. `finds.js` takes their old recipes out.
 - **Pairs that only make you wonder** (`WONDER`) say something, make nothing and cost nobody any patience. A thing is not called finished while one of these is left (`stirs`) or the bench has not settled it (`puzzle` in `game.js`).
 - **Errands** (`ERRANDS`) lead to the three things that open it all.
 - **The way to the rope.** From 60 things on the captain wants to tow and has no engine. `ropeway` in `engine.js` says which step can be taken now, `WAY` in `finds.js` has a line for each of them, which stands on the page The boat. A dot on Boat when he has something new to say (`hasWord`, `S.seen.way` is what has been read), and a dot on the sign beside the families when the step can be done out the back, or when a question lies there that nobody has looked at (`outBack`, `S.seen['book ' + x]`). Solveig can be sent from then on, also when she has not been in. A new step needs a line in `WAY`, and none of them may name a thing that has not been found.
 - **Said once** (`ASIDES`): somebody says something in the tray, when they have just bought something.
-- The 32 finds are not counted among the 256 of the village. `own: 'finds'` marks them, `c` is the cell on their sheet.
+- The finds are not counted among the 256 of the village. `own: 'finds'` marks the first 32 and `own: 'more'` the ones that came later, `c` is the cell on their sheet.
 - `S.pit`, `S.bench`, `S.trip`, `S.trips` belong here.
 
-The bot spends about 5,700 coins on the pit, 3,000 on the bench and 1,800 on the road, and has 6,000 to 8,600 left at the end. While the bench was a riddle it took 4,500. The spade turns up after 60 to 130 mixes. The captain offers the rope after about 97 mixes and has his engine at about 90 things and 155 mixes (75 to 110 things, 105 to 189 mixes, in 8 games). While the bench was a riddle it was 102 things and 169 mixes. It was 182 things and 365 mixes before. A bot that never buys a rumour (`ASK=0 node tools/sim.js`) needs 132 things (103 to 172, 192 at most). That is the number to protect here: a player was stuck in the village with 140 things, twice.
+The bot spends about 5,500 to 7,500 coins on the pit, 3,300 to 4,000 on the bench and 2,000 on the road, and has 5,600 to 7,700 left at the end. The spade turns up after 60 to 130 mixes. The captain offers the rope after 94 to 105 mixes and has his engine at 88 to 100 things and 150 to 160 mixes (129 to 209 mixes, in 6 games). It was 182 things and 365 mixes once. A bot that never buys a rumour (`ASK=0 node tools/sim.js`) needs 108 things. That is the number to protect here: a player was stuck in the village with 140 things, twice.
 
 ## The other places
 
@@ -214,6 +226,7 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 
 - **Every place is a game of its own.** 256 things (224 to make, 32 lost), 14 people with stories, its own requests, riddles, deeds, hatch and tune. Things do not mix across places. `S` always holds the place you are in, and `S.at` keeps the others (`travel` in `engine.js`). `BY[x].at` says where a thing belongs, `here(S)` is the place you are in.
 - **The trunk** carries four things. The first sale of a thing from another place pays four times as much. Some doorsteps need something from elsewhere.
+- **People in the machine** are not taken apart. They leave behind what they came with, and `ALONE.folk` in `city.js` has the words for that (`aloneWords`).
 - **One-thing ways** (`ONE` in each place file, `ALONE` for the words, `#alone` on the screen): the city takes things apart, the sea has a net that is cast from a boat, and in the night you turn the lamp down with the wheel and tap the shadow that comes too late. It only nudges while it would work on what you hold.
 - **Closed shops** (`ACROSS` in `kin.js`): one in each place, opened in four or five steps, some of them things to leave on the doorstep (`LEAVE`), some of them to be done by hand (`wipe`, `signal`, `still` in `roam.js`). `S.sib[place]` is how far one is, `kin(S)` who has come out.
 - **After the ending and all three** comes the long table (`TABLE` in `kin.js`). It belongs to the last hours now, see there.
@@ -230,7 +243,7 @@ There are three besides the village (`home`): `city`, `sea`, `night`. The captai
 - `S.works` holds all of it. The yellow dot on the sign means that something waits there (`waiting`): a call, a letter, a page that can be read and has not been opened (`readable`, `S.seen['page ' + x]`), or a wire that can be paid for.
 - **Text and data** are all in `city.js`. `node tools/check.js` knows the rules for them.
 
-The bot's numbers in the city: Electricity after about 125 mixes, the Telephone after 160 and the Engine after 210 in the middle game, everything after about 550, a hit rate from 55 percent down to 37, and 7,500 coins in the till after 600 mixes, which the rope to the sea is meant to take.
+The bot's numbers in the city: Electricity after about 130 mixes, the Telephone after 165 and the Engine after 200 in the middle game, everything after about 550, a hit rate from 55 percent down to 37, and 7,500 coins in the till after 600 mixes, which the rope to the sea is meant to take.
 
 **A sack for the village** (`SACK` in `finds.js`, `sack` and `sendSack` in `engine.js`). From the city, and from the sea once the cable is laid. After the last crate and the last part of the city there is nothing left to pay for there, and the till at home is short. So the captain takes up to half of what is in the till along to the village, on the page The boat, at three for one like the bucket in the night. He stops when there are 3,000 at home (`most`), otherwise the pit and the bench cost nothing any more. The bot sends 3,000 home from about mix 415. A bot that got 2,500 at home as soon as it had the engine ended with 8,200 there instead of 4,700, and took as long.
 
@@ -250,7 +263,7 @@ Everybody out there has lost their way, and nobody knows where anything is. You 
 - **What is found** is told in pictures: `laid`, `lamps`, `fleet`. The captain has a hill of his own.
 - `S.paper` holds all of it: the line, the boats, what has been sounded, the harbours.
 
-The bot's numbers at sea: about 550 mixes, the Wireless after 150 to 160, the cable after 340 to 375, the machine after about 480, 36 trips, 13 to 14 minutes with the finger down, and 1,400 to 1,700 coins left just before the end. After the last crate the till fills up fast, and that is what the sack is for.
+The bot's numbers at sea: about 550 mixes, the Wireless after 105 to 160, the cable after 340 to 375, the machine after about 480, 36 trips, 13 to 14 minutes with the finger down, and 1,400 to 1,700 coins left just before the end. After the last crate the till fills up fast, and that is what the sack is for.
 
 ### The night
 
@@ -267,7 +280,7 @@ Nobody in the street has slept for seventy years, because the relief never came.
 - **The shift book** (`SHIFT`, `shifts`). Every night the shop was left alone for five hours is a line in it, from `S.gone.log`. `S.wage` is 0 when it is struck out, `S.works.flour` is the flour on the floor.
 - **The captain's bucket** (`FETCH`) brings half of what is in the other tills, three for one.
 
-The bot's numbers in the night: about 520 mixes, the rocket after 170, the satellite after 220, the ring after 310, 12 lamps in about 55 breaths, 800 to 1,600 coins in the till until the ring is closed and a great deal after it. Before the captain's rumours led anywhere the ring took 390 to 430. The numbers for the thumb have never been tried on a real phone. They are at `FAST` in `engine.js` and `reach2` in `street.js`.
+The bot's numbers in the night: about 520 mixes, the rocket after 195 to 215, the satellite after 250 to 265, the ring after 320 to 335, 12 lamps in about 55 breaths, 800 to 1,600 coins in the till until the ring is closed and a great deal after it. Before the captain's rumours led anywhere the ring took 390 to 430. The numbers for the thumb have never been tried on a real phone. They are at `FAST` in `engine.js` and `reach2` in `street.js`.
 
 ### The last hours
 
@@ -321,7 +334,7 @@ The jokes are told straight. How to write them is in `VOICE.md`. In short: a lin
 
 **An event can wait.** A third field in a row of `EVENTS` names the invention that starts it, and a fourth is a rule for when it may come: no full tram before there is an Engine.
 
-**Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them. `WHILE` (when, words) holds back what is only true for a time in that place, and `MORE` (when, lines for each tag) is what strangers say from then on. The engine reads all four in `may` and `anybody`, for every request, small job and aftermath, and `check.js` fails when somebody has nothing left to say or a rule hits nothing.
+**Who may say what.** `NOTBY` and `NOTNOW` in `asks.js` keep a general line from somebody it does not fit: Ida has never been married and Old Tore has no homework. A new general line has to be read against them. `WHILE` (when, words) holds back what is only true for a time in that place, and `MORE` (when, lines for each tag) is what strangers say from then on. The engine reads all four in `may` and `anybody`, for every request, small job and aftermath, and `check.js` fails when somebody has nothing left to say or a rule hits nothing. Most of the rules are the first words of one line each, in the tables after `NOTBY` and `NOTNOW` in the four asks files. `node tools/talk.js` obeys them too, so what it prints can really be said.
 
 ## Pictures
 

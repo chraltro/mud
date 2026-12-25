@@ -292,7 +292,7 @@ function describe(id, also) {
   if (BY[id].fam === 'lost') return tell(id, lineOf(S, id) + (!LOST[id][2] ? '' : S.vis.some(v => v && v.p === LOST[id][2]) ? ' Somebody in here has been missing this.' : " Whoever's missing this will come in and ask for it."));
   if (id === 'Crystal ball') return tell(id, "It's cloudy until you ask it nicely.", '<button class="tip" data-ask>Ask it</button>');
   if (id === 'Mirror' && S.low.open) return tell(id, lineOf(S, id));
-  const itch = itches(S, id) && !S.was[id] ? ` ${S.place === 'sea' && !S.seen.net && BOATS.lying(S).length ? P.ALONE.how : P.ALONE.itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? "Nothing new in it until there's more on the shelf." : "That's all you'll get out of it.");
+  const itch = itches(S, id) && !S.was[id] ? ` ${S.place === 'sea' && !S.seen.net && BOATS.lying(S).length ? P.ALONE.how : aloneWords(S, id).itch}` : '', n = itch && !openMixes(S).some(k => k.split('+').includes(id)) ? itch : now ? `${now} new ${now === 1 ? 'mix' : 'mixes'} in it right now.${itch}` : puzzle(id) || (all ? "Nothing new in it until there's more on the shelf." : "That's all you'll get out of it.");
   tell(id, n, c ? tipFor([id, c], 1) : '');
 }
 // a quick next tap must not swallow a discovery
@@ -348,7 +348,7 @@ const firstOf = id => `New button above the shelf: ${FAM[BY[id].fam][0]}.`;
 // What came out of one thing alone. from: the thing that went in
 function gained(from, res) {
   flush(); if (save()) return; ++run; const [a, b] = res.items; sel = tale = null; app.classList.remove('held'); result = born = a; wells(); showOut(a); snd[res.won ? 'big' : 'hit'](res.streak); sparks(a, res.won ? 40 : 8 + 2 * Math.min(8, res.streak)); buzz(res.first ? [14, 40, 14] : 14); G.on.made?.(a);
-  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), dim(`${from} ${here(S).ALONE.did}. +${res.bonus}.`, res.first && firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a), more()) + res.items.map(aha).join('')); drawFams(); drawShelf(a); drawPurse();
+  msg(b ? `${a} and ${small(b)}` : a, b ? lineOf(S, a) + ' ' + lineOf(S, b) : lineOf(S, a), dim(`${from} ${aloneWords(S, from).did}. +${res.bonus}.`, res.first && firstOf(res.items.find(x => ITEMS.filter(i => i.fam === BY[x].fam && S.got[i.id]).length === 1) || a), more()) + res.items.map(aha).join('')); drawFams(); drawShelf(a); drawPurse();
   if (res.won) winning();
 }
 function bubble(i, text, mood) {
@@ -496,7 +496,7 @@ const pages = {
   }
 };
 const placeIcon = x => icon(PLACE[x].START[0]), CRATE_ROPE = () => MOORING;
-const ONE_FROM = id => { const a = Object.keys(here(S).ONE || {}).find(a => S.was[a] && ONE[a].includes(id)); return a && `${a} ${here(S).ALONE.did}.`; };
+const ONE_FROM = id => { const a = Object.keys(here(S).ONE || {}).find(a => S.was[a] && ONE[a].includes(id)); return a && `${a} ${aloneWords(S, a).did}.`; };
 // The button Back on an Android phone closes what lies on top: a page, the cellar, the hole. In the bare shop it still means goodbye
 let watch = null, way = null, under = null; const backs = f => { watch?.destroy(); watch = null; way = f || null; if (f) try { watch = new CloseWatcher(); watch.onclose = () => { watch = null; if ($('scene').className) return backs(f); if (!$('reveal').className) return f(); backs(f); performance.now() < shut || unveil(); }; } catch (e) {} }; // a big moment on top of it goes first, and a story is told to the end
 const paper = open => [294, 392][open ? 'slice' : 'reverse']().forEach((f, n) => tone(f, n * .05, .08, 'triangle', .065)); // a page that opens, and the same two notes the other way when it is closed
@@ -633,7 +633,7 @@ $('body').addEventListener('click', async e => {
   else if (q.pack) show('pack', q.pack);
   else if (q.take) { const y = $('body').scrollTop, x = q.take, n = S.trunk.indexOf(x); if (n >= 0) S.trunk.splice(n, 1); else if (S.trunk.length < TRUNK) S.trunk.push(x); const full = !S.trunk.includes(x) && n < 0; if (full) snd.no(); else snd.pick(BY[x].fam); save(); const to = $('body').querySelector('[data-go]').dataset.go; $('body').innerHTML = pages.pack(to, full)[1]; $('body').scrollTop = y; }
   else if (q.go) { hide(); G.on.go(q.go); }
-  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain', !r[1] ? `${r[0]}, all by itself. ${here(S).ALONE.rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He won't say what comes out of it, though.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
+  else if ('rumour' in q) { const r = rumour(S); if (r) { if (save()) return; snd.coin(); hide(); shelve(); sel = null; run++; app.classList.remove('held'); wells(...r); tale = r; look(null); drawPurse(); msg('The captain', !r[1] ? `${r[0]}, all ${aloneWords(S, r[0]) === here(S).ALONE ? 'by itself' : 'alone'}. ${aloneWords(S, r[0]).rumour}` : `${r[0]} and ${r[1] === r[0] ? 'another one' : small(r[1])}. He won't say what comes out of it, though.`, (r[1] ? '<button class="tip" data-try>Try it</button>' : '') + dim('', more())); } }
   else if (q.book) show('book', q.book), $('body').scrollTop = 0;
   else if (q.copy) { let ok = 1; try { await navigator.clipboard.writeText(SHEETS[q.copy]); } catch (_) { ok = 0; } $('note').textContent = ok ? `Prompt ${+q.copy + 1} copied.` : 'Copying is blocked here, so select the text below instead.'; if (!ok) { $('prebox').innerHTML = '<pre id="pre"></pre>'; $('pre').textContent = SHEETS[q.copy]; } else b.textContent = 'Copied'; }
   else if (q.file) { painting = true; fileFor = +q.file; $('file').value = ''; $('file').click(); }
@@ -667,7 +667,7 @@ const queue = []; let loading = 0; const nextSheet = () => {
   i.decode().then(() => createImageBitmap(i)).then(b => { if (u in INK) INK[u] = b; else b.close(); }, () => delete INK[u]).then(nextSheet);
 };
 function fetchArt() {
-  const l = PLACE_SHEETS(S.place).filter(painted).map(atlas); if (home(S) && SHEETOF.finds) l.push(SHEETOF.finds); l.push(AGAINSHEET);
+  const l = PLACE_SHEETS(S.place).filter(painted).map(atlas); if (home(S) && SHEETOF.finds) l.push(SHEETOF.finds, SHEETOF.more); l.push(AGAINSHEET);
   for (const u in INK) if (!l.includes(u)) { INK[u]?.close(); delete INK[u]; } // what belongs to another place is let go of when the shop leaves it
   l.forEach(u => { if (!(u in INK)) { INK[u] = null; queue.push(u); } }); if (!loading) nextSheet();
 }

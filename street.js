@@ -81,16 +81,16 @@ function frame(id, who, up) {
 const tagged = t => '*' + up1(TAGNAME[t]) + '.'; // the star makes it bold
 function visit(id, ...first) { // first: what is said before anything else, when something has just been paid
   const S = G.S, p = spot(S, id), st = post(S, id), N = here(S).STREET, w = slot(S, id); frame(id, p.who, st !== 'lamp'); T.style.setProperty('--h', 1); T.style.setProperty('--k', 0); near().classList.toggle('up', st !== 'lamp');
-  if (st === 'up') { const c = owed(S, p); return speak(p.ask, btn('settle:' + id, `${money()}${c} ${N.settle.toLowerCase()}`, 1, S.coins < c) + btn('street', 'Back'), tagged(p.want), p.owed); }
-  if (st === 'open') { const go = btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'); return first.length ? speak(first[0], go, p.ask, tagged(p.want), first[1]) : speak(p.ask, go, tagged(p.want)); }
-  if (st === 'wrong') return speak(say(amiss(S, id)[1], w.id), btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'), tagged(amiss(S, id)[0]));
+  if (st === 'up') { const c = owed(S, p); return speak(p.ask, btn('settle:' + id, `${money()}${c} ${N.settle.toLowerCase()}`, 1, S.coins < c) + btn('street', 'Back'), p.only ? '' : tagged(p.want), p.owed); }
+  if (st === 'open') { const go = btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'); return first.length ? speak(first[0], go, p.ask, p.only ? '' : tagged(p.want), first[1]) : speak(p.ask, go, p.only ? '' : tagged(p.want)); }
+  if (st === 'wrong') return speak(say(amiss(S, id)[1], w.id), btn('give:' + id, 'Choose something', 1) + btn('street', 'Back'), amiss(S, id)[3] ? '' : tagged(amiss(S, id)[0]));
   const b = bed(S, id); b.how ? speak(fill(b.how === 'up' ? N.restless : N.calm, p.who, b.x), btn('street', 'Back'), `"${p.rest}"`) : speak(`"${p.rest}"`, btn('street', 'Back')); hand(id, p.who, { h: w.h || b.from, waked: w.woke || 0, quick: b.quick });
 }
 // what can sit in the window
 G.pages.watch = id => {
-  const S = G.S, p = spot(S, id), b = post(S, id) === 'wrong' && amiss(S, id), want = b ? b[0] : p.want, good = S.good[want] || {}, own = shelf(S).filter(i => i.fam !== 'lost' && i.at === S.place && !asleep(S, i.id)), first = own.filter(i => good[i.id]), rest = own.filter(i => !good[i.id]);
+  const S = G.S, p = spot(S, id), b = post(S, id) === 'wrong' && amiss(S, id), want = sitsHere(S, id) || p, good = S.good[want.want] || {}, own = shelf(S).filter(i => i.fam !== 'lost' && i.at === S.place && !asleep(S, i.id)), first = own.filter(i => good[i.id] && willDo(want, i.id)), rest = own.filter(i => !first.includes(i));
   const bk = l => `<div class="bk">${l.map(i => `<button data-sit="${id}|${i.id}" aria-label="${i.id}">${icon(i.id)}</button>`).join('')}</div>`;
-  return [person(p.who).name, `<div class="bench"><span>${head(p.who)}</span><p id="wsay" aria-live="polite">${b ? say(b[1], slot(S, id).id) : p.ask} <em>${TAGNAME[want][0].toUpperCase() + TAGNAME[want].slice(1)}.</em></p></div>${first.length ? `<p class="lead">These have worked for that before.</p>${bk(first)}` : ''}${rest.length ? `<p class="lead">${first.length ? "And here's the rest of the shelf." : 'Pick something of yours.'}</p>${bk(rest)}` : ''}`];
+  return [person(p.who).name, `<div class="bench"><span>${head(p.who)}</span><p id="wsay" aria-live="polite">${b ? say(b[1], slot(S, id).id) : p.ask} ${want.only ? '' : `<em>${TAGNAME[want.want][0].toUpperCase() + TAGNAME[want.want].slice(1)}.</em>`}</p></div>${first.length ? `<p class="lead">These have worked for that before.</p>${bk(first)}` : ''}${rest.length ? `<p class="lead">${first.length ? "And here's the rest of the shelf." : 'Pick something of yours.'}</p>${bk(rest)}` : ''}`];
 };
 
 /* ---------- breathing ---------- */
@@ -277,7 +277,7 @@ $('body').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !street(G.S)) return; const q = b.dataset, S = G.S; if ('street' in q) { if (open(S)) { G.hide(); G.drop(); return G.on.alone(); } $('viewsay').textContent = here(S).STREET.lead[0].split('. ')[0] + '.'; return; }
   if (q.sit) {
     const [id, x] = q.sit.split('|'), r = watch(S, id, x); if (!r) return; if (r.type === 'no') { snd.no(); const w = $('wsay'), p = person(spot(S, id).who); w.textContent = fill(here(S).STREET.none, p.id, x); $('body').scrollTop = 0; return; }
-    (S.good[r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want] ||= {})[x] = 1; G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c}`, btn('street', 'Back'), `"${p.rest} ${here(S).STREET.thumb}"`); }
+    { const t = r.type === 'minds' ? amiss(S, id)[0] : spot(S, id).want; if (BY[x].tags.includes(t)) (S.good[t] ||= {})[x] = 1; } G.save(); snd.coin(); G.hide(); purse(); if (T.hidden) enter2(); if (id === 'dome') { look(); return speak(`${say(spot(S, id).on, x)} +${r.c}`); } visit(id); const p = spot(S, id); if (S.seen.wheel > 1 || r.type === 'minds') speak(`${r.type === 'minds' ? r.text : say(p.on, x)} +${r.c}`, btn('street', 'Back')); else { S.seen.wheel = 2; speak(`${say(p.on, x)} +${r.c}`, btn('street', 'Back'), `"${p.rest} ${here(S).STREET.thumb}"`); }
   } else if (q.big) answered(+q.big);
   else if (q.wage !== undefined) { const H = here(S).SHIFT, was = S.wage; if (q.wage === '2') { $('wsay').textContent = H.stood; return; } if (+q.wage) delete S.wage; else S.wage = 0; G.save(); G.show('shift'); $('wsay').textContent = was === 0 ? H.again : H.struck; }
   else if ('flour' in q) { S.works.flour = 1; G.save(); const t = here(S).SHIFT.flour; G.show('shift'); $('wsay').textContent = t; }
